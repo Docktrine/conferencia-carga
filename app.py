@@ -1438,12 +1438,18 @@ with st.sidebar:
         div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) div[data-baseweb="select"] > div,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) div[data-baseweb="select"] > div,
-        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) div[data-baseweb="select"] > div {
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) div[data-baseweb="select"] > div,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] div,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) div[data-baseweb="select"] div,
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) div[data-baseweb="select"] div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) div[data-baseweb="select"] div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) div[data-baseweb="select"] div {
             background-color: transparent !important;
             border: none !important;
+            border-width: 0px !important;
             box-shadow: none !important;
-            min-height: 30px !important;
-            padding-left: 4px !important;
+            min-height: 28px !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="select"] > div,
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="input"] > div,
