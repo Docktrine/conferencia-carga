@@ -1372,10 +1372,25 @@ with st.sidebar:
         }
         .stMain div[data-testid="stSelectbox"] label p,
         .stMain div[data-testid="stMultiSelect"] label p {
-            color: #143618 !important;
-            font-weight: 700 !important;
-            font-size: 0.80rem !important;
-            margin-bottom: 2px !important;
+            color: #1B5E20 !important;
+            font-weight: 800 !important;
+            font-size: 0.72rem !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+            margin-bottom: 4px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 5px !important;
+        }
+        .stMain div[data-testid="stSelectbox"] label p::before,
+        .stMain div[data-testid="stMultiSelect"] label p::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #2E7D32;
+            flex-shrink: 0;
         }
         .stMain div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
             background-color: #2E7D32 !important;
