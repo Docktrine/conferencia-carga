@@ -2756,12 +2756,11 @@ elif aba == "📊 Análise de Pedidos":
     st.markdown(
         """
         <style>
-        .stMain [data-testid="stExpander"] {
-            margin-bottom: 0px !important;
-        }
-        .stMain div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]),
-        .stMain section[data-testid="stMain"] [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]) {
+        div:has(> [data-testid="stExpander"]) ~ div:has(> [data-testid="stExpander"]) {
             margin-top: -12px !important;
+        }
+        [data-testid="stExpander"] {
+            margin-bottom: 0px !important;
         }
         </style>
         """,
