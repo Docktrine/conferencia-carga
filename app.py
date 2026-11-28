@@ -2736,7 +2736,7 @@ if aba == "🏠 Início":
         """,
         height=162
     )
-    elif aba == "📊 Análise de Pedidos":
+elif aba == "📊 Análise de Pedidos":
     st.markdown(
         """
         <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:14px 20px; margin-bottom:14px; box-shadow:0 4px 12px rgba(20,26,22,0.12);">
@@ -2863,7 +2863,7 @@ if aba == "🏠 Início":
                 return pd.NaT
         return pd.to_datetime(s, dayfirst=True, errors="coerce")
 
-    with st.expander("📊 2. Abrir Importador de Planilha de Pedidos do BI (.xls / .xlsx / .csv)", expanded=False):
+    with st.expander("📊 1. Abrir Importador de Planilha de Pedidos do BI (.xls / .xlsx / .csv)", expanded=False):
         st.caption("Suba a carteira exportada do BI para compilar os SKUs por pedido, cruzar com o Lead Time e flagar os pedidos para o Planejamento.")
         c_up_bi, c_cfg_bi = st.columns((3, 1))
         with c_up_bi:
@@ -3488,7 +3488,7 @@ if aba == "🏠 Início":
 
         except Exception as e_bi:
             st.error(f"Erro ao ler a planilha do BI: {e_bi}")
-    with st.expander("🚚 1. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
+    with st.expander("🚚 2. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
         st.caption("Suba a planilha exportada do Trizy, escolha a aba e as colunas correspondentes. O sistema cruza o ID/Demanda com a coluna Observação do planejamento e atualiza a Data da entrega.")
         arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
         if arq_trizy is not None:
@@ -3721,6 +3721,7 @@ if aba == "🏠 Início":
                 st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
     if arquivo_bi is None and arq_trizy is None and arq_atacadao is None:
+
         components.html(
             """
             <style>
