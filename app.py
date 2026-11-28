@@ -2759,9 +2759,8 @@ elif aba == "📊 Análise de Pedidos":
         .stMain [data-testid="stExpander"] {
             margin-bottom: 0px !important;
         }
-        .stMain [data-testid="stExpander"]:has(summary:contains("2. Abrir")),
-        .stMain [data-testid="stExpander"]:has(summary:contains("3. Abrir")),
-        .stMain [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]) {
+        .stMain div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]),
+        .stMain section[data-testid="stMain"] [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]) {
             margin-top: -12px !important;
         }
         </style>
