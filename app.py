@@ -1370,49 +1370,12 @@ with st.sidebar:
             font-weight: 600 !important;
             font-size: 0.78rem !important;
         }
-        .stMain div[data-testid="stSelectbox"],
-        .stMain div[data-testid="stMultiSelect"] {
-            background-color: #FFFFFF !important;
-            border: 1px solid rgba(27, 94, 32, 0.25) !important;
-            border-radius: 12px !important;
-            padding: 3px 12px !important;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            gap: 8px !important;
-        }
-        .stMain div[data-testid="stSelectbox"] > label,
-        .stMain div[data-testid="stMultiSelect"] > label {
-            margin-bottom: 0px !important;
-            min-height: unset !important;
-            white-space: nowrap !important;
-            flex-shrink: 0 !important;
-        }
         .stMain div[data-testid="stSelectbox"] label p,
         .stMain div[data-testid="stMultiSelect"] label p {
-            color: #4A544D !important;
-            font-weight: 600 !important;
-            font-size: 0.78rem !important;
-        }
-        .stMain div[data-testid="stSelectbox"] > div,
-        .stMain div[data-testid="stMultiSelect"] > div {
-            flex: 1 1 auto !important;
-            min-width: 0 !important;
-        }
-        .stMain div[data-testid="stSelectbox"] [data-baseweb="select"],
-        .stMain div[data-testid="stMultiSelect"] [data-baseweb="select"],
-        .stMain div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-        .stMain div[data-testid="stMultiSelect"] [data-baseweb="select"] > div,
-        .stMain div[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
-        .stMain div[data-testid="stMultiSelect"] [data-baseweb="select"] > div > div {
-            background-color: #FFFFFF !important;
-            background: #FFFFFF !important;
-            border: none !important;
-            border-width: 0px !important;
-            border-color: transparent !important;
-            box-shadow: none !important;
-            min-height: 28px !important;
+            color: #143618 !important;
+            font-weight: 700 !important;
+            font-size: 0.80rem !important;
+            margin-bottom: 2px !important;
         }
         .stMain div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
             background-color: #2E7D32 !important;
@@ -1423,13 +1386,6 @@ with st.sidebar:
         .stMain div[data-testid="stMultiSelect"] span[data-baseweb="tag"] svg {
             color: #FFFFFF !important;
             fill: #FFFFFF !important;
-        }
-        .stMain [data-testid="stExpander"] div[data-testid="stSelectbox"],
-        .stMain [data-testid="stExpander"] div[data-testid="stMultiSelect"],
-        .stMain [data-testid="stExpander"] div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
-        .stMain [data-testid="stExpander"] div[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
-            background-color: #FAFBF9 !important;
-            border-radius: 8px !important;
         }
                 
         </style>
