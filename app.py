@@ -4336,7 +4336,7 @@ elif aba == "🚚 Planejamento Logística":
         col_op_st, col_op_nt = st.columns(2, gap="medium")
 
         with col_op_st:
-            with st.container(border=True):
+            with st.container(border=True, height="stretch"):
                 st.markdown(
                     "<div style='border-left:4px solid #2E7D32; padding-left:10px; margin-bottom:8px;'>"
                     "<div style='font-size:0.86rem; font-weight:800; color:#141A16;'>⚡ Atualização Rápida de Status</div>"
@@ -4364,7 +4364,7 @@ elif aba == "🚚 Planejamento Logística":
 
         with col_op_nt:
             if tem_permissao("🔔 Lançar Notificações"):
-                with st.container(border=True):
+                with st.container(border=True, height="stretch"):
                     st.markdown(
                         "<div style='border-left:4px solid #D97706; padding-left:10px; margin-bottom:8px;'>"
                         "<div style='font-size:0.86rem; font-weight:800; color:#141A16;'>🔔 Lançar Notificação no Pedido</div>"
