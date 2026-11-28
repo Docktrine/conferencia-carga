@@ -2755,11 +2755,8 @@ elif aba == "📊 Análise de Pedidos":
     st.markdown(
         """
         <style>
-        .stMain [data-testid="stVerticalBlock"]:has([data-testid="stExpander"]) {
-            gap: 0.35rem !important;
-        }
-        .stMain [data-testid="stExpander"] {
-            margin-bottom: 0px !important;
+        .stMain div[data-testid="stElementContainer"]:has([data-testid="stExpander"]) + div[data-testid="stElementContainer"]:has([data-testid="stExpander"]) {
+            margin-top: -10px !important;
         }
         </style>
         """,
