@@ -3341,69 +3341,67 @@ elif aba == "📊 Análise de Pedidos":
                         options=filiais_opcoes_bi,
                         default=filiais_opcoes_bi
                     )
-    
-                    f_bi4, f_bi5 = st.columns((1, 2.75), gap="small")
+
                     col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
-                    if col_uf_bi:
-                        ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
-                        filtro_uf_bi = f_bi4.multiselect(
-                            "Filtrar por UF:",
-                            options=ufs_opcoes_bi,
-                            default=ufs_opcoes_bi
-                        )
-                    else:
-                        filtro_uf_bi = []
-    
                     col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
-                    if col_cli_bi:
-                        clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
-                        filtro_cli_bi = f_bi5.multiselect(
-                            "Filtrar por Cliente:",
-                            options=clientes_opcoes_bi,
-                            default=[],
-                            placeholder="Selecione um ou mais clientes (ou deixe vazio para todos)..."
-                        )
-                    else:
-                        filtro_cli_bi = []
-    
+
+                    with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
+                        fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
+                        if col_uf_bi:
+                            ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
+                            filtro_uf_bi = fa1.multiselect(
+                                "UF:",
+                                options=ufs_opcoes_bi,
+                                default=[],
+                                placeholder="Todas as UFs"
+                            )
+                        else:
+                            filtro_uf_bi = []
+
+                        if col_cli_bi:
+                            clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
+                            filtro_cli_bi = fa2.multiselect(
+                                "Cliente:",
+                                options=clientes_opcoes_bi,
+                                default=[],
+                                placeholder="Todos os clientes"
+                            )
+                        else:
+                            filtro_cli_bi = []
+
+                        cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
+                        col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
+                        termo_busca_bi = fa4.text_input(
+                            "Termo de busca:",
+                            placeholder="Pedido, cidade, NF, SKU...",
+                            key="txt_busca_col_bi"
+                        ).strip()
+
                     cond_bi = (
                         (df_res_bi["Status SLA"].isin(filtro_sla)) &
                         (df_res_bi["Situação WMS"].isin(filtro_wms_bi)) &
                         (df_res_bi["Filial"].isin(filtro_filial_bi))
                     )
-                    if col_uf_bi:
+                    if col_uf_bi and filtro_uf_bi:
                         cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
                     if col_cli_bi and filtro_cli_bi:
                         cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
-    
+
                     df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
                     total_antes_col_bi = len(df_exib_bi)
-    
-                    with st.expander("🔍 Filtrar Tabela por Coluna", expanded=False):
-                        fc_bi1, fc_bi2, fc_bi3 = st.columns((1.2, 2.3, 0.8), vertical_alignment="bottom")
-                        cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_exib_bi.columns if c not in ("Programar",)]
-                        col_escolhida_bi = fc_bi1.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
-                        lbl_busca_bi = "Buscar em qualquer coluna:" if col_escolhida_bi == "(Todas as colunas)" else f"Buscar em {col_escolhida_bi}:"
-                        termo_busca_bi = fc_bi2.text_input(
-                            lbl_busca_bi,
-                            placeholder="Digite pedido, cliente, cidade, UF, SKU...",
-                            key="txt_busca_col_bi"
-                        ).strip()
-    
-                        if termo_busca_bi:
-                            termo_bi_norm = termo_busca_bi.lower()
-                            if col_escolhida_bi == "(Todas as colunas)":
-                                mask_busca_bi = df_exib_bi.astype(str).apply(
-                                    lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
-                                ).any(axis=1)
-                            else:
-                                mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
-                                    termo_bi_norm, regex=False, na=False
-                                )
-                            df_exib_bi = df_exib_bi[mask_busca_bi].copy()
-    
-                        fc_bi3.caption(f"📋 Exibindo **{len(df_exib_bi)}** de **{total_antes_col_bi}** registro(s)")
-    
+
+                    if termo_busca_bi:
+                        termo_bi_norm = termo_busca_bi.lower()
+                        if col_escolhida_bi == "(Todas as colunas)":
+                            mask_busca_bi = df_exib_bi.astype(str).apply(
+                                lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
+                            ).any(axis=1)
+                        else:
+                            mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
+                                termo_bi_norm, regex=False, na=False
+                            )
+                        df_exib_bi = df_exib_bi[mask_busca_bi].copy()
+
                     df_pagina_bi = df_exib_bi.head(300).copy()
 
                     def _cor_linha_sla_bi(row_bi):
