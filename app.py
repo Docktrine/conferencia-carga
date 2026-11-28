@@ -1373,27 +1373,45 @@ with st.sidebar:
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]),
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]),
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) {
-            background: linear-gradient(135deg, #DCE7DB 0%, #D2DFD1 100%) !important;
-            border: 1px solid rgba(27, 94, 32, 0.35) !important;
-            border-left: 3.5px solid #1B5E20 !important;
-            border-radius: 12px !important;
-            padding: 8px 14px 10px 14px !important;
-            box-shadow: 0 3px 10px rgba(27, 94, 32, 0.06) !important;
-            transition: all 0.2s ease !important;
+            background: rgba(250, 248, 245, 0.88) !important;
+            border: 1px solid rgba(27, 94, 32, 0.28) !important;
+            border-left: 4px solid #1B5E20 !important;
+            border-radius: 10px !important;
+            padding: 5px 12px !important;
+            box-shadow: 0 2px 6px rgba(20, 26, 22, 0.04) !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 10px !important;
+            transition: all 0.18s ease !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]):hover,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]):hover,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):hover {
-            border-color: rgba(27, 94, 32, 0.65) !important;
-            box-shadow: 0 5px 14px rgba(27, 94, 32, 0.11) !important;
+            background: #FFFFFF !important;
+            border-color: #1B5E20 !important;
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.10) !important;
+        }
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > label,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) > label,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > label {
+            margin-bottom: 0px !important;
+            min-height: unset !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) label p,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) label p,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) label p {
             color: #143618 !important;
             font-weight: 700 !important;
-            font-size: 0.79rem !important;
-            letter-spacing: 0.02em !important;
+            font-size: 0.78rem !important;
+        }
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > div,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > div {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="select"] > div,
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="input"] > div,
@@ -1402,10 +1420,10 @@ with st.sidebar:
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) div[data-baseweb="select"] > div,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div {
-            background-color: #FAFBF9 !important;
-            border: 1px solid rgba(27, 94, 32, 0.28) !important;
-            border-radius: 9px !important;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+            background-color: #F4F6F3 !important;
+            border: 1px solid rgba(27, 94, 32, 0.22) !important;
+            border-radius: 7px !important;
+            min-height: 32px !important;
         }
         
         </style>
