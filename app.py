@@ -1372,31 +1372,43 @@ with st.sidebar:
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]),
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]),
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) {
-            background: #FAF8F5 !important;
-            border: 1px solid rgba(20, 26, 22, 0.14) !important;
-            border-radius: 10px !important;
-            padding: 3px 12px !important;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]),
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]),
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]),
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border: 1px solid rgba(20, 26, 22, 0.12) !important;
+            border-radius: 8px !important;
+            padding: 2px 10px !important;
+            box-shadow: none !important;
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
-            gap: 8px !important;
-            transition: all 0.18s ease !important;
+            gap: 6px !important;
+            transition: all 0.15s ease !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]):hover,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]):hover,
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]):hover,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):hover,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]):hover,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]):hover,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]):focus-within,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]):focus-within,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):focus-within {
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]):focus-within,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):focus-within,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]):focus-within,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]):focus-within {
             background: #FFFFFF !important;
             border-color: #2E7D32 !important;
             box-shadow: 0 2px 8px rgba(46, 125, 50, 0.10) !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > label,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) > label,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > label {
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) > label,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > label,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) > label,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) > label {
             margin-bottom: 0px !important;
             min-height: unset !important;
             white-space: nowrap !important;
@@ -1404,20 +1416,29 @@ with st.sidebar:
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) label p,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) label p,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) label p {
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) label p,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) label p,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) label p,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) label p {
             color: #4A544D !important;
             font-weight: 600 !important;
             font-size: 0.78rem !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > div,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) > div,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > div {
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) > div {
             flex: 1 1 auto !important;
             min-width: 0 !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) div[data-baseweb="select"] > div,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div {
+        div[data-testid="stSelectbox"]:has(input[aria-label^="Status:"]) div[data-baseweb="select"] > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Período"]) div[data-baseweb="select"] > div,
+        div[data-testid="stMultiSelect"]:has(input[aria-label^="Data de Carregamento"]) div[data-baseweb="select"] > div {
             background-color: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -4090,12 +4111,12 @@ elif aba == "🚚 Planejamento Logística":
         key=lambda x: (x.split("/")[1], REV_MESES_PT.get(x.split("/")[0], "00"))
     )
     
-    col_f_mes, _ = st.columns([2, 3])
+    col_f_mes, _ = st.columns([1.6, 3.4])
     meses_escolhidos = col_f_mes.multiselect(
-        "📅 Filtrar Indicadores por Mês:",
+        "📅 Período (Mês):",
         options=meses_disponiveis,
         default=[],
-        placeholder="Todos os meses (ou selecione um ou mais)...",
+        placeholder="Todos os meses...",
         key="kpi_plan_meses_selecionados"
     )
 
@@ -4294,21 +4315,25 @@ elif aba == "🚚 Planejamento Logística":
                     
     ferramenta_plan_sel = ""
     if not df_exibir_plan.empty:
-        f_col1, f_col2 = st.columns(2)
+        f_col1, f_col2, _ = st.columns([2.2, 1.4, 2.4], gap="small")
         with f_col1:
             datas_carreg = sorted(
                 [d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""],
                 key=lambda x: datetime.strptime(x, "%d/%m/%Y") if len(x.split("/")) == 3 else datetime.max
             )
             filtro_data_carreg = st.multiselect(
-                "Filtrar por Data de Carregamento:",
+                "Data de Carregamento:",
                 options=datas_carreg,
                 default=[],
-                placeholder="Todas as datas (ou selecione uma ou mais)...",
+                placeholder="Todas as datas...",
                 key="filtro_fila_datas_carreg"
             )
         with f_col2:
-            filtro_status_plan = st.selectbox("Filtrar por Status:", ["Todos os status"] + STATUS_PLANEJAMENTO, key="filtro_fila_status")
+            filtro_status_plan = st.selectbox(
+                "Status:",
+                ["Todos os status"] + STATUS_PLANEJAMENTO,
+                key="filtro_fila_status"
+            )
 
         if filtro_data_carreg:
             df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
