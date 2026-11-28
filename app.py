@@ -4065,14 +4065,16 @@ elif aba == "🚚 Planejamento Logística":
     )
     
     col_f_mes, _ = st.columns([2, 3])
-    mes_escolhido = col_f_mes.selectbox(
+    meses_escolhidos = col_f_mes.multiselect(
         "📅 Filtrar Indicadores por Mês:",
-        ["Todos os meses"] + meses_disponiveis,
-        key="kpi_plan_mes_selecionado"
+        options=meses_disponiveis,
+        default=[],
+        placeholder="Todos os meses (ou selecione um ou mais)...",
+        key="kpi_plan_meses_selecionados"
     )
 
     df_plan_ativos = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""].copy()
-    df_kpi_plan = df_plan_ativos.copy() if mes_escolhido == "Todos os meses" else df_plan_ativos[df_plan_ativos["_mes_ano_kpi"] == mes_escolhido].copy()
+    df_kpi_plan = df_plan_ativos.copy() if not meses_escolhidos else df_plan_ativos[df_plan_ativos["_mes_ano_kpi"].isin(meses_escolhidos)].copy()
 
     total_prog_kpi = int(len(df_kpi_plan))
     soma_pedidos_kpi = float(pd.to_numeric(df_kpi_plan["Valor Pedido"].apply(converter_moeda_para_float), errors="coerce").fillna(0.0).sum()) if not df_kpi_plan.empty else 0.0
@@ -4268,13 +4270,22 @@ elif aba == "🚚 Planejamento Logística":
     if not df_exibir_plan.empty:
         f_col1, f_col2 = st.columns(2)
         with f_col1:
-            datas_carreg = sorted([d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""])
-            filtro_data_carreg = st.selectbox("Filtrar por Data de Carregamento:", ["Todas as datas"] + datas_carreg, key="filtro_fila_data_carreg")
+            datas_carreg = sorted(
+                [d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""],
+                key=lambda x: datetime.strptime(x, "%d/%m/%Y") if len(x.split("/")) == 3 else datetime.max
+            )
+            filtro_data_carreg = st.multiselect(
+                "Filtrar por Data de Carregamento:",
+                options=datas_carreg,
+                default=[],
+                placeholder="Todas as datas (ou selecione uma ou mais)...",
+                key="filtro_fila_datas_carreg"
+            )
         with f_col2:
             filtro_status_plan = st.selectbox("Filtrar por Status:", ["Todos os status"] + STATUS_PLANEJAMENTO, key="filtro_fila_status")
 
-        if filtro_data_carreg != "Todas as datas":
-            df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"] == filtro_data_carreg]
+        if filtro_data_carreg:
+            df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
         if filtro_status_plan != "Todos os status":
             df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto) == limpar_texto(filtro_status_plan)]
 
