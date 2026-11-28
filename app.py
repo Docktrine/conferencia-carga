@@ -1373,24 +1373,26 @@ with st.sidebar:
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]),
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]),
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) {
-            background: rgba(250, 248, 245, 0.88) !important;
-            border: 1px solid rgba(27, 94, 32, 0.28) !important;
-            border-left: 4px solid #1B5E20 !important;
+            background: #FAF8F5 !important;
+            border: 1px solid rgba(20, 26, 22, 0.14) !important;
             border-radius: 10px !important;
-            padding: 5px 12px !important;
-            box-shadow: 0 2px 6px rgba(20, 26, 22, 0.04) !important;
+            padding: 3px 12px !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
-            gap: 10px !important;
+            gap: 8px !important;
             transition: all 0.18s ease !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]):hover,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]):hover,
-        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):hover {
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):hover,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]):focus-within,
+        div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]):focus-within,
+        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]):focus-within {
             background: #FFFFFF !important;
-            border-color: #1B5E20 !important;
-            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.10) !important;
+            border-color: #2E7D32 !important;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.10) !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > label,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) > label,
@@ -1403,8 +1405,8 @@ with st.sidebar:
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) label p,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) label p,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) label p {
-            color: #143618 !important;
-            font-weight: 700 !important;
+            color: #4A544D !important;
+            font-weight: 600 !important;
             font-size: 0.78rem !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) > div,
@@ -1413,16 +1415,22 @@ with st.sidebar:
             flex: 1 1 auto !important;
             min-width: 0 !important;
         }
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="select"] > div,
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="input"] > div,
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="base-input"],
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) input,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div,
         div[data-testid="stSelectbox"]:has(input[aria-label*="Selecione a Carga"]) div[data-baseweb="select"] > div,
         div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) div[data-baseweb="select"] > div {
-            background-color: #F4F6F3 !important;
-            border: 1px solid rgba(27, 94, 32, 0.22) !important;
-            border-radius: 7px !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            min-height: 30px !important;
+            padding-left: 4px !important;
+        }
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="select"] > div,
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="input"] > div,
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-baseweb="base-input"],
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) input {
+            background-color: #FAFBF9 !important;
+            border: 1px solid rgba(27, 94, 32, 0.25) !important;
+            border-radius: 8px !important;
             min-height: 32px !important;
         }
         
