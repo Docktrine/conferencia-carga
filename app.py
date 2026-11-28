@@ -2752,11 +2752,17 @@ elif aba == "📊 Análise de Pedidos":
     )
 
     col_card_bi, col_card_tz, col_card_at = st.columns(3, gap="medium")
+    
     st.markdown(
         """
         <style>
-        .stMain div[data-testid="stElementContainer"]:has([data-testid="stExpander"]) + div[data-testid="stElementContainer"]:has([data-testid="stExpander"]) {
-            margin-top: -10px !important;
+        .stMain [data-testid="stExpander"] {
+            margin-bottom: 0px !important;
+        }
+        .stMain [data-testid="stExpander"]:has(summary:contains("2. Abrir")),
+        .stMain [data-testid="stExpander"]:has(summary:contains("3. Abrir")),
+        .stMain [data-testid="stVerticalBlock"] > div:has([data-testid="stExpander"]) ~ div:has([data-testid="stExpander"]) {
+            margin-top: -12px !important;
         }
         </style>
         """,
