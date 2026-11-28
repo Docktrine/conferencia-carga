@@ -1370,7 +1370,56 @@ with st.sidebar:
             font-weight: 600 !important;
             font-size: 0.78rem !important;
         }
-        
+        .stMain div[data-testid="stSelectbox"],
+        .stMain div[data-testid="stMultiSelect"] {
+            background: #FFFFFF !important;
+            border: 1px solid rgba(20, 26, 22, 0.14) !important;
+            border-radius: 10px !important;
+            padding: 3px 12px !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 8px !important;
+        }
+        .stMain div[data-testid="stSelectbox"] > label,
+        .stMain div[data-testid="stMultiSelect"] > label {
+            margin-bottom: 0px !important;
+            min-height: unset !important;
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+        }
+        .stMain div[data-testid="stSelectbox"] label p,
+        .stMain div[data-testid="stMultiSelect"] label p {
+            color: #4A544D !important;
+            font-weight: 600 !important;
+            font-size: 0.78rem !important;
+        }
+        .stMain div[data-testid="stSelectbox"] > div,
+        .stMain div[data-testid="stMultiSelect"] > div {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+        }
+        .stMain div[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        .stMain div[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            min-height: 28px !important;
+        }
+        .stMain div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+            background-color: #2E7D32 !important;
+            color: #FFFFFF !important;
+            border-radius: 6px !important;
+        }
+        .stMain [data-testid="stExpander"] div[data-testid="stSelectbox"],
+        .stMain [data-testid="stExpander"] div[data-testid="stMultiSelect"] {
+            background: #FAFBF9 !important;
+            border: 1px solid rgba(27, 94, 32, 0.25) !important;
+            border-radius: 8px !important;
+            padding: 2px 8px !important;
+        }
+                
         </style>
         """,
         unsafe_allow_html=True
