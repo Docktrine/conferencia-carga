@@ -1472,9 +1472,9 @@ with st.sidebar:
             border-radius: 8px !important;
             min-height: 32px !important;
         }
-        div[data-testid="stSelectbox"]:has(label) div[data-baseweb="select"] > div,
-        div[data-testid="stMultiSelect"]:has(label) div[data-baseweb="select"] > div {
-            border-style: none !important;
+        .stApp div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+        .stApp div[data-testid="stMultiSelect"] div[data-baseweb="select"] > div {
+            border: 0px solid transparent !important;
             border-color: transparent !important;
             background-color: transparent !important;
             box-shadow: none !important;
