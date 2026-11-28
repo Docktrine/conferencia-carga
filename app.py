@@ -4383,7 +4383,7 @@ elif aba == "🚚 Planejamento Logística":
                         opcoes_destino_nt[f"👤 {limpar_texto(u_nt['nome'])} ({limpar_texto(u_nt['login'])})"] = limpar_texto(u_nt["login"])
 
                     if opcoes_notif:
-                        with st.form("form_lancar_notif", clear_on_submit=True):
+                        with st.form("form_lancar_notif", clear_on_submit=True, border=False):
                             nt_c1, nt_c2 = st.columns(2)
                             sel_nt_ped = nt_c1.selectbox("Pedido:", list(opcoes_notif.keys()))
                             sel_nt_dest = nt_c2.selectbox("Para quem?", list(opcoes_destino_nt.keys()))
