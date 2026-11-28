@@ -2752,7 +2752,17 @@ elif aba == "📊 Análise de Pedidos":
     )
 
     col_card_bi, col_card_tz, col_card_at = st.columns(3, gap="medium")
-
+    st.markdown(
+        """
+        <style>
+        .stMain [data-testid="stExpander"] {
+            margin-bottom: 2px !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+    
     with col_card_bi:
         st.markdown(
             """
