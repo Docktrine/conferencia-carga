@@ -2736,47 +2736,60 @@ if aba == "🏠 Início":
         """,
         height=162
     )
-    
-elif aba == "📊 Análise de Pedidos":
+    elif aba == "📊 Análise de Pedidos":
     st.markdown(
         """
         <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:14px 20px; margin-bottom:14px; box-shadow:0 4px 12px rgba(20,26,22,0.12);">
             <div style="display:flex; align-items:center; gap:10px;">
                 <span style="background:#2E7D32; color:#FFFFFF; font-size:0.68rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.06em; text-transform:uppercase;">Inteligência & Integração</span>
-                <span style="color:#A5D6A7; font-size:0.78rem; font-weight:600;">Portal Trizy • Carteira BI • Lead Time</span>
+                <span style="color:#A5D6A7; font-size:0.78rem; font-weight:600;">Carteira BI • Portal Trizy • Portal Atacadão</span>
             </div>
             <div style="font-size:1.35rem; font-weight:800; color:#FFFFFF; margin-top:4px;">📊 Análise de Pedidos & Lead Time</div>
-            <div style="font-size:0.8rem; color:#D1DDD4; margin-top:2px;">Importe os agendamentos do Trizy ou a carteira do BI para cruzar prazos, calcular fretes e programar cargas.</div>
+            <div style="font-size:0.8rem; color:#D1DDD4; margin-top:2px;">Analise a carteira do BI ou importe os agendamentos do Trizy e Atacadão para cruzar prazos e atualizar datas.</div>
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    col_card_tz, col_card_bi = st.columns(2, gap="medium")
-
-    with col_card_tz:
-        st.markdown(
-            """
-            <div style="background:#FAF8F5; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.88rem; font-weight:800; color:#78350F;">🚚 1. Portal Trizy (Agendamentos)</span>
-                    <span style="background:#FEF3C7; color:#92400E; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Atualizar Datas</span>
-                </div>
-                <div style="font-size:0.76rem; color:#5A635C; margin-top:3px;">Cruza o ID/Demanda com a Observação do Planejamento e atualiza datas de entrega.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+    col_card_bi, col_card_tz, col_card_at = st.columns(3, gap="medium")
 
     with col_card_bi:
         st.markdown(
             """
             <div style="background:#FAF8F5; border:1px solid rgba(27,94,32,0.35); border-left:5px solid #1B5E20; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.88rem; font-weight:800; color:#141A16;">📊 2. Planilha de Pedidos do BI</span>
-                    <span style="background:#DCFCE7; color:#166534; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Carteira & Lead Time</span>
+                    <span style="font-size:0.86rem; font-weight:800; color:#141A16;">📊 1. Planilha de Pedidos do BI</span>
+                    <span style="background:#DCFCE7; color:#166534; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">Carteira & SLA</span>
                 </div>
-                <div style="font-size:0.76rem; color:#5A635C; margin-top:3px;">Compila SKUs por pedido, calcula data limite de carregamento e envia ao WMS.</div>
+                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Compila SKUs por pedido, calcula data limite de carregamento e envia ao WMS.</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col_card_tz:
+        st.markdown(
+            """
+            <div style="background:#FAF8F5; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.86rem; font-weight:800; color:#78350F;">🚚 2. Portal Trizy</span>
+                    <span style="background:#FEF3C7; color:#92400E; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">ID × Obs.</span>
+                </div>
+                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Cruza o ID/Demanda com a Observação do Planejamento e atualiza datas de entrega.</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    with col_card_at:
+        st.markdown(
+            """
+            <div style="background:#FAF8F5; border:1px solid rgba(2,132,199,0.35); border-left:5px solid #0284C7; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.86rem; font-weight:800; color:#0C4A6E;">🛒 3. Portal Atacadão</span>
+                    <span style="background:#E0F2FE; color:#0369A1; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">Senha × Obs.</span>
+                </div>
+                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Cruza a Senha do Atacadão com a Observação do Planejamento e atualiza datas.</div>
             </div>
             """,
             unsafe_allow_html=True
@@ -2820,123 +2833,6 @@ elif aba == "📊 Análise de Pedidos":
             return True
         padrao = r"(?<!\d)" + re.escape(p_limpo) + r"(?!\d)"
         return bool(re.search(padrao, c_limpo))
-    with st.expander("🚚 1. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
-        st.caption("Suba a planilha exportada do Trizy, escolha a aba e as colunas correspondentes. O sistema cruza o ID/Demanda com a coluna Observação do planejamento e atualiza a Data da entrega.")
-        arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
-        if arq_trizy is not None:
-            try:
-                xl_trizy = pd.ExcelFile(arq_trizy)
-                abas_trizy = xl_trizy.sheet_names
-                idx_aba_tz = next(
-                    (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
-                    0
-                )
-                aba_trizy_sel = st.selectbox(
-                    "📑 Selecione a aba da planilha Trizy:",
-                    options=abas_trizy,
-                    index=idx_aba_tz,
-                    key="sel_aba_trizy"
-                )
-                df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
-                if df_tz_raw.empty:
-                    st.warning("A aba selecionada está vazia.")
-                else:
-                    cols_tz = list(df_tz_raw.columns)
-                    col_id_sug = achar_col_bi(cols_tz, ("ID AGENDAMENTO", "ID", "DEMANDA", "PEDIDO", "CODIGO"))
-                    idx_id_tz = cols_tz.index(col_id_sug) if col_id_sug in cols_tz else 0
-
-                    cols_tz_rest = [c for c in cols_tz if c != cols_tz[idx_id_tz]] or cols_tz
-                    col_dt_sug = achar_col_bi(cols_tz_rest, ("DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO", "DATA ENTREGA", "ENTREGA", "DATA"))
-                    idx_dt_tz = cols_tz.index(col_dt_sug) if col_dt_sug in cols_tz else min(1, len(cols_tz) - 1)
-
-                    tz_c1, tz_c2 = st.columns(2)
-                    col_id_tz = tz_c1.selectbox("🔢 Coluna do ID / Demanda (para buscar na Observação):", options=cols_tz, index=idx_id_tz, key="map_col_id_tz")
-                    col_dt_tz = tz_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
-
-                    mapa_trizy = {}
-                    for _, r_tz in df_tz_raw.iterrows():
-                        id_val = str(r_tz.get(col_id_tz, "")).strip()
-                        if not id_val or id_val.lower() in ("nan", "none", "null", "-"):
-                            continue
-                        if id_val.endswith(".0"):
-                            id_val = id_val[:-2]
-
-                        dt_raw_tz = str(r_tz.get(col_dt_tz, "")).strip()
-                        if not dt_raw_tz or dt_raw_tz.lower() in ("nan", "none", "null", "nat", "-"):
-                            continue
-
-                        dt_parsed_tz = pd.to_datetime(dt_raw_tz, dayfirst=True, errors="coerce")
-                        if pd.notna(dt_parsed_tz):
-                            dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y")
-                        else:
-                            dt_fmt_tz = formatar_data_br_str(dt_raw_tz)
-
-                        if id_val and dt_fmt_tz and "/" in dt_fmt_tz:
-                            mapa_trizy[id_val] = dt_fmt_tz
-
-                    if not mapa_trizy:
-                        st.info("Nenhuma linha válida com ID/Demanda e Data do Agendamento encontrada nas colunas selecionadas.")
-                    else:
-                        df_plan_tz = carregar_dados("planejamento")
-                        if df_plan_tz.empty:
-                            st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
-                        else:
-                            for col_req_tz in COLUNAS_PLANEJAMENTO:
-                                if col_req_tz not in df_plan_tz.columns:
-                                    df_plan_tz[col_req_tz] = ""
-
-                            matches_tz = list()
-                            for idx_ptz, row_ptz in df_plan_tz.iterrows():
-                                obs_txt_tz = str(row_ptz.get("Observação", "")).strip()
-                                if not obs_txt_tz or obs_txt_tz.lower() in ("nan", "none", "null"):
-                                    continue
-                                nums_obs = re.findall(r"\d+", obs_txt_tz)
-                                id_encontrado = next((n for n in nums_obs if n in mapa_trizy), None)
-                                if id_encontrado:
-                                    nova_dt_tz = mapa_trizy[id_encontrado]
-                                    ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
-                                    precisa_atualizar = (ent_atual_tz != nova_dt_tz)
-                                    matches_tz.append({
-                                        "_idx": idx_ptz,
-                                        "Ordem": str(row_ptz.get("Ordem de Carregamento", "")).strip(),
-                                        "Pedido": str(row_ptz.get("Nº Pedido", "")).strip(),
-                                        "Cliente": str(row_ptz.get("Cliente", "")).strip(),
-                                        "ID / Demanda Trizy": id_encontrado,
-                                        "Entrega Atual": ent_atual_tz if ent_atual_tz else "—",
-                                        "Nova Data Trizy": nova_dt_tz,
-                                        "Situação": "🔄 Atualizar Data" if precisa_atualizar else "✅ Já Atualizada",
-                                        "_alterar": precisa_atualizar
-                                    })
-
-                            if not matches_tz:
-                                st.warning(f"Foram lidos {len(mapa_trizy)} registro(s) do Trizy, mas nenhum ID/Demanda foi encontrado na coluna 'Observação' dos pedidos do planejamento.")
-                            else:
-                                df_prev_tz = pd.DataFrame(matches_tz)
-                                qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
-                                st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) pela Observação ({qtd_upd_tz} com data diferente para atualizar).")
-                                st.dataframe(
-                                    df_prev_tz[["Ordem", "Pedido", "Cliente", "ID / Demanda Trizy", "Entrega Atual", "Nova Data Trizy", "Situação"]],
-                                    use_container_width=True,
-                                    hide_index=True
-                                )
-                                if qtd_upd_tz > 0:
-                                    if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_trizy"):
-                                        with st.spinner("Gravando datas de agendamento do Trizy no Planejamento..."):
-                                            limpar_cache_operacional()
-                                            df_plan_gravar = carregar_dados("planejamento")
-                                            for c_pl_tz in COLUNAS_PLANEJAMENTO:
-                                                if c_pl_tz not in df_plan_gravar.columns:
-                                                    df_plan_gravar[c_pl_tz] = ""
-                                            df_plan_gravar["Data da entrega"] = df_plan_gravar["Data da entrega"].astype(object)
-                                            for item_tz in matches_tz:
-                                                if item_tz["_alterar"] and item_tz["_idx"] in df_plan_gravar.index:
-                                                    df_plan_gravar.at[item_tz["_idx"], "Data da entrega"] = item_tz["Nova Data Trizy"]
-                                            salvar_dados(df_plan_gravar[COLUNAS_PLANEJAMENTO], "planejamento")
-                                            limpar_cache_operacional()
-                                        st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com a Data do Agendamento do Trizy!")
-                                        st.rerun()
-            except Exception as e_tz:
-                st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
         
     feriados_sys = obter_feriados_sistema()
     mapa_lt = obter_mapa_lead_time()
@@ -3592,8 +3488,239 @@ elif aba == "📊 Análise de Pedidos":
 
         except Exception as e_bi:
             st.error(f"Erro ao ler a planilha do BI: {e_bi}")
+    with st.expander("🚚 1. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
+        st.caption("Suba a planilha exportada do Trizy, escolha a aba e as colunas correspondentes. O sistema cruza o ID/Demanda com a coluna Observação do planejamento e atualiza a Data da entrega.")
+        arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
+        if arq_trizy is not None:
+            try:
+                xl_trizy = pd.ExcelFile(arq_trizy)
+                abas_trizy = xl_trizy.sheet_names
+                idx_aba_tz = next(
+                    (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
+                    0
+                )
+                aba_trizy_sel = st.selectbox(
+                    "📑 Selecione a aba da planilha Trizy:",
+                    options=abas_trizy,
+                    index=idx_aba_tz,
+                    key="sel_aba_trizy"
+                )
+                df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
+                if df_tz_raw.empty:
+                    st.warning("A aba selecionada está vazia.")
+                else:
+                    cols_tz = list(df_tz_raw.columns)
+                    col_id_sug = achar_col_bi(cols_tz, ("ID AGENDAMENTO", "ID", "DEMANDA", "PEDIDO", "CODIGO"))
+                    idx_id_tz = cols_tz.index(col_id_sug) if col_id_sug in cols_tz else 0
 
-    if arq_trizy is None and arquivo_bi is None:
+                    cols_tz_rest = [c for c in cols_tz if c != cols_tz[idx_id_tz]] or cols_tz
+                    col_dt_sug = achar_col_bi(cols_tz_rest, ("DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO", "DATA ENTREGA", "ENTREGA", "DATA"))
+                    idx_dt_tz = cols_tz.index(col_dt_sug) if col_dt_sug in cols_tz else min(1, len(cols_tz) - 1)
+
+                    tz_c1, tz_c2 = st.columns(2)
+                    col_id_tz = tz_c1.selectbox("🔢 Coluna do ID / Demanda (para buscar na Observação):", options=cols_tz, index=idx_id_tz, key="map_col_id_tz")
+                    col_dt_tz = tz_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
+
+                    mapa_trizy = {}
+                    for _, r_tz in df_tz_raw.iterrows():
+                        id_val = str(r_tz.get(col_id_tz, "")).strip()
+                        if not id_val or id_val.lower() in ("nan", "none", "null", "-"):
+                            continue
+                        if id_val.endswith(".0"):
+                            id_val = id_val[:-2]
+
+                        dt_raw_tz = str(r_tz.get(col_dt_tz, "")).strip()
+                        if not dt_raw_tz or dt_raw_tz.lower() in ("nan", "none", "null", "nat", "-"):
+                            continue
+
+                        dt_parsed_tz = pd.to_datetime(dt_raw_tz, dayfirst=True, errors="coerce")
+                        if pd.notna(dt_parsed_tz):
+                            dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y")
+                        else:
+                            dt_fmt_tz = formatar_data_br_str(dt_raw_tz)
+
+                        if id_val and dt_fmt_tz and "/" in dt_fmt_tz:
+                            mapa_trizy[id_val] = dt_fmt_tz
+
+                    if not mapa_trizy:
+                        st.info("Nenhuma linha válida com ID/Demanda e Data do Agendamento encontrada nas colunas selecionadas.")
+                    else:
+                        df_plan_tz = carregar_dados("planejamento")
+                        if df_plan_tz.empty:
+                            st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
+                        else:
+                            for col_req_tz in COLUNAS_PLANEJAMENTO:
+                                if col_req_tz not in df_plan_tz.columns:
+                                    df_plan_tz[col_req_tz] = ""
+
+                            matches_tz = list()
+                            for idx_ptz, row_ptz in df_plan_tz.iterrows():
+                                obs_txt_tz = str(row_ptz.get("Observação", "")).strip()
+                                if not obs_txt_tz or obs_txt_tz.lower() in ("nan", "none", "null"):
+                                    continue
+                                nums_obs = re.findall(r"\d+", obs_txt_tz)
+                                id_encontrado = next((n for n in nums_obs if n in mapa_trizy), None)
+                                if id_encontrado:
+                                    nova_dt_tz = mapa_trizy[id_encontrado]
+                                    ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
+                                    precisa_atualizar = (ent_atual_tz != nova_dt_tz)
+                                    matches_tz.append({
+                                        "_idx": idx_ptz,
+                                        "Ordem": str(row_ptz.get("Ordem de Carregamento", "")).strip(),
+                                        "Pedido": str(row_ptz.get("Nº Pedido", "")).strip(),
+                                        "Cliente": str(row_ptz.get("Cliente", "")).strip(),
+                                        "ID / Demanda Trizy": id_encontrado,
+                                        "Entrega Atual": ent_atual_tz if ent_atual_tz else "—",
+                                        "Nova Data Trizy": nova_dt_tz,
+                                        "Situação": "🔄 Atualizar Data" if precisa_atualizar else "✅ Já Atualizada",
+                                        "_alterar": precisa_atualizar
+                                    })
+
+                            if not matches_tz:
+                                st.warning(f"Foram lidos {len(mapa_trizy)} registro(s) do Trizy, mas nenhum ID/Demanda foi encontrado na coluna 'Observação' dos pedidos do planejamento.")
+                            else:
+                                df_prev_tz = pd.DataFrame(matches_tz)
+                                qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
+                                st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) pela Observação ({qtd_upd_tz} com data diferente para atualizar).")
+                                st.dataframe(
+                                    df_prev_tz[["Ordem", "Pedido", "Cliente", "ID / Demanda Trizy", "Entrega Atual", "Nova Data Trizy", "Situação"]],
+                                    use_container_width=True,
+                                    hide_index=True
+                                )
+                                if qtd_upd_tz > 0:
+                                    if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_trizy"):
+                                        with st.spinner("Gravando datas de agendamento do Trizy no Planejamento..."):
+                                            limpar_cache_operacional()
+                                            df_plan_gravar = carregar_dados("planejamento")
+                                            for c_pl_tz in COLUNAS_PLANEJAMENTO:
+                                                if c_pl_tz not in df_plan_gravar.columns:
+                                                    df_plan_gravar[c_pl_tz] = ""
+                                            df_plan_gravar["Data da entrega"] = df_plan_gravar["Data da entrega"].astype(object)
+                                            for item_tz in matches_tz:
+                                                if item_tz["_alterar"] and item_tz["_idx"] in df_plan_gravar.index:
+                                                    df_plan_gravar.at[item_tz["_idx"], "Data da entrega"] = item_tz["Nova Data Trizy"]
+                                            salvar_dados(df_plan_gravar[COLUNAS_PLANEJAMENTO], "planejamento")
+                                            limpar_cache_operacional()
+                                        st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com a Data do Agendamento do Trizy!")
+                                        st.rerun()
+            except Exception as e_tz:
+                st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
+    with st.expander("🛒 3. Abrir Importador de Agendamentos do Portal Atacadão (.csv / .xls / .xlsx)", expanded=False):
+        st.caption("Suba a planilha exportada do Portal Atacadão. O sistema cruza a coluna Senha com a coluna Observação do planejamento e traz a Data Anterior vs. Data Atual do agendamento.")
+        arq_atacadao = st.file_uploader("📂 Planilha do Portal Atacadão (.csv, .xls ou .xlsx):", type=("csv", "xls", "xlsx"), key="up_atacadao_analise")
+        if arq_atacadao is not None:
+            try:
+                if arq_atacadao.name.lower().endswith(".csv"):
+                    primeira_linha_at = arq_atacadao.readline().decode("utf-8-sig", errors="ignore")
+                    arq_atacadao.seek(0)
+                    sep_at = ";" if primeira_linha_at.count(";") >= primeira_linha_at.count(",") else ","
+                    try:
+                        df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="utf-8-sig", on_bad_lines="skip").dropna(how="all").fillna("")
+                    except Exception:
+                        arq_atacadao.seek(0)
+                        df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="latin-1", on_bad_lines="skip").dropna(how="all").fillna("")
+                else:
+                    df_at_raw = pd.read_excel(arq_atacadao, dtype=str).dropna(how="all").fillna("")
+
+                if df_at_raw.empty:
+                    st.warning("A planilha do Portal Atacadão está vazia.")
+                else:
+                    cols_at = list(df_at_raw.columns)
+                    col_senha_sug = achar_col_bi(cols_at, ("SENHA", "SENHA AGENDAMENTO", "CODIGO", "PROTOCOLO"))
+                    idx_senha_at = cols_at.index(col_senha_sug) if col_senha_sug in cols_at else 0
+
+                    cols_at_rest = [c for c in cols_at if c != cols_at[idx_senha_at]] or cols_at
+                    col_dt_at_sug = achar_col_bi(cols_at_rest, ("DATA AGENDAMENTO", "DATA DO AGENDAMENTO", "DATA DESEJADA", "AGENDAMENTO", "DATA"))
+                    idx_dt_at = cols_at.index(col_dt_at_sug) if col_dt_at_sug in cols_at else min(1, len(cols_at) - 1)
+
+                    at_c1, at_c2 = st.columns(2)
+                    col_senha_at = at_c1.selectbox("🔑 Coluna da Senha (para buscar na Observação):", options=cols_at, index=idx_senha_at, key="map_col_senha_at")
+                    col_dt_at = at_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_at, index=idx_dt_at, key="map_col_dt_at")
+
+                    mapa_atacadao = {}
+                    for _, r_at in df_at_raw.iterrows():
+                        senha_val = limpar_texto(r_at.get(col_senha_at, ""))
+                        if not senha_val or senha_val in ("NAN", "NONE", "NULL", "-", "***"):
+                            continue
+
+                        dt_raw_at = str(r_at.get(col_dt_at, "")).strip()
+                        if not dt_raw_at or dt_raw_at.lower() in ("nan", "none", "null", "nat", "-"):
+                            continue
+
+                        dt_parsed_at = pd.to_datetime(dt_raw_at, dayfirst=True, errors="coerce")
+                        dt_fmt_at = dt_parsed_at.strftime("%d/%m/%Y") if pd.notna(dt_parsed_at) else formatar_data_br_str(dt_raw_at)
+
+                        if senha_val and dt_fmt_at and "/" in dt_fmt_at:
+                            mapa_atacadao[senha_val] = dt_fmt_at
+
+                    if not mapa_atacadao:
+                        st.info("Nenhuma linha válida com Senha e Data do Agendamento encontrada nas colunas selecionadas.")
+                    else:
+                        df_plan_at = carregar_dados("planejamento")
+                        if df_plan_at.empty:
+                            st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
+                        else:
+                            for col_req_at in COLUNAS_PLANEJAMENTO:
+                                if col_req_at not in df_plan_at.columns:
+                                    df_plan_at[col_req_at] = ""
+
+                            matches_at = list()
+                            for idx_pat, row_pat in df_plan_at.iterrows():
+                                obs_limpa_at = limpar_texto(row_pat.get("Observação", ""))
+                                if not obs_limpa_at:
+                                    continue
+                                tokens_obs_at = re.findall(r"[A-Z0-9]+", obs_limpa_at)
+                                senha_encontrada = next((tk for tk in tokens_obs_at if tk in mapa_atacadao), None)
+                                if not senha_encontrada:
+                                    senha_encontrada = next((s_k for s_k in mapa_atacadao if len(s_k) >= 4 and s_k in obs_limpa_at), None)
+
+                                if senha_encontrada:
+                                    nova_dt_at = mapa_atacadao[senha_encontrada]
+                                    ent_atual_at = formatar_data_br_str(row_pat.get("Data da entrega", ""))
+                                    precisa_atualizar_at = (ent_atual_at != nova_dt_at)
+                                    matches_at.append({
+                                        "_idx": idx_pat,
+                                        "Ordem": str(row_pat.get("Ordem de Carregamento", "")).strip(),
+                                        "Pedido": str(row_pat.get("Nº Pedido", "")).strip(),
+                                        "Cliente": str(row_pat.get("Cliente", "")).strip(),
+                                        "Senha Atacadão": senha_encontrada,
+                                        "Data Anterior": ent_atual_at if ent_atual_at else "—",
+                                        "Data Atual": nova_dt_at,
+                                        "Situação": "🔄 Atualizar Data" if precisa_atualizar_at else "✅ Já Atualizada",
+                                        "_alterar": precisa_atualizar_at
+                                    })
+
+                            if not matches_at:
+                                st.warning(f"Foram lido(s) {len(mapa_atacadao)} registro(s) do Portal Atacadão, mas nenhuma Senha foi encontrada na coluna 'Observação' dos pedidos do planejamento.")
+                            else:
+                                df_prev_at = pd.DataFrame(matches_at)
+                                qtd_upd_at = int(df_prev_at["_alterar"].sum())
+                                st.success(f"✅ {len(df_prev_at)} pedido(s) localizado(s) pela Senha na Observação ({qtd_upd_at} com data diferente para atualizar).")
+                                st.dataframe(
+                                    df_prev_at[["Ordem", "Pedido", "Cliente", "Senha Atacadão", "Data Anterior", "Data Atual", "Situação"]],
+                                    use_container_width=True,
+                                    hide_index=True
+                                )
+                                if qtd_upd_at > 0:
+                                    if st.button(f"💾 Confirmar e Atualizar {qtd_upd_at} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_atacadao"):
+                                        with st.spinner("Gravando datas de agendamento do Portal Atacadão no Planejamento..."):
+                                            limpar_cache_operacional()
+                                            df_plan_gravar_at = carregar_dados("planejamento")
+                                            for c_pl_at in COLUNAS_PLANEJAMENTO:
+                                                if c_pl_at not in df_plan_gravar_at.columns:
+                                                    df_plan_gravar_at[c_pl_at] = ""
+                                            df_plan_gravar_at["Data da entrega"] = df_plan_gravar_at["Data da entrega"].astype(object)
+                                            for item_at in matches_at:
+                                                if item_at["_alterar"] and item_at["_idx"] in df_plan_gravar_at.index:
+                                                    df_plan_gravar_at.at[item_at["_idx"], "Data da entrega"] = item_at["Data Atual"]
+                                            salvar_dados(df_plan_gravar_at[COLUNAS_PLANEJAMENTO], "planejamento")
+                                            limpar_cache_operacional()
+                                        st.success(f"🎉 {qtd_upd_at} pedido(s) atualizado(s) com a Data do Agendamento do Portal Atacadão!")
+                                        st.rerun()
+            except Exception as e_at:
+                st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
+
+    if arquivo_bi is None and arq_trizy is None and arq_atacadao is None:
         components.html(
             """
             <style>
