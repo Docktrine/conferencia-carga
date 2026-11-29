@@ -4248,12 +4248,12 @@ elif aba == "🚚 Planejamento Logística":
 
     st.markdown(
         """
-        <div style="background:#FAF8F5; border:1px solid rgba(27,94,32,0.28); border-left:5px solid #1B5E20; border-radius:10px; padding:10px 16px; margin-bottom:10px;">
+        <div style="background:linear-gradient(135deg, #0F172A 0%, #1E293B 100%); border:1px solid #334155; border-left:6px solid #38BDF8; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(15,23,42,0.12);">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:1.05rem; font-weight:800; color:#141A16;">🗓️ Painel de Expedição</span>
-                <span style="background:#E8F5E9; color:#1B5E20; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Operação Diária</span>
+                <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🗓️ Painel de Expedição</span>
+                <span style="background:rgba(56,189,248,0.18); color:#7DD3FC; border:1px solid rgba(56,189,248,0.35); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Operação Diária</span>
             </div>
-            <div style="font-size:0.76rem; color:#4A544D; margin-top:2px;">Filtre por data, status ou cliente para gerenciar cargas programadas, horários, motoristas e observações.</div>
+            <div style="font-size:0.77rem; color:#CBD5E1; margin-top:3px;">Filtre por data, status ou cliente para gerenciar cargas programadas, horários, motoristas e observações.</div>
         </div>
         """,
         unsafe_allow_html=True
