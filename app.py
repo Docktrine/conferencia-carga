@@ -1419,6 +1419,28 @@ with st.sidebar:
             color: #FFFFFF !important;
             fill: #FFFFFF !important;
         }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] {
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            border-left: 5px solid #0284C7 !important;
+        }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] details > summary {
+            background: linear-gradient(90deg, #F0F9FF 0%, #FAF8F5 100%) !important;
+        }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] details > summary svg {
+            color: #0284C7 !important;
+            fill: #0284C7 !important;
+        }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] {
+            border-color: rgba(220, 38, 38, 0.35) !important;
+            border-left: 5px solid #DC2626 !important;
+        }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] details > summary {
+            background: linear-gradient(90deg, #FEF2F2 0%, #FAF8F5 100%) !important;
+        }
+        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] details > summary svg {
+            color: #DC2626 !important;
+            fill: #DC2626 !important;
+        }
                 
         </style>
         """,
@@ -5114,6 +5136,44 @@ elif aba == "📥 Importação de Pedidos":
             """,
             unsafe_allow_html=True
         )
+        with st.expander("✏️ Renomear Carga Existente"):
+            df_cargas_ren = carregar_dados("cargas")
+            if not df_cargas_ren.empty and "id_carga" in df_cargas_ren.columns:
+                lista_cargas_ren = df_cargas_ren["id_carga"].dropna().unique().tolist()
+                if lista_cargas_ren:
+                    carga_antiga = st.selectbox("Selecione a carga que deseja renomear:", lista_cargas_ren, key="sel_renomear_carga")
+                    novo_nome_input = st.text_input(
+                        "Novo código / nome da carga:",
+                        placeholder="Digite o novo ID da carga...",
+                        key="input_novo_nome_carga"
+                    )
+                    novo_nome_limpo = limpar_texto(novo_nome_input)
+
+                    if st.button("💾 Salvar Novo Nome da Carga", type="primary", disabled=not bool(novo_nome_limpo)):
+                        if novo_nome_limpo == carga_antiga:
+                            st.warning("⚠️ O novo nome é igual ao nome atual.")
+                        elif novo_nome_limpo in lista_cargas_ren:
+                            st.error(f"🚫 BLOQUEADO! Já existe uma carga cadastrada com o nome '{novo_nome_limpo}'.")
+                        else:
+                            df_cargas_ren["id_carga"] = df_cargas_ren["id_carga"].astype(object)
+                            df_cargas_ren.loc[df_cargas_ren["id_carga"] == carga_antiga, "id_carga"] = novo_nome_limpo
+                            salvar_dados(df_cargas_ren, "cargas")
+
+                            df_bipes_ren = carregar_dados("bipes")
+                            if not df_bipes_ren.empty and "id_carga" in df_bipes_ren.columns:
+                                df_bipes_ren["id_carga"] = df_bipes_ren["id_carga"].astype(object)
+                                df_bipes_ren.loc[df_bipes_ren["id_carga"] == carga_antiga, "id_carga"] = novo_nome_limpo
+                                salvar_dados(df_bipes_ren, "bipes")
+
+                            st.session_state.toast_global = f"Carga '{carga_antiga}' renomeada para '{novo_nome_limpo}' com sucesso!"
+                            st.session_state.pop("sel_renomear_carga", None)
+                            st.session_state.pop("input_novo_nome_carga", None)
+                            st.rerun()
+                else:
+                    st.info("Nenhuma carga cadastrada no momento.")
+            else:
+                st.info("Nenhuma carga cadastrada no momento.")
+
     with c_man2:
         st.markdown(
             """
@@ -5127,76 +5187,35 @@ elif aba == "📥 Importação de Pedidos":
             """,
             unsafe_allow_html=True
         )
-    
-    with st.expander("✏️ Renomear Carga Existente"):
-        df_cargas_ren = carregar_dados("cargas")
-        if not df_cargas_ren.empty and "id_carga" in df_cargas_ren.columns:
-            lista_cargas_ren = df_cargas_ren["id_carga"].dropna().unique().tolist()
-            if lista_cargas_ren:
-                carga_antiga = st.selectbox("Selecione a carga que deseja renomear:", lista_cargas_ren, key="sel_renomear_carga")
-                novo_nome_input = st.text_input(
-                    "Novo código / nome da carga:",
-                    placeholder="Digite o novo ID da carga...",
-                    key="input_novo_nome_carga"
-                )
-                novo_nome_limpo = limpar_texto(novo_nome_input)
+        if tem_permissao("🗑️ Excluir Cargas e Pedidos"):
+            with st.expander("🗑️ Gerenciar / Excluir Carga Existente"):
+                df_cargas_ger = carregar_dados("cargas")
+                if not df_cargas_ger.empty and "id_carga" in df_cargas_ger.columns:
+                    lista_cargas_ex = df_cargas_ger["id_carga"].dropna().unique().tolist()
+                    if lista_cargas_ex:
+                        carga_para_excluir = st.selectbox("Selecione a carga que deseja apagar:", lista_cargas_ex, key="sel_excluir_carga")
+                        confirmar_exclusao = st.checkbox(f"Confirmo que desejo excluir permanentemente a carga '{carga_para_excluir}' e todos os seus bipes.")
 
-                if st.button("💾 Salvar Novo Nome da Carga", type="primary", disabled=not bool(novo_nome_limpo)):
-                    if novo_nome_limpo == carga_antiga:
-                        st.warning("⚠️ O novo nome é igual ao nome atual.")
-                    elif novo_nome_limpo in lista_cargas_ren:
-                        st.error(f"🚫 BLOQUEADO! Já existe uma carga cadastrada com o nome '{novo_nome_limpo}'.")
+                        if st.button("🗑️ Excluir Carga Definitivamente", type="primary", disabled=not confirmar_exclusao):
+                            df_cargas_restante = df_cargas_ger[df_cargas_ger["id_carga"] != carga_para_excluir]
+                            if df_cargas_restante.empty:
+                                df_cargas_restante = pd.DataFrame(columns=["id_carga", "codigo", "produto", "pedido_real", "bipado"])
+                            salvar_dados(df_cargas_restante, "cargas")
+
+                            df_bipes_ger = carregar_dados("bipes")
+                            if not df_bipes_ger.empty and "id_carga" in df_bipes_ger.columns:
+                                df_bipes_restante = df_bipes_ger[df_bipes_ger["id_carga"] != carga_para_excluir]
+                                if df_bipes_restante.empty:
+                                    df_bipes_restante = pd.DataFrame(columns=["data_hora", "id_carga", "etiqueta", "codigo_bipado", "codigo_vinculado", "tipo", "lote", "quantidade", "conferente"])
+                                salvar_dados(df_bipes_restante, "bipes")
+
+                            st.session_state.toast_global = f"Carga '{carga_para_excluir}' excluída com sucesso!"
+                            st.session_state.pop("sel_excluir_carga", None)
+                            st.rerun()
                     else:
-                        df_cargas_ren["id_carga"] = df_cargas_ren["id_carga"].astype(object)
-                        df_cargas_ren.loc[df_cargas_ren["id_carga"] == carga_antiga, "id_carga"] = novo_nome_limpo
-                        salvar_dados(df_cargas_ren, "cargas")
-
-                        df_bipes_ren = carregar_dados("bipes")
-                        if not df_bipes_ren.empty and "id_carga" in df_bipes_ren.columns:
-                            df_bipes_ren["id_carga"] = df_bipes_ren["id_carga"].astype(object)
-                            df_bipes_ren.loc[df_bipes_ren["id_carga"] == carga_antiga, "id_carga"] = novo_nome_limpo
-                            salvar_dados(df_bipes_ren, "bipes")
-
-                        st.session_state.toast_global = f"Carga '{carga_antiga}' renomeada para '{novo_nome_limpo}' com sucesso!"
-                        st.session_state.pop("sel_renomear_carga", None)
-                        st.session_state.pop("input_novo_nome_carga", None)
-                        st.rerun()
-                        
-            else:
-                st.info("Nenhuma carga cadastrada no momento.")
-        else:
-            st.info("Nenhuma carga cadastrada no momento.")
-
-    if tem_permissao("🗑️ Excluir Cargas e Pedidos"):
-     with st.expander("🗑️ Gerenciar / Excluir Carga Existente"):
-        df_cargas_ger = carregar_dados("cargas")
-        if not df_cargas_ger.empty and "id_carga" in df_cargas_ger.columns:
-            lista_cargas_ex = df_cargas_ger["id_carga"].dropna().unique().tolist()
-            if lista_cargas_ex:
-                carga_para_excluir = st.selectbox("Selecione a carga que deseja apagar:", lista_cargas_ex, key="sel_excluir_carga")
-                confirmar_exclusao = st.checkbox(f"Confirmo que desejo excluir permanentemente a carga '{carga_para_excluir}' e todos os seus bipes.")
-                
-                if st.button("🗑️ Excluir Carga Definitivamente", type="primary", disabled=not confirmar_exclusao):
-                    df_cargas_restante = df_cargas_ger[df_cargas_ger["id_carga"] != carga_para_excluir]
-                    if df_cargas_restante.empty:
-                        df_cargas_restante = pd.DataFrame(columns=["id_carga", "codigo", "produto", "pedido_real", "bipado"])
-                    salvar_dados(df_cargas_restante, "cargas")
-
-                    df_bipes_ger = carregar_dados("bipes")
-                    if not df_bipes_ger.empty and "id_carga" in df_bipes_ger.columns:
-                        df_bipes_restante = df_bipes_ger[df_bipes_ger["id_carga"] != carga_para_excluir]
-                        if df_bipes_restante.empty:
-                            df_bipes_restante = pd.DataFrame(columns=["data_hora", "id_carga", "etiqueta", "codigo_bipado", "codigo_vinculado", "tipo", "lote", "quantidade", "conferente"])
-                        salvar_dados(df_bipes_restante, "bipes")
-
-                    st.session_state.toast_global = f"Carga '{carga_para_excluir}' excluída com sucesso!"
-                    st.session_state.pop("sel_excluir_carga", None)
-                    st.rerun()
-                    
-            else:
-                st.info("Nenhuma carga cadastrada no momento.")
-        else:
-            st.info("Nenhuma carga cadastrada no momento.")
+                        st.info("Nenhuma carga cadastrada no momento.")
+                else:
+                    st.info("Nenhuma carga cadastrada no momento.")
 
 elif aba == "📋 Gestão de Pedidos":
     st.markdown(
