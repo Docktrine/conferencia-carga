@@ -3999,8 +3999,19 @@ elif aba == "📊 Análise de Pedidos":
         )
      
 elif aba == "🚚 Planejamento Logística":
-    st.title("📡 Monitoramento e Indicadores de Pedidos")
-    st.caption("Controle de programação, frota e andamento operacional dos carregamentos.")
+    st.markdown(
+        """
+        <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:14px 20px; margin-bottom:14px; box-shadow:0 4px 12px rgba(20,26,22,0.12);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="background:#2E7D32; color:#FFFFFF; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; letter-spacing:0.06em; text-transform:uppercase;">Visão Executiva</span>
+                <span style="color:#A5D6A7; font-size:0.75rem; font-weight:600;">Programação • Frota • Frete • Ranking</span>
+            </div>
+            <div style="font-size:1.35rem; font-weight:800; color:#FFFFFF; letter-spacing:-0.01em;">📡 Monitoramento e Indicadores de Pedidos</div>
+            <div style="font-size:0.8rem; color:#CBD5E1; margin-top:2px;">Acompanhe o volume programado, faturamento, custo de frete e concentração por unidade e cliente.</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     df_plan = carregar_dados("planejamento")
 
@@ -4142,6 +4153,7 @@ elif aba == "🚚 Planejamento Logística":
     fmt_pedidos_kpi = f"R$ {soma_pedidos_kpi:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     fmt_frete_kpi = f"R$ {soma_frete_kpi:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
+    st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#4A544D; margin:10px 0 6px 2px;'>📊 Volumetria e Indicadores Financeiros</div>", unsafe_allow_html=True)
     k_top1, k_top2, k_top3 = st.columns(3, gap="medium")
     k_top1.markdown(
         f"<div style='background:#FAF8F5; border:1px solid rgba(27,94,32,0.3); border-left:5px solid #1B5E20; border-radius:10px; padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,0.04);'>"
@@ -4169,7 +4181,7 @@ elif aba == "🚚 Planejamento Logística":
         unsafe_allow_html=True
     )
 
-    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#4A544D; margin:14px 0 6px 2px;'>📍 Distribuição Operacional e Concentração de Clientes</div>", unsafe_allow_html=True)
 
     c_locais, c_top_clientes = st.columns(2, gap="medium")
     with c_locais:
@@ -4234,7 +4246,18 @@ elif aba == "🚚 Planejamento Logística":
 
     st.divider()
 
-    st.subheader("🖥️ Painel de Expedição")
+    st.markdown(
+        """
+        <div style="background:#FAF8F5; border:1px solid rgba(27,94,32,0.28); border-left:5px solid #1B5E20; border-radius:10px; padding:10px 16px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:1.05rem; font-weight:800; color:#141A16;">🗓️ Painel de Expedição</span>
+                <span style="background:#E8F5E9; color:#1B5E20; font-size:0.65rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Operação Diária</span>
+            </div>
+            <div style="font-size:0.76rem; color:#4A544D; margin-top:2px;">Filtre por data, status ou cliente para gerenciar cargas programadas, horários, motoristas e observações.</div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
     df_exibir_plan = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""][COLUNAS_PLANEJAMENTO].copy()
 
     df_plan["Notificação"] = df_plan["Notificação"].astype(str).str.strip()
