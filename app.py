@@ -1368,15 +1368,22 @@ with st.sidebar:
             font-size: 0.82rem !important;
             letter-spacing: 0.02em !important;
         }
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) [data-testid="stCaptionContainer"] {
+            margin-bottom: 0px !important;
+        }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) [data-testid="stCaptionContainer"] p {
             background: #E8F5E9 !important;
             color: #143618 !important;
-            border: 1px solid rgba(27, 94, 32, 0.25) !important;
+            border: 1px solid rgba(27, 94, 32, 0.28) !important;
             border-radius: 8px !important;
-            padding: 7px 12px !important;
+            height: 40px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 5px !important;
+            padding: 0 12px !important;
             font-size: 0.78rem !important;
-            text-align: center !important;
-            margin-bottom: 0px !important;
+            margin: 0px !important;
         }
         .stMain div[data-testid="stSelectbox"] label p,
         .stMain div[data-testid="stMultiSelect"] label p,
