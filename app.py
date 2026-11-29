@@ -1387,7 +1387,7 @@ with st.sidebar:
         }
         .stMain div[data-testid="stSelectbox"] label p,
         .stMain div[data-testid="stMultiSelect"] label p,
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-testid="stTextInput"] label p {
+        .stMain div[data-testid="stTextInput"] label p {
             color: #1B5E20 !important;
             font-weight: 800 !important;
             font-size: 0.72rem !important;
@@ -1400,7 +1400,7 @@ with st.sidebar:
         }
         .stMain div[data-testid="stSelectbox"] label p::before,
         .stMain div[data-testid="stMultiSelect"] label p::before,
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-testid="stTextInput"] label p::before {
+        .stMain div[data-testid="stTextInput"] label p::before {
             content: "";
             display: inline-block;
             width: 6px;
