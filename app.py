@@ -593,7 +593,7 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
 
     aberto_mem = bool(mem_w.get(k_txt) or mem_w.get(k_ms) or mem_w.get(k_c) or (mem_w.get(k_col) and mem_w.get(k_col) != "(Todas as colunas)"))
     with st.expander("🔍 Filtrar Tabela por Coluna", expanded=aberto_mem):
-        fc1, fc2, fc3 = st.columns((1.4, 2.0, 1.2), vertical_alignment="bottom")
+        fc1, fc2, fc3, _ = st.columns((1.1, 1.6, 0.95, 1.8), gap="small", vertical_alignment="bottom")
         opcoes_cols = ["(Todas as colunas)"] + cols_disponiveis
         idx_col_m = opcoes_cols.index(mem_w[k_col]) if mem_w.get(k_col) in opcoes_cols else 0
         col_sel = fc1.selectbox("Coluna:", opcoes_cols, index=idx_col_m, key=k_col, on_change=_salvar_mem, args=(k_col,))
