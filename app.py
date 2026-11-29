@@ -2835,63 +2835,11 @@ elif aba == "📊 Análise de Pedidos":
         unsafe_allow_html=True
     )
 
-    col_card_bi, col_card_tz, col_card_at = st.columns(3, gap="medium")
-    
-    st.markdown(
-        """
-        <style>
-        div:has(> [data-testid="stExpander"]) ~ div:has(> [data-testid="stExpander"]) {
-            margin-top: -12px !important;
-        }
-        [data-testid="stExpander"] {
-            margin-bottom: 0px !important;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True
-    )
-    
-    with col_card_bi:
-        st.markdown(
-            """
-            <div style="background:#FAF8F5; border:1px solid rgba(27,94,32,0.35); border-left:5px solid #1B5E20; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.86rem; font-weight:800; color:#141A16;">📊 1. Planilha de Pedidos do BI</span>
-                    <span style="background:#DCFCE7; color:#166534; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">Carteira & SLA</span>
-                </div>
-                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Compila SKUs por pedido, calcula data limite de carregamento e envia ao WMS.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    with col_card_tz:
-        st.markdown(
-            """
-            <div style="background:#FAF8F5; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.86rem; font-weight:800; color:#78350F;">🚚 2. Portal Trizy</span>
-                    <span style="background:#FEF3C7; color:#92400E; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">ID × Obs.</span>
-                </div>
-                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Cruza o ID/Demanda com a Observação do Planejamento e atualiza datas de entrega.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    with col_card_at:
-        st.markdown(
-            """
-            <div style="background:#FAF8F5; border:1px solid rgba(2,132,199,0.35); border-left:5px solid #0284C7; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.86rem; font-weight:800; color:#0C4A6E;">🛒 3. Portal Atacadão</span>
-                    <span style="background:#E0F2FE; color:#0369A1; font-size:0.62rem; font-weight:800; padding:2px 7px; border-radius:6px; text-transform:uppercase;">Senha × Obs.</span>
-                </div>
-                <div style="font-size:0.74rem; color:#5A635C; margin-top:3px;">Cruza a Senha do Atacadão com a Observação do Planejamento e atualiza datas.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+    sub_bi, sub_tz, sub_at = st.tabs([
+        "📊 1. Planilha de Pedidos do BI",
+        "🚚 2. Portal Trizy",
+        "🛒 3. Portal Atacadão"
+    ])
 
     def achar_col_bi(lista_cols, palavras_chave):
         for p in palavras_chave:
@@ -2961,922 +2909,958 @@ elif aba == "📊 Análise de Pedidos":
                 return pd.NaT
         return pd.to_datetime(s, dayfirst=True, errors="coerce")
 
-    with st.expander("📊 1. Abrir Importador de Planilha de Pedidos do BI (.xls / .xlsx / .csv)", expanded=False):
-        st.caption("Suba a carteira exportada do BI para compilar os SKUs por pedido, cruzar com o Lead Time e flagar os pedidos para o Planejamento.")
-        c_up_bi, c_cfg_bi = st.columns((3, 1))
-        with c_up_bi:
-            arquivo_bi = st.file_uploader("📂 Planilha de Pedidos do BI (.xls, .xlsx, .csv):", type=("xls", "xlsx", "csv"), key="up_bi_analise")
-        with c_cfg_bi:
-            limite_critico = st.number_input("⚠️ Limite Crítico (dias úteis p/ carregar):", min_value=0.0, max_value=15.0, value=2.0, step=0.5)
+    with sub_bi:
+        st.markdown(
+            """
+            <div style="background:#FAF8F5; border:1px solid rgba(27,94,32,0.35); border-left:5px solid #1B5E20; border-radius:10px; padding:10px 14px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.92rem; font-weight:800; color:#141A16;">📊 1. Planilha de Pedidos do BI (.xls / .xlsx / .csv)</span>
+                    <span style="background:#DCFCE7; color:#166534; font-size:0.64rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Carteira & SLA</span>
+                </div>
+                <div style="font-size:0.76rem; color:#5A635C; margin-top:3px;">Suba a carteira exportada do BI para compilar os SKUs por pedido, cruzar com o Lead Time e flagar os pedidos para o Planejamento.</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        with st.container(border=True):
+            c_up_bi, c_cfg_bi = st.columns((3, 1))
+            with c_up_bi:
+                arquivo_bi = st.file_uploader("📂 Planilha de Pedidos do BI (.xls, .xlsx, .csv):", type=("xls", "xlsx", "csv"), key="up_bi_analise")
+            with c_cfg_bi:
+                limite_critico = st.number_input("⚠️ Limite Crítico (dias úteis p/ carregar):", min_value=0.0, max_value=15.0, value=2.0, step=0.5)
 
-    if arquivo_bi is not None:
-        assinatura_bi = f"{arquivo_bi.name}_{arquivo_bi.size}"
-        if st.session_state.get("bi_assinatura_cols") != assinatura_bi:
-            try:
-                cab_bytes = arquivo_bi.read(8)
-                arquivo_bi.seek(0)
-                if cab_bytes.startswith(b"PK\x03\x04"):
-                    import openpyxl
-                    wb_cab = openpyxl.load_workbook(arquivo_bi, read_only=True, data_only=True)
-                    cols_detectadas = list()
-                    for nm_aba in wb_cab.sheetnames:
-                        ws_c = wb_cab[nm_aba]
-                        for row_c in ws_c.iter_rows(max_row=5, values_only=True):
-                            if row_c and sum(1 for v in row_c if v is not None and str(v).strip() != "") >= 2:
-                                cols_detectadas = [str(c).strip() if c is not None and str(c).strip() != "" else f"Col_{i+1}" for i, c in enumerate(row_c)]
-                                break
-                        if cols_detectadas:
-                            break
-                    wb_cab.close()
-                elif cab_bytes.startswith(b"\xd0\xcf\x11\xe0"):
-                    df_cab = pd.read_excel(arquivo_bi, nrows=2, dtype=str)
-                    cols_detectadas = [str(c).strip() for c in df_cab.columns]
-                else:
-                    primeira_linha_txt = arquivo_bi.readline().decode("utf-8-sig", errors="ignore")
+        if arquivo_bi is not None:
+            assinatura_bi = f"{arquivo_bi.name}_{arquivo_bi.size}"
+            if st.session_state.get("bi_assinatura_cols") != assinatura_bi:
+                try:
+                    cab_bytes = arquivo_bi.read(8)
                     arquivo_bi.seek(0)
-                    sep_bi = ";" if primeira_linha_txt.count(";") >= primeira_linha_txt.count(",") else ","
-                    try:
-                        df_cab = pd.read_csv(arquivo_bi, sep=sep_bi, nrows=2, dtype=str, encoding="utf-8-sig", on_bad_lines="skip")
-                    except Exception:
-                        arquivo_bi.seek(0)
-                        df_cab = pd.read_csv(arquivo_bi, sep=sep_bi, nrows=2, dtype=str, encoding="latin-1", on_bad_lines="skip")
-                    cols_detectadas = [str(c).strip() for c in df_cab.columns]
-
-                st.session_state["bi_cols_disponiveis"] = cols_detectadas
-                st.session_state["bi_assinatura_cols"] = assinatura_bi
-                st.session_state.pop("bi_compilado_cache", None)
-            except Exception as e_cab:
-                st.error(f"Erro ao ler cabeçalho do BI: {e_cab}")
-
-    cols_bi = st.session_state.get("bi_cols_disponiveis", list())
-    if arquivo_bi is not None and cols_bi:
-        try:
-            with st.expander("⚙️ Mapeamento das Colunas do BI (confirme se estão corretas)", expanded=True):
-                def _opcoes_bi(termos):
-                    enc = achar_col_bi(cols_bi, termos)
-                    return ["(Nenhum)"] + cols_bi, (cols_bi.index(enc) + 1) if enc in cols_bi else 0
-
-                m1, m2, m3, m4, m5 = st.columns(5)
-                op_ped, idx_ped = _opcoes_bi(("PEDIDO", "CARGA", "ORDEM", "NUMERO", "DOCUMENTO"))
-                col_ped_bi = m1.selectbox("Número do Pedido / Carga:", op_ped, index=idx_ped)
-                op_fil, idx_fil = _opcoes_bi(("FILIAL", "UNIDADE", "LOCAL", "CD", "DEPOSITO", "EMPRESA"))
-                col_filial_bi = m2.selectbox("Filial (Local Carreg.):", op_fil, index=idx_fil)
-                op_cli, idx_cli = _opcoes_bi(("CLIENTE", "DESTINATARIO", "RAZAO"))
-                col_cli_bi = m3.selectbox("Cliente (Opcional):", op_cli, index=idx_cli)
-                op_uf, idx_uf = _opcoes_bi(("UF", "ESTADO"))
-                col_uf_bi = m4.selectbox("Estado (UF):", op_uf, index=idx_uf)
-                op_cid, idx_cid = _opcoes_bi(("CIDADE", "MUNICIPIO"))
-                col_cid_bi = m5.selectbox("Cidade:", op_cid, index=idx_cid)
-
-                m6, m7, m8, m9, m10 = st.columns(5)
-                op_dc, idx_dc = _opcoes_bi(("EMISSAO", "CRIADA", "LANCAMENTO", "CRIACAO", "DATA PEDIDO", "INCLUSAO", "DATA", "FATURAMENTO"))
-                col_dt_cria = m6.selectbox("Data de Criação/Lançamento:", op_dc, index=idx_dc)
-                op_de, idx_de = _opcoes_bi(("ENTREGA", "PREVISAO", "AGENDAMENTO", "PRAZO"))
-                col_dt_ent = m7.selectbox("Data de Entrega:", op_de, index=idx_de)
-                op_val, idx_val = _opcoes_bi(("VALOR", "TOTAL", "FATURAMENTO", "PRECO", "VLR"))
-                col_val_bi = m8.selectbox("Valor do Pedido (R$):", op_val, index=idx_val)
-                op_vol, idx_vol = _opcoes_bi(("VOLUME", "CAIXA", "QTD", "QUANTIDADE", "UNIDADE"))
-                col_vol_bi = m9.selectbox("Qtd de Volumes:", op_vol, index=idx_vol)
-                op_nf, idx_nf = _opcoes_bi(("NOTA FISCAL", "NF", "NFE", "NOTA", "DANFE"))
-                col_nf_bi = m10.selectbox("Nota Fiscal (Opcional):", op_nf, index=idx_nf)
-
-            chave_comp = f"{st.session_state.get('bi_assinatura_cols')}|{col_ped_bi}|{col_filial_bi}|{col_cli_bi}|{col_uf_bi}|{col_cid_bi}|{col_dt_cria}|{col_dt_ent}|{col_val_bi}|{col_vol_bi}|{col_nf_bi}"
-
-            if st.button("🚀 Processar e Analisar Carteira do BI", type="primary", use_container_width=True, key="btn_processar_bi_agora"):
-                idx_map = {c: i for i, c in enumerate(cols_bi)}
-                mapa_cols_usar = {
-                    "ped": idx_map.get(col_ped_bi, -1),
-                    "fil": idx_map.get(col_filial_bi, -1),
-                    "cli": idx_map.get(col_cli_bi, -1),
-                    "uf": idx_map.get(col_uf_bi, -1),
-                    "cid": idx_map.get(col_cid_bi, -1),
-                    "dc": idx_map.get(col_dt_cria, -1),
-                    "de": idx_map.get(col_dt_ent, -1),
-                    "val": idx_map.get(col_val_bi, -1),
-                    "vol": idx_map.get(col_vol_bi, -1),
-                    "nf": idx_map.get(col_nf_bi, -1),
-                }
-                cols_usar_idx = sorted({v for v in mapa_cols_usar.values() if v >= 0})
-
-                arquivo_bi.seek(0)
-                cab_b = arquivo_bi.read(8)
-                arquivo_bi.seek(0)
-
-                if cab_b.startswith(b"PK\x03\x04"):
-                    import openpyxl
-                    wb_s = openpyxl.load_workbook(arquivo_bi, read_only=True, data_only=True)
-                    linhas_util = list()
-                    for nm_aba in wb_s.sheetnames:
-                        ws_s = wb_s[nm_aba]
-                        achou_hdr = False
-                        vazias = 0
-                        for r_vals in ws_s.iter_rows(values_only=True):
-                            if not r_vals or not any(v is not None and str(v).strip() != "" for v in r_vals):
-                                vazias += 1
-                                if achou_hdr and vazias >= 30:
+                    if cab_bytes.startswith(b"PK\x03\x04"):
+                        import openpyxl
+                        wb_cab = openpyxl.load_workbook(arquivo_bi, read_only=True, data_only=True)
+                        cols_detectadas = list()
+                        for nm_aba in wb_cab.sheetnames:
+                            ws_c = wb_cab[nm_aba]
+                            for row_c in ws_c.iter_rows(max_row=5, values_only=True):
+                                if row_c and sum(1 for v in row_c if v is not None and str(v).strip() != "") >= 2:
+                                    cols_detectadas = [str(c).strip() if c is not None and str(c).strip() != "" else f"Col_{i+1}" for i, c in enumerate(row_c)]
                                     break
-                                continue
-                            vazias = 0
-                            if not achou_hdr:
-                                achou_hdr = True
-                                continue
-                            n_c = len(r_vals)
-                            linhas_util.append([r_vals[idx_u] if idx_u < n_c else "" for idx_u in cols_usar_idx])
-                        if achou_hdr:
-                            break
-                    wb_s.close()
-                    df_raw_min = pd.DataFrame(linhas_util, columns=cols_usar_idx).astype(str)
-                    del linhas_util
-                elif cab_b.startswith(b"\xd0\xcf\x11\xe0"):
-                    df_raw_min = pd.read_excel(arquivo_bi, usecols=cols_usar_idx, dtype=str)
-                    df_raw_min.columns = cols_usar_idx
-                else:
-                    primeira_linha_b = arquivo_bi.readline().decode("utf-8-sig", errors="ignore")
-                    arquivo_bi.seek(0)
-                    sep_bi_b = ";" if primeira_linha_b.count(";") >= primeira_linha_b.count(",") else ","
-                    try:
-                        df_raw_min = pd.read_csv(arquivo_bi, sep=sep_bi_b, dtype=str, usecols=cols_usar_idx, encoding="utf-8-sig", on_bad_lines="skip")
-                    except Exception:
+                            if cols_detectadas:
+                                break
+                        wb_cab.close()
+                    elif cab_bytes.startswith(b"\xd0\xcf\x11\xe0"):
+                        df_cab = pd.read_excel(arquivo_bi, nrows=2, dtype=str)
+                        cols_detectadas = [str(c).strip() for c in df_cab.columns]
+                    else:
+                        primeira_linha_txt = arquivo_bi.readline().decode("utf-8-sig", errors="ignore")
                         arquivo_bi.seek(0)
-                        df_raw_min = pd.read_csv(arquivo_bi, sep=sep_bi_b, dtype=str, usecols=cols_usar_idx, encoding="latin-1", on_bad_lines="skip")
-                    df_raw_min.columns = cols_usar_idx
-
-                df_raw_min = df_raw_min.fillna("")
-
-                def _col_min(chave_m):
-                    ix = mapa_cols_usar[chave_m]
-                    if ix >= 0 and ix in df_raw_min.columns:
-                        return df_raw_min[ix].astype(str).str.strip()
-                    return pd.Series("", index=df_raw_min.index)
-
-                if mapa_cols_usar["ped"] >= 0:
-                    s_ped = _col_min("ped").str.replace(r"\.0$", "", regex=True)
-                else:
-                    s_ped = pd.Series([f"LINHA-{i+1}" for i in range(len(df_raw_min))], index=df_raw_min.index)
-
-                s_ped_k = s_ped.str.upper()
-                mask_ok = ~s_ped_k.isin(["", "NAN", "NONE", "NULL", "<NA>"])
-                total_linhas_lidas_v = int(mask_ok.sum())
-
-                def _num_vec(s_str):
-                    s = s_str.str.replace("R$", "", regex=False).str.replace(" ", "", regex=False)
-                    tem_v = s.str.contains(",", na=False)
-                    tem_p = s.str.contains(r"\.", na=False)
-                    s_amb = s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
-                    s_vir = s.str.replace(",", ".", regex=False)
-                    s = s.where(~(tem_v & tem_p), s_amb).where(~(tem_v & ~tem_p), s_vir)
-                    return pd.to_numeric(s, errors="coerce").fillna(0.0)
-
-                df_ag = pd.DataFrame({
-                    "ped_k": s_ped_k[mask_ok],
-                    "ped_exib": s_ped[mask_ok],
-                    "filial": _col_min("fil")[mask_ok],
-                    "cliente": _col_min("cli")[mask_ok],
-                    "uf": _col_min("uf")[mask_ok],
-                    "cidade": _col_min("cid")[mask_ok],
-                    "dc_raw": _col_min("dc")[mask_ok],
-                    "de_raw": _col_min("de")[mask_ok],
-                    "val": _num_vec(_col_min("val")[mask_ok]),
-                    "vol": _num_vec(_col_min("vol")[mask_ok]),
-                    "qtd": 1,
-                    "nf": _col_min("nf")[mask_ok].str.replace(r"\.0$", "", regex=True)
-                })
-                del df_raw_min
-
-                for col_txt_ag in ("filial", "cliente", "uf", "cidade", "dc_raw", "de_raw", "nf"):
-                    df_ag[col_txt_ag] = df_ag[col_txt_ag].where(~df_ag[col_txt_ag].str.upper().isin(["NAN", "NONE", "NULL", "-", "<NA>"]), "")
-                nf_norm_chk = df_ag["nf"].str.replace(r"^NF\s*", "", case=False, regex=True).str.strip().str.lstrip("0")
-                ped_norm_chk = df_ag["ped_exib"].str.strip().str.lstrip("0")
-                df_ag["nf"] = df_ag["nf"].where(nf_norm_chk != ped_norm_chk, "")
-
-                # Agregação 100% nativa em C (sem funções Python lentas por grupo)
-                df_somas = df_ag.groupby("ped_k", sort=False, as_index=False).agg(
-                    ped_exib=("ped_exib", "first"),
-                    filial=("filial", "max"),
-                    cliente=("cliente", "max"),
-                    uf=("uf", "max"),
-                    cidade=("cidade", "max"),
-                    dc_raw=("dc_raw", "max"),
-                    de_raw=("de_raw", "max"),
-                    val=("val", "sum"),
-                    vol=("vol", "sum"),
-                    qtd=("qtd", "sum")
-                )
-                df_nfs_grp = (
-                    df_ag[df_ag["nf"] != ""][["ped_k", "nf"]]
-                    .drop_duplicates()
-                    .groupby("ped_k", sort=False)["nf"]
-                    .apply(list)
-                    .reset_index()
-                )
-                df_grp = pd.merge(df_somas, df_nfs_grp, on="ped_k", how="left")
-                del df_ag, df_somas, df_nfs_grp
-
-                df_grp["dt_c_vec"] = pd.to_datetime(df_grp["dc_raw"], dayfirst=True, errors="coerce")
-                df_grp["dt_e_vec"] = pd.to_datetime(df_grp["de_raw"], dayfirst=True, errors="coerce")
-
-                pedidos_compilados = {}
-                ordem_pedidos_bi = list()
-                for rg in df_grp.itertuples(index=False):
-                    pk = rg.ped_k
-                    ordem_pedidos_bi.append(pk)
-                    pedidos_compilados[pk] = {
-                        "ped_exib": rg.ped_exib,
-                        "filial": rg.filial,
-                        "cliente": rg.cliente,
-                        "uf": rg.uf,
-                        "cidade": rg.cidade,
-                        "valor_num": float(rg.val),
-                        "vol_num": int(round(float(rg.vol))),
-                        "qtd_itens": int(rg.qtd),
-                        "nfs": rg.nf if isinstance(rg.nf, list) else list(),
-                        "dt_c": rg.dt_c_vec,
-                        "dt_e": rg.dt_e_vec
+                        sep_bi = ";" if primeira_linha_txt.count(";") >= primeira_linha_txt.count(",") else ","
+                        try:
+                            df_cab = pd.read_csv(arquivo_bi, sep=sep_bi, nrows=2, dtype=str, encoding="utf-8-sig", on_bad_lines="skip")
+                        except Exception:
+                            arquivo_bi.seek(0)
+                            df_cab = pd.read_csv(arquivo_bi, sep=sep_bi, nrows=2, dtype=str, encoding="latin-1", on_bad_lines="skip")
+                        cols_detectadas = [str(c).strip() for c in df_cab.columns]
+    
+                    st.session_state["bi_cols_disponiveis"] = cols_detectadas
+                    st.session_state["bi_assinatura_cols"] = assinatura_bi
+                    st.session_state.pop("bi_compilado_cache", None)
+                except Exception as e_cab:
+                    st.error(f"Erro ao ler cabeçalho do BI: {e_cab}")
+    
+        cols_bi = st.session_state.get("bi_cols_disponiveis", list())
+        if arquivo_bi is not None and cols_bi:
+            try:
+                with st.expander("⚙️ Mapeamento das Colunas do BI (confirme se estão corretas)", expanded=True):
+                    def _opcoes_bi(termos):
+                        enc = achar_col_bi(cols_bi, termos)
+                        return ["(Nenhum)"] + cols_bi, (cols_bi.index(enc) + 1) if enc in cols_bi else 0
+    
+                    m1, m2, m3, m4, m5 = st.columns(5)
+                    op_ped, idx_ped = _opcoes_bi(("PEDIDO", "CARGA", "ORDEM", "NUMERO", "DOCUMENTO"))
+                    col_ped_bi = m1.selectbox("Número do Pedido / Carga:", op_ped, index=idx_ped)
+                    op_fil, idx_fil = _opcoes_bi(("FILIAL", "UNIDADE", "LOCAL", "CD", "DEPOSITO", "EMPRESA"))
+                    col_filial_bi = m2.selectbox("Filial (Local Carreg.):", op_fil, index=idx_fil)
+                    op_cli, idx_cli = _opcoes_bi(("CLIENTE", "DESTINATARIO", "RAZAO"))
+                    col_cli_bi = m3.selectbox("Cliente (Opcional):", op_cli, index=idx_cli)
+                    op_uf, idx_uf = _opcoes_bi(("UF", "ESTADO"))
+                    col_uf_bi = m4.selectbox("Estado (UF):", op_uf, index=idx_uf)
+                    op_cid, idx_cid = _opcoes_bi(("CIDADE", "MUNICIPIO"))
+                    col_cid_bi = m5.selectbox("Cidade:", op_cid, index=idx_cid)
+    
+                    m6, m7, m8, m9, m10 = st.columns(5)
+                    op_dc, idx_dc = _opcoes_bi(("EMISSAO", "CRIADA", "LANCAMENTO", "CRIACAO", "DATA PEDIDO", "INCLUSAO", "DATA", "FATURAMENTO"))
+                    col_dt_cria = m6.selectbox("Data de Criação/Lançamento:", op_dc, index=idx_dc)
+                    op_de, idx_de = _opcoes_bi(("ENTREGA", "PREVISAO", "AGENDAMENTO", "PRAZO"))
+                    col_dt_ent = m7.selectbox("Data de Entrega:", op_de, index=idx_de)
+                    op_val, idx_val = _opcoes_bi(("VALOR", "TOTAL", "FATURAMENTO", "PRECO", "VLR"))
+                    col_val_bi = m8.selectbox("Valor do Pedido (R$):", op_val, index=idx_val)
+                    op_vol, idx_vol = _opcoes_bi(("VOLUME", "CAIXA", "QTD", "QUANTIDADE", "UNIDADE"))
+                    col_vol_bi = m9.selectbox("Qtd de Volumes:", op_vol, index=idx_vol)
+                    op_nf, idx_nf = _opcoes_bi(("NOTA FISCAL", "NF", "NFE", "NOTA", "DANFE"))
+                    col_nf_bi = m10.selectbox("Nota Fiscal (Opcional):", op_nf, index=idx_nf)
+    
+                chave_comp = f"{st.session_state.get('bi_assinatura_cols')}|{col_ped_bi}|{col_filial_bi}|{col_cli_bi}|{col_uf_bi}|{col_cid_bi}|{col_dt_cria}|{col_dt_ent}|{col_val_bi}|{col_vol_bi}|{col_nf_bi}"
+    
+                if st.button("🚀 Processar e Analisar Carteira do BI", type="primary", use_container_width=True, key="btn_processar_bi_agora"):
+                    idx_map = {c: i for i, c in enumerate(cols_bi)}
+                    mapa_cols_usar = {
+                        "ped": idx_map.get(col_ped_bi, -1),
+                        "fil": idx_map.get(col_filial_bi, -1),
+                        "cli": idx_map.get(col_cli_bi, -1),
+                        "uf": idx_map.get(col_uf_bi, -1),
+                        "cid": idx_map.get(col_cid_bi, -1),
+                        "dc": idx_map.get(col_dt_cria, -1),
+                        "de": idx_map.get(col_dt_ent, -1),
+                        "val": idx_map.get(col_val_bi, -1),
+                        "vol": idx_map.get(col_vol_bi, -1),
+                        "nf": idx_map.get(col_nf_bi, -1),
                     }
-                del df_grp
-
-                st.session_state["bi_compilado_cache"] = (pedidos_compilados, ordem_pedidos_bi, total_linhas_lidas_v)
-                st.session_state["bi_chave_compilada"] = chave_comp
-
-            if st.session_state.get("bi_compilado_cache") is None:
-                st.info("👆 Confirme as colunas acima e clique em **🚀 Processar e Analisar Carteira do BI**.")
-                st.stop()
-
-            pedidos_compilados, ordem_pedidos_bi, total_linhas_lidas = st.session_state["bi_compilado_cache"]
-
-            if not ordem_pedidos_bi:
-                st.warning("Nenhum pedido válido encontrado com as colunas mapeadas.")
-            else:
-                df_plan_exist = carregar_dados("planejamento")
-                peds_plan_exatos = set()
-                peds_plan_tokens = set()
-                mapa_plan_por_ped = {}
-                if not df_plan_exist.empty and "Nº Pedido" in df_plan_exist.columns:
-                    for idx_pe, r_pe in df_plan_exist.iterrows():
-                        p_limp = limpar_texto(r_pe.get("Nº Pedido", ""))
-                        if p_limp:
-                            peds_plan_exatos.add(p_limp)
-                            mapa_plan_por_ped[p_limp] = (idx_pe, r_pe)
-                            for tok in re.findall(r"[A-Z0-9]+", p_limp):
-                                peds_plan_tokens.add(tok)
-                                if tok not in mapa_plan_por_ped:
-                                    mapa_plan_por_ped[tok] = (idx_pe, r_pe)
-
-                hoje_dt = pd.Timestamp(datetime.now(FUSO_BR).date())
-                linhas_analise = list()
-                cidades_sem_lt = set()
-                alteracoes_entrega = list()
-
-                for ped_k_raw in ordem_pedidos_bi:
-                    comp = pedidos_compilados[ped_k_raw]
-                    ped_val = comp["ped_exib"]
-                    ped_k = limpar_texto(ped_val)
-                    fil_val = comp["filial"]
-                    cli_val = comp["cliente"]
-                    uf_val = limpar_texto(comp["uf"])
-                    cid_val = limpar_texto(comp["cidade"])
-                    valor_num = comp["valor_num"]
-                    vol_num = comp["vol_num"]
-                    qtd_skus_ped = comp["qtd_itens"]
-                    nf_raw = " | ".join(comp["nfs"])
-                    dt_c = comp["dt_c"]
-                    dt_e = comp["dt_e"]
-
-                    lt_info = mapa_lt.get((uf_val, cid_val))
-                    if lt_info is None and (uf_val or cid_val):
-                        cidades_sem_lt.add(f"{cid_val}/{uf_val}")
-
-                    if pd.notna(dt_c) and pd.notna(dt_e) and lt_info is not None:
-                        lt_dias, dias_rota, km_val, fc_val, ft_val = calcular_dias_rota_efetivos(lt_info)
-                        km_tag_bi = f" • {int(round(km_val))}km" if km_val is not None else ""
-                        veic_sug = "CARRETA" if vol_num > 1800 else "TRUCK"
-                        frete_sug_num = (fc_val if veic_sug == "CARRETA" else ft_val) or 0.0
-                        frete_sug_fmt = f"R$ {frete_sug_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if frete_sug_num > 0 else "-"
-                        dt_sug_carreg = subtrair_dias_uteis(dt_e, dias_rota, feriados_sys)
-                        uteis_desde_criacao = contar_dias_uteis_entre(dt_c, hoje_dt, feriados_sys)
-                        uteis_ate_carreg = contar_dias_uteis_entre(hoje_dt, dt_sug_carreg, feriados_sys)
-                        janela_exp = uteis_ate_carreg
-
-                        if uteis_ate_carreg < 0:
-                            status_sla = "🔴 Atrasado p/ Carregar"
-                            ordem_prio = 1
-                        elif uteis_ate_carreg == 0:
-                            status_sla = "🟠 Carregar Hoje"
-                            ordem_prio = 2
-                        elif uteis_ate_carreg <= limite_critico or uteis_desde_criacao > 1:
-                            status_sla = "🟡 Atenção / Operação Apertada"
-                            ordem_prio = 3
-                        else:
-                            status_sla = "🟢 Viável / No Prazo"
-                            ordem_prio = 4
-
-                        dt_lim_str = dt_sug_carreg.strftime("%d/%m/%Y")
-                        obs_criacao = f"{uteis_desde_criacao}d úteis (SLA 1d)" if uteis_desde_criacao <= 1 else f"⚠️ {uteis_desde_criacao}d úteis (perdeu {uteis_desde_criacao - 1}d)"
-                        rota_str = f"{lt_dias}d ({dias_rota}d rota{km_tag_bi})"
+                    cols_usar_idx = sorted({v for v in mapa_cols_usar.values() if v >= 0})
+    
+                    arquivo_bi.seek(0)
+                    cab_b = arquivo_bi.read(8)
+                    arquivo_bi.seek(0)
+    
+                    if cab_b.startswith(b"PK\x03\x04"):
+                        import openpyxl
+                        wb_s = openpyxl.load_workbook(arquivo_bi, read_only=True, data_only=True)
+                        linhas_util = list()
+                        for nm_aba in wb_s.sheetnames:
+                            ws_s = wb_s[nm_aba]
+                            achou_hdr = False
+                            vazias = 0
+                            for r_vals in ws_s.iter_rows(values_only=True):
+                                if not r_vals or not any(v is not None and str(v).strip() != "" for v in r_vals):
+                                    vazias += 1
+                                    if achou_hdr and vazias >= 30:
+                                        break
+                                    continue
+                                vazias = 0
+                                if not achou_hdr:
+                                    achou_hdr = True
+                                    continue
+                                n_c = len(r_vals)
+                                linhas_util.append([r_vals[idx_u] if idx_u < n_c else "" for idx_u in cols_usar_idx])
+                            if achou_hdr:
+                                break
+                        wb_s.close()
+                        df_raw_min = pd.DataFrame(linhas_util, columns=cols_usar_idx).astype(str)
+                        del linhas_util
+                    elif cab_b.startswith(b"\xd0\xcf\x11\xe0"):
+                        df_raw_min = pd.read_excel(arquivo_bi, usecols=cols_usar_idx, dtype=str)
+                        df_raw_min.columns = cols_usar_idx
                     else:
-                        janela_exp = None
-                        dt_lim_str = "-"
-                        obs_criacao = "-"
-                        veic_sug = "CARRETA" if vol_num > 1800 else "TRUCK"
-                        frete_sug_fmt = "-"
-                        lt_tot_exib = lt_info[0] if isinstance(lt_info, tuple) else lt_info
-                        rota_str = f"{lt_tot_exib}d" if lt_tot_exib is not None else "-"
-                        status_sla = "⚪ Sem Lead Time / Data Inválida"
-                        ordem_prio = 5
-
-                    esta_no_plan = (ped_k in peds_plan_exatos) or (ped_k in peds_plan_tokens)
-                    ja_wms = "🚚 Já no Planejamento" if esta_no_plan else "🆕 Novo (Fora do WMS)"
-                    valor_fmt = f"R$ {valor_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-
-                    if esta_no_plan and pd.notna(dt_e) and ped_k in mapa_plan_por_ped:
-                        nova_ent_str = dt_e.strftime("%d/%m/%Y")
-                        idx_pe, r_pe = mapa_plan_por_ped[ped_k]
-                        ent_ant_str = formatar_data_br_str(r_pe.get("Data da entrega", ""))
-                        if ent_ant_str and ent_ant_str != nova_ent_str:
-                            alteracoes_entrega.append({
-                                "idx_plan": idx_pe,
-                                "Pedido": ped_val,
-                                "Cliente": cli_val or str(r_pe.get("Cliente", "")),
-                                "Entrega Anterior": ent_ant_str,
-                                "Nova Entrega (BI)": nova_ent_str,
-                                "Nova Sugestão Carreg.": dt_lim_str
-                            })
-
-                    linhas_analise.append({
-                        "Programar": False,
-                        "Prioridade": ordem_prio,
-                        "Status SLA": status_sla,
-                        "Filial": fil_val if fil_val else "-",
-                        "Pedido": ped_val,
-                        "SKUs": qtd_skus_ped,
-                        "Nota Fiscal": nf_raw if nf_raw else "-",
-                        "NF_Raw": nf_raw,
-                        "Cliente": cli_val,
-                        "Cidade": cid_val,
-                        "UF": uf_val,
-                        "Valor_Num": valor_num,
-                        "Valor (R$)": valor_fmt,
-                        "Volumes": vol_num,
-                        "Criação": dt_c.strftime("%d/%m/%Y") if pd.notna(dt_c) else "-",
-                        "Tempo Parado": obs_criacao,
-                        "Entrega": dt_e.strftime("%d/%m/%Y") if pd.notna(dt_e) else "-",
-                        "LT Total (Rota)": rota_str,
-                        "Dias Úteis p/ Carregar": janela_exp,
-                        "Sugestão Carregamento": dt_lim_str,
-                        "Veículo Sugerido": veic_sug,
-                        "Frete Tabela": frete_sug_fmt,
-                        "Situação WMS": ja_wms
+                        primeira_linha_b = arquivo_bi.readline().decode("utf-8-sig", errors="ignore")
+                        arquivo_bi.seek(0)
+                        sep_bi_b = ";" if primeira_linha_b.count(";") >= primeira_linha_b.count(",") else ","
+                        try:
+                            df_raw_min = pd.read_csv(arquivo_bi, sep=sep_bi_b, dtype=str, usecols=cols_usar_idx, encoding="utf-8-sig", on_bad_lines="skip")
+                        except Exception:
+                            arquivo_bi.seek(0)
+                            df_raw_min = pd.read_csv(arquivo_bi, sep=sep_bi_b, dtype=str, usecols=cols_usar_idx, encoding="latin-1", on_bad_lines="skip")
+                        df_raw_min.columns = cols_usar_idx
+    
+                    df_raw_min = df_raw_min.fillna("")
+    
+                    def _col_min(chave_m):
+                        ix = mapa_cols_usar[chave_m]
+                        if ix >= 0 and ix in df_raw_min.columns:
+                            return df_raw_min[ix].astype(str).str.strip()
+                        return pd.Series("", index=df_raw_min.index)
+    
+                    if mapa_cols_usar["ped"] >= 0:
+                        s_ped = _col_min("ped").str.replace(r"\.0$", "", regex=True)
+                    else:
+                        s_ped = pd.Series([f"LINHA-{i+1}" for i in range(len(df_raw_min))], index=df_raw_min.index)
+    
+                    s_ped_k = s_ped.str.upper()
+                    mask_ok = ~s_ped_k.isin(["", "NAN", "NONE", "NULL", "<NA>"])
+                    total_linhas_lidas_v = int(mask_ok.sum())
+    
+                    def _num_vec(s_str):
+                        s = s_str.str.replace("R$", "", regex=False).str.replace(" ", "", regex=False)
+                        tem_v = s.str.contains(",", na=False)
+                        tem_p = s.str.contains(r"\.", na=False)
+                        s_amb = s.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+                        s_vir = s.str.replace(",", ".", regex=False)
+                        s = s.where(~(tem_v & tem_p), s_amb).where(~(tem_v & ~tem_p), s_vir)
+                        return pd.to_numeric(s, errors="coerce").fillna(0.0)
+    
+                    df_ag = pd.DataFrame({
+                        "ped_k": s_ped_k[mask_ok],
+                        "ped_exib": s_ped[mask_ok],
+                        "filial": _col_min("fil")[mask_ok],
+                        "cliente": _col_min("cli")[mask_ok],
+                        "uf": _col_min("uf")[mask_ok],
+                        "cidade": _col_min("cid")[mask_ok],
+                        "dc_raw": _col_min("dc")[mask_ok],
+                        "de_raw": _col_min("de")[mask_ok],
+                        "val": _num_vec(_col_min("val")[mask_ok]),
+                        "vol": _num_vec(_col_min("vol")[mask_ok]),
+                        "qtd": 1,
+                        "nf": _col_min("nf")[mask_ok].str.replace(r"\.0$", "", regex=True)
                     })
-
-                df_res_bi = pd.DataFrame(linhas_analise)
-
-                if not df_res_bi.empty:
-                    df_res_bi = df_res_bi.sort_values(by=["Prioridade", "Dias Úteis p/ Carregar"], ascending=[True, True], na_position="last").reset_index(drop=True)
-
-                    if total_linhas_lidas > len(df_res_bi):
-                        st.info(f"🧩 **Compilação automática:** {total_linhas_lidas} linhas de itens do BI foram consolidadas em **{len(df_res_bi)} pedido(s) único(s)** com valores e volumes somados.")
-
-                    if alteracoes_entrega:
-                        with st.container(border=True):
-                            st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
-                            st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
-                            if st.button("🔄 Atualizar Datas no Planejamento e Disparar Alerta para a Equipe", type="primary"):
-                                limpar_cache_operacional()
-                                df_p_alt = carregar_dados("planejamento")
-                                for col_p_a in COLUNAS_PLANEJAMENTO:
-                                    if col_p_a not in df_p_alt.columns:
-                                        df_p_alt[col_p_a] = ""
-                                df_p_alt["Data da entrega"] = df_p_alt["Data da entrega"].astype(object)
-                                df_p_alt["Notificação"] = df_p_alt["Notificação"].fillna("").astype(object)
-                                qtd_alt = 0
-                                for item_alt in alteracoes_entrega:
-                                    i_p = item_alt["idx_plan"]
-                                    if i_p in df_p_alt.index:
-                                        df_p_alt.at[i_p, "Data da entrega"] = item_alt["Nova Entrega (BI)"]
-                                        aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
-                                        nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
-                                        if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
-                                            if aviso_com not in nt_atual:
-                                                df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
-                                        else:
-                                            df_p_alt.at[i_p, "Notificação"] = aviso_com
-                                        qtd_alt += 1
-                                if qtd_alt > 0:
-                                    salvar_dados(df_p_alt[COLUNAS_PLANEJAMENTO], "planejamento")
+                    del df_raw_min
+    
+                    for col_txt_ag in ("filial", "cliente", "uf", "cidade", "dc_raw", "de_raw", "nf"):
+                        df_ag[col_txt_ag] = df_ag[col_txt_ag].where(~df_ag[col_txt_ag].str.upper().isin(["NAN", "NONE", "NULL", "-", "<NA>"]), "")
+                    nf_norm_chk = df_ag["nf"].str.replace(r"^NF\s*", "", case=False, regex=True).str.strip().str.lstrip("0")
+                    ped_norm_chk = df_ag["ped_exib"].str.strip().str.lstrip("0")
+                    df_ag["nf"] = df_ag["nf"].where(nf_norm_chk != ped_norm_chk, "")
+    
+                    # Agregação 100% nativa em C (sem funções Python lentas por grupo)
+                    df_somas = df_ag.groupby("ped_k", sort=False, as_index=False).agg(
+                        ped_exib=("ped_exib", "first"),
+                        filial=("filial", "max"),
+                        cliente=("cliente", "max"),
+                        uf=("uf", "max"),
+                        cidade=("cidade", "max"),
+                        dc_raw=("dc_raw", "max"),
+                        de_raw=("de_raw", "max"),
+                        val=("val", "sum"),
+                        vol=("vol", "sum"),
+                        qtd=("qtd", "sum")
+                    )
+                    df_nfs_grp = (
+                        df_ag[df_ag["nf"] != ""][["ped_k", "nf"]]
+                        .drop_duplicates()
+                        .groupby("ped_k", sort=False)["nf"]
+                        .apply(list)
+                        .reset_index()
+                    )
+                    df_grp = pd.merge(df_somas, df_nfs_grp, on="ped_k", how="left")
+                    del df_ag, df_somas, df_nfs_grp
+    
+                    df_grp["dt_c_vec"] = pd.to_datetime(df_grp["dc_raw"], dayfirst=True, errors="coerce")
+                    df_grp["dt_e_vec"] = pd.to_datetime(df_grp["de_raw"], dayfirst=True, errors="coerce")
+    
+                    pedidos_compilados = {}
+                    ordem_pedidos_bi = list()
+                    for rg in df_grp.itertuples(index=False):
+                        pk = rg.ped_k
+                        ordem_pedidos_bi.append(pk)
+                        pedidos_compilados[pk] = {
+                            "ped_exib": rg.ped_exib,
+                            "filial": rg.filial,
+                            "cliente": rg.cliente,
+                            "uf": rg.uf,
+                            "cidade": rg.cidade,
+                            "valor_num": float(rg.val),
+                            "vol_num": int(round(float(rg.vol))),
+                            "qtd_itens": int(rg.qtd),
+                            "nfs": rg.nf if isinstance(rg.nf, list) else list(),
+                            "dt_c": rg.dt_c_vec,
+                            "dt_e": rg.dt_e_vec
+                        }
+                    del df_grp
+    
+                    st.session_state["bi_compilado_cache"] = (pedidos_compilados, ordem_pedidos_bi, total_linhas_lidas_v)
+                    st.session_state["bi_chave_compilada"] = chave_comp
+    
+                if st.session_state.get("bi_compilado_cache") is None:
+                    st.info("👆 Confirme as colunas acima e clique em **🚀 Processar e Analisar Carteira do BI**.")
+                    st.stop()
+    
+                pedidos_compilados, ordem_pedidos_bi, total_linhas_lidas = st.session_state["bi_compilado_cache"]
+    
+                if not ordem_pedidos_bi:
+                    st.warning("Nenhum pedido válido encontrado com as colunas mapeadas.")
+                else:
+                    df_plan_exist = carregar_dados("planejamento")
+                    peds_plan_exatos = set()
+                    peds_plan_tokens = set()
+                    mapa_plan_por_ped = {}
+                    if not df_plan_exist.empty and "Nº Pedido" in df_plan_exist.columns:
+                        for idx_pe, r_pe in df_plan_exist.iterrows():
+                            p_limp = limpar_texto(r_pe.get("Nº Pedido", ""))
+                            if p_limp:
+                                peds_plan_exatos.add(p_limp)
+                                mapa_plan_por_ped[p_limp] = (idx_pe, r_pe)
+                                for tok in re.findall(r"[A-Z0-9]+", p_limp):
+                                    peds_plan_tokens.add(tok)
+                                    if tok not in mapa_plan_por_ped:
+                                        mapa_plan_por_ped[tok] = (idx_pe, r_pe)
+    
+                    hoje_dt = pd.Timestamp(datetime.now(FUSO_BR).date())
+                    linhas_analise = list()
+                    cidades_sem_lt = set()
+                    alteracoes_entrega = list()
+    
+                    for ped_k_raw in ordem_pedidos_bi:
+                        comp = pedidos_compilados[ped_k_raw]
+                        ped_val = comp["ped_exib"]
+                        ped_k = limpar_texto(ped_val)
+                        fil_val = comp["filial"]
+                        cli_val = comp["cliente"]
+                        uf_val = limpar_texto(comp["uf"])
+                        cid_val = limpar_texto(comp["cidade"])
+                        valor_num = comp["valor_num"]
+                        vol_num = comp["vol_num"]
+                        qtd_skus_ped = comp["qtd_itens"]
+                        nf_raw = " | ".join(comp["nfs"])
+                        dt_c = comp["dt_c"]
+                        dt_e = comp["dt_e"]
+    
+                        lt_info = mapa_lt.get((uf_val, cid_val))
+                        if lt_info is None and (uf_val or cid_val):
+                            cidades_sem_lt.add(f"{cid_val}/{uf_val}")
+    
+                        if pd.notna(dt_c) and pd.notna(dt_e) and lt_info is not None:
+                            lt_dias, dias_rota, km_val, fc_val, ft_val = calcular_dias_rota_efetivos(lt_info)
+                            km_tag_bi = f" • {int(round(km_val))}km" if km_val is not None else ""
+                            veic_sug = "CARRETA" if vol_num > 1800 else "TRUCK"
+                            frete_sug_num = (fc_val if veic_sug == "CARRETA" else ft_val) or 0.0
+                            frete_sug_fmt = f"R$ {frete_sug_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if frete_sug_num > 0 else "-"
+                            dt_sug_carreg = subtrair_dias_uteis(dt_e, dias_rota, feriados_sys)
+                            uteis_desde_criacao = contar_dias_uteis_entre(dt_c, hoje_dt, feriados_sys)
+                            uteis_ate_carreg = contar_dias_uteis_entre(hoje_dt, dt_sug_carreg, feriados_sys)
+                            janela_exp = uteis_ate_carreg
+    
+                            if uteis_ate_carreg < 0:
+                                status_sla = "🔴 Atrasado p/ Carregar"
+                                ordem_prio = 1
+                            elif uteis_ate_carreg == 0:
+                                status_sla = "🟠 Carregar Hoje"
+                                ordem_prio = 2
+                            elif uteis_ate_carreg <= limite_critico or uteis_desde_criacao > 1:
+                                status_sla = "🟡 Atenção / Operação Apertada"
+                                ordem_prio = 3
+                            else:
+                                status_sla = "🟢 Viável / No Prazo"
+                                ordem_prio = 4
+    
+                            dt_lim_str = dt_sug_carreg.strftime("%d/%m/%Y")
+                            obs_criacao = f"{uteis_desde_criacao}d úteis (SLA 1d)" if uteis_desde_criacao <= 1 else f"⚠️ {uteis_desde_criacao}d úteis (perdeu {uteis_desde_criacao - 1}d)"
+                            rota_str = f"{lt_dias}d ({dias_rota}d rota{km_tag_bi})"
+                        else:
+                            janela_exp = None
+                            dt_lim_str = "-"
+                            obs_criacao = "-"
+                            veic_sug = "CARRETA" if vol_num > 1800 else "TRUCK"
+                            frete_sug_fmt = "-"
+                            lt_tot_exib = lt_info[0] if isinstance(lt_info, tuple) else lt_info
+                            rota_str = f"{lt_tot_exib}d" if lt_tot_exib is not None else "-"
+                            status_sla = "⚪ Sem Lead Time / Data Inválida"
+                            ordem_prio = 5
+    
+                        esta_no_plan = (ped_k in peds_plan_exatos) or (ped_k in peds_plan_tokens)
+                        ja_wms = "🚚 Já no Planejamento" if esta_no_plan else "🆕 Novo (Fora do WMS)"
+                        valor_fmt = f"R$ {valor_num:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    
+                        if esta_no_plan and pd.notna(dt_e) and ped_k in mapa_plan_por_ped:
+                            nova_ent_str = dt_e.strftime("%d/%m/%Y")
+                            idx_pe, r_pe = mapa_plan_por_ped[ped_k]
+                            ent_ant_str = formatar_data_br_str(r_pe.get("Data da entrega", ""))
+                            if ent_ant_str and ent_ant_str != nova_ent_str:
+                                alteracoes_entrega.append({
+                                    "idx_plan": idx_pe,
+                                    "Pedido": ped_val,
+                                    "Cliente": cli_val or str(r_pe.get("Cliente", "")),
+                                    "Entrega Anterior": ent_ant_str,
+                                    "Nova Entrega (BI)": nova_ent_str,
+                                    "Nova Sugestão Carreg.": dt_lim_str
+                                })
+    
+                        linhas_analise.append({
+                            "Programar": False,
+                            "Prioridade": ordem_prio,
+                            "Status SLA": status_sla,
+                            "Filial": fil_val if fil_val else "-",
+                            "Pedido": ped_val,
+                            "SKUs": qtd_skus_ped,
+                            "Nota Fiscal": nf_raw if nf_raw else "-",
+                            "NF_Raw": nf_raw,
+                            "Cliente": cli_val,
+                            "Cidade": cid_val,
+                            "UF": uf_val,
+                            "Valor_Num": valor_num,
+                            "Valor (R$)": valor_fmt,
+                            "Volumes": vol_num,
+                            "Criação": dt_c.strftime("%d/%m/%Y") if pd.notna(dt_c) else "-",
+                            "Tempo Parado": obs_criacao,
+                            "Entrega": dt_e.strftime("%d/%m/%Y") if pd.notna(dt_e) else "-",
+                            "LT Total (Rota)": rota_str,
+                            "Dias Úteis p/ Carregar": janela_exp,
+                            "Sugestão Carregamento": dt_lim_str,
+                            "Veículo Sugerido": veic_sug,
+                            "Frete Tabela": frete_sug_fmt,
+                            "Situação WMS": ja_wms
+                        })
+    
+                    df_res_bi = pd.DataFrame(linhas_analise)
+    
+                    if not df_res_bi.empty:
+                        df_res_bi = df_res_bi.sort_values(by=["Prioridade", "Dias Úteis p/ Carregar"], ascending=[True, True], na_position="last").reset_index(drop=True)
+    
+                        if total_linhas_lidas > len(df_res_bi):
+                            st.info(f"🧩 **Compilação automática:** {total_linhas_lidas} linhas de itens do BI foram consolidadas em **{len(df_res_bi)} pedido(s) único(s)** com valores e volumes somados.")
+    
+                        if alteracoes_entrega:
+                            with st.container(border=True):
+                                st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
+                                st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
+                                if st.button("🔄 Atualizar Datas no Planejamento e Disparar Alerta para a Equipe", type="primary"):
                                     limpar_cache_operacional()
-                                    st.success(f"🔔 {qtd_alt} pedido(s) atualizados no Planejamento e notificação disparada para toda a equipe!")
+                                    df_p_alt = carregar_dados("planejamento")
+                                    for col_p_a in COLUNAS_PLANEJAMENTO:
+                                        if col_p_a not in df_p_alt.columns:
+                                            df_p_alt[col_p_a] = ""
+                                    df_p_alt["Data da entrega"] = df_p_alt["Data da entrega"].astype(object)
+                                    df_p_alt["Notificação"] = df_p_alt["Notificação"].fillna("").astype(object)
+                                    qtd_alt = 0
+                                    for item_alt in alteracoes_entrega:
+                                        i_p = item_alt["idx_plan"]
+                                        if i_p in df_p_alt.index:
+                                            df_p_alt.at[i_p, "Data da entrega"] = item_alt["Nova Entrega (BI)"]
+                                            aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
+                                            nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
+                                            if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
+                                                if aviso_com not in nt_atual:
+                                                    df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
+                                            else:
+                                                df_p_alt.at[i_p, "Notificação"] = aviso_com
+                                            qtd_alt += 1
+                                    if qtd_alt > 0:
+                                        salvar_dados(df_p_alt[COLUNAS_PLANEJAMENTO], "planejamento")
+                                        limpar_cache_operacional()
+                                        st.success(f"🔔 {qtd_alt} pedido(s) atualizados no Planejamento e notificação disparada para toda a equipe!")
+                                        st.rerun()
+    
+                        if cidades_sem_lt:
+                            st.warning(f"⚠️ **{len(cidades_sem_lt)} cidade(s)** não encontrada(s) na aba `lead time`: {', '.join(sorted(list(cidades_sem_lt))[:10])}")
+    
+                        qtd_atrasados_bi = int(df_res_bi["Prioridade"].isin([1, 2]).sum())
+                        qtd_atencao_bi = int((df_res_bi["Prioridade"] == 3).sum())
+                        qtd_prazo_bi = int((df_res_bi["Prioridade"] == 4).sum())
+                        tot_val_str = f"R$ {df_res_bi['Valor_Num'].sum():,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                        tot_vol_str = f"{int(df_res_bi['Volumes'].sum()):,}".replace(",", ".")
+    
+                        def _card_kpi_bi(titulo, valor, bg, borda, cor_tit, cor_val):
+                            return (
+                                f"<div style='background:{bg}; border:1px solid {borda}44; border-left:4px solid {borda}; "
+                                f"border-radius:10px; padding:8px 12px; margin-bottom:10px; box-shadow:0 2px 5px rgba(0,0,0,0.03);'>"
+                                f"<div style='font-size:0.67rem; text-transform:uppercase; letter-spacing:0.04em; font-weight:700; color:{cor_tit}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'>{titulo}</div>"
+                                f"<div style='font-size:1.28rem; font-weight:800; color:{cor_val}; margin-top:2px;'>{valor}</div>"
+                                f"</div>"
+                            )
+    
+                        k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
+                        k1.markdown(_card_kpi_bi("📦 Pedidos Únicos", f"{len(df_res_bi):,}".replace(",", "."), "#FAF8F5", "#1B5E20", "#4A544D", "#141A16"), unsafe_allow_html=True)
+                        k2.markdown(_card_kpi_bi("🔴/🟠 Críticos/Hoje", qtd_atrasados_bi, "#FEF2F2", "#DC2626", "#991B1B", "#7F1D1D"), unsafe_allow_html=True)
+                        k3.markdown(_card_kpi_bi("🟡 Atenção", qtd_atencao_bi, "#FFFBEB", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
+                        k4.markdown(_card_kpi_bi("🟢 No Prazo", qtd_prazo_bi, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
+                        k5.markdown(_card_kpi_bi("💰 Valor Carteira", tot_val_str, "linear-gradient(135deg, #141A16 0%, #1E3323 100%)", "#4CAF50", "#A5D6A7", "#FFFFFF"), unsafe_allow_html=True)
+                        k6.markdown(_card_kpi_bi("🧊 Total Volumes", tot_vol_str, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
+    
+                        st.markdown(
+                            """
+                            <style>
+                            div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] {
+                                font-size: 0.72rem !important;
+                                padding: 1px 6px !important;
+                                margin: 2px 3px 2px 0 !important;
+                                height: auto !important;
+                                max-width: 100% !important;
+                            }
+                            div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] span {
+                                white-space: normal !important;
+                                line-height: 1.2 !important;
+                            }
+                            </style>
+                            """,
+                            unsafe_allow_html=True
+                        )
+                        f_bi1, f_bi2, f_bi3 = st.columns((1.75, 1.15, 0.85), gap="small")
+                        filtro_sla = f_bi1.multiselect(
+                            "Filtrar por Indicador de Prazo:",
+                            options=df_res_bi["Status SLA"].unique().tolist(),
+                            default=df_res_bi["Status SLA"].unique().tolist()
+                        )
+                        filtro_wms_bi = f_bi2.multiselect(
+                            "Filtrar por Situação WMS:",
+                            options=df_res_bi["Situação WMS"].unique().tolist(),
+                            default=df_res_bi["Situação WMS"].unique().tolist()
+                        )
+                        filiais_opcoes_bi = sorted(df_res_bi["Filial"].unique().tolist())
+                        filtro_filial_bi = f_bi3.multiselect(
+                            "Filtrar por Filial:",
+                            options=filiais_opcoes_bi,
+                            default=filiais_opcoes_bi
+                        )
+    
+                        col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
+                        col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
+    
+                        with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
+                            fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
+                            if col_uf_bi:
+                                ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
+                                filtro_uf_bi = fa1.multiselect(
+                                    "UF:",
+                                    options=ufs_opcoes_bi,
+                                    default=[],
+                                    placeholder="Todas as UFs"
+                                )
+                            else:
+                                filtro_uf_bi = []
+    
+                            if col_cli_bi:
+                                clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
+                                filtro_cli_bi = fa2.multiselect(
+                                    "Cliente:",
+                                    options=clientes_opcoes_bi,
+                                    default=[],
+                                    placeholder="Todos os clientes"
+                                )
+                            else:
+                                filtro_cli_bi = []
+    
+                            cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
+                            col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
+                            termo_busca_bi = fa4.text_input(
+                                "Termo de busca:",
+                                placeholder="Pedido, cidade, NF, SKU...",
+                                key="txt_busca_col_bi"
+                            ).strip()
+    
+                        cond_bi = (
+                            (df_res_bi["Status SLA"].isin(filtro_sla)) &
+                            (df_res_bi["Situação WMS"].isin(filtro_wms_bi)) &
+                            (df_res_bi["Filial"].isin(filtro_filial_bi))
+                        )
+                        if col_uf_bi and filtro_uf_bi:
+                            cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
+                        if col_cli_bi and filtro_cli_bi:
+                            cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
+    
+                        df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
+                        total_antes_col_bi = len(df_exib_bi)
+    
+                        if termo_busca_bi:
+                            termo_bi_norm = termo_busca_bi.lower()
+                            if col_escolhida_bi == "(Todas as colunas)":
+                                mask_busca_bi = df_exib_bi.astype(str).apply(
+                                    lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
+                                ).any(axis=1)
+                            else:
+                                mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
+                                    termo_bi_norm, regex=False, na=False
+                                )
+                            df_exib_bi = df_exib_bi[mask_busca_bi].copy()
+    
+                        df_pagina_bi = df_exib_bi.head(300).copy()
+    
+                        def _cor_linha_sla_bi(row_bi):
+                            st_txt = str(row_bi.get("Status SLA", ""))
+                            if "Atrasado" in st_txt:
+                                bg = "#FEE2E2"
+                            elif "Hoje" in st_txt:
+                                bg = "#FFEDD5"
+                            elif "Atenção" in st_txt:
+                                bg = "#FEF9C3"
+                            elif "Viável" in st_txt or "Prazo" in st_txt:
+                                bg = "#DCFCE7"
+                            else:
+                                bg = "#F8FAFC"
+                            return [f"background-color: {bg}; color: #111827;" for _ in row_bi]
+    
+                        st.caption("☑️ **Marque a caixinha `Programar` na primeira coluna** nos pedidos que deseja enviar ao Planejamento Logística:")
+                        cols_readonly_bi = [c for c in df_exib_bi.columns if c != "Programar"]
+                        df_editado_bi = st.data_editor(
+                            df_pagina_bi.style.apply(_cor_linha_sla_bi, axis=1),
+                            key="editor_flags_analise_bi",
+                            use_container_width=True,
+                            hide_index=True,
+                            disabled=cols_readonly_bi,
+                            column_config={
+                                "Programar": st.column_config.CheckboxColumn("☑️ Programar", help="Marque para enviar este pedido ao Planejamento Logística", default=False, width="small"),
+                                "Status SLA": st.column_config.TextColumn("🚦 Status SLA", width="medium"),
+                                "Filial": st.column_config.TextColumn("🏭 Filial", width="small"),
+                                "Pedido": st.column_config.TextColumn("📦 Pedido", width="small"),
+                                "SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
+                                "Nota Fiscal": st.column_config.TextColumn("🧾 NF", width="small"),
+                                "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
+                                "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
+                                "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
+                                "Valor (R$)": st.column_config.TextColumn("💰 Valor Total", width="small"),
+                                "Volumes": st.column_config.NumberColumn("🧊 Volumes", width="small"),
+                                "Criação": st.column_config.TextColumn("📅 Criação", width="small"),
+                                "Tempo Parado": st.column_config.TextColumn("⏳ Tempo Parado", width="medium"),
+                                "Entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
+                                "LT Total (Rota)": st.column_config.TextColumn("⏱️ Lead Time", width="small"),
+                                "Dias Úteis p/ Carregar": st.column_config.NumberColumn("📆 Dias Úteis", width="small"),
+                                "Sugestão Carregamento": st.column_config.TextColumn("🎯 Sugestão Carreg.", width="small"),
+                                "Veículo Sugerido": st.column_config.TextColumn("🚛 Veículo", width="small"),
+                                "Frete Tabela": st.column_config.TextColumn("💵 Frete Tabela", width="small"),
+                                "Situação WMS": st.column_config.TextColumn("📋 Situação WMS", width="medium"),
+                            }
+                        )
+    
+                        df_flagados_novos = df_editado_bi[
+                            (df_editado_bi["Programar"] == True) &
+                            (df_editado_bi["Situação WMS"] == "🆕 Novo (Fora do WMS)")
+                        ]
+                        df_flagados_ja_wms = df_editado_bi[
+                            (df_editado_bi["Programar"] == True) &
+                            (df_editado_bi["Situação WMS"] != "🆕 Novo (Fora do WMS)")
+                        ]
+    
+                        if not df_flagados_ja_wms.empty:
+                            st.warning(f"⚠️ {len(df_flagados_ja_wms)} pedido(s) flagado(s) já estão no Planejamento Logística e serão ignorados para evitar duplicidade.")
+    
+                        c_act1, c_act2 = st.columns((2, 1.5), vertical_alignment="center")
+                        with c_act1:
+                            qtd_flag_ok = len(df_flagados_novos)
+                            if st.button(f"🚚 Imputar {qtd_flag_ok} Pedido(s) Flagado(s) no Planejamento Logística", type="primary", disabled=(qtd_flag_ok == 0), use_container_width=True):
+                                limpar_cache_operacional()
+                                df_p_atual = carregar_dados("planejamento")
+                                if df_p_atual is None:
+                                    st.error("⚠️ Falha temporária ao ler a aba 'planejamento' no Google Sheets. Tente clicar novamente em 3 segundos.")
+                                    st.stop()
+    
+                                for c_p in COLUNAS_PLANEJAMENTO:
+                                    if c_p not in df_p_atual.columns:
+                                        df_p_atual[c_p] = ""
+    
+                                df_p_atual = df_p_atual.dropna(how="all").fillna("")
+                                peds_existentes_agora = df_p_atual["Nº Pedido"].astype(str).tolist()
+                                novos_plan = list()
+    
+                                for p_esc in df_flagados_novos["Pedido"].tolist():
+                                    if any(pedido_contido_no_planejamento(p_esc, p_ex) for p_ex in peds_existentes_agora):
+                                        continue
+                                    linhas_match = df_res_bi[df_res_bi["Pedido"] == p_esc].to_dict(orient="records")
+                                    if not linhas_match:
+                                        continue
+                                    r_esc = linhas_match.pop(0)
+                                    nova_l = {c_p: "" for c_p in COLUNAS_PLANEJAMENTO}
+                                    nova_l["Data"] = r_esc["Sugestão Carregamento"] if r_esc["Sugestão Carregamento"] != "-" else ""
+                                    nova_l["Local de Carregamento"] = r_esc["Filial"] if r_esc.get("Filial", "-") != "-" else ""
+                                    nova_l["Nº Pedido"] = r_esc["Pedido"]
+                                    nova_l["Valor Pedido"] = r_esc["Valor (R$)"]
+                                    nova_l["Cliente"] = r_esc["Cliente"]
+                                    nova_l["UF"] = r_esc["UF"]
+                                    nova_l["Cidade"] = r_esc["Cidade"]
+                                    nova_l["Data da entrega"] = formatar_data_br_str(r_esc["Entrega"]) if r_esc["Entrega"] != "-" else ""
+                                    nova_l["Observação"] = f"SLA BI | {r_esc['SKUs']} SKUs | {r_esc['Volumes']} vol | LT: {r_esc['LT Total (Rota)']} | {r_esc['Tempo Parado']}"
+                                    nova_l["Status"] = "⏳ Aguardando Veículo"
+                                    nova_l["Nota Fiscal"] = f"NF {r_esc['NF_Raw']}" if r_esc.get("NF_Raw") else ""
+                                    nova_l["Tipo de Veículo"] = r_esc.get("Veículo Sugerido", "")
+                                    nova_l["Valor de Frete"] = r_esc.get("Frete Tabela", "") if r_esc.get("Frete Tabela", "-") != "-" else ""
+                                    novos_plan.append(nova_l)
+    
+                                if novos_plan:
+                                    df_p_final = pd.concat([df_p_atual[COLUNAS_PLANEJAMENTO], pd.DataFrame(novos_plan)], ignore_index=True)
+                                    salvar_dados(df_p_final[COLUNAS_PLANEJAMENTO], "planejamento")
+                                    limpar_cache_operacional()
+                                    st.session_state.pop("editor_flags_analise_bi", None)
+                                    st.success(f"🎉 {len(novos_plan)} pedido(s) consolidado(s) adicionado(s) ao Planejamento sem duplicidade!")
                                     st.rerun()
-
-                    if cidades_sem_lt:
-                        st.warning(f"⚠️ **{len(cidades_sem_lt)} cidade(s)** não encontrada(s) na aba `lead time`: {', '.join(sorted(list(cidades_sem_lt))[:10])}")
-
-                    qtd_atrasados_bi = int(df_res_bi["Prioridade"].isin([1, 2]).sum())
-                    qtd_atencao_bi = int((df_res_bi["Prioridade"] == 3).sum())
-                    qtd_prazo_bi = int((df_res_bi["Prioridade"] == 4).sum())
-                    tot_val_str = f"R$ {df_res_bi['Valor_Num'].sum():,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-                    tot_vol_str = f"{int(df_res_bi['Volumes'].sum()):,}".replace(",", ".")
-
-                    def _card_kpi_bi(titulo, valor, bg, borda, cor_tit, cor_val):
-                        return (
-                            f"<div style='background:{bg}; border:1px solid {borda}44; border-left:4px solid {borda}; "
-                            f"border-radius:10px; padding:8px 12px; margin-bottom:10px; box-shadow:0 2px 5px rgba(0,0,0,0.03);'>"
-                            f"<div style='font-size:0.67rem; text-transform:uppercase; letter-spacing:0.04em; font-weight:700; color:{cor_tit}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'>{titulo}</div>"
-                            f"<div style='font-size:1.28rem; font-weight:800; color:{cor_val}; margin-top:2px;'>{valor}</div>"
-                            f"</div>"
-                        )
-
-                    k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
-                    k1.markdown(_card_kpi_bi("📦 Pedidos Únicos", f"{len(df_res_bi):,}".replace(",", "."), "#FAF8F5", "#1B5E20", "#4A544D", "#141A16"), unsafe_allow_html=True)
-                    k2.markdown(_card_kpi_bi("🔴/🟠 Críticos/Hoje", qtd_atrasados_bi, "#FEF2F2", "#DC2626", "#991B1B", "#7F1D1D"), unsafe_allow_html=True)
-                    k3.markdown(_card_kpi_bi("🟡 Atenção", qtd_atencao_bi, "#FFFBEB", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
-                    k4.markdown(_card_kpi_bi("🟢 No Prazo", qtd_prazo_bi, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
-                    k5.markdown(_card_kpi_bi("💰 Valor Carteira", tot_val_str, "linear-gradient(135deg, #141A16 0%, #1E3323 100%)", "#4CAF50", "#A5D6A7", "#FFFFFF"), unsafe_allow_html=True)
-                    k6.markdown(_card_kpi_bi("🧊 Total Volumes", tot_vol_str, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
-
-                    st.markdown(
-                        """
-                        <style>
-                        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] {
-                            font-size: 0.72rem !important;
-                            padding: 1px 6px !important;
-                            margin: 2px 3px 2px 0 !important;
-                            height: auto !important;
-                            max-width: 100% !important;
-                        }
-                        div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] span {
-                            white-space: normal !important;
-                            line-height: 1.2 !important;
-                        }
-                        </style>
-                        """,
-                        unsafe_allow_html=True
-                    )
-                    f_bi1, f_bi2, f_bi3 = st.columns((1.75, 1.15, 0.85), gap="small")
-                    filtro_sla = f_bi1.multiselect(
-                        "Filtrar por Indicador de Prazo:",
-                        options=df_res_bi["Status SLA"].unique().tolist(),
-                        default=df_res_bi["Status SLA"].unique().tolist()
-                    )
-                    filtro_wms_bi = f_bi2.multiselect(
-                        "Filtrar por Situação WMS:",
-                        options=df_res_bi["Situação WMS"].unique().tolist(),
-                        default=df_res_bi["Situação WMS"].unique().tolist()
-                    )
-                    filiais_opcoes_bi = sorted(df_res_bi["Filial"].unique().tolist())
-                    filtro_filial_bi = f_bi3.multiselect(
-                        "Filtrar por Filial:",
-                        options=filiais_opcoes_bi,
-                        default=filiais_opcoes_bi
-                    )
-
-                    col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
-                    col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
-
-                    with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
-                        fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
-                        if col_uf_bi:
-                            ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
-                            filtro_uf_bi = fa1.multiselect(
-                                "UF:",
-                                options=ufs_opcoes_bi,
-                                default=[],
-                                placeholder="Todas as UFs"
+    
+                        with c_act2:
+                            buf_bi = io.BytesIO()
+                            with pd.ExcelWriter(buf_bi, engine="openpyxl") as writer:
+                                df_exib_bi.drop(columns=["Programar"], errors="ignore").to_excel(writer, index=False, sheet_name="Analise_Lead_Time")
+                            st.download_button(
+                                "📥 Baixar Análise Consolidada (.xlsx)",
+                                data=buf_bi.getvalue(),
+                                file_name=f"Analise_Pedidos_LeadTime_{datetime.now(FUSO_BR).strftime('%d%m%Y')}.xlsx",
+                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                use_container_width=True
                             )
-                        else:
-                            filtro_uf_bi = []
-
-                        if col_cli_bi:
-                            clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
-                            filtro_cli_bi = fa2.multiselect(
-                                "Cliente:",
-                                options=clientes_opcoes_bi,
-                                default=[],
-                                placeholder="Todos os clientes"
-                            )
-                        else:
-                            filtro_cli_bi = []
-
-                        cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
-                        col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
-                        termo_busca_bi = fa4.text_input(
-                            "Termo de busca:",
-                            placeholder="Pedido, cidade, NF, SKU...",
-                            key="txt_busca_col_bi"
-                        ).strip()
-
-                    cond_bi = (
-                        (df_res_bi["Status SLA"].isin(filtro_sla)) &
-                        (df_res_bi["Situação WMS"].isin(filtro_wms_bi)) &
-                        (df_res_bi["Filial"].isin(filtro_filial_bi))
+    
+                        df_com_nf = df_res_bi[(df_res_bi["NF_Raw"] != "") & (df_res_bi["Situação WMS"] == "🚚 Já no Planejamento")]
+                        if not df_com_nf.empty:
+                            st.info(f"🧾 Encontramos **{len(df_com_nf)} pedido(s) faturado(s)** neste arquivo que já estão no Planejamento Logística.")
+                            if st.button("🧾 Vincular Notas Fiscais no Planejamento e Gestão de Pedidos", type="primary"):
+                                df_p_nf = carregar_dados("planejamento")
+                                if "Nota Fiscal" not in df_p_nf.columns:
+                                    df_p_nf["Nota Fiscal"] = ""
+                                df_p_nf["Nota Fiscal"] = df_p_nf["Nota Fiscal"].fillna("").astype(str)
+    
+                                qtd_vinc = 0
+                                for _, r_nf in df_com_nf.iterrows():
+                                    ped_alvo = r_nf["Pedido"]
+                                    nf_nova = f"NF {r_nf['NF_Raw']}" if not r_nf["NF_Raw"].upper().startswith("NF") else r_nf["NF_Raw"]
+                                    for idx_p, r_p in df_p_nf.iterrows():
+                                        if pedido_contido_no_planejamento(ped_alvo, r_p.get("Nº Pedido", "")):
+                                            atual_nf = str(df_p_nf.at[idx_p, "Nota Fiscal"]).strip()
+                                            if atual_nf.lower() in ("nan", "none", "-"):
+                                                atual_nf = ""
+                                            partes_nf = [x.strip() for x in atual_nf.split("|") if x.strip()]
+                                            if nf_nova not in partes_nf:
+                                                partes_nf.append(nf_nova)
+                                                df_p_nf.at[idx_p, "Nota Fiscal"] = " | ".join(partes_nf)
+                                                qtd_vinc += 1
+    
+                                if qtd_vinc > 0:
+                                    salvar_dados(df_p_nf[COLUNAS_PLANEJAMENTO], "planejamento")
+                                    limpar_cache_operacional()
+                                    st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) com sucesso!")
+                                    st.rerun()
+                                else:
+                                    st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
+    
+            except Exception as e_bi:
+                st.error(f"Erro ao ler a planilha do BI: {e_bi}")
+                
+    with sub_tz:
+        st.markdown(
+            """
+            <div style="background:#FAF8F5; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:10px 14px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.92rem; font-weight:800; color:#78350F;">🚚 2. Portal Trizy (.xls / .xlsx)</span>
+                    <span style="background:#FEF3C7; color:#92400E; font-size:0.64rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">ID × Observação</span>
+                </div>
+                <div style="font-size:0.76rem; color:#5A635C; margin-top:3px;">Suba a planilha exportada do Trizy para cruzar o ID/Demanda com a Observação do planejamento e atualizar datas de entrega.</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        with st.container(border=True):
+            arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
+            if arq_trizy is not None:
+                try:
+                    xl_trizy = pd.ExcelFile(arq_trizy)
+                    abas_trizy = xl_trizy.sheet_names
+                    idx_aba_tz = next(
+                        (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
+                        0
                     )
-                    if col_uf_bi and filtro_uf_bi:
-                        cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
-                    if col_cli_bi and filtro_cli_bi:
-                        cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
-
-                    df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
-                    total_antes_col_bi = len(df_exib_bi)
-
-                    if termo_busca_bi:
-                        termo_bi_norm = termo_busca_bi.lower()
-                        if col_escolhida_bi == "(Todas as colunas)":
-                            mask_busca_bi = df_exib_bi.astype(str).apply(
-                                lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
-                            ).any(axis=1)
-                        else:
-                            mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
-                                termo_bi_norm, regex=False, na=False
-                            )
-                        df_exib_bi = df_exib_bi[mask_busca_bi].copy()
-
-                    df_pagina_bi = df_exib_bi.head(300).copy()
-
-                    def _cor_linha_sla_bi(row_bi):
-                        st_txt = str(row_bi.get("Status SLA", ""))
-                        if "Atrasado" in st_txt:
-                            bg = "#FEE2E2"
-                        elif "Hoje" in st_txt:
-                            bg = "#FFEDD5"
-                        elif "Atenção" in st_txt:
-                            bg = "#FEF9C3"
-                        elif "Viável" in st_txt or "Prazo" in st_txt:
-                            bg = "#DCFCE7"
-                        else:
-                            bg = "#F8FAFC"
-                        return [f"background-color: {bg}; color: #111827;" for _ in row_bi]
-
-                    st.caption("☑️ **Marque a caixinha `Programar` na primeira coluna** nos pedidos que deseja enviar ao Planejamento Logística:")
-                    cols_readonly_bi = [c for c in df_exib_bi.columns if c != "Programar"]
-                    df_editado_bi = st.data_editor(
-                        df_pagina_bi.style.apply(_cor_linha_sla_bi, axis=1),
-                        key="editor_flags_analise_bi",
-                        use_container_width=True,
-                        hide_index=True,
-                        disabled=cols_readonly_bi,
-                        column_config={
-                            "Programar": st.column_config.CheckboxColumn("☑️ Programar", help="Marque para enviar este pedido ao Planejamento Logística", default=False, width="small"),
-                            "Status SLA": st.column_config.TextColumn("🚦 Status SLA", width="medium"),
-                            "Filial": st.column_config.TextColumn("🏭 Filial", width="small"),
-                            "Pedido": st.column_config.TextColumn("📦 Pedido", width="small"),
-                            "SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
-                            "Nota Fiscal": st.column_config.TextColumn("🧾 NF", width="small"),
-                            "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
-                            "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
-                            "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
-                            "Valor (R$)": st.column_config.TextColumn("💰 Valor Total", width="small"),
-                            "Volumes": st.column_config.NumberColumn("🧊 Volumes", width="small"),
-                            "Criação": st.column_config.TextColumn("📅 Criação", width="small"),
-                            "Tempo Parado": st.column_config.TextColumn("⏳ Tempo Parado", width="medium"),
-                            "Entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
-                            "LT Total (Rota)": st.column_config.TextColumn("⏱️ Lead Time", width="small"),
-                            "Dias Úteis p/ Carregar": st.column_config.NumberColumn("📆 Dias Úteis", width="small"),
-                            "Sugestão Carregamento": st.column_config.TextColumn("🎯 Sugestão Carreg.", width="small"),
-                            "Veículo Sugerido": st.column_config.TextColumn("🚛 Veículo", width="small"),
-                            "Frete Tabela": st.column_config.TextColumn("💵 Frete Tabela", width="small"),
-                            "Situação WMS": st.column_config.TextColumn("📋 Situação WMS", width="medium"),
-                        }
+                    aba_trizy_sel = st.selectbox(
+                        "📑 Selecione a aba da planilha Trizy:",
+                        options=abas_trizy,
+                        index=idx_aba_tz,
+                        key="sel_aba_trizy"
                     )
-
-                    df_flagados_novos = df_editado_bi[
-                        (df_editado_bi["Programar"] == True) &
-                        (df_editado_bi["Situação WMS"] == "🆕 Novo (Fora do WMS)")
-                    ]
-                    df_flagados_ja_wms = df_editado_bi[
-                        (df_editado_bi["Programar"] == True) &
-                        (df_editado_bi["Situação WMS"] != "🆕 Novo (Fora do WMS)")
-                    ]
-
-                    if not df_flagados_ja_wms.empty:
-                        st.warning(f"⚠️ {len(df_flagados_ja_wms)} pedido(s) flagado(s) já estão no Planejamento Logística e serão ignorados para evitar duplicidade.")
-
-                    c_act1, c_act2 = st.columns((2, 1.5), vertical_alignment="center")
-                    with c_act1:
-                        qtd_flag_ok = len(df_flagados_novos)
-                        if st.button(f"🚚 Imputar {qtd_flag_ok} Pedido(s) Flagado(s) no Planejamento Logística", type="primary", disabled=(qtd_flag_ok == 0), use_container_width=True):
-                            limpar_cache_operacional()
-                            df_p_atual = carregar_dados("planejamento")
-                            if df_p_atual is None:
-                                st.error("⚠️ Falha temporária ao ler a aba 'planejamento' no Google Sheets. Tente clicar novamente em 3 segundos.")
-                                st.stop()
-
-                            for c_p in COLUNAS_PLANEJAMENTO:
-                                if c_p not in df_p_atual.columns:
-                                    df_p_atual[c_p] = ""
-
-                            df_p_atual = df_p_atual.dropna(how="all").fillna("")
-                            peds_existentes_agora = df_p_atual["Nº Pedido"].astype(str).tolist()
-                            novos_plan = list()
-
-                            for p_esc in df_flagados_novos["Pedido"].tolist():
-                                if any(pedido_contido_no_planejamento(p_esc, p_ex) for p_ex in peds_existentes_agora):
-                                    continue
-                                linhas_match = df_res_bi[df_res_bi["Pedido"] == p_esc].to_dict(orient="records")
-                                if not linhas_match:
-                                    continue
-                                r_esc = linhas_match.pop(0)
-                                nova_l = {c_p: "" for c_p in COLUNAS_PLANEJAMENTO}
-                                nova_l["Data"] = r_esc["Sugestão Carregamento"] if r_esc["Sugestão Carregamento"] != "-" else ""
-                                nova_l["Local de Carregamento"] = r_esc["Filial"] if r_esc.get("Filial", "-") != "-" else ""
-                                nova_l["Nº Pedido"] = r_esc["Pedido"]
-                                nova_l["Valor Pedido"] = r_esc["Valor (R$)"]
-                                nova_l["Cliente"] = r_esc["Cliente"]
-                                nova_l["UF"] = r_esc["UF"]
-                                nova_l["Cidade"] = r_esc["Cidade"]
-                                nova_l["Data da entrega"] = formatar_data_br_str(r_esc["Entrega"]) if r_esc["Entrega"] != "-" else ""
-                                nova_l["Observação"] = f"SLA BI | {r_esc['SKUs']} SKUs | {r_esc['Volumes']} vol | LT: {r_esc['LT Total (Rota)']} | {r_esc['Tempo Parado']}"
-                                nova_l["Status"] = "⏳ Aguardando Veículo"
-                                nova_l["Nota Fiscal"] = f"NF {r_esc['NF_Raw']}" if r_esc.get("NF_Raw") else ""
-                                nova_l["Tipo de Veículo"] = r_esc.get("Veículo Sugerido", "")
-                                nova_l["Valor de Frete"] = r_esc.get("Frete Tabela", "") if r_esc.get("Frete Tabela", "-") != "-" else ""
-                                novos_plan.append(nova_l)
-
-                            if novos_plan:
-                                df_p_final = pd.concat([df_p_atual[COLUNAS_PLANEJAMENTO], pd.DataFrame(novos_plan)], ignore_index=True)
-                                salvar_dados(df_p_final[COLUNAS_PLANEJAMENTO], "planejamento")
-                                limpar_cache_operacional()
-                                st.session_state.pop("editor_flags_analise_bi", None)
-                                st.success(f"🎉 {len(novos_plan)} pedido(s) consolidado(s) adicionado(s) ao Planejamento sem duplicidade!")
-                                st.rerun()
-
-                    with c_act2:
-                        buf_bi = io.BytesIO()
-                        with pd.ExcelWriter(buf_bi, engine="openpyxl") as writer:
-                            df_exib_bi.drop(columns=["Programar"], errors="ignore").to_excel(writer, index=False, sheet_name="Analise_Lead_Time")
-                        st.download_button(
-                            "📥 Baixar Análise Consolidada (.xlsx)",
-                            data=buf_bi.getvalue(),
-                            file_name=f"Analise_Pedidos_LeadTime_{datetime.now(FUSO_BR).strftime('%d%m%Y')}.xlsx",
-                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                            use_container_width=True
-                        )
-
-                    df_com_nf = df_res_bi[(df_res_bi["NF_Raw"] != "") & (df_res_bi["Situação WMS"] == "🚚 Já no Planejamento")]
-                    if not df_com_nf.empty:
-                        st.info(f"🧾 Encontramos **{len(df_com_nf)} pedido(s) faturado(s)** neste arquivo que já estão no Planejamento Logística.")
-                        if st.button("🧾 Vincular Notas Fiscais no Planejamento e Gestão de Pedidos", type="primary"):
-                            df_p_nf = carregar_dados("planejamento")
-                            if "Nota Fiscal" not in df_p_nf.columns:
-                                df_p_nf["Nota Fiscal"] = ""
-                            df_p_nf["Nota Fiscal"] = df_p_nf["Nota Fiscal"].fillna("").astype(str)
-
-                            qtd_vinc = 0
-                            for _, r_nf in df_com_nf.iterrows():
-                                ped_alvo = r_nf["Pedido"]
-                                nf_nova = f"NF {r_nf['NF_Raw']}" if not r_nf["NF_Raw"].upper().startswith("NF") else r_nf["NF_Raw"]
-                                for idx_p, r_p in df_p_nf.iterrows():
-                                    if pedido_contido_no_planejamento(ped_alvo, r_p.get("Nº Pedido", "")):
-                                        atual_nf = str(df_p_nf.at[idx_p, "Nota Fiscal"]).strip()
-                                        if atual_nf.lower() in ("nan", "none", "-"):
-                                            atual_nf = ""
-                                        partes_nf = [x.strip() for x in atual_nf.split("|") if x.strip()]
-                                        if nf_nova not in partes_nf:
-                                            partes_nf.append(nf_nova)
-                                            df_p_nf.at[idx_p, "Nota Fiscal"] = " | ".join(partes_nf)
-                                            qtd_vinc += 1
-
-                            if qtd_vinc > 0:
-                                salvar_dados(df_p_nf[COLUNAS_PLANEJAMENTO], "planejamento")
-                                limpar_cache_operacional()
-                                st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) com sucesso!")
-                                st.rerun()
-                            else:
-                                st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
-
-        except Exception as e_bi:
-            st.error(f"Erro ao ler a planilha do BI: {e_bi}")
-    with st.expander("🚚 2. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
-        st.html('<span class="exp-laranja"></span>')
-        st.caption("Suba a planilha exportada do Trizy, escolha a aba e as colunas correspondentes. O sistema cruza o ID/Demanda com a coluna Observação do planejamento e atualiza a Data da entrega.")
-        arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
-        if arq_trizy is not None:
-            try:
-                xl_trizy = pd.ExcelFile(arq_trizy)
-                abas_trizy = xl_trizy.sheet_names
-                idx_aba_tz = next(
-                    (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
-                    0
-                )
-                aba_trizy_sel = st.selectbox(
-                    "📑 Selecione a aba da planilha Trizy:",
-                    options=abas_trizy,
-                    index=idx_aba_tz,
-                    key="sel_aba_trizy"
-                )
-                df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
-                if df_tz_raw.empty:
-                    st.warning("A aba selecionada está vazia.")
-                else:
-                    cols_tz = list(df_tz_raw.columns)
-                    col_id_sug = achar_col_bi(cols_tz, ("ID AGENDAMENTO", "ID", "DEMANDA", "PEDIDO", "CODIGO"))
-                    idx_id_tz = cols_tz.index(col_id_sug) if col_id_sug in cols_tz else 0
-
-                    cols_tz_rest = [c for c in cols_tz if c != cols_tz[idx_id_tz]] or cols_tz
-                    col_dt_sug = achar_col_bi(cols_tz_rest, ("DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO", "DATA ENTREGA", "ENTREGA", "DATA"))
-                    idx_dt_tz = cols_tz.index(col_dt_sug) if col_dt_sug in cols_tz else min(1, len(cols_tz) - 1)
-
-                    tz_c1, tz_c2 = st.columns(2)
-                    col_id_tz = tz_c1.selectbox("🔢 Coluna do ID / Demanda (para buscar na Observação):", options=cols_tz, index=idx_id_tz, key="map_col_id_tz")
-                    col_dt_tz = tz_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
-
-                    mapa_trizy = {}
-                    for _, r_tz in df_tz_raw.iterrows():
-                        id_val = str(r_tz.get(col_id_tz, "")).strip()
-                        if not id_val or id_val.lower() in ("nan", "none", "null", "-"):
-                            continue
-                        if id_val.endswith(".0"):
-                            id_val = id_val[:-2]
-
-                        dt_raw_tz = str(r_tz.get(col_dt_tz, "")).strip()
-                        if not dt_raw_tz or dt_raw_tz.lower() in ("nan", "none", "null", "nat", "-"):
-                            continue
-
-                        dt_parsed_tz = pd.to_datetime(dt_raw_tz, dayfirst=True, errors="coerce")
-                        if pd.notna(dt_parsed_tz):
-                            dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y")
-                        else:
-                            dt_fmt_tz = formatar_data_br_str(dt_raw_tz)
-
-                        if id_val and dt_fmt_tz and "/" in dt_fmt_tz:
-                            mapa_trizy[id_val] = dt_fmt_tz
-
-                    if not mapa_trizy:
-                        st.info("Nenhuma linha válida com ID/Demanda e Data do Agendamento encontrada nas colunas selecionadas.")
+                    df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
+                    if df_tz_raw.empty:
+                        st.warning("A aba selecionada está vazia.")
                     else:
-                        df_plan_tz = carregar_dados("planejamento")
-                        if df_plan_tz.empty:
-                            st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
-                        else:
-                            for col_req_tz in COLUNAS_PLANEJAMENTO:
-                                if col_req_tz not in df_plan_tz.columns:
-                                    df_plan_tz[col_req_tz] = ""
-
-                            matches_tz = list()
-                            for idx_ptz, row_ptz in df_plan_tz.iterrows():
-                                obs_txt_tz = str(row_ptz.get("Observação", "")).strip()
-                                if not obs_txt_tz or obs_txt_tz.lower() in ("nan", "none", "null"):
-                                    continue
-                                nums_obs = re.findall(r"\d+", obs_txt_tz)
-                                id_encontrado = next((n for n in nums_obs if n in mapa_trizy), None)
-                                if id_encontrado:
-                                    nova_dt_tz = mapa_trizy[id_encontrado]
-                                    ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
-                                    precisa_atualizar = (ent_atual_tz != nova_dt_tz)
-                                    matches_tz.append({
-                                        "_idx": idx_ptz,
-                                        "Ordem": str(row_ptz.get("Ordem de Carregamento", "")).strip(),
-                                        "Pedido": str(row_ptz.get("Nº Pedido", "")).strip(),
-                                        "Cliente": str(row_ptz.get("Cliente", "")).strip(),
-                                        "ID / Demanda Trizy": id_encontrado,
-                                        "Entrega Atual": ent_atual_tz if ent_atual_tz else "—",
-                                        "Nova Data Trizy": nova_dt_tz,
-                                        "Situação": "🔄 Atualizar Data" if precisa_atualizar else "✅ Já Atualizada",
-                                        "_alterar": precisa_atualizar
-                                    })
-
-                            if not matches_tz:
-                                st.warning(f"Foram lidos {len(mapa_trizy)} registro(s) do Trizy, mas nenhum ID/Demanda foi encontrado na coluna 'Observação' dos pedidos do planejamento.")
+                        cols_tz = list(df_tz_raw.columns)
+                        col_id_sug = achar_col_bi(cols_tz, ("ID AGENDAMENTO", "ID", "DEMANDA", "PEDIDO", "CODIGO"))
+                        idx_id_tz = cols_tz.index(col_id_sug) if col_id_sug in cols_tz else 0
+    
+                        cols_tz_rest = [c for c in cols_tz if c != cols_tz[idx_id_tz]] or cols_tz
+                        col_dt_sug = achar_col_bi(cols_tz_rest, ("DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO", "DATA ENTREGA", "ENTREGA", "DATA"))
+                        idx_dt_tz = cols_tz.index(col_dt_sug) if col_dt_sug in cols_tz else min(1, len(cols_tz) - 1)
+    
+                        tz_c1, tz_c2 = st.columns(2)
+                        col_id_tz = tz_c1.selectbox("🔢 Coluna do ID / Demanda (para buscar na Observação):", options=cols_tz, index=idx_id_tz, key="map_col_id_tz")
+                        col_dt_tz = tz_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
+    
+                        mapa_trizy = {}
+                        for _, r_tz in df_tz_raw.iterrows():
+                            id_val = str(r_tz.get(col_id_tz, "")).strip()
+                            if not id_val or id_val.lower() in ("nan", "none", "null", "-"):
+                                continue
+                            if id_val.endswith(".0"):
+                                id_val = id_val[:-2]
+    
+                            dt_raw_tz = str(r_tz.get(col_dt_tz, "")).strip()
+                            if not dt_raw_tz or dt_raw_tz.lower() in ("nan", "none", "null", "nat", "-"):
+                                continue
+    
+                            dt_parsed_tz = pd.to_datetime(dt_raw_tz, dayfirst=True, errors="coerce")
+                            if pd.notna(dt_parsed_tz):
+                                dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y")
                             else:
-                                df_prev_tz = pd.DataFrame(matches_tz)
-                                qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
-                                st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) pela Observação ({qtd_upd_tz} com data diferente para atualizar).")
-                                st.dataframe(
-                                    df_prev_tz[["Ordem", "Pedido", "Cliente", "ID / Demanda Trizy", "Entrega Atual", "Nova Data Trizy", "Situação"]],
-                                    use_container_width=True,
-                                    hide_index=True
-                                )
-                                if qtd_upd_tz > 0:
-                                    if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_trizy"):
-                                        with st.spinner("Gravando datas de agendamento do Trizy no Planejamento..."):
-                                            limpar_cache_operacional()
-                                            df_plan_gravar = carregar_dados("planejamento")
-                                            for c_pl_tz in COLUNAS_PLANEJAMENTO:
-                                                if c_pl_tz not in df_plan_gravar.columns:
-                                                    df_plan_gravar[c_pl_tz] = ""
-                                            df_plan_gravar["Data da entrega"] = df_plan_gravar["Data da entrega"].astype(object)
-                                            for item_tz in matches_tz:
-                                                if item_tz["_alterar"] and item_tz["_idx"] in df_plan_gravar.index:
-                                                    df_plan_gravar.at[item_tz["_idx"], "Data da entrega"] = item_tz["Nova Data Trizy"]
-                                            salvar_dados(df_plan_gravar[COLUNAS_PLANEJAMENTO], "planejamento")
-                                            limpar_cache_operacional()
-                                        st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com a Data do Agendamento do Trizy!")
-                                        st.rerun()
-            except Exception as e_tz:
-                st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
-    with st.expander("🛒 3. Abrir Importador de Agendamentos do Portal Atacadão (.csv / .xls / .xlsx)", expanded=False):
-        st.html('<span class="exp-azul"></span>')
-        st.caption("Suba a planilha exportada do Portal Atacadão. O sistema cruza a coluna Senha com a coluna Observação do planejamento e traz a Data Anterior vs. Data Atual do agendamento.")
-        arq_atacadao = st.file_uploader("📂 Planilha do Portal Atacadão (.csv, .xls ou .xlsx):", type=("csv", "xls", "xlsx"), key="up_atacadao_analise")
-        if arq_atacadao is not None:
-            try:
-                if arq_atacadao.name.lower().endswith(".csv"):
-                    primeira_linha_at = arq_atacadao.readline().decode("utf-8-sig", errors="ignore")
-                    arq_atacadao.seek(0)
-                    sep_at = ";" if primeira_linha_at.count(";") >= primeira_linha_at.count(",") else ","
-                    try:
-                        df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="utf-8-sig", on_bad_lines="skip").dropna(how="all").fillna("")
-                    except Exception:
+                                dt_fmt_tz = formatar_data_br_str(dt_raw_tz)
+    
+                            if id_val and dt_fmt_tz and "/" in dt_fmt_tz:
+                                mapa_trizy[id_val] = dt_fmt_tz
+    
+                        if not mapa_trizy:
+                            st.info("Nenhuma linha válida com ID/Demanda e Data do Agendamento encontrada nas colunas selecionadas.")
+                        else:
+                            df_plan_tz = carregar_dados("planejamento")
+                            if df_plan_tz.empty:
+                                st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
+                            else:
+                                for col_req_tz in COLUNAS_PLANEJAMENTO:
+                                    if col_req_tz not in df_plan_tz.columns:
+                                        df_plan_tz[col_req_tz] = ""
+    
+                                matches_tz = list()
+                                for idx_ptz, row_ptz in df_plan_tz.iterrows():
+                                    obs_txt_tz = str(row_ptz.get("Observação", "")).strip()
+                                    if not obs_txt_tz or obs_txt_tz.lower() in ("nan", "none", "null"):
+                                        continue
+                                    nums_obs = re.findall(r"\d+", obs_txt_tz)
+                                    id_encontrado = next((n for n in nums_obs if n in mapa_trizy), None)
+                                    if id_encontrado:
+                                        nova_dt_tz = mapa_trizy[id_encontrado]
+                                        ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
+                                        precisa_atualizar = (ent_atual_tz != nova_dt_tz)
+                                        matches_tz.append({
+                                            "_idx": idx_ptz,
+                                            "Ordem": str(row_ptz.get("Ordem de Carregamento", "")).strip(),
+                                            "Pedido": str(row_ptz.get("Nº Pedido", "")).strip(),
+                                            "Cliente": str(row_ptz.get("Cliente", "")).strip(),
+                                            "ID / Demanda Trizy": id_encontrado,
+                                            "Entrega Atual": ent_atual_tz if ent_atual_tz else "—",
+                                            "Nova Data Trizy": nova_dt_tz,
+                                            "Situação": "🔄 Atualizar Data" if precisa_atualizar else "✅ Já Atualizada",
+                                            "_alterar": precisa_atualizar
+                                        })
+    
+                                if not matches_tz:
+                                    st.warning(f"Foram lidos {len(mapa_trizy)} registro(s) do Trizy, mas nenhum ID/Demanda foi encontrado na coluna 'Observação' dos pedidos do planejamento.")
+                                else:
+                                    df_prev_tz = pd.DataFrame(matches_tz)
+                                    qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
+                                    st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) pela Observação ({qtd_upd_tz} com data diferente para atualizar).")
+                                    st.dataframe(
+                                        df_prev_tz[["Ordem", "Pedido", "Cliente", "ID / Demanda Trizy", "Entrega Atual", "Nova Data Trizy", "Situação"]],
+                                        use_container_width=True,
+                                        hide_index=True
+                                    )
+                                    if qtd_upd_tz > 0:
+                                        if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_trizy"):
+                                            with st.spinner("Gravando datas de agendamento do Trizy no Planejamento..."):
+                                                limpar_cache_operacional()
+                                                df_plan_gravar = carregar_dados("planejamento")
+                                                for c_pl_tz in COLUNAS_PLANEJAMENTO:
+                                                    if c_pl_tz not in df_plan_gravar.columns:
+                                                        df_plan_gravar[c_pl_tz] = ""
+                                                df_plan_gravar["Data da entrega"] = df_plan_gravar["Data da entrega"].astype(object)
+                                                for item_tz in matches_tz:
+                                                    if item_tz["_alterar"] and item_tz["_idx"] in df_plan_gravar.index:
+                                                        df_plan_gravar.at[item_tz["_idx"], "Data da entrega"] = item_tz["Nova Data Trizy"]
+                                                salvar_dados(df_plan_gravar[COLUNAS_PLANEJAMENTO], "planejamento")
+                                                limpar_cache_operacional()
+                                            st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com a Data do Agendamento do Trizy!")
+                                            st.rerun()
+                except Exception as e_tz:
+                    st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
+                    
+    with sub_at:
+        st.markdown(
+            """
+            <div style="background:#FAF8F5; border:1px solid rgba(2,132,199,0.35); border-left:5px solid #0284C7; border-radius:10px; padding:10px 14px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.92rem; font-weight:800; color:#0C4A6E;">🛒 3. Portal Atacadão (.csv / .xls / .xlsx)</span>
+                    <span style="background:#E0F2FE; color:#0369A1; font-size:0.64rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Senha × Observação</span>
+                </div>
+                <div style="font-size:0.76rem; color:#5A635C; margin-top:3px;">Suba a planilha exportada do Portal Atacadão para cruzar a Senha com a Observação do planejamento e atualizar datas.</div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        with st.container(border=True):
+            arq_atacadao = st.file_uploader("📂 Planilha do Portal Atacadão (.csv, .xls ou .xlsx):", type=("csv", "xls", "xlsx"), key="up_atacadao_analise")
+            if arq_atacadao is not None:
+                try:
+                    if arq_atacadao.name.lower().endswith(".csv"):
+                        primeira_linha_at = arq_atacadao.readline().decode("utf-8-sig", errors="ignore")
                         arq_atacadao.seek(0)
-                        df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="latin-1", on_bad_lines="skip").dropna(how="all").fillna("")
-                else:
-                    df_at_raw = pd.read_excel(arq_atacadao, dtype=str).dropna(how="all").fillna("")
-
-                if df_at_raw.empty:
-                    st.warning("A planilha do Portal Atacadão está vazia.")
-                else:
-                    cols_at = list(df_at_raw.columns)
-                    col_senha_sug = achar_col_bi(cols_at, ("SENHA", "SENHA AGENDAMENTO", "CODIGO", "PROTOCOLO"))
-                    idx_senha_at = cols_at.index(col_senha_sug) if col_senha_sug in cols_at else 0
-
-                    cols_at_rest = [c for c in cols_at if c != cols_at[idx_senha_at]] or cols_at
-                    col_dt_at_sug = achar_col_bi(cols_at_rest, ("DATA AGENDAMENTO", "DATA DO AGENDAMENTO", "DATA DESEJADA", "AGENDAMENTO", "DATA"))
-                    idx_dt_at = cols_at.index(col_dt_at_sug) if col_dt_at_sug in cols_at else min(1, len(cols_at) - 1)
-
-                    at_c1, at_c2 = st.columns(2)
-                    col_senha_at = at_c1.selectbox("🔑 Coluna da Senha (para buscar na Observação):", options=cols_at, index=idx_senha_at, key="map_col_senha_at")
-                    col_dt_at = at_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_at, index=idx_dt_at, key="map_col_dt_at")
-
-                    mapa_atacadao = {}
-                    for _, r_at in df_at_raw.iterrows():
-                        senha_val = limpar_texto(r_at.get(col_senha_at, ""))
-                        if not senha_val or senha_val in ("NAN", "NONE", "NULL", "-", "***"):
-                            continue
-
-                        dt_raw_at = str(r_at.get(col_dt_at, "")).strip()
-                        if not dt_raw_at or dt_raw_at.lower() in ("nan", "none", "null", "nat", "-"):
-                            continue
-
-                        dt_parsed_at = pd.to_datetime(dt_raw_at, dayfirst=True, errors="coerce")
-                        dt_fmt_at = dt_parsed_at.strftime("%d/%m/%Y") if pd.notna(dt_parsed_at) else formatar_data_br_str(dt_raw_at)
-
-                        if senha_val and dt_fmt_at and "/" in dt_fmt_at:
-                            mapa_atacadao[senha_val] = dt_fmt_at
-
-                    if not mapa_atacadao:
-                        st.info("Nenhuma linha válida com Senha e Data do Agendamento encontrada nas colunas selecionadas.")
+                        sep_at = ";" if primeira_linha_at.count(";") >= primeira_linha_at.count(",") else ","
+                        try:
+                            df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="utf-8-sig", on_bad_lines="skip").dropna(how="all").fillna("")
+                        except Exception:
+                            arq_atacadao.seek(0)
+                            df_at_raw = pd.read_csv(arq_atacadao, sep=sep_at, dtype=str, encoding="latin-1", on_bad_lines="skip").dropna(how="all").fillna("")
                     else:
-                        df_plan_at = carregar_dados("planejamento")
-                        if df_plan_at.empty:
-                            st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
+                        df_at_raw = pd.read_excel(arq_atacadao, dtype=str).dropna(how="all").fillna("")
+    
+                    if df_at_raw.empty:
+                        st.warning("A planilha do Portal Atacadão está vazia.")
+                    else:
+                        cols_at = list(df_at_raw.columns)
+                        col_senha_sug = achar_col_bi(cols_at, ("SENHA", "SENHA AGENDAMENTO", "CODIGO", "PROTOCOLO"))
+                        idx_senha_at = cols_at.index(col_senha_sug) if col_senha_sug in cols_at else 0
+    
+                        cols_at_rest = [c for c in cols_at if c != cols_at[idx_senha_at]] or cols_at
+                        col_dt_at_sug = achar_col_bi(cols_at_rest, ("DATA AGENDAMENTO", "DATA DO AGENDAMENTO", "DATA DESEJADA", "AGENDAMENTO", "DATA"))
+                        idx_dt_at = cols_at.index(col_dt_at_sug) if col_dt_at_sug in cols_at else min(1, len(cols_at) - 1)
+    
+                        at_c1, at_c2 = st.columns(2)
+                        col_senha_at = at_c1.selectbox("🔑 Coluna da Senha (para buscar na Observação):", options=cols_at, index=idx_senha_at, key="map_col_senha_at")
+                        col_dt_at = at_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_at, index=idx_dt_at, key="map_col_dt_at")
+    
+                        mapa_atacadao = {}
+                        for _, r_at in df_at_raw.iterrows():
+                            senha_val = limpar_texto(r_at.get(col_senha_at, ""))
+                            if not senha_val or senha_val in ("NAN", "NONE", "NULL", "-", "***"):
+                                continue
+    
+                            dt_raw_at = str(r_at.get(col_dt_at, "")).strip()
+                            if not dt_raw_at or dt_raw_at.lower() in ("nan", "none", "null", "nat", "-"):
+                                continue
+    
+                            dt_parsed_at = pd.to_datetime(dt_raw_at, dayfirst=True, errors="coerce")
+                            dt_fmt_at = dt_parsed_at.strftime("%d/%m/%Y") if pd.notna(dt_parsed_at) else formatar_data_br_str(dt_raw_at)
+    
+                            if senha_val and dt_fmt_at and "/" in dt_fmt_at:
+                                mapa_atacadao[senha_val] = dt_fmt_at
+    
+                        if not mapa_atacadao:
+                            st.info("Nenhuma linha válida com Senha e Data do Agendamento encontrada nas colunas selecionadas.")
                         else:
-                            for col_req_at in COLUNAS_PLANEJAMENTO:
-                                if col_req_at not in df_plan_at.columns:
-                                    df_plan_at[col_req_at] = ""
-
-                            matches_at = list()
-                            for idx_pat, row_pat in df_plan_at.iterrows():
-                                obs_limpa_at = limpar_texto(row_pat.get("Observação", ""))
-                                if not obs_limpa_at:
-                                    continue
-                                tokens_obs_at = re.findall(r"[A-Z0-9]+", obs_limpa_at)
-                                senha_encontrada = next((tk for tk in tokens_obs_at if tk in mapa_atacadao), None)
-                                if not senha_encontrada:
-                                    senha_encontrada = next((s_k for s_k in mapa_atacadao if len(s_k) >= 4 and s_k in obs_limpa_at), None)
-
-                                if senha_encontrada:
-                                    nova_dt_at = mapa_atacadao[senha_encontrada]
-                                    ent_atual_at = formatar_data_br_str(row_pat.get("Data da entrega", ""))
-                                    precisa_atualizar_at = (ent_atual_at != nova_dt_at)
-                                    matches_at.append({
-                                        "_idx": idx_pat,
-                                        "Ordem": str(row_pat.get("Ordem de Carregamento", "")).strip(),
-                                        "Pedido": str(row_pat.get("Nº Pedido", "")).strip(),
-                                        "Cliente": str(row_pat.get("Cliente", "")).strip(),
-                                        "Senha Atacadão": senha_encontrada,
-                                        "Data Anterior": ent_atual_at if ent_atual_at else "—",
-                                        "Data Atual": nova_dt_at,
-                                        "Situação": "🔄 Atualizar Data" if precisa_atualizar_at else "✅ Já Atualizada",
-                                        "_alterar": precisa_atualizar_at
-                                    })
-
-                            if not matches_at:
-                                st.warning(f"Foram lido(s) {len(mapa_atacadao)} registro(s) do Portal Atacadão, mas nenhuma Senha foi encontrada na coluna 'Observação' dos pedidos do planejamento.")
+                            df_plan_at = carregar_dados("planejamento")
+                            if df_plan_at.empty:
+                                st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
                             else:
-                                df_prev_at = pd.DataFrame(matches_at)
-                                qtd_upd_at = int(df_prev_at["_alterar"].sum())
-                                st.success(f"✅ {len(df_prev_at)} pedido(s) localizado(s) pela Senha na Observação ({qtd_upd_at} com data diferente para atualizar).")
-                                st.dataframe(
-                                    df_prev_at[["Ordem", "Pedido", "Cliente", "Senha Atacadão", "Data Anterior", "Data Atual", "Situação"]],
-                                    use_container_width=True,
-                                    hide_index=True
-                                )
-                                if qtd_upd_at > 0:
-                                    if st.button(f"💾 Confirmar e Atualizar {qtd_upd_at} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_atacadao"):
-                                        with st.spinner("Gravando datas de agendamento do Portal Atacadão no Planejamento..."):
-                                            limpar_cache_operacional()
-                                            df_plan_gravar_at = carregar_dados("planejamento")
-                                            for c_pl_at in COLUNAS_PLANEJAMENTO:
-                                                if c_pl_at not in df_plan_gravar_at.columns:
-                                                    df_plan_gravar_at[c_pl_at] = ""
-                                            df_plan_gravar_at["Data da entrega"] = df_plan_gravar_at["Data da entrega"].astype(object)
-                                            for item_at in matches_at:
-                                                if item_at["_alterar"] and item_at["_idx"] in df_plan_gravar_at.index:
-                                                    df_plan_gravar_at.at[item_at["_idx"], "Data da entrega"] = item_at["Data Atual"]
-                                            salvar_dados(df_plan_gravar_at[COLUNAS_PLANEJAMENTO], "planejamento")
-                                            limpar_cache_operacional()
-                                        st.success(f"🎉 {qtd_upd_at} pedido(s) atualizado(s) com a Data do Agendamento do Portal Atacadão!")
-                                        st.rerun()
-            except Exception as e_at:
-                st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
+                                for col_req_at in COLUNAS_PLANEJAMENTO:
+                                    if col_req_at not in df_plan_at.columns:
+                                        df_plan_at[col_req_at] = ""
+    
+                                matches_at = list()
+                                for idx_pat, row_pat in df_plan_at.iterrows():
+                                    obs_limpa_at = limpar_texto(row_pat.get("Observação", ""))
+                                    if not obs_limpa_at:
+                                        continue
+                                    tokens_obs_at = re.findall(r"[A-Z0-9]+", obs_limpa_at)
+                                    senha_encontrada = next((tk for tk in tokens_obs_at if tk in mapa_atacadao), None)
+                                    if not senha_encontrada:
+                                        senha_encontrada = next((s_k for s_k in mapa_atacadao if len(s_k) >= 4 and s_k in obs_limpa_at), None)
+    
+                                    if senha_encontrada:
+                                        nova_dt_at = mapa_atacadao[senha_encontrada]
+                                        ent_atual_at = formatar_data_br_str(row_pat.get("Data da entrega", ""))
+                                        precisa_atualizar_at = (ent_atual_at != nova_dt_at)
+                                        matches_at.append({
+                                            "_idx": idx_pat,
+                                            "Ordem": str(row_pat.get("Ordem de Carregamento", "")).strip(),
+                                            "Pedido": str(row_pat.get("Nº Pedido", "")).strip(),
+                                            "Cliente": str(row_pat.get("Cliente", "")).strip(),
+                                            "Senha Atacadão": senha_encontrada,
+                                            "Data Anterior": ent_atual_at if ent_atual_at else "—",
+                                            "Data Atual": nova_dt_at,
+                                            "Situação": "🔄 Atualizar Data" if precisa_atualizar_at else "✅ Já Atualizada",
+                                            "_alterar": precisa_atualizar_at
+                                        })
+    
+                                if not matches_at:
+                                    st.warning(f"Foram lido(s) {len(mapa_atacadao)} registro(s) do Portal Atacadão, mas nenhuma Senha foi encontrada na coluna 'Observação' dos pedidos do planejamento.")
+                                else:
+                                    df_prev_at = pd.DataFrame(matches_at)
+                                    qtd_upd_at = int(df_prev_at["_alterar"].sum())
+                                    st.success(f"✅ {len(df_prev_at)} pedido(s) localizado(s) pela Senha na Observação ({qtd_upd_at} com data diferente para atualizar).")
+                                    st.dataframe(
+                                        df_prev_at[["Ordem", "Pedido", "Cliente", "Senha Atacadão", "Data Anterior", "Data Atual", "Situação"]],
+                                        use_container_width=True,
+                                        hide_index=True
+                                    )
+                                    if qtd_upd_at > 0:
+                                        if st.button(f"💾 Confirmar e Atualizar {qtd_upd_at} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_atacadao"):
+                                            with st.spinner("Gravando datas de agendamento do Portal Atacadão no Planejamento..."):
+                                                limpar_cache_operacional()
+                                                df_plan_gravar_at = carregar_dados("planejamento")
+                                                for c_pl_at in COLUNAS_PLANEJAMENTO:
+                                                    if c_pl_at not in df_plan_gravar_at.columns:
+                                                        df_plan_gravar_at[c_pl_at] = ""
+                                                df_plan_gravar_at["Data da entrega"] = df_plan_gravar_at["Data da entrega"].astype(object)
+                                                for item_at in matches_at:
+                                                    if item_at["_alterar"] and item_at["_idx"] in df_plan_gravar_at.index:
+                                                        df_plan_gravar_at.at[item_at["_idx"], "Data da entrega"] = item_at["Data Atual"]
+                                                salvar_dados(df_plan_gravar_at[COLUNAS_PLANEJAMENTO], "planejamento")
+                                                limpar_cache_operacional()
+                                            st.success(f"🎉 {qtd_upd_at} pedido(s) atualizado(s) com a Data do Agendamento do Portal Atacadão!")
+                                            st.rerun()
+                except Exception as e_at:
+                    st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
     if arquivo_bi is None and arq_trizy is None and arq_atacadao is None:
 
