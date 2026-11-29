@@ -4485,16 +4485,16 @@ elif aba == "🚚 Planejamento Logística":
     with sub_op:    
         st.markdown(
             """
-            <div style="background:linear-gradient(135deg, #0F172A 0%, #1E293B 100%); border:1px solid #334155; border-left:6px solid #10B981; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(15,23,42,0.12);">
+            <div style="background:linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); border:1px solid #4338CA; border-left:6px solid #818CF8; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(30,27,75,0.14);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">⚡ Atualização Rápida & Avisos Operacionais</span>
-                    <span style="background:rgba(16,185,129,0.18); color:#6EE7B7; border:1px solid rgba(16,185,129,0.35); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Ação Rápida</span>
+                    <span style="background:rgba(129,140,248,0.22); color:#C7D2FE; border:1px solid rgba(129,140,248,0.40); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Ação Rápida</span>
                 </div>
-                <div style="font-size:0.77rem; color:#CBD5E1; margin-top:3px;">Altere o status de qualquer carga em 1 clique ou dispare alertas diretos para a equipe e conferentes.</div>
+                <div style="font-size:0.77rem; color:#E0E7FF; margin-top:3px;">Altere o status de qualquer carga em 1 clique ou dispare alertas diretos para a equipe e conferentes.</div>
             </div>
             """,
             unsafe_allow_html=True
-        )        
+        )     
         st.markdown(
             """
             <style>
