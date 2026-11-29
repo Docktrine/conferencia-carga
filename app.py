@@ -4257,223 +4257,232 @@ elif aba == "🚚 Planejamento Logística":
 
     st.divider()
 
-    st.markdown(
-        """
-        <div style="background:linear-gradient(135deg, #0F172A 0%, #1E293B 100%); border:1px solid #334155; border-left:6px solid #38BDF8; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(15,23,42,0.12);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🗓️ Painel de Expedição</span>
-                <span style="background:rgba(56,189,248,0.18); color:#7DD3FC; border:1px solid rgba(56,189,248,0.35); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Operação Diária</span>
+    sub_exp, sub_op, sub_calc, sub_inc, sub_ed = st.tabs([
+        "📋 Painel de Expedição",
+        "⚡ Atualização & Avisos",
+        "🧮 Calculadora de Frete",
+        "➕ Incluir Pedido",
+        "✏️ Editar / Excluir"
+    ])
+    with sub_exp:    
+        st.markdown(
+            """
+            <div style="background:linear-gradient(135deg, #0F172A 0%, #1E293B 100%); border:1px solid #334155; border-left:6px solid #38BDF8; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(15,23,42,0.12);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🗓️ Painel de Expedição</span>
+                    <span style="background:rgba(56,189,248,0.18); color:#7DD3FC; border:1px solid rgba(56,189,248,0.35); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Operação Diária</span>
+                </div>
+                <div style="font-size:0.77rem; color:#CBD5E1; margin-top:3px;">Filtre por data, status ou cliente para gerenciar cargas programadas, horários, motoristas e observações.</div>
             </div>
-            <div style="font-size:0.77rem; color:#CBD5E1; margin-top:3px;">Filtre por data, status ou cliente para gerenciar cargas programadas, horários, motoristas e observações.</div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-    df_exibir_plan = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""][COLUNAS_PLANEJAMENTO].copy()
-
-    df_plan["Notificação"] = df_plan["Notificação"].astype(str).str.strip()
-    login_atual_nt = st.session_state.get("login_usuario", "")
-    nome_atual_nt = st.session_state.get("nome_usuario", "")
-
-    def extrair_minhas_notifs(txt_raw):
-        s_nt = str(txt_raw).strip()
-        if not s_nt or s_nt.lower() in ("nan", "none", "null"):
-            return list()
-        login_u = limpar_texto(st.session_state.login_usuario)
-        nome_u = limpar_texto(st.session_state.nome_usuario)
-        minhas = list()
-        for parte in s_nt.split(" || "):
-            p_limpa = parte.strip()
-            if not p_limpa:
-                continue
-            lidos_set = set()
-            if "[LIDO:" in p_limpa:
-                trecho_lidos = p_limpa.split("[LIDO:").pop(1).split("]").pop(0)
-                lidos_set = {limpar_texto(u) for u in trecho_lidos.split(",") if limpar_texto(u)}
-            if login_u in lidos_set or nome_u in lidos_set:
-                continue
-            if "[PARA:" not in p_limpa:
-                minhas.append(p_limpa)
-            else:
-                destino = limpar_texto(p_limpa.split("[PARA:").pop(1).split("]").pop(0))
-                if destino in ("TODOS", login_u, nome_u):
+            """,
+            unsafe_allow_html=True
+        )
+        df_exibir_plan = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""][COLUNAS_PLANEJAMENTO].copy()
+    
+        df_plan["Notificação"] = df_plan["Notificação"].astype(str).str.strip()
+        login_atual_nt = st.session_state.get("login_usuario", "")
+        nome_atual_nt = st.session_state.get("nome_usuario", "")
+    
+        def extrair_minhas_notifs(txt_raw):
+            s_nt = str(txt_raw).strip()
+            if not s_nt or s_nt.lower() in ("nan", "none", "null"):
+                return list()
+            login_u = limpar_texto(st.session_state.login_usuario)
+            nome_u = limpar_texto(st.session_state.nome_usuario)
+            minhas = list()
+            for parte in s_nt.split(" || "):
+                p_limpa = parte.strip()
+                if not p_limpa:
+                    continue
+                lidos_set = set()
+                if "[LIDO:" in p_limpa:
+                    trecho_lidos = p_limpa.split("[LIDO:").pop(1).split("]").pop(0)
+                    lidos_set = {limpar_texto(u) for u in trecho_lidos.split(",") if limpar_texto(u)}
+                if login_u in lidos_set or nome_u in lidos_set:
+                    continue
+                if "[PARA:" not in p_limpa:
                     minhas.append(p_limpa)
-        return minhas
-
-    lista_alertas_plan = list()
-    for idx_nt, row_nt in df_plan.iterrows():
-        for msg_bruta in extrair_minhas_notifs(row_nt.get("Notificação", "")):
-            lista_alertas_plan.append((idx_nt, row_nt, msg_bruta))
-
-    if lista_alertas_plan:
-        with st.container(border=True):
-            st.error(f"🔔 **Você tem {len(lista_alertas_plan)} notificação(ões) importante(s)!**")
-            st.markdown(
-                """
-                <style>
-                div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button {
-                    background-color: #C65353 !important;
-                    border: 1px solid #A83E3E !important;
-                    color: #FFFFFF !important;
-                }
-                div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button p {
-                    color: #FFFFFF !important;
-                    font-weight: 600 !important;
-                }
-                div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button:hover {
-                    background-color: #B24343 !important;
-                }
-                </style>
-                """,
-                unsafe_allow_html=True
-            )
-            for seq_nt, (idx_nt, row_nt, msg_bruta) in enumerate(lista_alertas_plan):
-                c_nt_txt, c_nt_btn = st.columns((4, 1), vertical_alignment="center")
-                msg_exibir = re.sub(r"^\[PARA:\s*[^\]]+\]\s*", "", msg_bruta).strip()
-                msg_exibir = re.sub(r"\s*\[LIDO:\s*[^\]]+\]", "", msg_exibir).strip()
-                msg_exibir = msg_exibir.replace("(DE: ", "(")
-                c_nt_txt.markdown(
-                    f"📌 **Pedido {row_nt['Nº Pedido']}** ({row_nt['Cliente']} - {row_nt['Data']} {row_nt['Hora']}): "
-                    f"<span style='color: #0D3B16; font-weight: bold;'>{msg_exibir}</span>",
+                else:
+                    destino = limpar_texto(p_limpa.split("[PARA:").pop(1).split("]").pop(0))
+                    if destino in ("TODOS", login_u, nome_u):
+                        minhas.append(p_limpa)
+            return minhas
+    
+        lista_alertas_plan = list()
+        for idx_nt, row_nt in df_plan.iterrows():
+            for msg_bruta in extrair_minhas_notifs(row_nt.get("Notificação", "")):
+                lista_alertas_plan.append((idx_nt, row_nt, msg_bruta))
+    
+        if lista_alertas_plan:
+            with st.container(border=True):
+                st.error(f"🔔 **Você tem {len(lista_alertas_plan)} notificação(ões) importante(s)!**")
+                st.markdown(
+                    """
+                    <style>
+                    div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button {
+                        background-color: #C65353 !important;
+                        border: 1px solid #A83E3E !important;
+                        color: #FFFFFF !important;
+                    }
+                    div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button p {
+                        color: #FFFFFF !important;
+                        font-weight: 600 !important;
+                    }
+                    div[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stAlert"]) div.stButton > button:hover {
+                        background-color: #B24343 !important;
+                    }
+                    </style>
+                    """,
                     unsafe_allow_html=True
                 )
-                if c_nt_btn.button("✔️ Marcar como Lido", key=f"btn_ler_notif_{idx_nt}_{seq_nt}", use_container_width=True):
-                    df_plan["Notificação"] = df_plan["Notificação"].fillna("").astype(object)
-                    partes_atuais = [x.strip() for x in str(df_plan.at[idx_nt, "Notificação"]).split(" || ") if x.strip()]
-                    if msg_bruta in partes_atuais:
-                        idx_msg = partes_atuais.index(msg_bruta)
-                        if "[PARA: TODOS]" in msg_bruta.upper():
-                            login_leitor = limpar_texto(st.session_state.login_usuario)
-                            if "[LIDO:" in msg_bruta:
-                                base_m, resto_m = msg_bruta.split("[LIDO:", 1)
-                                lidos_atual = resto_m.split("]", 1).pop(0).strip()
-                                novos_lidos = f"{lidos_atual}, {login_leitor}" if lidos_atual else login_leitor
-                                partes_atuais[idx_msg] = f"{base_m.strip()} [LIDO: {novos_lidos}]"
+                for seq_nt, (idx_nt, row_nt, msg_bruta) in enumerate(lista_alertas_plan):
+                    c_nt_txt, c_nt_btn = st.columns((4, 1), vertical_alignment="center")
+                    msg_exibir = re.sub(r"^\[PARA:\s*[^\]]+\]\s*", "", msg_bruta).strip()
+                    msg_exibir = re.sub(r"\s*\[LIDO:\s*[^\]]+\]", "", msg_exibir).strip()
+                    msg_exibir = msg_exibir.replace("(DE: ", "(")
+                    c_nt_txt.markdown(
+                        f"📌 **Pedido {row_nt['Nº Pedido']}** ({row_nt['Cliente']} - {row_nt['Data']} {row_nt['Hora']}): "
+                        f"<span style='color: #0D3B16; font-weight: bold;'>{msg_exibir}</span>",
+                        unsafe_allow_html=True
+                    )
+                    if c_nt_btn.button("✔️ Marcar como Lido", key=f"btn_ler_notif_{idx_nt}_{seq_nt}", use_container_width=True):
+                        df_plan["Notificação"] = df_plan["Notificação"].fillna("").astype(object)
+                        partes_atuais = [x.strip() for x in str(df_plan.at[idx_nt, "Notificação"]).split(" || ") if x.strip()]
+                        if msg_bruta in partes_atuais:
+                            idx_msg = partes_atuais.index(msg_bruta)
+                            if "[PARA: TODOS]" in msg_bruta.upper():
+                                login_leitor = limpar_texto(st.session_state.login_usuario)
+                                if "[LIDO:" in msg_bruta:
+                                    base_m, resto_m = msg_bruta.split("[LIDO:", 1)
+                                    lidos_atual = resto_m.split("]", 1).pop(0).strip()
+                                    novos_lidos = f"{lidos_atual}, {login_leitor}" if lidos_atual else login_leitor
+                                    partes_atuais[idx_msg] = f"{base_m.strip()} [LIDO: {novos_lidos}]"
+                                else:
+                                    partes_atuais[idx_msg] = f"{msg_bruta} [LIDO: {login_leitor}]"
                             else:
-                                partes_atuais[idx_msg] = f"{msg_bruta} [LIDO: {login_leitor}]"
-                        else:
-                            partes_atuais.remove(msg_bruta)
-                    df_plan.at[idx_nt, "Notificação"] = " || ".join(partes_atuais)
-                    salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
-                    st.toast(f"✔️ Notificação do pedido {row_nt['Nº Pedido']} concluída!", icon="✔️")
-                    st.rerun()
-                    
-    ferramenta_plan_sel = ""
-    if not df_exibir_plan.empty:
-        st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:4px 0 4px 2px;'>🎯 Filtros Rápidos da Programação</div>", unsafe_allow_html=True)        
-        f_col1, f_col2, _ = st.columns([2.2, 1.4, 2.4], gap="small")
-        with f_col1:
-            datas_carreg = sorted(
-                [d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""],
-                key=lambda x: datetime.strptime(x, "%d/%m/%Y") if len(x.split("/")) == 3 else datetime.max
+                                partes_atuais.remove(msg_bruta)
+                        df_plan.at[idx_nt, "Notificação"] = " || ".join(partes_atuais)
+                        salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
+                        st.toast(f"✔️ Notificação do pedido {row_nt['Nº Pedido']} concluída!", icon="✔️")
+                        st.rerun()
+                        
+        ferramenta_plan_sel = ""
+        if not df_exibir_plan.empty:
+            st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:4px 0 4px 2px;'>🎯 Filtros Rápidos da Programação</div>", unsafe_allow_html=True)        
+            f_col1, f_col2, _ = st.columns([2.2, 1.4, 2.4], gap="small")
+            with f_col1:
+                datas_carreg = sorted(
+                    [d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""],
+                    key=lambda x: datetime.strptime(x, "%d/%m/%Y") if len(x.split("/")) == 3 else datetime.max
+                )
+                filtro_data_carreg = st.multiselect(
+                    "Data de Carregamento:",
+                    options=datas_carreg,
+                    default=[],
+                    placeholder="Todas as datas...",
+                    key="filtro_fila_datas_carreg"
+                )
+            with f_col2:
+                filtro_status_plan = st.selectbox(
+                    "Status:",
+                    ["Todos os status"] + STATUS_PLANEJAMENTO,
+                    key="filtro_fila_status"
+                )
+    
+            if filtro_data_carreg:
+                df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
+            if filtro_status_plan != "Todos os status":
+                df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto) == limpar_texto(filtro_status_plan)]
+    
+            st_norm = df_exibir_plan["Status"].apply(limpar_texto)
+            tr_norm = df_exibir_plan["Transportadora"].apply(limpar_texto)
+            qtd_st1 = int((st_norm == limpar_texto("⏳ Aguardando Veículo")).sum())
+            qtd_st2 = int((st_norm == limpar_texto("🚚 Veículo no Pátio")).sum())
+            qtd_st3 = int((st_norm == limpar_texto("📦 Em Conferência")).sum())
+            qtd_st4 = int((st_norm == limpar_texto("✅ Carregado / Liberado")).sum())
+            qtd_st5 = int((st_norm == limpar_texto("⚠️ Atrasado / Ocorrência")).sum())
+            qtd_contratar = int(tr_norm.str.contains("CONTRATAR", na=False).sum())
+    
+            def _card_status_exp(icone, titulo, valor, bg, borda, cor_tit, cor_val):
+                return (
+                    f"<div style='background:{bg}; border:1px solid {borda}55; border-left:4px solid {borda}; "
+                    f"border-radius:10px; padding:8px 10px; margin-bottom:8px; box-shadow:0 2px 5px rgba(0,0,0,0.03);'>"
+                    f"<div style='font-size:0.68rem; font-weight:700; color:{cor_tit}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'>{icone} {titulo}</div>"
+                    f"<div style='font-size:1.35rem; font-weight:800; color:{cor_val}; margin-top:2px;'>{valor}</div>"
+                    f"</div>"
+                )
+    
+            st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:10px 0 6px 2px;'>🚛 Situação das Cargas no Filtro Atual</div>", unsafe_allow_html=True)        
+            k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
+            k1.markdown(_card_status_exp("⏳", "Aguardando Veículo", qtd_st1, "#FFFBEB", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
+            k2.markdown(_card_status_exp("🚚", "Veículo no Pátio", qtd_st2, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
+            k3.markdown(_card_status_exp("📦", "Em Conferência", qtd_st3, "#EEF2FF", "#4F46E5", "#3730A3", "#312E81"), unsafe_allow_html=True)
+            k4.markdown(_card_status_exp("✅", "Carregado / Liberado", qtd_st4, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
+            k5.markdown(_card_status_exp("⚠️", "Atrasado / Ocorrência", qtd_st5, "#FEF2F2", "#DC2626", "#991B1B", "#7F1D1D"), unsafe_allow_html=True)
+            k6.markdown(_card_status_exp("📝", "Contratar Transp.", qtd_contratar, "#FFF7ED", "#EA580C", "#9A3412", "#7C2D12"), unsafe_allow_html=True)
+                 
+            feriados_plan = obter_feriados_sistema()
+            mapa_lt_plan = obter_mapa_lead_time()
+    
+            def calc_lt_e_sugestao(row_p):
+                u_p = limpar_texto(row_p.get("UF", ""))
+                c_p = limpar_texto(row_p.get("Cidade", ""))
+                lt_info_p = mapa_lt_plan.get((u_p, c_p))
+                if lt_info_p is None:
+                    return "-", "-"
+                lt_v, rota_v, km_v, _, _ = calcular_dias_rota_efetivos(lt_info_p)
+                km_tag = f" • {int(round(km_v))}km" if km_v is not None else ""
+                dt_ent_p = pd.to_datetime(str(row_p.get("Data da entrega", "")).strip(), dayfirst=True, errors="coerce")
+                if pd.isna(dt_ent_p):
+                    return f"{lt_v}d ({rota_v}d rota{km_tag})", "-"
+                dt_sug_p = subtrair_dias_uteis(dt_ent_p, rota_v, feriados_plan)
+                return f"{lt_v}d ({rota_v}d rota{km_tag})", dt_sug_p.strftime("%d/%m/%Y")
+    
+            df_tab_plan = df_exibir_plan.drop(columns=["Notificação"], errors="ignore").copy()
+            res_lt_plan = [list(t) for t in df_tab_plan.apply(calc_lt_e_sugestao, axis=1).tolist()]
+            df_tab_plan["Lead Time"] = [t[0] for t in res_lt_plan]
+            df_tab_plan["Sugestão Carreg."] = [t[1] for t in res_lt_plan]
+    
+            st.html('<span class="filtro-expedicao-azul"></span>')        
+            renderizar_tabela_wms(
+                df_tab_plan,
+                "planejamento_geral",
+    
+                use_container_width=True,
+                hide_index=True,
+                column_order=[
+                    "Data", "Hora", "Local de Carregamento", "Ordem de Carregamento",
+                    "Nº Pedido", "Valor Pedido", "Cliente", "Transportadora",
+                    "Placa do veículo", "Tipo de Veículo", "Valor de Frete",
+                    "UF", "Cidade", "CIF/FOB", "Veículo compartilhado",
+                    "Data da entrega", "Lead Time", "Sugestão Carreg.",
+                    "Observação", "Status", "Nota Fiscal"
+                ],
+                column_config={
+                    "Data": st.column_config.TextColumn("📅 Data", width="small"),
+                    "Hora": st.column_config.TextColumn("⏰ Hora", width="small"),
+                    "Local de Carregamento": st.column_config.TextColumn("🏭 Local", width="small"),
+                    "Ordem de Carregamento": st.column_config.TextColumn("📄 Ordem", width="small"),
+                    "Nº Pedido": st.column_config.TextColumn("📦 Pedido / Carga", width="medium"),
+                    "Valor Pedido": st.column_config.TextColumn("💰 Valor Pedido", width="small"),
+                    "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
+                    "Transportadora": st.column_config.TextColumn("🚚 Transportadora", width="medium"),
+                    "Placa do veículo": st.column_config.TextColumn("🚛 Placa", width="small"),
+                    "Tipo de Veículo": st.column_config.TextColumn("🚐 Veículo", width="small"),
+                    "Valor de Frete": st.column_config.TextColumn("💵 Frete", width="small"),
+                    "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
+                    "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
+                    "CIF/FOB": st.column_config.TextColumn("🔄 CIF/FOB", width="small"),
+                    "Veículo compartilhado": st.column_config.TextColumn("🤝 Compartilhado", width="small"),
+                    "Data da entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
+                    "Lead Time": st.column_config.TextColumn("⏱️ Lead Time", width="small"),
+                    "Sugestão Carreg.": st.column_config.TextColumn("🎯 Sugestão Carreg.", width="small"),
+                    "Observação": st.column_config.TextColumn("📝 Observação", width="large"),
+                    "Status": st.column_config.TextColumn("🚦 Status", width="medium"),
+                    "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
+                }
             )
-            filtro_data_carreg = st.multiselect(
-                "Data de Carregamento:",
-                options=datas_carreg,
-                default=[],
-                placeholder="Todas as datas...",
-                key="filtro_fila_datas_carreg"
-            )
-        with f_col2:
-            filtro_status_plan = st.selectbox(
-                "Status:",
-                ["Todos os status"] + STATUS_PLANEJAMENTO,
-                key="filtro_fila_status"
-            )
-
-        if filtro_data_carreg:
-            df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
-        if filtro_status_plan != "Todos os status":
-            df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto) == limpar_texto(filtro_status_plan)]
-
-        st_norm = df_exibir_plan["Status"].apply(limpar_texto)
-        tr_norm = df_exibir_plan["Transportadora"].apply(limpar_texto)
-        qtd_st1 = int((st_norm == limpar_texto("⏳ Aguardando Veículo")).sum())
-        qtd_st2 = int((st_norm == limpar_texto("🚚 Veículo no Pátio")).sum())
-        qtd_st3 = int((st_norm == limpar_texto("📦 Em Conferência")).sum())
-        qtd_st4 = int((st_norm == limpar_texto("✅ Carregado / Liberado")).sum())
-        qtd_st5 = int((st_norm == limpar_texto("⚠️ Atrasado / Ocorrência")).sum())
-        qtd_contratar = int(tr_norm.str.contains("CONTRATAR", na=False).sum())
-
-        def _card_status_exp(icone, titulo, valor, bg, borda, cor_tit, cor_val):
-            return (
-                f"<div style='background:{bg}; border:1px solid {borda}55; border-left:4px solid {borda}; "
-                f"border-radius:10px; padding:8px 10px; margin-bottom:8px; box-shadow:0 2px 5px rgba(0,0,0,0.03);'>"
-                f"<div style='font-size:0.68rem; font-weight:700; color:{cor_tit}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;'>{icone} {titulo}</div>"
-                f"<div style='font-size:1.35rem; font-weight:800; color:{cor_val}; margin-top:2px;'>{valor}</div>"
-                f"</div>"
-            )
-
-        st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:10px 0 6px 2px;'>🚛 Situação das Cargas no Filtro Atual</div>", unsafe_allow_html=True)        
-        k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
-        k1.markdown(_card_status_exp("⏳", "Aguardando Veículo", qtd_st1, "#FFFBEB", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
-        k2.markdown(_card_status_exp("🚚", "Veículo no Pátio", qtd_st2, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
-        k3.markdown(_card_status_exp("📦", "Em Conferência", qtd_st3, "#EEF2FF", "#4F46E5", "#3730A3", "#312E81"), unsafe_allow_html=True)
-        k4.markdown(_card_status_exp("✅", "Carregado / Liberado", qtd_st4, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
-        k5.markdown(_card_status_exp("⚠️", "Atrasado / Ocorrência", qtd_st5, "#FEF2F2", "#DC2626", "#991B1B", "#7F1D1D"), unsafe_allow_html=True)
-        k6.markdown(_card_status_exp("📝", "Contratar Transp.", qtd_contratar, "#FFF7ED", "#EA580C", "#9A3412", "#7C2D12"), unsafe_allow_html=True)
-             
-        feriados_plan = obter_feriados_sistema()
-        mapa_lt_plan = obter_mapa_lead_time()
-
-        def calc_lt_e_sugestao(row_p):
-            u_p = limpar_texto(row_p.get("UF", ""))
-            c_p = limpar_texto(row_p.get("Cidade", ""))
-            lt_info_p = mapa_lt_plan.get((u_p, c_p))
-            if lt_info_p is None:
-                return "-", "-"
-            lt_v, rota_v, km_v, _, _ = calcular_dias_rota_efetivos(lt_info_p)
-            km_tag = f" • {int(round(km_v))}km" if km_v is not None else ""
-            dt_ent_p = pd.to_datetime(str(row_p.get("Data da entrega", "")).strip(), dayfirst=True, errors="coerce")
-            if pd.isna(dt_ent_p):
-                return f"{lt_v}d ({rota_v}d rota{km_tag})", "-"
-            dt_sug_p = subtrair_dias_uteis(dt_ent_p, rota_v, feriados_plan)
-            return f"{lt_v}d ({rota_v}d rota{km_tag})", dt_sug_p.strftime("%d/%m/%Y")
-
-        df_tab_plan = df_exibir_plan.drop(columns=["Notificação"], errors="ignore").copy()
-        res_lt_plan = [list(t) for t in df_tab_plan.apply(calc_lt_e_sugestao, axis=1).tolist()]
-        df_tab_plan["Lead Time"] = [t[0] for t in res_lt_plan]
-        df_tab_plan["Sugestão Carreg."] = [t[1] for t in res_lt_plan]
-
-        st.html('<span class="filtro-expedicao-azul"></span>')        
-        renderizar_tabela_wms(
-            df_tab_plan,
-            "planejamento_geral",
-
-            use_container_width=True,
-            hide_index=True,
-            column_order=[
-                "Data", "Hora", "Local de Carregamento", "Ordem de Carregamento",
-                "Nº Pedido", "Valor Pedido", "Cliente", "Transportadora",
-                "Placa do veículo", "Tipo de Veículo", "Valor de Frete",
-                "UF", "Cidade", "CIF/FOB", "Veículo compartilhado",
-                "Data da entrega", "Lead Time", "Sugestão Carreg.",
-                "Observação", "Status", "Nota Fiscal"
-            ],
-            column_config={
-                "Data": st.column_config.TextColumn("📅 Data", width="small"),
-                "Hora": st.column_config.TextColumn("⏰ Hora", width="small"),
-                "Local de Carregamento": st.column_config.TextColumn("🏭 Local", width="small"),
-                "Ordem de Carregamento": st.column_config.TextColumn("📄 Ordem", width="small"),
-                "Nº Pedido": st.column_config.TextColumn("📦 Pedido / Carga", width="medium"),
-                "Valor Pedido": st.column_config.TextColumn("💰 Valor Pedido", width="small"),
-                "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
-                "Transportadora": st.column_config.TextColumn("🚚 Transportadora", width="medium"),
-                "Placa do veículo": st.column_config.TextColumn("🚛 Placa", width="small"),
-                "Tipo de Veículo": st.column_config.TextColumn("🚐 Veículo", width="small"),
-                "Valor de Frete": st.column_config.TextColumn("💵 Frete", width="small"),
-                "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
-                "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
-                "CIF/FOB": st.column_config.TextColumn("🔄 CIF/FOB", width="small"),
-                "Veículo compartilhado": st.column_config.TextColumn("🤝 Compartilhado", width="small"),
-                "Data da entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
-                "Lead Time": st.column_config.TextColumn("⏱️ Lead Time", width="small"),
-                "Sugestão Carreg.": st.column_config.TextColumn("🎯 Sugestão Carreg.", width="small"),
-                "Observação": st.column_config.TextColumn("📝 Observação", width="large"),
-                "Status": st.column_config.TextColumn("🚦 Status", width="medium"),
-                "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
-            }
-        )
+    with sub_op:
         st.markdown(
             """
             <style>
@@ -4490,10 +4499,6 @@ elif aba == "🚚 Planejamento Logística":
                 border-left: 6px solid #D97706 !important;
             }
             </style>
-            <div style="display:flex; align-items:center; gap:8px; margin:14px 0 8px 0;">
-                <span style="background:#141A16; color:#A5D6A7; font-size:0.7rem; font-weight:800; padding:3px 10px; border-radius:6px; letter-spacing:0.06em; text-transform:uppercase;">Operação Rápida</span>
-                <span style="color:#5A635C; font-size:0.78rem; font-weight:600;">Atualize status e envie alertas em 1 clique</span>
-            </div>
             """,
             unsafe_allow_html=True
         )
@@ -4572,22 +4577,8 @@ elif aba == "🚚 Planejamento Logística":
                                     st.rerun()
                                 else:
                                     st.error("⚠️ Digite a mensagem da notificação antes de salvar.")
-        st.markdown(
-            """
-            <div style="display:flex; align-items:center; gap:8px; margin:18px 0 8px 0;">
-                <span style="background:#1B5E20; color:#FFFFFF; font-size:0.7rem; font-weight:800; padding:3px 10px; border-radius:6px; letter-spacing:0.06em; text-transform:uppercase;">Cálculo & Cadastro</span>
-                <span style="color:#5A635C; font-size:0.78rem; font-weight:600;">Selecione a aba da ferramenta desejada</span>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        tab_calc_fr, tab_inc_ped, tab_ed_ped = st.tabs([
-            "🧮 Calculadora de Frete (Roteiros)",
-            "➕ Incluir Pedido Manualmente",
-            "✏️ Editar ou Excluir Pedido"
-        ])
-        with tab_calc_fr:
-            st.markdown("""<style>
+    with sub_calc:
+
             div[data-testid="stExpander"]:has(div[data-testid="stElementContainer"] .calc-frete-banner) { background: linear-gradient(180deg, #F4F7F4 0%, #EAECE7 100%) !important; border: 1.5px solid #2E7D32 !important; border-radius: 14px !important; box-shadow: 0 4px 14px rgba(20, 26, 22, 0.06) !important; }
             div.stButton > button[key="btn_undo_parada_fr"], div[class*="st-key-btn_undo_parada_fr"] button { background-color: #FEF3C7 !important; border: 1px solid #D97706 !important; color: #92400E !important; }
             div[class*="st-key-btn_undo_parada_fr"] button p { color: #92400E !important; font-weight: 700 !important; }
@@ -4796,10 +4787,8 @@ elif aba == "🚚 Planejamento Logística":
                                 st.rerun()
                 else:
                     st.info("Selecione o **Ponto de Saída**, o **Tipo de Veículo** e clique em **➕ Adicionar** para montar as paradas do roteiro.")                          
-    else:
-        st.info("Nenhum pedido cadastrado no planejamento ainda.")    
 
-    with tab_inc_ped:
+    with sub_inc:
         st.markdown(
             """
             <div style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
@@ -4936,7 +4925,7 @@ elif aba == "🚚 Planejamento Logística":
                     st.success(f"✅ Pedido **'{ped_limpo}'** adicionado ao planejamento!")
                     st.rerun()
                     
-    with tab_ed_ped:
+    with sub_ed:
         st.markdown(
             """
             <div style="background:linear-gradient(90deg, #272014 0%, #3B2F18 100%); border:1px solid #B45309; border-left:6px solid #F59E0B; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
