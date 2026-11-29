@@ -3145,6 +3145,9 @@ elif aba == "📊 Análise de Pedidos":
 
                 for col_txt_ag in ("filial", "cliente", "uf", "cidade", "dc_raw", "de_raw", "nf"):
                     df_ag[col_txt_ag] = df_ag[col_txt_ag].where(~df_ag[col_txt_ag].str.upper().isin(["NAN", "NONE", "NULL", "-", "<NA>"]), "")
+                nf_norm_chk = df_ag["nf"].str.replace(r"^NF\s*", "", case=False, regex=True).str.strip().str.lstrip("0")
+                ped_norm_chk = df_ag["ped_exib"].str.strip().str.lstrip("0")
+                df_ag["nf"] = df_ag["nf"].where(nf_norm_chk != ped_norm_chk, "")
 
                 # Agregação 100% nativa em C (sem funções Python lentas por grupo)
                 df_somas = df_ag.groupby("ped_k", sort=False, as_index=False).agg(
