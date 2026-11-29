@@ -1441,6 +1441,28 @@ with st.sidebar:
             color: #DC2626 !important;
             fill: #DC2626 !important;
         }
+        .stMain [data-testid="stExpander"]:has(.exp-laranja) {
+            border-color: rgba(217, 119, 6, 0.35) !important;
+            border-left: 5px solid #D97706 !important;
+        }
+        .stMain [data-testid="stExpander"]:has(.exp-laranja) details > summary {
+            background: linear-gradient(90deg, #FFFBEB 0%, #FAF8F5 100%) !important;
+        }
+        .stMain [data-testid="stExpander"]:has(.exp-laranja) details > summary svg {
+            color: #D97706 !important;
+            fill: #D97706 !important;
+        }
+        .stMain [data-testid="stExpander"]:has(.exp-azul) {
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            border-left: 5px solid #0284C7 !important;
+        }
+        .stMain [data-testid="stExpander"]:has(.exp-azul) details > summary {
+            background: linear-gradient(90deg, #F0F9FF 0%, #FAF8F5 100%) !important;
+        }
+        .stMain [data-testid="stExpander"]:has(.exp-azul) details > summary svg {
+            color: #0284C7 !important;
+            fill: #0284C7 !important;
+        }
                 
         </style>
         """,
@@ -3592,6 +3614,7 @@ elif aba == "📊 Análise de Pedidos":
         except Exception as e_bi:
             st.error(f"Erro ao ler a planilha do BI: {e_bi}")
     with st.expander("🚚 2. Abrir Importador de Agendamentos do Portal Trizy (.xls / .xlsx)", expanded=False):
+        st.html('<span class="exp-laranja"></span>')
         st.caption("Suba a planilha exportada do Trizy, escolha a aba e as colunas correspondentes. O sistema cruza o ID/Demanda com a coluna Observação do planejamento e atualiza a Data da entrega.")
         arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
         if arq_trizy is not None:
@@ -3709,6 +3732,7 @@ elif aba == "📊 Análise de Pedidos":
             except Exception as e_tz:
                 st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
     with st.expander("🛒 3. Abrir Importador de Agendamentos do Portal Atacadão (.csv / .xls / .xlsx)", expanded=False):
+        st.html('<span class="exp-azul"></span>')
         st.caption("Suba a planilha exportada do Portal Atacadão. O sistema cruza a coluna Senha com a coluna Observação do planejamento e traz a Data Anterior vs. Data Atual do agendamento.")
         arq_atacadao = st.file_uploader("📂 Planilha do Portal Atacadão (.csv, .xls ou .xlsx):", type=("csv", "xls", "xlsx"), key="up_atacadao_analise")
         if arq_atacadao is not None:
