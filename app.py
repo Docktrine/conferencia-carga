@@ -1463,6 +1463,17 @@ with st.sidebar:
             color: #0284C7 !important;
             fill: #0284C7 !important;
         }
+        div[data-testid="stElementContainer"]:has(.filtro-expedicao-azul) + div [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) {
+            border-color: rgba(2, 132, 199, 0.35) !important;
+            border-left: 5px solid #0284C7 !important;
+        }
+        div[data-testid="stElementContainer"]:has(.filtro-expedicao-azul) + div [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) summary p {
+            color: #0C4A6E !important;
+        }
+        div[data-testid="stElementContainer"]:has(.filtro-expedicao-azul) + div [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) summary svg {
+            color: #0284C7 !important;
+            fill: #0284C7 !important;
+        }
                 
         </style>
         """,
@@ -4349,6 +4360,7 @@ elif aba == "🚚 Planejamento Logística":
                     
     ferramenta_plan_sel = ""
     if not df_exibir_plan.empty:
+        st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:4px 0 4px 2px;'>🎯 Filtros Rápidos da Programação</div>", unsafe_allow_html=True)        
         f_col1, f_col2, _ = st.columns([2.2, 1.4, 2.4], gap="small")
         with f_col1:
             datas_carreg = sorted(
@@ -4392,6 +4404,7 @@ elif aba == "🚚 Planejamento Logística":
                 f"</div>"
             )
 
+        st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:10px 0 6px 2px;'>🚛 Situação das Cargas no Filtro Atual</div>", unsafe_allow_html=True)        
         k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
         k1.markdown(_card_status_exp("⏳", "Aguardando Veículo", qtd_st1, "#FFFBEB", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
         k2.markdown(_card_status_exp("🚚", "Veículo no Pátio", qtd_st2, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
@@ -4422,6 +4435,7 @@ elif aba == "🚚 Planejamento Logística":
         df_tab_plan["Lead Time"] = [t[0] for t in res_lt_plan]
         df_tab_plan["Sugestão Carreg."] = [t[1] for t in res_lt_plan]
 
+        st.html('<span class="filtro-expedicao-azul"></span>')        
         renderizar_tabela_wms(
             df_tab_plan,
             "planejamento_geral",
@@ -4489,9 +4503,9 @@ elif aba == "🚚 Planejamento Logística":
         with col_op_st:
             with st.container(border=True, height="stretch"):
                 st.markdown(
-                    "<div style='border-left:4px solid #2E7D32; padding-left:10px; margin-bottom:8px;'>"
-                    "<div style='font-size:0.86rem; font-weight:800; color:#141A16;'>⚡ Atualização Rápida de Status</div>"
-                    "<div style='font-size:0.74rem; color:#5A635C;'>Altere o andamento operacional em 1 clique</div>"
+                    "<div style='background:#ECFDF5; border:1px solid rgba(27,94,32,0.25); border-left:5px solid #1B5E20; border-radius:8px; padding:8px 12px; margin-bottom:10px;'>"
+                    "<div style='font-size:0.86rem; font-weight:800; color:#064E3B;'>⚡ Atualização Rápida de Status</div>"
+                    "<div style='font-size:0.74rem; color:#065F46;'>Altere a etapa operacional de qualquer pedido em 1 clique</div>"
                     "</div>",
                     unsafe_allow_html=True
                 )
@@ -4517,9 +4531,9 @@ elif aba == "🚚 Planejamento Logística":
             if tem_permissao("🔔 Lançar Notificações"):
                 with st.container(border=True, height="stretch"):
                     st.markdown(
-                        "<div style='border-left:4px solid #D97706; padding-left:10px; margin-bottom:8px;'>"
-                        "<div style='font-size:0.86rem; font-weight:800; color:#141A16;'>🔔 Lançar Notificação no Pedido</div>"
-                        "<div style='font-size:0.74rem; color:#5A635C;'>Envie alertas diretos para a equipe ou usuário</div>"
+                        "<div style='background:#FFFBEB; border:1px solid rgba(217,119,6,0.30); border-left:5px solid #D97706; border-radius:8px; padding:8px 12px; margin-bottom:10px;'>"
+                        "<div style='font-size:0.86rem; font-weight:800; color:#78350F;'>🔔 Lançar Notificação no Pedido</div>"
+                        "<div style='font-size:0.74rem; color:#92400E;'>Dispare alertas diretos para a equipe ou conferente</div>"
                         "</div>",
                         unsafe_allow_html=True
                     )
@@ -4579,7 +4593,7 @@ elif aba == "🚚 Planejamento Logística":
             div[class*="st-key-btn_undo_parada_fr"] button p { color: #92400E !important; font-weight: 700 !important; }
             div[class*="st-key-btn_limpar_parada_fr"] button { background-color: #FEE2E2 !important; border: 1px solid #DC2626 !important; color: #991B1B !important; }
             div[class*="st-key-btn_limpar_parada_fr"] button p { color: #991B1B !important; font-weight: 700 !important; }
-            </style><div class="calc-frete-banner" style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border-left:5px solid #4CAF50; border-radius:10px; padding:10px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;"><div><div style="color:#A5D6A7; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">Simulador Logístico de Roteiros</div><div style="color:#FFFFFF; font-size:0.88rem; font-weight:600; margin-top:2px;">1ª perna pela Tabela Oficial e entregas extras calculadas automaticamente pelo KM rodado × R$/KM regional.</div></div></div>""", unsafe_allow_html=True)
+            </style><div class="calc-frete-banner" style="background:linear-gradient(90deg, #0F172A 0%, #1E293B 100%); border:1px solid #334155; border-left:6px solid #38BDF8; border-radius:10px; padding:11px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;"><div><div style="color:#7DD3FC; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">🧮 Simulador Logístico de Roteiros</div><div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">1ª perna pela Tabela Oficial e entregas extras calculadas automaticamente pelo KM rodado × R$/KM regional.</div></div></div>""", unsafe_allow_html=True)
 
             @st.cache_data(ttl=43200, show_spinner=False)
             def carregar_tabela_frete_oficial():
@@ -4767,6 +4781,7 @@ elif aba == "🚚 Planejamento Logística":
 
                     if "opcoes_rapidas" in locals() and opcoes_rapidas and total_frete_rota > 0:
                         with st.container(border=True):
+                            st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#0C4A6E; margin-bottom:4px;'>💾 Aplicar Resultado da Simulação no Planejamento</div>", unsafe_allow_html=True)                            
                             ca_p1, ca_p2, _ = st.columns((2.2, 1.0, 2.2), vertical_alignment="bottom")
                             ped_aplicar_fr = ca_p1.selectbox("📌 Vincular e gravar este frete no pedido:", list(opcoes_rapidas.keys()), key="sel_aplicar_frete_ped")
                             if ca_p2.button("💾 Gravar no Pedido", type="primary", use_container_width=True, key="btn_gravar_frete_ped"):
@@ -4787,9 +4802,9 @@ elif aba == "🚚 Planejamento Logística":
     with tab_inc_ped:
         st.markdown(
             """
-            <div style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border-left:5px solid #4CAF50; border-radius:10px; padding:10px 16px; margin-bottom:12px;">
-                <div style="color:#A5D6A7; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">Cadastro Manual de Programação</div>
-                <div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">Consulte o Lead Time e o frete de referência antes de preencher os dados da programação.</div>
+            <div style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
+                <div style="color:#A5D6A7; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">➕ Cadastro Manual de Programação</div>
+                <div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">Consulte o Lead Time e o frete de referência antes de preencher os dados da nova programação.</div>
             </div>
             """,
             unsafe_allow_html=True
@@ -4924,8 +4939,8 @@ elif aba == "🚚 Planejamento Logística":
     with tab_ed_ped:
         st.markdown(
             """
-            <div style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border-left:5px solid #4CAF50; border-radius:10px; padding:10px 16px; margin-bottom:12px;">
-                <div style="color:#A5D6A7; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">Manutenção de Programação</div>
+            <div style="background:linear-gradient(90deg, #272014 0%, #3B2F18 100%); border:1px solid #B45309; border-left:6px solid #F59E0B; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
+                <div style="color:#FDE68A; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">✏️ Manutenção & Ajuste de Programação</div>
                 <div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">Selecione o pedido na lista abaixo para alterar horários, transportadora, frete, status ou excluir o registro.</div>
             </div>
             """,
