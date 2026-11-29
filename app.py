@@ -616,12 +616,29 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
                     df_f = df_f[df_f[col_sel].astype(str).str.lower().str.contains(termo_c.strip().lower(), na=False)]
         fc3.caption(f"📋 Exibindo **{len(df_f)}** de **{len(df_in)}** registro(s)")
     df_f_reset = df_f.reset_index(drop=True)
-    
+
+    cfg_orig = dict(kwargs.get("column_config") or {})
+    cfg_auto = {}
+    for col_n in df_f_reset.columns:
+        cfg_item = cfg_orig.get(col_n)
+        titulo_col = cfg_item.get("label") if isinstance(cfg_item, dict) and cfg_item.get("label") else str(col_n)
+        max_len_tit = len(str(titulo_col))
+        max_len_val = int(df_f_reset[col_n].astype(str).str.len().max()) if not df_f_reset.empty else 0
+        larg_px = max(105, min(380, max(max_len_tit + 3, max_len_val) * 8 + 32))
+        if isinstance(cfg_item, dict):
+            novo_item = dict(cfg_item)
+            if novo_item.get("width") in (None, "small", "medium"):
+                novo_item["width"] = larg_px
+            cfg_auto[col_n] = novo_item
+        else:
+            cfg_auto[col_n] = st.column_config.Column(str(col_n), width=larg_px)
+    kwargs["column_config"] = cfg_auto
+
     styler = df_f_reset.style.apply(
         lambda row: ["background-color: #EFF4EE; color: #111812;" if row.name % 2 == 1 else "background-color: #FAF8F5; color: #111812;" for _ in row],
         axis=1
     )
-    return st.dataframe(styler, **kwargs)   
+    return st.dataframe(styler, **kwargs)
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def _ler_planilha_com_cache(aba):
