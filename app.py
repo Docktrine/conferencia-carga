@@ -1419,25 +1419,25 @@ with st.sidebar:
             color: #FFFFFF !important;
             fill: #FFFFFF !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] {
+        .stMain div[data-testid="stColumn"]:has([style*="#0284C7"]) [data-testid="stExpander"] {
             border-color: rgba(2, 132, 199, 0.35) !important;
             border-left: 5px solid #0284C7 !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] details > summary {
+        .stMain div[data-testid="stColumn"]:has([style*="#0284C7"]) [data-testid="stExpander"] details > summary {
             background: linear-gradient(90deg, #F0F9FF 0%, #FAF8F5 100%) !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#0284C7"]) [data-testid="stExpander"] details > summary svg {
+        .stMain div[data-testid="stColumn"]:has([style*="#0284C7"]) [data-testid="stExpander"] details > summary svg {
             color: #0284C7 !important;
             fill: #0284C7 !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] {
+        .stMain div[data-testid="stColumn"]:has([style*="#DC2626"]) [data-testid="stExpander"] {
             border-color: rgba(220, 38, 38, 0.35) !important;
             border-left: 5px solid #DC2626 !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] details > summary {
+        .stMain div[data-testid="stColumn"]:has([style*="#DC2626"]) [data-testid="stExpander"] details > summary {
             background: linear-gradient(90deg, #FEF2F2 0%, #FAF8F5 100%) !important;
         }
-        .stMain div[data-testid="stVerticalBlock"]:has(> div [style*="#DC2626"]) [data-testid="stExpander"] details > summary svg {
+        .stMain div[data-testid="stColumn"]:has([style*="#DC2626"]) [data-testid="stExpander"] details > summary svg {
             color: #DC2626 !important;
             fill: #DC2626 !important;
         }
