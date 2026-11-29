@@ -4804,8 +4804,8 @@ elif aba == "🚚 Planejamento Logística":
     with sub_inc:
         st.markdown(
             """
-            <div style="background:linear-gradient(90deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
-                <div style="color:#A5D6A7; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">➕ Cadastro Manual de Programação</div>
+            <div style="background:linear-gradient(90deg, #0C4A6E 0%, #0369A1 100%); border:1px solid #0284C7; border-left:6px solid #38BDF8; border-radius:10px; padding:11px 16px; margin-bottom:12px;">
+                <div style="color:#BAE6FD; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">➕ Cadastro Manual de Programação</div>
                 <div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">Consulte o Lead Time e o frete de referência antes de preencher os dados da nova programação.</div>
             </div>
             """,
