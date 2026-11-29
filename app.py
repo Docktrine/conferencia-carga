@@ -1340,38 +1340,47 @@ with st.sidebar:
         }
         /* 5. Barras e Caixas de Filtro Sofisticadas (Acabamento Premium Grano) */
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) {
-            background: linear-gradient(135deg, #DCE7DB 0%, #D0DED0 100%) !important;
-            border: 1px solid rgba(27, 94, 32, 0.35) !important;
-            border-left: 3.5px solid #1B5E20 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 3px 10px rgba(27, 94, 32, 0.06) !important;
+            background: #FAF8F5 !important;
+            border: 1px solid rgba(27, 94, 32, 0.28) !important;
+            border-left: 4px solid #1B5E20 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 2px 6px rgba(20, 26, 22, 0.04) !important;
             overflow: hidden !important;
-            transition: all 0.2s ease !important;
+            transition: all 0.18s ease !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]):hover {
-            border-color: rgba(27, 94, 32, 0.65) !important;
-            box-shadow: 0 5px 14px rgba(27, 94, 32, 0.11) !important;
+            border-color: rgba(27, 94, 32, 0.55) !important;
+            box-shadow: 0 4px 10px rgba(27, 94, 32, 0.08) !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) summary,
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) [data-testid="stExpanderDetails"] {
             background: transparent !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) summary {
-            padding: 8px 14px !important;
+            padding: 7px 14px !important;
+        }
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) [data-testid="stExpanderDetails"] {
+            padding: 8px 14px 12px 14px !important;
         }
         [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) summary p {
             color: #143618 !important;
             font-weight: 700 !important;
-            font-size: 0.85rem !important;
+            font-size: 0.82rem !important;
             letter-spacing: 0.02em !important;
         }
-        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) label p {
-            color: #1B4320 !important;
-            font-weight: 600 !important;
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) [data-testid="stCaptionContainer"] p {
+            background: #E8F5E9 !important;
+            color: #143618 !important;
+            border: 1px solid rgba(27, 94, 32, 0.25) !important;
+            border-radius: 8px !important;
+            padding: 7px 12px !important;
             font-size: 0.78rem !important;
+            text-align: center !important;
+            margin-bottom: 0px !important;
         }
         .stMain div[data-testid="stSelectbox"] label p,
-        .stMain div[data-testid="stMultiSelect"] label p {
+        .stMain div[data-testid="stMultiSelect"] label p,
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-testid="stTextInput"] label p {
             color: #1B5E20 !important;
             font-weight: 800 !important;
             font-size: 0.72rem !important;
@@ -1383,7 +1392,8 @@ with st.sidebar:
             gap: 5px !important;
         }
         .stMain div[data-testid="stSelectbox"] label p::before,
-        .stMain div[data-testid="stMultiSelect"] label p::before {
+        .stMain div[data-testid="stMultiSelect"] label p::before,
+        [data-testid="stExpander"]:has(input[aria-label^="Coluna:"]) div[data-testid="stTextInput"] label p::before {
             content: "";
             display: inline-block;
             width: 6px;
