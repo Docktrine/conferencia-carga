@@ -4578,6 +4578,7 @@ elif aba == "🚚 Planejamento Logística":
                                 else:
                                     st.error("⚠️ Digite a mensagem da notificação antes de salvar.")
     with sub_calc:
+        st.markdown("""<style>
 
             div[data-testid="stExpander"]:has(div[data-testid="stElementContainer"] .calc-frete-banner) { background: linear-gradient(180deg, #F4F7F4 0%, #EAECE7 100%) !important; border: 1.5px solid #2E7D32 !important; border-radius: 14px !important; box-shadow: 0 4px 14px rgba(20, 26, 22, 0.06) !important; }
             div.stButton > button[key="btn_undo_parada_fr"], div[class*="st-key-btn_undo_parada_fr"] button { background-color: #FEF3C7 !important; border: 1px solid #D97706 !important; color: #92400E !important; }
