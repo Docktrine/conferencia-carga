@@ -4784,7 +4784,7 @@ elif aba == "🚚 Planejamento Logística":
                             st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#0C4A6E; margin-bottom:4px;'>💾 Aplicar Resultado da Simulação no Planejamento</div>", unsafe_allow_html=True)                            
                             ca_p1, ca_p2, _ = st.columns((2.2, 1.0, 2.2), vertical_alignment="bottom")
                             ped_aplicar_fr = ca_p1.selectbox("📌 Vincular e gravar este frete no pedido:", list(opcoes_rapidas.keys()), key="sel_aplicar_frete_ped")
-                            if ca_p2.button("💾 Gravar no Pedido", type="primary", use_container_width=True, key="btn_gravar_frete_ped"):
+                            if ca_p2.button("✅ Aplicar Frete no Pedido", type="primary", use_container_width=True, key="btn_gravar_frete_ped"):
                                 idx_fr_alvo = opcoes_rapidas[ped_aplicar_fr]
                                 df_plan["Valor de Frete"] = df_plan["Valor de Frete"].astype(object)
                                 df_plan["Veículo compartilhado"] = df_plan["Veículo compartilhado"].astype(object)
