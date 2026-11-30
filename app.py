@@ -3862,7 +3862,7 @@ elif aba == "📊 Análise de Pedidos":
                 except Exception as e_at:
                     st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
-  def _mostrar_analista_vazio(subtitulo):
+    def _mostrar_analista_vazio(subtitulo):
 
         components.html(
             """
