@@ -5469,186 +5469,215 @@ elif aba == "📋 Gestão de Pedidos":
     m2.markdown(_card_kpi_gestao("⏳", "Faltam Conferir", qtd_pend_gp, "#FFFBEB" if qtd_pend_gp > 0 else "#F8FAFC", "#D97706", "#92400E", "#78350F"), unsafe_allow_html=True)
     m3.markdown(_card_kpi_gestao("✅", "Conferidos (100%)", qtd_conc_gp, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
 
-    st.markdown(
-        """
-        <div style="background:#FFFBEB; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:9px 14px; margin:10px 0 8px 0; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.95rem; font-weight:800; color:#78350F;">⏳ Pedidos Aguardando Conferir</span>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-    if lista_pendentes:
-        renderizar_tabela_wms(
-            pd.DataFrame(lista_pendentes),
-            "gestao_pendentes",
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Carga / Pedido": st.column_config.TextColumn("📦 Carga / Pedido", width="medium"),
-                "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
-                "Qtd de SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
-                "Volumes Pedidos": st.column_config.NumberColumn("📋 Pedidos", width="small"),
-                "Volumes Bipados": st.column_config.NumberColumn("✅ Bipados", width="small"),
-                "Falta Bipar": st.column_config.NumberColumn("⚠️ Falta Bipar", width="small"),
-                "Situação": st.column_config.TextColumn("🚦 Situação", width="medium"),
-            }
-        )
-    else:
-        st.success("🎉 Nenhuma carga pendente! Todas as cargas cadastradas já foram conferidas.")
+    st.divider()
+    abas_gp_titulos = [
+        f"📋 1. Painel Geral ({qtd_pend_gp} pend. | {qtd_conc_gp} conf.)",
+        "🔍 2. Consultar Itens & Cortes"
+    ]
+    mostrar_aba_baixa_gp = (st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR", "ANALISTA")) and bool(lista_pendentes)
+    if mostrar_aba_baixa_gp:
+        abas_gp_titulos.append("✅ 3. Concluir Carga Manualmente")
 
-    st.markdown(
-        """
-        <div style="background:#ECFDF5; border:1px solid rgba(5,150,105,0.35); border-left:5px solid #059669; border-radius:10px; padding:9px 14px; margin:14px 0 8px 0; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.95rem; font-weight:800; color:#064E3B;">✅ Pedidos Conferidos (100% Concluídos)</span>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-    if lista_concluidas:
-        renderizar_tabela_wms(
+    tabs_gp_obj = st.tabs(abas_gp_titulos)
+
+    with tabs_gp_obj[0]:
+        st.markdown(
+            """
+            <div style="background:#FFFBEB; border:1px solid rgba(217,119,6,0.35); border-left:5px solid #D97706; border-radius:10px; padding:9px 14px; margin:4px 0 8px 0; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.95rem; font-weight:800; color:#78350F;">⏳ Pedidos Aguardando Conferir</span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        if lista_pendentes:
+            renderizar_tabela_wms(
+                pd.DataFrame(lista_pendentes),
+                "gestao_pendentes",
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Carga / Pedido": st.column_config.TextColumn("📦 Carga / Pedido", width="medium"),
+                    "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
+                    "Qtd de SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
+                    "Volumes Pedidos": st.column_config.NumberColumn("📋 Pedidos", width="small"),
+                    "Volumes Bipados": st.column_config.NumberColumn("✅ Bipados", width="small"),
+                    "Falta Bipar": st.column_config.NumberColumn("⚠️ Falta Bipar", width="small"),
+                    "Situação": st.column_config.TextColumn("🚦 Situação", width="medium"),
+                }
+            )
+        else:
+            st.success("🎉 Nenhuma carga pendente! Todas as cargas cadastradas já foram conferidas.")
+
+        st.markdown(
+            """
+            <div style="background:#ECFDF5; border:1px solid rgba(5,150,105,0.35); border-left:5px solid #059669; border-radius:10px; padding:9px 14px; margin:14px 0 8px 0; display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.95rem; font-weight:800; color:#064E3B;">✅ Pedidos Conferidos (100% Concluídos)</span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+        if lista_concluidas:
+            renderizar_tabela_wms(
                 pd.DataFrame(lista_concluidas),
                 "gestao_concluidas",
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Carga / Pedido": st.column_config.TextColumn("📦 Carga / Pedido", width="medium"),
-                "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
-                "Qtd de SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
-                "Volumes Pedidos": st.column_config.NumberColumn("📋 Pedidos", width="small"),
-                "Volumes Bipados": st.column_config.NumberColumn("✅ Bipados", width="small"),
-                "Conferido em": st.column_config.TextColumn("📅 Conferido em", width="small"),
-                "Conferido por": st.column_config.TextColumn("👤 Conferido por", width="medium"),
-                "Lacre": st.column_config.TextColumn("🔒 Lacre", width="small"),
-                "Situação": st.column_config.TextColumn("🚦 Situação", width="medium"),
-                "Validação Final": st.column_config.TextColumn("🛡️ Validação Final", width="medium"),
-            }
-        )
-    else:
-        st.info("Nenhuma carga atingiu 100% de conclusão ainda.")
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Carga / Pedido": st.column_config.TextColumn("📦 Carga / Pedido", width="medium"),
+                    "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
+                    "Qtd de SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
+                    "Volumes Pedidos": st.column_config.NumberColumn("📋 Pedidos", width="small"),
+                    "Volumes Bipados": st.column_config.NumberColumn("✅ Bipados", width="small"),
+                    "Conferido em": st.column_config.TextColumn("📅 Conferido em", width="small"),
+                    "Conferido por": st.column_config.TextColumn("👤 Conferido por", width="medium"),
+                    "Lacre": st.column_config.TextColumn("🔒 Lacre", width="small"),
+                    "Situação": st.column_config.TextColumn("🚦 Situação", width="medium"),
+                    "Validação Final": st.column_config.TextColumn("🛡️ Validação Final", width="medium"),
+                }
+            )
+        else:
+            st.info("Nenhuma carga atingiu 100% de conclusão ainda.")
 
-    st.divider()
-    with st.expander("🔍 Consultar Itens e Quantidades de uma Carga"):
-        lista_cargas_consulta = df_todas["id_carga"].unique().tolist()
-        carga_detalhe = st.selectbox("Selecione a carga para visualizar o pedido:", lista_cargas_consulta, key="sel_detalhe_status")
-        
-        df_det = df_todas[df_todas["id_carga"] == carga_detalhe].copy()
-        df_det = df_det[(df_det["pedido_real"] > 0) | (df_det["produto"].astype(str).str.contains(r"\[CORTADO:", regex=True))]
+    with tabs_gp_obj[1]:
+        with st.container(border=True):
+            st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:6px;'>🔍 Consultar Itens e Quantidades de uma Carga</div>", unsafe_allow_html=True)
+            lista_cargas_consulta = df_todas["id_carga"].unique().tolist()
+            carga_detalhe = st.selectbox("Selecione a carga para visualizar o pedido:", lista_cargas_consulta, key="sel_detalhe_status")
+            
+            df_det = df_todas[df_todas["id_carga"] == carga_detalhe].copy()
+            df_det = df_det[(df_det["pedido_real"] > 0) | (df_det["produto"].astype(str).str.contains(r"\[CORTADO:", regex=True))]
 
-        linhas_pedido = list()
-        itens_cortados_edicao = {}
+            linhas_pedido = list()
+            itens_cortados_edicao = {}
 
-        for _, r in df_det.iterrows():
-            prod_raw = str(r["produto"])
-            if "[CORTADO:" in prod_raw.upper():
-                desc_limpa = re.split(r"\s*\[CORTADO:", prod_raw, flags=re.IGNORECASE)[0].strip()
-                trecho_corte = re.split(r"\[CORTADO:", prod_raw, flags=re.IGNORECASE)[-1].rstrip("]").strip()
-                if re.search(r"\|\s*MOTIVO\s*:", trecho_corte, flags=re.IGNORECASE):
-                    partes = re.split(r"\|\s*MOTIVO\s*:", trecho_corte, maxsplit=1, flags=re.IGNORECASE)
-                    qtd_corte_str = partes[0].strip()
-                    motivo_info = partes[1].strip()
+            for _, r in df_det.iterrows():
+                prod_raw = str(r["produto"])
+                if "[CORTADO:" in prod_raw.upper():
+                    desc_limpa = re.split(r"\s*\[CORTADO:", prod_raw, flags=re.IGNORECASE)[0].strip()
+                    trecho_corte = re.split(r"\[CORTADO:", prod_raw, flags=re.IGNORECASE)[-1].rstrip("]").strip()
+                    if re.search(r"\|\s*MOTIVO\s*:", trecho_corte, flags=re.IGNORECASE):
+                        partes = re.split(r"\|\s*MOTIVO\s*:", trecho_corte, maxsplit=1, flags=re.IGNORECASE)
+                        qtd_corte_str = partes[0].strip()
+                        motivo_info = partes[1].strip()
+                    else:
+                        qtd_corte_str = trecho_corte
+                        motivo_info = ""
+
+                    try:
+                        nums = [int(n.strip()) for n in qtd_corte_str.split("->")]
+                        qtd_cortada_num = max(0, nums[0] - nums[1]) if len(nums) == 2 else qtd_corte_str
+                    except Exception:
+                        qtd_cortada_num = qtd_corte_str
+
+                    corte_info = f"✂️ {qtd_cortada_num}"
+                    itens_cortados_edicao[f"{r['codigo']} - {desc_limpa} ({qtd_corte_str})"] = {
+                        "codigo": r["codigo"],
+                        "desc_limpa": desc_limpa,
+                        "qtd_corte_str": qtd_corte_str,
+                        "motivo_atual": motivo_info
+                    }
                 else:
-                    qtd_corte_str = trecho_corte
+                    desc_limpa = prod_raw
+                    corte_info = ""
                     motivo_info = ""
 
-                try:
-                    nums = [int(n.strip()) for n in qtd_corte_str.split("->")]
-                    qtd_cortada_num = max(0, nums[0] - nums[1]) if len(nums) == 2 else qtd_corte_str
-                except Exception:
-                    qtd_cortada_num = qtd_corte_str
+                linhas_pedido.append({
+                    "SKU": r["codigo"],
+                    "Descrição": desc_limpa,
+                    "Quantidade": int(r["pedido_real"]),
+                    "Corte": corte_info,
+                    "Motivo do Corte": motivo_info
+                })
 
-                corte_info = f"✂️ {qtd_cortada_num}"
-                itens_cortados_edicao[f"{r['codigo']} - {desc_limpa} ({qtd_corte_str})"] = {
-                    "codigo": r["codigo"],
-                    "desc_limpa": desc_limpa,
-                    "qtd_corte_str": qtd_corte_str,
-                    "motivo_atual": motivo_info
-                }
+            if linhas_pedido:
+                st.dataframe(pd.DataFrame(linhas_pedido), use_container_width=True, hide_index=True)
+
+                if itens_cortados_edicao and tem_permissao("✂️ Gerar e Editar Cortes"):
+                    st.markdown("---")
+                    st.markdown("**✏️ Editar Motivo do Corte**")
+                    item_edit_label = st.selectbox(
+                        "Selecione o item cortado para alterar o motivo:",
+                        list(itens_cortados_edicao.keys()),
+                        key="sel_edit_motivo_corte"
+                    )
+                    dados_edit = itens_cortados_edicao[item_edit_label]
+                    novo_motivo_corte = st.text_input(
+                        "Novo motivo / observação do corte:",
+                        value=dados_edit["motivo_atual"],
+                        placeholder="Digite o novo motivo do corte...",
+                        key=f"input_edit_motivo_{carga_detalhe}_{dados_edit['codigo']}"
+                    )
+                    if st.button("💾 Salvar Novo Motivo do Corte", type="primary", key="btn_salvar_motivo_corte"):
+                        df_banco_edit_corte = carregar_dados("cargas")
+                        filtro_ed = (df_banco_edit_corte["id_carga"] == carga_detalhe) & (df_banco_edit_corte["codigo"].apply(limpar_texto) == limpar_texto(dados_edit["codigo"]))
+                        if filtro_ed.any():
+                            idx_ed = df_banco_edit_corte.index[filtro_ed][0]
+                            motivo_novo_limpo = novo_motivo_corte.strip()
+                            if motivo_novo_limpo:
+                                nova_tag = f" [CORTADO: {dados_edit['qtd_corte_str']} | Motivo: {motivo_novo_limpo}]"
+                            else:
+                                nova_tag = f" [CORTADO: {dados_edit['qtd_corte_str']}]"
+                            df_banco_edit_corte.at[idx_ed, "produto"] = dados_edit["desc_limpa"] + nova_tag
+                            salvar_dados(df_banco_edit_corte, "cargas")
+                            st.session_state.toast_global = "Motivo do corte atualizado com sucesso!"
+                            st.rerun()
             else:
-                desc_limpa = prod_raw
-                corte_info = ""
-                motivo_info = ""
+                st.info("Nenhum item encontrado neste pedido.")
 
-            linhas_pedido.append({
-                "SKU": r["codigo"],
-                "Descrição": desc_limpa,
-                "Quantidade": int(r["pedido_real"]),
-                "Corte": corte_info,
-                "Motivo do Corte": motivo_info
-            })
+    if mostrar_aba_baixa_gp:
+        with tabs_gp_obj[2]:
+            with st.container(border=True):
+                st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>✅ Administrativo: Concluir Carga 100% Automaticamente</div>", unsafe_allow_html=True)
+                st.caption("Confira abaixo os SKUs e quantidades da carga antes de concluir sua conferência.")
+                opcoes_baixa = [item["Carga / Pedido"] for item in lista_pendentes]
+                c_bx1, c_bx2 = st.columns((2, 1))
+                carga_baixa = c_bx1.selectbox("Selecione a carga pendente para concluir:", opcoes_baixa, key="sel_baixa_manual_gp")
+                lacre_baixa = c_bx2.text_input("Lacre (Opcional):", placeholder="Ex: 123456", key="in_lacre_baixa_gp")
 
-        if linhas_pedido:
-            st.dataframe(pd.DataFrame(linhas_pedido), use_container_width=True, hide_index=True)
+                df_itens_bx = df_todas[df_todas["id_carga"] == carga_baixa].copy()
+                df_itens_bx = df_itens_bx[(df_itens_bx["pedido_real"] > 0) | (df_itens_bx["bipado"] > 0)]
+                if not df_itens_bx.empty:
+                    df_prev_bx = pd.DataFrame({
+                        "SKU": df_itens_bx["codigo"],
+                        "Produto": df_itens_bx["produto"],
+                        "Qtd Pedida": df_itens_bx["pedido_real"],
+                        "Qtd Bipado": df_itens_bx["bipado"],
+                        "Falta": (df_itens_bx["pedido_real"] - df_itens_bx["bipado"]).clip(lower=0)
+                    })
+                    st.dataframe(df_prev_bx, use_container_width=True, hide_index=True)
 
-            if itens_cortados_edicao and tem_permissao("✂️ Gerar e Editar Cortes"):
-                st.markdown("---")
-                st.markdown("**✏️ Editar Motivo do Corte**")
-                item_edit_label = st.selectbox(
-                    "Selecione o item cortado para alterar o motivo:",
-                    list(itens_cortados_edicao.keys()),
-                    key="sel_edit_motivo_corte"
-                )
-                dados_edit = itens_cortados_edicao[item_edit_label]
-                novo_motivo_corte = st.text_input(
-                    "Novo motivo / observação do corte:",
-                    value=dados_edit["motivo_atual"],
-                    placeholder="Digite o novo motivo do corte...",
-                    key=f"input_edit_motivo_{carga_detalhe}_{dados_edit['codigo']}"
-                )
-                if st.button("💾 Salvar Novo Motivo do Corte", type="primary", key="btn_salvar_motivo_corte"):
-                    df_banco_edit_corte = carregar_dados("cargas")
-                    filtro_ed = (df_banco_edit_corte["id_carga"] == carga_detalhe) & (df_banco_edit_corte["codigo"].apply(limpar_texto) == limpar_texto(dados_edit["codigo"]))
-                    if filtro_ed.any():
-                        idx_ed = df_banco_edit_corte.index[filtro_ed][0]
-                        motivo_novo_limpo = novo_motivo_corte.strip()
-                        if motivo_novo_limpo:
-                            nova_tag = f" [CORTADO: {dados_edit['qtd_corte_str']} | Motivo: {motivo_novo_limpo}]"
-                        else:
-                            nova_tag = f" [CORTADO: {dados_edit['qtd_corte_str']}]"
-                        df_banco_edit_corte.at[idx_ed, "produto"] = dados_edit["desc_limpa"] + nova_tag
-                        salvar_dados(df_banco_edit_corte, "cargas")
-                        st.session_state.toast_global = "Motivo do corte atualizado com sucesso!"
+                conf_baixa = st.checkbox(f"Confirmo que desejo marcar a carga '{carga_baixa}' como 100% conferida agora.", key="chk_baixa_manual_gp")
+
+                if st.button("✅ Marcar Carga como 100% Conferida", type="primary", disabled=not conf_baixa, key="btn_baixa_manual_gp"):
+                    df_banco_bx = carregar_dados("cargas")
+                    mask_bx = df_banco_bx["id_carga"] == carga_baixa
+                    if mask_bx.any():
+                        df_banco_bx.loc[mask_bx, "bipado"] = pd.to_numeric(df_banco_bx.loc[mask_bx, "pedido_real"], errors="coerce").fillna(0).astype(int)
+                        if lacre_baixa.strip():
+                            if "lacre" not in df_banco_bx.columns:
+                                df_banco_bx["lacre"] = ""
+                            df_banco_bx["lacre"] = df_banco_bx["lacre"].astype(object)
+                            df_banco_bx.loc[mask_bx, "lacre"] = limpar_texto(lacre_baixa)
+                        salvar_dados(df_banco_bx, "cargas")
+
+                        df_bipes_bx = carregar_dados("bipes")
+                        agora_bx = datetime.now(FUSO_BR).strftime("%d/%m/%Y %H:%M:%S")
+                        reg_bx = pd.DataFrame([{
+                            "data_hora": agora_bx,
+                            "id_carga": carga_baixa,
+                            "etiqueta": "BAIXA-MANUAL",
+                            "codigo_bipado": "TODOS",
+                            "codigo_vinculado": "TODOS",
+                            "tipo": "CONCLUSAO MANUAL",
+                            "lote": "-",
+                            "quantidade": int(pd.to_numeric(df_banco_bx.loc[mask_bx, "pedido_real"], errors="coerce").fillna(0).sum()),
+                            "conferente": st.session_state.nome_usuario
+                        }])
+                        df_bipes_bx = pd.concat([reg_bx, df_bipes_bx], ignore_index=True) if not df_bipes_bx.empty else reg_bx
+                        salvar_dados(df_bipes_bx, "bipes")
+
+                        st.session_state.toast_global = f"Carga '{carga_baixa}' concluída 100% e movida para Conferidas!"
                         st.rerun()
-        else:
-            st.info("Nenhum item encontrado neste pedido.")
-    if st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR", "ANALISTA") and lista_pendentes:
-        with st.expander("✅ Administrativo: Concluir Carga 100% Automaticamente"):
-            st.caption("Use esta opção quando uma carga já foi expedida ou conferida fisicamente e precisa sair da fila de pendentes.")
-            opcoes_baixa = [item["Carga / Pedido"] for item in lista_pendentes]
-            c_bx1, c_bx2 = st.columns((2, 1))
-            carga_baixa = c_bx1.selectbox("Selecione a carga pendente para concluir:", opcoes_baixa, key="sel_baixa_manual_gp")
-            lacre_baixa = c_bx2.text_input("Lacre (Opcional):", placeholder="Ex: 123456", key="in_lacre_baixa_gp")
-            conf_baixa = st.checkbox(f"Confirmo que desejo marcar a carga '{carga_baixa}' como 100% conferida agora.", key="chk_baixa_manual_gp")
-
-            if st.button("✅ Marcar Carga como 100% Conferida", type="primary", disabled=not conf_baixa, key="btn_baixa_manual_gp"):
-                df_banco_bx = carregar_dados("cargas")
-                mask_bx = df_banco_bx["id_carga"] == carga_baixa
-                if mask_bx.any():
-                    df_banco_bx.loc[mask_bx, "bipado"] = pd.to_numeric(df_banco_bx.loc[mask_bx, "pedido_real"], errors="coerce").fillna(0).astype(int)
-                    if lacre_baixa.strip():
-                        if "lacre" not in df_banco_bx.columns:
-                            df_banco_bx["lacre"] = ""
-                        df_banco_bx["lacre"] = df_banco_bx["lacre"].astype(object)
-                        df_banco_bx.loc[mask_bx, "lacre"] = limpar_texto(lacre_baixa)
-                    salvar_dados(df_banco_bx, "cargas")
-
-                    df_bipes_bx = carregar_dados("bipes")
-                    agora_bx = datetime.now(FUSO_BR).strftime("%d/%m/%Y %H:%M:%S")
-                    reg_bx = pd.DataFrame([{
-                        "data_hora": agora_bx,
-                        "id_carga": carga_baixa,
-                        "etiqueta": "BAIXA-MANUAL",
-                        "codigo_bipado": "TODOS",
-                        "codigo_vinculado": "TODOS",
-                        "tipo": "CONCLUSAO MANUAL",
-                        "lote": "-",
-                        "quantidade": int(pd.to_numeric(df_banco_bx.loc[mask_bx, "pedido_real"], errors="coerce").fillna(0).sum()),
-                        "conferente": st.session_state.nome_usuario
-                    }])
-                    df_bipes_bx = pd.concat([reg_bx, df_bipes_bx], ignore_index=True) if not df_bipes_bx.empty else reg_bx
-                    salvar_dados(df_bipes_bx, "bipes")
-
-                    st.session_state.toast_global = f"Carga '{carga_baixa}' concluída 100% e movida para Conferidas!"
-                    st.rerun()
             
 elif aba == "📦 Conferência dos Pedidos":
     st.title("📦 Conferência dos Pedidos")
