@@ -6315,7 +6315,7 @@ elif aba == "✅ Auditoria e Ajustes":
         if not cargas_disponiveis_aud:
             st.success("🎉 Todas as cargas cadastradas já foram validadas!")
         else:
-            col_aud_esq, col_aud_dir = st.columns((1.15, 1.35), gap="medium", vertical_alignment="center")
+            col_aud_esq, col_aud_dir, _ = st.columns((1.0, 1.35, 1.65), gap="medium", vertical_alignment="center")
             with col_aud_esq:
                 carga_selecionada = st.selectbox("Selecione a Carga para Auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
 
@@ -6629,179 +6629,188 @@ elif aba == "✅ Auditoria e Ajustes":
     if eh_gestao_arq_aud:
         idx_tab_aud += 1
         with tabs_aud_obj[idx_tab_aud]:
-            if cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN":
-                with st.container(border=True):
-                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos Selecionados como Auditados</div>", unsafe_allow_html=True)
-                    st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
-                    selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados acima", value=False)
-                    cargas_lote_escolhidas = st.multiselect(
-                        "Pedidos para marcar como Auditado (Histórico):",
-                        options=cargas_disponiveis_aud,
-                        default=cargas_disponiveis_aud if selecionar_todos_lote else list()
-                    )
-                    if st.button("✅ Marcar Selecionados como Auditado (Histórico)", disabled=len(cargas_lote_escolhidas) == 0):
-                        limpar_cache_operacional()
-                        df_plan_lote = carregar_dados("planejamento")
-                        if df_plan_lote is None:
-                            st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
-                            st.stop()
-                        for c_pl in COLUNAS_PLANEJAMENTO:
-                            if c_pl not in df_plan_lote.columns:
-                                df_plan_lote[c_pl] = ""
-                        df_plan_lote = df_plan_lote.fillna("").astype(object)
+            mostrar_baixa_lote = bool(cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN")
+            if mostrar_baixa_lote and cargas_ja_validadas:
+                col_baixa_tab, col_arq_tab = st.columns(2, gap="medium")
+            else:
+                col_baixa_tab = st.container()
+                col_arq_tab = st.container()
 
-                        novas_linhas_lote = list()
-                        for cid_ant in cargas_lote_escolhidas:
-                            cid_l = limpar_texto(cid_ant)
-                            mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
-                            if mask_match.any():
-                                df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
-                            else:
-                                nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
-                                nl["id_carga"] = cid_ant
-                                nl["Status"] = "✅ Carregado / Liberado"
-                                nl["validado"] = "Auditado (Histórico)"
-                                novas_linhas_lote.append(nl)
+            if mostrar_baixa_lote:
+                with col_baixa_tab:
+                    with st.container(border=True):
+                        st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
+                        st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
+                        selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados", value=False)
+                        cargas_lote_escolhidas = st.multiselect(
+                            "Pedidos para marcar como Auditado (Histórico):",
+                            options=cargas_disponiveis_aud,
+                            default=cargas_disponiveis_aud if selecionar_todos_lote else list()
+                        )
+                        if st.button("✅ Marcar Selecionados como Auditado", type="primary", disabled=len(cargas_lote_escolhidas) == 0):
+                            limpar_cache_operacional()
+                            df_plan_lote = carregar_dados("planejamento")
+                            if df_plan_lote is None:
+                                st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
+                                st.stop()
+                            for c_pl in COLUNAS_PLANEJAMENTO:
+                                if c_pl not in df_plan_lote.columns:
+                                    df_plan_lote[c_pl] = ""
+                            df_plan_lote = df_plan_lote.fillna("").astype(object)
 
-                        if novas_linhas_lote:
-                            df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
+                            novas_linhas_lote = list()
+                            for cid_ant in cargas_lote_escolhidas:
+                                cid_l = limpar_texto(cid_ant)
+                                mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
+                                if mask_match.any():
+                                    df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
+                                else:
+                                    nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
+                                    nl["id_carga"] = cid_ant
+                                    nl["Status"] = "✅ Carregado / Liberado"
+                                    nl["validado"] = "Auditado (Histórico)"
+                                    novas_linhas_lote.append(nl)
 
-                        salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
-                        limpar_cache_operacional()
-                        st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
-                        st.rerun()
+                            if novas_linhas_lote:
+                                df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
+
+                            salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
+                            limpar_cache_operacional()
+                            st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
+                            st.rerun()
 
             if cargas_ja_validadas:
-                with st.container(border=True):
-                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗄️ Arquivar Cargas Já Auditadas (Por Período)</div>", unsafe_allow_html=True)
-                    st.caption("Selecione um período para arquivar cargas já auditadas. Os registros encerrados são movidos para o histórico para manter o sistema leve, sem afetar as cargas em andamento.")
+                with col_arq_tab:
+                    with st.container(border=True):
+                        st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗄️ Arquivar Cargas Já Auditadas (Por Período)</div>", unsafe_allow_html=True)
+                        st.caption("Mova cargas encerradas para o histórico mantendo o sistema leve, sem afetar as cargas em andamento.")
 
-                    c_arq_dt1, c_arq_dt2 = st.columns(2)
-                    hoje_arq = datetime.now(FUSO_BR).date()
-                    dt_ini_arq = c_arq_dt1.date_input("📅 Data Inicial:", value=hoje_arq.replace(day=1), format="DD/MM/YYYY", key="dt_ini_arq")
-                    dt_fim_arq = c_arq_dt2.date_input("📅 Data Final:", value=hoje_arq, format="DD/MM/YYYY", key="dt_fim_arq")
+                        c_arq_dt1, c_arq_dt2 = st.columns(2)
+                        hoje_arq = datetime.now(FUSO_BR).date()
+                        dt_ini_arq = c_arq_dt1.date_input("📅 Data Inicial:", value=hoje_arq.replace(day=1), format="DD/MM/YYYY", key="dt_ini_arq")
+                        dt_fim_arq = c_arq_dt2.date_input("📅 Data Final:", value=hoje_arq, format="DD/MM/YYYY", key="dt_fim_arq")
 
-                    if dt_ini_arq > dt_fim_arq:
-                        st.warning("⚠️ A Data Inicial não pode ser maior que a Data Final.")
-                    else:
-                        df_cargas_base_arq = carregar_dados("cargas")
-                        df_plan_base_arq = carregar_dados("planejamento")
-                        df_bipes_base_arq = carregar_dados("bipes")
-
-                        mapa_data_carga = {}
-                        if df_plan_base_arq is not None and not df_plan_base_arq.empty and "Data" in df_plan_base_arq.columns:
-                            for _, rp_a in df_plan_base_arq.iterrows():
-                                dt_p_a = interpretar_data_br(rp_a.get("Data", ""))
-                                if dt_p_a is not None:
-                                    for col_k_a in ("id_carga", "Nº Pedido"):
-                                        val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
-                                        if val_k_a:
-                                            mapa_data_carga[val_k_a] = dt_p_a
-                                            for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
-                                                mapa_data_carga[tok_a] = dt_p_a
-
-                        if df_bipes_base_arq is not None and not df_bipes_base_arq.empty and "id_carga" in df_bipes_base_arq.columns and "data_hora" in df_bipes_base_arq.columns:
-                            for _, rb_a in df_bipes_base_arq.iterrows():
-                                cid_b_a = limpar_texto(rb_a.get("id_carga", ""))
-                                if cid_b_a and cid_b_a not in mapa_data_carga:
-                                    dt_b_a = interpretar_data_br(rb_a.get("data_hora", ""))
-                                    if dt_b_a is not None:
-                                        mapa_data_carga[cid_b_a] = dt_b_a
-
-                        cargas_ativas_aud = [
-                            limpar_texto(c) for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist()
-                            if limpar_texto(c) in cargas_ja_validadas
-                        ]
-                        cargas_no_periodo = sorted([
-                            cid_chk for cid_chk in cargas_ativas_aud
-                            if (cid_chk in mapa_data_carga) and (dt_ini_arq <= mapa_data_carga[cid_chk] <= dt_fim_arq)
-                        ])
-
-                        if cargas_no_periodo:
-                            st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** encontrada(s) entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
-                            sel_arq_todas = st.checkbox("Selecionar todas as cargas deste período", value=False, key="chk_arq_todas")
-                            escolhidas_arq = st.multiselect(
-                                "Confirme ou ajuste as cargas que serão arquivadas:",
-                                options=cargas_no_periodo,
-                                default=cargas_no_periodo if sel_arq_todas else list(),
-                                key="ms_cargas_arquivar"
-                            )
-                            if st.button("🗄️ Mover Selecionadas para o Histórico", type="primary", disabled=len(escolhidas_arq) == 0, key="btn_exec_arquivar"):
-                                with st.spinner("Arquivando cargas, etiquetas e planejamento com segurança..."):
-                                    limpar_cache_operacional()
-                                    df_c_at = carregar_dados("cargas")
-                                    df_b_at = carregar_dados("bipes")
-                                    df_p_at = carregar_dados("planejamento")
-
-                                    if df_c_at is None or df_c_at.empty:
-                                        st.error("⚠️ Falha ao ler a aba 'cargas'. Operação cancelada por segurança.")
-                                        st.stop()
-
-                                    ids_arq_set = {limpar_texto(x) for x in escolhidas_arq}
-
-                                    mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
-                                    df_c_mover = df_c_at[mask_c_arq].copy()
-                                    df_c_ficar = df_c_at[~mask_c_arq].copy()
-
-                                    if not df_c_mover.empty:
-                                        df_c_hist = carregar_dados("cargas_historico")
-                                        df_c_hist_final = pd.concat([df_c_hist, df_c_mover], ignore_index=True) if not df_c_hist.empty else df_c_mover
-                                        salvar_dados(df_c_hist_final, "cargas_historico")
-
-                                        if df_c_ficar.empty:
-                                            linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
-                                            conn.update(worksheet="cargas", data=linha_vazia_c)
-                                        else:
-                                            salvar_dados(df_c_ficar, "cargas")
-
-                                    if df_b_at is not None and not df_b_at.empty and "id_carga" in df_b_at.columns:
-                                        mask_b_arq = df_b_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
-                                        df_b_mover = df_b_at[mask_b_arq].copy()
-                                        df_b_ficar = df_b_at[~mask_b_arq].copy()
-
-                                        if not df_b_mover.empty:
-                                            df_b_hist = carregar_dados("bipes_historico")
-                                            df_b_hist_final = pd.concat([df_b_hist, df_b_mover], ignore_index=True) if not df_b_hist.empty else df_b_mover
-                                            salvar_dados(df_b_hist_final, "bipes_historico")
-
-                                            if df_b_ficar.empty:
-                                                linha_vazia_b = pd.DataFrame([{col: "" for col in df_b_at.columns}])
-                                                conn.update(worksheet="bipes", data=linha_vazia_b)
-                                            else:
-                                                salvar_dados(df_b_ficar, "bipes")
-
-                                    if df_p_at is not None and not df_p_at.empty:
-                                        def _linha_plan_no_arq(row_pa):
-                                            for c_pa in ("id_carga", "Nº Pedido"):
-                                                v_pa = limpar_texto(row_pa.get(c_pa, ""))
-                                                if v_pa in ids_arq_set:
-                                                    return True
-                                                for tk in re.findall(r"[A-Z0-9-]+", v_pa):
-                                                    if tk in ids_arq_set:
-                                                        return True
-                                            return False
-
-                                        mask_p_arq = df_p_at.apply(_linha_plan_no_arq, axis=1)
-                                        df_p_mover = df_p_at[mask_p_arq].copy()
-                                        df_p_ficar = df_p_at[~mask_p_arq].copy()
-
-                                        if not df_p_mover.empty:
-                                            df_p_hist = carregar_dados("planejamento_historico")
-                                            df_p_hist_final = pd.concat([df_p_hist, df_p_mover], ignore_index=True) if not df_p_hist.empty else df_p_mover
-                                            salvar_dados(df_p_hist_final, "planejamento_historico")
-
-                                            if df_p_ficar.empty:
-                                                linha_vazia_p = pd.DataFrame([{col: "" for col in df_p_at.columns}])
-                                                conn.update(worksheet="planejamento", data=linha_vazia_p)
-                                            else:
-                                                salvar_dados(df_p_ficar, "planejamento")
-
-                                    limpar_cache_operacional()
-                                    st.success(f"🗄️ {len(escolhidas_arq)} carga(s) arquivada(s) com segurança em 'cargas_historico', 'bipes_historico' e 'planejamento_historico'!")
-                                    st.rerun()
+                        if dt_ini_arq > dt_fim_arq:
+                            st.warning("⚠️ A Data Inicial não pode ser maior que a Data Final.")
                         else:
-                            st.caption("Nenhuma carga auditada encontrada neste intervalo de datas.")
-            else:
+                            df_cargas_base_arq = carregar_dados("cargas")
+                            df_plan_base_arq = carregar_dados("planejamento")
+                            df_bipes_base_arq = carregar_dados("bipes")
+
+                            mapa_data_carga = {}
+                            if df_plan_base_arq is not None and not df_plan_base_arq.empty and "Data" in df_plan_base_arq.columns:
+                                for _, rp_a in df_plan_base_arq.iterrows():
+                                    dt_p_a = interpretar_data_br(rp_a.get("Data", ""))
+                                    if dt_p_a is not None:
+                                        for col_k_a in ("id_carga", "Nº Pedido"):
+                                            val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
+                                            if val_k_a:
+                                                mapa_data_carga[val_k_a] = dt_p_a
+                                                for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
+                                                    mapa_data_carga[tok_a] = dt_p_a
+
+                            if df_bipes_base_arq is not None and not df_bipes_base_arq.empty and "id_carga" in df_bipes_base_arq.columns and "data_hora" in df_bipes_base_arq.columns:
+                                for _, rb_a in df_bipes_base_arq.iterrows():
+                                    cid_b_a = limpar_texto(rb_a.get("id_carga", ""))
+                                    if cid_b_a and cid_b_a not in mapa_data_carga:
+                                        dt_b_a = interpretar_data_br(rb_a.get("data_hora", ""))
+                                        if dt_b_a is not None:
+                                            mapa_data_carga[cid_b_a] = dt_b_a
+
+                            cargas_ativas_aud = [
+                                limpar_texto(c) for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist()
+                                if limpar_texto(c) in cargas_ja_validadas
+                            ]
+                            cargas_no_periodo = sorted([
+                                cid_chk for cid_chk in cargas_ativas_aud
+                                if (cid_chk in mapa_data_carga) and (dt_ini_arq <= mapa_data_carga[cid_chk] <= dt_fim_arq)
+                            ])
+
+                            if cargas_no_periodo:
+                                st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
+                                sel_arq_todas = st.checkbox("Selecionar todas as cargas deste período", value=False, key="chk_arq_todas")
+                                escolhidas_arq = st.multiselect(
+                                    "Confirme ou ajuste as cargas que serão arquivadas:",
+                                    options=cargas_no_periodo,
+                                    default=cargas_no_periodo if sel_arq_todas else list(),
+                                    key="ms_cargas_arquivar"
+                                )
+                                if st.button("🗄️ Mover Selecionadas para o Histórico", type="primary", disabled=len(escolhidas_arq) == 0, key="btn_exec_arquivar"):
+                                    with st.spinner("Arquivando cargas, etiquetas e planejamento com segurança..."):
+                                        limpar_cache_operacional()
+                                        df_c_at = carregar_dados("cargas")
+                                        df_b_at = carregar_dados("bipes")
+                                        df_p_at = carregar_dados("planejamento")
+
+                                        if df_c_at is None or df_c_at.empty:
+                                            st.error("⚠️ Falha ao ler a aba 'cargas'. Operação cancelada por segurança.")
+                                            st.stop()
+
+                                        ids_arq_set = {limpar_texto(x) for x in escolhidas_arq}
+
+                                        mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
+                                        df_c_mover = df_c_at[mask_c_arq].copy()
+                                        df_c_ficar = df_c_at[~mask_c_arq].copy()
+
+                                        if not df_c_mover.empty:
+                                            df_c_hist = carregar_dados("cargas_historico")
+                                            df_c_hist_final = pd.concat([df_c_hist, df_c_mover], ignore_index=True) if not df_c_hist.empty else df_c_mover
+                                            salvar_dados(df_c_hist_final, "cargas_historico")
+
+                                            if df_c_ficar.empty:
+                                                linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
+                                                conn.update(worksheet="cargas", data=linha_vazia_c)
+                                            else:
+                                                salvar_dados(df_c_ficar, "cargas")
+
+                                        if df_b_at is not None and not df_b_at.empty and "id_carga" in df_b_at.columns:
+                                            mask_b_arq = df_b_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
+                                            df_b_mover = df_b_at[mask_b_arq].copy()
+                                            df_b_ficar = df_b_at[~mask_b_arq].copy()
+
+                                            if not df_b_mover.empty:
+                                                df_b_hist = carregar_dados("bipes_historico")
+                                                df_b_hist_final = pd.concat([df_b_hist, df_b_mover], ignore_index=True) if not df_b_hist.empty else df_b_mover
+                                                salvar_dados(df_b_hist_final, "bipes_historico")
+
+                                                if df_b_ficar.empty:
+                                                    linha_vazia_b = pd.DataFrame([{col: "" for col in df_b_at.columns}])
+                                                    conn.update(worksheet="bipes", data=linha_vazia_b)
+                                                else:
+                                                    salvar_dados(df_b_ficar, "bipes")
+
+                                        if df_p_at is not None and not df_p_at.empty:
+                                            def _linha_plan_no_arq(row_pa):
+                                                for c_pa in ("id_carga", "Nº Pedido"):
+                                                    v_pa = limpar_texto(row_pa.get(c_pa, ""))
+                                                    if v_pa in ids_arq_set:
+                                                        return True
+                                                    for tk in re.findall(r"[A-Z0-9-]+", v_pa):
+                                                        if tk in ids_arq_set:
+                                                            return True
+                                                return False
+
+                                            mask_p_arq = df_p_at.apply(_linha_plan_no_arq, axis=1)
+                                            df_p_mover = df_p_at[mask_p_arq].copy()
+                                            df_p_ficar = df_p_at[~mask_p_arq].copy()
+
+                                            if not df_p_mover.empty:
+                                                df_p_hist = carregar_dados("planejamento_historico")
+                                                df_p_hist_final = pd.concat([df_p_hist, df_p_mover], ignore_index=True) if not df_p_hist.empty else df_p_mover
+                                                salvar_dados(df_p_hist_final, "planejamento_historico")
+
+                                                if df_p_ficar.empty:
+                                                    linha_vazia_p = pd.DataFrame([{col: "" for col in df_p_at.columns}])
+                                                    conn.update(worksheet="planejamento", data=linha_vazia_p)
+                                                else:
+                                                    salvar_dados(df_p_ficar, "planejamento")
+
+                                        limpar_cache_operacional()
+                                        st.success(f"🗄️ {len(escolhidas_arq)} carga(s) arquivada(s) com segurança em 'cargas_historico', 'bipes_historico' e 'planejamento_historico'!")
+                                        st.rerun()
+                            else:
+                                st.caption("Nenhuma carga auditada encontrada neste intervalo de datas.")
+            elif not mostrar_baixa_lote:
                 st.info("Nenhuma carga auditada disponível para arquivamento no momento.")
 
 elif aba == "👥 Central de Usuários":
