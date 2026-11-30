@@ -6315,6 +6315,8 @@ elif aba == "✅ Auditoria e Ajustes":
     idx_tab_aud = 0
 
     with tabs_aud_obj[idx_tab_aud]:
+        if not cargas_disponiveis_aud:
+            st.success("🎉 Todas as cargas cadastradas já foram validadas!")
         else:
             with st.container(border=True):
                 col_aud_esq, col_aud_dir, _ = st.columns((0.95, 1.45, 1.60), gap="medium", vertical_alignment="bottom")
