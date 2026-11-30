@@ -6652,7 +6652,7 @@ elif aba == "✅ Auditoria e Ajustes":
 
             if mostrar_baixa_lote:
                 with col_baixa_tab:
-                    with st.container(border=True):
+                    with st.container(border=True, height="stretch"):
                         st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
                         st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
                         selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados", value=False)
@@ -6695,7 +6695,7 @@ elif aba == "✅ Auditoria e Ajustes":
 
             if cargas_ja_validadas:
                 with col_arq_tab:
-                    with st.container(border=True):
+                    with st.container(border=True, height="stretch"):
                         st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗄️ Arquivar Cargas Já Auditadas (Por Período)</div>", unsafe_allow_html=True)
                         st.caption("Mova cargas encerradas para o histórico mantendo o sistema leve, sem afetar as cargas em andamento.")
 
