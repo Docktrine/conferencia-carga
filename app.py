@@ -3447,10 +3447,16 @@ elif aba == "📊 Análise de Pedidos":
                                                         df_p_nf.at[idx_p, "Nota Fiscal"] = " | ".join(partes_nf)
                                                         qtd_vinc += 1
 
+                                                        if "Status" not in df_p_nf.columns:
+                                                            df_p_nf["Status"] = ""
+                                                        df_p_nf["Status"] = df_p_nf["Status"].fillna("").astype(object)
+                                                        if limpar_texto(df_p_nf.at[idx_p, "Status"]) != limpar_texto("✅ Carregado / Liberado"):
+                                                            df_p_nf.at[idx_p, "Status"] = "✅ Carregado / Liberado"
+
                                         if qtd_vinc > 0:
                                             salvar_dados(df_p_nf[COLUNAS_PLANEJAMENTO], "planejamento")
                                             limpar_cache_operacional()
-                                            st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) com sucesso!")
+                                            st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) e status atualizado para '✅ Carregado / Liberado'!")
                                             st.rerun()
                                         else:
                                             st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
