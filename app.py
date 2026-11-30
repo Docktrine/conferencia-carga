@@ -3862,7 +3862,7 @@ elif aba == "📊 Análise de Pedidos":
                 except Exception as e_at:
                     st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
-    if arquivo_bi is None and arq_trizy is None and arq_atacadao is None:
+  def _mostrar_analista_vazio(subtitulo):
 
         components.html(
             """
@@ -4007,11 +4007,20 @@ elif aba == "📊 Análise de Pedidos":
                     <line x1="22" y1="145" x2="288" y2="145" stroke="#141A16" stroke-width="2.4" stroke-linecap="round"/>
                 </svg>
                 <div style="font-size: 0.9rem; font-weight: 700; color: #141A16; margin-top: 4px;">Aguardando planilha para análise</div>
-                <div style="font-size: 0.77rem; color: #5A635C; margin-top: 4px;">Abra um dos painéis acima para importar dados do <b>Portal Trizy</b> ou do <b>BI</b>.</div>
+                <div style="font-size:0.77rem; color:#5A635C; margin-top:4px;">__SUBTITULO__</div>
             </div>
-            """,
+            """.replace("__SUBTITULO__", subtitulo),
             height=248
         )
+    with sub_bi:
+        if arquivo_bi is None:
+            _mostrar_analista_vazio("Selecione acima a <b>Planilha de Pedidos do BI</b> para compilar os itens e analisar o SLA.")
+    with sub_tz:
+        if arq_trizy is None:
+            _mostrar_analista_vazio("Selecione acima a planilha do <b>Portal Trizy</b> para cruzar as demandas.")
+    with sub_at:
+        if arq_atacadao is None:
+            _mostrar_analista_vazio("Selecione acima a planilha do <b>Portal Atacadão</b> para iniciar o cruzamento.")
      
 elif aba == "🚚 Planejamento Logística":
     st.markdown(
