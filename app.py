@@ -6538,8 +6538,10 @@ elif aba == "✅ Auditoria e Ajustes":
         with tabs_aud_obj[idx_tab_aud]:
             with st.container(border=True):
                 st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:6px;'>🛠️ Corrigir Lote / Quantidade ou Estornar Etiqueta</div>", unsafe_allow_html=True)
-                c_aj_top1, c_aj_top2, c_aj_top3 = st.columns((1.0, 2.0, 1.7), gap="medium", vertical_alignment="top")
-                carga_ajuste_aud = c_aj_top1.selectbox("Selecione a carga para ajuste:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
+                col_aj_esq_top, col_aj_dir_top = st.columns((2.2, 1.5), gap="large", vertical_alignment="top")
+                with col_aj_esq_top:
+                    c_sel_c, c_sel_e = st.columns((0.9, 1.5), gap="small")
+                    carga_ajuste_aud = c_sel_c.selectbox("Selecione a carga:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
 
                 if limpar_texto(carga_ajuste_aud) in cargas_ja_validadas:
                     st.info("🔒 Esta carga já está validada. Reabra-a na aba **Validação Final** caso precise fazer ajustes.")
@@ -6557,11 +6559,11 @@ elif aba == "✅ Auditoria e Ajustes":
                                 label = f"Etiqueta: {etiq_str} | SKU: {sku_str} | Lote: {lote_str} | Qtd: {qtd_str}"
                                 opcoes_etiq[label] = idx_row
 
-                            escolha_adm = c_aj_top2.selectbox("Selecione a etiqueta bipada:", list(opcoes_etiq.keys()), key="sel_etiq_aud_ajuste")
+                            escolha_adm = c_sel_e.selectbox("Selecione a etiqueta bipada:", list(opcoes_etiq.keys()), key="sel_etiq_aud_ajuste")
                             idx_selecionado = opcoes_etiq[escolha_adm]
                             registro_alvo = df_bipes_adm.loc[idx_selecionado]
 
-                            with c_aj_top3:
+                            with col_aj_dir_top:
                                 st.markdown("**2️⃣ Estornar Etiqueta (Solicitar Rebipagem)**")
                                 st.caption("Remove o bipe, abate a quantidade e libera a etiqueta para o conferente bipar novamente.")
                                 confirma_estorno_adm = st.checkbox(f"Confirmar estorno da etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
@@ -6590,56 +6592,59 @@ elif aba == "✅ Auditoria e Ajustes":
                             st.divider()
                             st.markdown("**1️⃣ Corrigir Lote e/ou Quantidade**")
                             qtd_atual_etiq = int(float(registro_alvo["quantidade"])) if pd.notna(registro_alvo["quantidade"]) else 1
-                            c_ed_lote, c_ed_qtd, c_ed_btn, _ = st.columns((1.1, 1.0, 1.1, 1.4), gap="medium", vertical_alignment="bottom")
-                            novo_lote_input = c_ed_lote.text_input(
-                                "Lote correto:",
-                                value="",
-                                placeholder="Digite o lote...",
-                                key=f"adm_novo_lote_{idx_selecionado}"
-                            )
-                            nova_qtd_input = c_ed_qtd.number_input(
-                                "Quantidade correta:",
-                                min_value=1,
-                                value=None,
-                                step=1,
-                                placeholder="Digite a qtd...",
-                                key=f"adm_nova_qtd_{idx_selecionado}"
-                            )
+                            col_aj_esq_bot, col_aj_dir_bot = st.columns((2.2, 1.5), gap="large", vertical_alignment="bottom")
+                            with col_aj_esq_bot:
+                                c_ed_lote, c_ed_qtd = st.columns((1.2, 1.2), gap="small")
+                                novo_lote_input = c_ed_lote.text_input(
+                                    "Lote correto:",
+                                    value="",
+                                    placeholder="Digite o lote...",
+                                    key=f"adm_novo_lote_{idx_selecionado}"
+                                )
+                                nova_qtd_input = c_ed_qtd.number_input(
+                                    "Quantidade correta:",
+                                    min_value=1,
+                                    value=None,
+                                    step=1,
+                                    placeholder="Digite a qtd...",
+                                    key=f"adm_nova_qtd_{idx_selecionado}"
+                                )
                             campos_ok_ed = bool(novo_lote_input.strip()) and (nova_qtd_input is not None)
-                            if c_ed_btn.button("💾 Atualizar Lote e Quantidade", type="primary", disabled=not campos_ok_ed):
-                                if not novo_lote_input.strip():
-                                    st.error("⚠️ O lote não pode ficar em branco.")
-                                else:
-                                    col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
-                                    sku_alvo_ed = limpar_texto(registro_alvo[col_alvo_sku])
-                                    diff_qtd = int(nova_qtd_input) - qtd_atual_etiq
+                            with col_aj_dir_bot:
+                                if st.button("💾 Atualizar Lote e Quantidade", type="primary", disabled=not campos_ok_ed):
+                                    if not novo_lote_input.strip():
+                                        st.error("⚠️ O lote não pode ficar em branco.")
+                                    else:
+                                        col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
+                                        sku_alvo_ed = limpar_texto(registro_alvo[col_alvo_sku])
+                                        diff_qtd = int(nova_qtd_input) - qtd_atual_etiq
 
-                                    df_cargas_adm = carregar_dados("cargas")
-                                    filtro_c = (df_cargas_adm["id_carga"] == carga_ajuste_aud) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_alvo_ed)
+                                        df_cargas_adm = carregar_dados("cargas")
+                                        filtro_c = (df_cargas_adm["id_carga"] == carga_ajuste_aud) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_alvo_ed)
 
-                                    if filtro_c.any() and diff_qtd != 0:
-                                        idx_c = df_cargas_adm.index[filtro_c][0]
-                                        qtd_ped_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "pedido_real"], errors="coerce") or 0)
-                                        qtd_bip_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "bipado"], errors="coerce") or 0)
-                                        novo_total_bip = qtd_bip_sku + diff_qtd
+                                        if filtro_c.any() and diff_qtd != 0:
+                                            idx_c = df_cargas_adm.index[filtro_c][0]
+                                            qtd_ped_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "pedido_real"], errors="coerce") or 0)
+                                            qtd_bip_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "bipado"], errors="coerce") or 0)
+                                            novo_total_bip = qtd_bip_sku + diff_qtd
 
-                                        if qtd_ped_sku > 0 and novo_total_bip > qtd_ped_sku:
-                                            st.error(f"🚫 BLOQUEADO! Essa alteração deixaria o SKU '{sku_alvo_ed}' com {novo_total_bip} un., ultrapassando o pedido ({qtd_ped_sku} un.).")
-                                            st.stop()
+                                            if qtd_ped_sku > 0 and novo_total_bip > qtd_ped_sku:
+                                                st.error(f"🚫 BLOQUEADO! Essa alteração deixaria o SKU '{sku_alvo_ed}' com {novo_total_bip} un., ultrapassando o pedido ({qtd_ped_sku} un.).")
+                                                st.stop()
 
-                                        df_cargas_adm.at[idx_c, "bipado"] = max(0, novo_total_bip)
-                                        salvar_dados(df_cargas_adm, "cargas")
+                                            df_cargas_adm.at[idx_c, "bipado"] = max(0, novo_total_bip)
+                                            salvar_dados(df_cargas_adm, "cargas")
 
-                                    df_bipes_adm["lote"] = df_bipes_adm["lote"].astype(object)
-                                    df_bipes_adm["quantidade"] = pd.to_numeric(df_bipes_adm["quantidade"], errors="coerce").fillna(0).astype(int)
-                                    df_bipes_adm.at[idx_selecionado, "lote"] = limpar_texto(novo_lote_input)
-                                    df_bipes_adm.at[idx_selecionado, "quantidade"] = int(nova_qtd_input)
-                                    salvar_dados(df_bipes_adm, "bipes")
+                                        df_bipes_adm["lote"] = df_bipes_adm["lote"].astype(object)
+                                        df_bipes_adm["quantidade"] = pd.to_numeric(df_bipes_adm["quantidade"], errors="coerce").fillna(0).astype(int)
+                                        df_bipes_adm.at[idx_selecionado, "lote"] = limpar_texto(novo_lote_input)
+                                        df_bipes_adm.at[idx_selecionado, "quantidade"] = int(nova_qtd_input)
+                                        salvar_dados(df_bipes_adm, "bipes")
 
-                                    if "relatorio_final" in st.session_state:
-                                        del st.session_state.relatorio_final
-                                    st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' atualizada (Lote: {limpar_texto(novo_lote_input)} | Qtd: {int(nova_qtd_input)})!"
-                                    st.rerun()
+                                        if "relatorio_final" in st.session_state:
+                                            del st.session_state.relatorio_final
+                                        st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' atualizada (Lote: {limpar_texto(novo_lote_input)} | Qtd: {int(nova_qtd_input)})!"
+                                        st.rerun()
                         else:
                             st.info("Nenhuma etiqueta bipada nesta carga ainda.")
                     else:
