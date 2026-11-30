@@ -6299,498 +6299,510 @@ elif aba == "✅ Auditoria e Ajustes":
     if eh_gestao_aud:
         mostrar_validadas = st.checkbox("👁️ Mostrar também cargas já validadas", value=False)
     cargas_disponiveis_aud = todas_cargas_lista if mostrar_validadas else [c for c in todas_cargas_lista if limpar_texto(c) not in cargas_ja_validadas]
-    if cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN":
-        with st.expander("⚙️ Baixa em Lote: Marcar Pedidos Selecionados como Auditados"):
-            st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
-            selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados acima", value=False)
-            cargas_lote_escolhidas = st.multiselect(
-                "Pedidos para marcar como Auditado (Histórico):",
-                options=cargas_disponiveis_aud,
-                default=cargas_disponiveis_aud if selecionar_todos_lote else []
-            )
-            if st.button("✅ Marcar Selecionados como Auditado (Histórico)", disabled=len(cargas_lote_escolhidas) == 0):
-                limpar_cache_operacional()
-                df_plan_lote = carregar_dados("planejamento")
-                if df_plan_lote is None:
-                    st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
-                    st.stop()
-                for c_pl in COLUNAS_PLANEJAMENTO:
-                    if c_pl not in df_plan_lote.columns:
-                        df_plan_lote[c_pl] = ""
-                df_plan_lote = df_plan_lote.fillna("").astype(object)
+    eh_gestao_arq_aud = st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR")
+    pode_corrigir_aud = tem_permissao("↩️ Estornar Etiquetas e Corrigir Lotes") and bool(cargas_disponiveis_aud)
 
-                novas_linhas_lote = list()
-                for cid_ant in cargas_lote_escolhidas:
-                    cid_l = limpar_texto(cid_ant)
-                    mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
-                    if mask_match.any():
-                        df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
+    abas_aud_titulos = ["🔍 1. Validação Final"]
+    if pode_corrigir_aud:
+        abas_aud_titulos.append("🛠️ 2. Corrigir Lote / Estornar")
+    if eh_gestao_arq_aud:
+        abas_aud_titulos.append("⚙️ 3. Baixa & Arquivamento")
+
+    tabs_aud_obj = st.tabs(abas_aud_titulos)
+    idx_tab_aud = 0
+
+    with tabs_aud_obj[idx_tab_aud]:
+        if not cargas_disponiveis_aud:
+            st.success("🎉 Todas as cargas cadastradas já foram validadas!")
+        else:
+            col_aud_esq, col_aud_dir = st.columns((1.15, 1.35), gap="medium", vertical_alignment="center")
+            with col_aud_esq:
+                carga_selecionada = st.selectbox("Selecione a Carga para Auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
+
+            df_carga_aud = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada]
+            if carga_possui_corte(df_carga_aud):
+                st.warning(f"✂️ **OBSERVAÇÃO:** Este pedido foi gerado/finalizado **COM CORTE**: **{extrair_detalhes_corte(df_carga_aud)}**")
+
+            carga_ja_encerrada = limpar_texto(carga_selecionada) in cargas_ja_validadas
+            if carga_ja_encerrada:
+                st.info("🔒 **Carga já validada e encerrada:** correções de lote, quantidade e estornos estão bloqueados para preservar o histórico.")
+                if st.session_state.get("perfil_usuario", "") in ("ADMIN", "GERENTE", "SUPERVISOR"):
+                    if st.button("🔓 Reabrir Carga para Correção (Exclusivo Gestão)", key="btn_reabrir_auditoria"):
+                        df_p_reab = carregar_dados("planejamento")
+                        if not df_p_reab.empty and "id_carga" in df_p_reab.columns and "validado" in df_p_reab.columns:
+                            df_p_reab["validado"] = df_p_reab["validado"].astype(object)
+                            df_p_reab.loc[df_p_reab["id_carga"].apply(limpar_texto) == limpar_texto(carga_selecionada), "validado"] = ""
+                            salvar_dados(df_p_reab, "planejamento")
+                            limpar_cache_operacional()
+                            st.warning(f"🔓 Carga **{carga_selecionada}** reaberta pela gestão para ajustes!")
+                            st.rerun()
+
+            with col_aud_dir:
+                arq_cliente = st.file_uploader("Suba o Excel/CSV enviado pelo cliente:", type=["xlsx", "xls", "csv"], key="up_cli_aud")
+
+            if arq_cliente:
+                df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
+                cols_cli = list(df_cli.columns)
+
+                c1, c2, c3 = st.columns(3)
+                with c1:
+                    c_cod = st.selectbox("Coluna do SKU / CÓDIGO (Cliente):", cols_cli)
+                with c2:
+                    c_qtd = st.selectbox("Coluna da QUANTIDADE (Cliente):", cols_cli)
+                with c3:
+                    c_lote = st.selectbox("Coluna do LOTE (Cliente):", ["(Não informar lote)"] + cols_cli)
+
+                _, col_btn_gerar_aud = st.columns((4.4, 1.0))
+                if col_btn_gerar_aud.button("🔍 Iniciar Validação", type="primary", use_container_width=True):
+                    df_cli_prep = pd.DataFrame({
+                        "codigo": df_cli[c_cod].apply(limpar_texto),
+                        "informado_cliente": pd.to_numeric(df_cli[c_qtd], errors="coerce").fillna(0).astype(int),
+                        "lote_cli": df_cli[c_lote].apply(limpar_texto) if c_lote != "(Não informar lote)" else "N/I"
+                    })
+                    df_cli_prep = df_cli_prep[df_cli_prep["codigo"] != ""]
+
+                    base_cli_qtd = df_cli_prep.groupby("codigo", as_index=False)["informado_cliente"].sum()
+                    base_cli_lotes = df_cli_prep.groupby("codigo")["lote_cli"].apply(
+                        lambda x: ", ".join(sorted(set(v for v in x if v and v != "NAN")))
+                    ).reset_index().rename(columns={"lote_cli": "Lotes Cliente"})
+                    base_cli = pd.merge(base_cli_qtd, base_cli_lotes, on="codigo", how="left")
+
+                    df_bipes_all = carregar_dados("bipes")
+                    if not df_bipes_all.empty and "id_carga" in df_bipes_all.columns:
+                        bipes_carga = df_bipes_all[df_bipes_all["id_carga"] == carga_selecionada].copy()
+                        col_sku_bipe = "codigo_vinculado" if "codigo_vinculado" in bipes_carga.columns else "codigo"
+                        bipes_carga[col_sku_bipe] = bipes_carga[col_sku_bipe].apply(limpar_texto)
+                        bipes_carga["lote"] = bipes_carga["lote"].apply(limpar_texto)
+
+                        lotes_conf = bipes_carga.groupby(col_sku_bipe)["lote"].apply(
+                            lambda x: ", ".join(sorted(set(v for v in x if v and v != "NAN")))
+                        ).reset_index().rename(columns={col_sku_bipe: "codigo", "lote": "Lotes Conferente"})
                     else:
-                        nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
-                        nl["id_carga"] = cid_ant
-                        nl["Status"] = "✅ Carregado / Liberado"
-                        nl["validado"] = "Auditado (Histórico)"
-                        novas_linhas_lote.append(nl)
+                        lotes_conf = pd.DataFrame(columns=["codigo", "Lotes Conferente"])
 
-                if novas_linhas_lote:
-                    df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
+                    df_conferencia = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada].copy()
+                    df_conferencia["codigo"] = df_conferencia["codigo"].apply(limpar_texto)
+                    df_conferencia["pedido_real"] = pd.to_numeric(df_conferencia["pedido_real"]).astype(int)
+                    df_conferencia["bipado"] = pd.to_numeric(df_conferencia["bipado"]).astype(int)
 
-                salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
-                limpar_cache_operacional()
-                st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
-                st.rerun()
+                    df_validacao = pd.merge(df_conferencia[["codigo", "produto", "pedido_real", "bipado"]], base_cli, on="codigo", how="outer")
+                    df_validacao = pd.merge(df_validacao, lotes_conf, on="codigo", how="left")
 
-    if not cargas_disponiveis_aud:
-        st.success("🎉 Todas as cargas cadastradas já foram validadas!")
-        st.stop()
+                    df_validacao["produto"] = df_validacao["produto"].fillna("⚠️ ITEM APENAS NO ARQUIVO DO CLIENTE")
+                    df_validacao["pedido_real"] = df_validacao["pedido_real"].fillna(0).astype(int)
+                    df_validacao["bipado"] = df_validacao["bipado"].fillna(0).astype(int)
+                    df_validacao["informado_cliente"] = df_validacao["informado_cliente"].fillna(0).astype(int)
+                    df_validacao["Lotes Conferente"] = df_validacao["Lotes Conferente"].fillna("-")
+                    df_validacao["Lotes Cliente"] = df_validacao["Lotes Cliente"].fillna("-")
 
-    col_aud_esq, col_aud_dir = st.columns([1.15, 1.35], gap="medium", vertical_alignment="center")
-    with col_aud_esq:
-        carga_selecionada = st.selectbox("Selecione a Carga para Auditar:", cargas_disponiveis_aud)  
+                    def validar_linha(row):
+                        pedido = row["pedido_real"]
+                        bipado = row["bipado"]
+                        cliente = row["informado_cliente"]
+                        l_conf = row["Lotes Conferente"]
+                        l_cli = row["Lotes Cliente"]
+                        prod_str = str(row["produto"])
+                        item_cortado = "[CORTADO:" in prod_str
 
-    df_carga_aud = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada]
-    if carga_possui_corte(df_carga_aud):
-        st.warning(f"✂️ **OBSERVAÇÃO:** Este pedido foi gerado/finalizado **COM CORTE**: **{extrair_detalhes_corte(df_carga_aud)}**")
-        
-    carga_ja_encerrada = limpar_texto(carga_selecionada) in cargas_ja_validadas
-    if carga_ja_encerrada:
-        st.info("🔒 **Carga já validada e encerrada:** correções de lote, quantidade e estornos estão bloqueados para preservar o histórico.")
-        if st.session_state.get("perfil_usuario", "") in ("ADMIN", "GERENTE","SUPERVISOR"):
-            if st.button("🔓 Reabrir Carga para Correção (Exclusivo Gestão)", key="btn_reabrir_auditoria"):
-                df_p_reab = carregar_dados("planejamento")
-                if not df_p_reab.empty and "id_carga" in df_p_reab.columns and "validado" in df_p_reab.columns:
-                    df_p_reab["validado"] = df_p_reab["validado"].astype(object)
-                    df_p_reab.loc[df_p_reab["id_carga"].apply(limpar_texto) == limpar_texto(carga_selecionada), "validado"] = ""
-                    salvar_dados(df_p_reab, "planejamento")
+                        lote_divergente = False
+                        if c_lote != "(Não informar lote)" and l_conf != "-" and l_cli != "-" and l_conf != l_cli:
+                            lote_divergente = True
+
+                        tag_corte_status = " [✂️ ITEM COM CORTE]" if item_cortado else ""
+
+                        if pedido == bipado == cliente:
+                            if lote_divergente:
+                                return f"⚠️ QTD OK, MAS LOTE DIVERGENTE (Conferente x Cliente){tag_corte_status}"
+                            return f"✅ CORRETO (100% Validado){tag_corte_status}"
+                        elif pedido == bipado and cliente != pedido:
+                            return f"⚠️ ERRO NO ARQUIVO DO CLIENTE (Pedido e físico batem, cliente informou diferente){tag_corte_status}"
+                        elif pedido != cliente and bipado == cliente:
+                            return f"⚠️ DIVERGÊNCIA NO PEDIDO (Bipado bate com cliente, mas difere do seu pedido){tag_corte_status}"
+                        elif pedido == cliente and bipado != cliente:
+                            return f"❌ DIVERGÊNCIA FÍSICA (Cliente informou igual ao pedido, mas bipagem divergiu){tag_corte_status}"
+                        else:
+                            return f"🚨 DIVERGÊNCIA GERAL (Os três números estão diferentes){tag_corte_status}"
+
+                    df_validacao["Dif. Pedido x Bipado"] = df_validacao["bipado"] - df_validacao["pedido_real"]
+                    df_validacao["Dif. Cliente x Bipado"] = df_validacao["bipado"] - df_validacao["informado_cliente"]
+                    df_validacao["Status Validação"] = df_validacao.apply(validar_linha, axis=1)
+
+                    st.session_state.relatorio_final = df_validacao
+
+            if "relatorio_final" in st.session_state:
+                df_res = st.session_state.relatorio_final
+                st.divider()
+
+                total_skus = len(df_res)
+                ok_skus = len(df_res[df_res["Status Validação"].str.contains("✅")])
+                erro_skus = total_skus - ok_skus
+
+                def _card_kpi_aud(icone, titulo, valor, bg, borda, cor_tit, cor_val):
+                    return (
+                        f"<div style='background:{bg}; border:1px solid {borda}44; border-left:5px solid {borda}; "
+                        f"border-radius:12px; padding:12px 16px; margin-bottom:10px; box-shadow:0 3px 8px rgba(0,0,0,0.04);'>"
+                        f"<div style='font-size:0.75rem; font-weight:700; color:{cor_tit}; letter-spacing:0.02em;'>{icone} {titulo}</div>"
+                        f"<div style='font-size:1.75rem; font-weight:800; color:{cor_val}; margin-top:4px; line-height:1.1;'>{valor}</div>"
+                        f"</div>"
+                    )
+
+                m1, m2, m3 = st.columns(3, gap="medium")
+                m1.markdown(_card_kpi_aud("📦", "Total de Produtos", total_skus, "#FAF8F5", "#1B5E20", "#374151", "#141A16"), unsafe_allow_html=True)
+                m2.markdown(_card_kpi_aud("✅", "Produtos 100% Corretos", ok_skus, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
+                m3.markdown(_card_kpi_aud("🚨" if erro_skus > 0 else "🎉", "Produtos com Divergência", erro_skus, "#FEF2F2" if erro_skus > 0 else "#F8FAFC", "#DC2626" if erro_skus > 0 else "#64748B", "#991B1B" if erro_skus > 0 else "#475569", "#7F1D1D" if erro_skus > 0 else "#1E293B"), unsafe_allow_html=True)
+
+                apenas_erros = st.checkbox("Mostrar apenas itens com divergência")
+                df_exibir = df_res[~df_res["Status Validação"].str.contains("✅")] if apenas_erros else df_res
+
+                def _cor_linha_aud(row_a):
+                    st_a = str(row_a.get("Status Validação", ""))
+                    if "✅" in st_a:
+                        bg_a = "#DCFCE7"
+                    elif "⚠️" in st_a:
+                        bg_a = "#FEF9C3"
+                    else:
+                        bg_a = "#FEE2E2"
+                    return [f"background-color: {bg_a}; color: #111827;" for _ in row_a]
+
+                st.dataframe(df_exibir.style.apply(_cor_linha_aud, axis=1), use_container_width=True, hide_index=True)
+
+                df_bipes_rel = carregar_dados("bipes")
+                df_bipes_carga = df_bipes_rel[df_bipes_rel["id_carga"] == carga_selecionada] if not df_bipes_rel.empty else pd.DataFrame()
+
+                buffer_relatorio = io.BytesIO()
+                with pd.ExcelWriter(buffer_relatorio, engine="openpyxl") as writer:
+                    df_res.to_excel(writer, index=False, sheet_name="Validacao_Final")
+                    if not df_bipes_carga.empty:
+                        df_bipes_carga.to_excel(writer, index=False, sheet_name="Etiquetas_e_Lotes")
+
+                ja_esta_validada = limpar_texto(carga_selecionada) in cargas_ja_validadas
+                if ja_esta_validada:
+                    st.info(f"✅ Esta carga (**{carga_selecionada}**) já foi validada e liberada para expedição.")
+                elif erro_skus > 0:
+                    st.error(f"🚫 Validação bloqueada: existem **{erro_skus} produto(s) com divergência** no cruzamento acima. Corrija antes de liberar o pedido.")
+
+                col_btn_dl_aud, _, col_btn_val_aud = st.columns((1.8, 1.4, 2.0), vertical_alignment="center")
+                with col_btn_dl_aud:
+                    st.download_button(
+                        label="📥 Baixar Relatório Completo em Excel (.xlsx)",
+                        data=buffer_relatorio.getvalue(),
+                        file_name=f"validacao_{carga_selecionada}.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    )
+
+                btn_validar_clicado = False
+                if not ja_esta_validada:
+                    with col_btn_val_aud:
+                        btn_validar_clicado = st.button("✅ Validar Pedido e Liberar para Expedição", type="primary", use_container_width=True)
+
+                if btn_validar_clicado:
+                    df_plan_salvar = carregar_dados("planejamento")
+                    agora_val = datetime.now(FUSO_BR).strftime("%d/%m/%Y %H:%M")
+                    carimbo_val = f"Validado por {st.session_state.nome_usuario} ({agora_val})"
+
+                    if df_plan_salvar.empty or "id_carga" not in df_plan_salvar.columns:
+                        df_plan_salvar = pd.DataFrame(columns=["id_carga", "cliente", "transportadora", "placa", "data_carregamento", "status", "observacoes", "validado"])
+
+                    if "validado" not in df_plan_salvar.columns:
+                        df_plan_salvar["validado"] = ""
+
+                    df_plan_salvar["validado"] = df_plan_salvar["validado"].astype(object)
+                    cid_aud_limpo = limpar_texto(carga_selecionada)
+                    padrao_aud = r"(?<![A-Z0-9])" + re.escape(cid_aud_limpo) + r"(?![A-Z0-9])"
+                    mask_p = (
+                        (df_plan_salvar["id_carga"].apply(limpar_texto) == cid_aud_limpo) |
+                        df_plan_salvar["Nº Pedido"].apply(limpar_texto).str.contains(padrao_aud, regex=True, na=False)
+                    )
+
+                    if mask_p.any():
+                        df_plan_salvar.loc[mask_p, "validado"] = carimbo_val
+                    else:
+                        nova_linha_p = {col: "" for col in df_plan_salvar.columns}
+                        nova_linha_p["id_carga"] = carga_selecionada
+                        nova_linha_p["status"] = "🟢 Carregado / Liberado"
+                        nova_linha_p["validado"] = carimbo_val
+                        df_plan_salvar = pd.concat([df_plan_salvar, pd.DataFrame([nova_linha_p])], ignore_index=True)
+
+                    salvar_dados(df_plan_salvar, "planejamento")
                     limpar_cache_operacional()
-                    st.warning(f"🔓 Carga **{carga_selecionada}** reaberta pela gestão para ajustes!")
+                    st.session_state.toast_global = f"Pedido '{carga_selecionada}' validado e liberado para expedição!"
                     st.rerun()
 
-    if not carga_ja_encerrada and tem_permissao("↩️ Estornar Etiquetas e Corrigir Lotes"):
-        with st.expander("🛠️ Administrativo: Corrigir Lote ou Estornar Etiqueta (Solicitar Rebipagem)"):
-            df_bipes_adm = carregar_dados("bipes")
-            if not df_bipes_adm.empty and "id_carga" in df_bipes_adm.columns:
-                bipes_da_carga = df_bipes_adm[df_bipes_adm["id_carga"] == carga_selecionada].copy()
-                
-                if not bipes_da_carga.empty:
-                    opcoes_etiq = {}
-                    for idx_row, r in bipes_da_carga.iterrows():
-                        etiq_str = limpar_texto(r["etiqueta"])
-                        sku_str = limpar_texto(r["codigo_bipado"])
-                        lote_str = limpar_texto(r["lote"])
-                        qtd_str = str(int(float(r["quantidade"]))) if pd.notna(r["quantidade"]) else "0"
-                        label = f"Etiqueta: {etiq_str} | SKU: {sku_str} | Lote atual: {lote_str} | Qtd: {qtd_str}"
-                        opcoes_etiq[label] = idx_row
-    
-                    escolha_adm = st.selectbox("Selecione a etiqueta bipada para corrigir ou estornar:", list(opcoes_etiq.keys()))
-                    idx_selecionado = opcoes_etiq[escolha_adm]
-                    registro_alvo = df_bipes_adm.loc[idx_selecionado]
-    
-                    col_edit, col_estorno = st.columns(2)
-    
-                    with col_edit:
-                        st.markdown("**1️⃣ Corrigir Lote e/ou Quantidade**")
-                        qtd_atual_etiq = int(float(registro_alvo["quantidade"])) if pd.notna(registro_alvo["quantidade"]) else 1
-                        c_ed_lote, c_ed_qtd = st.columns(2)
-                        novo_lote_input = c_ed_lote.text_input(
-                            "Lote correto:",
-                            value=limpar_texto(registro_alvo["lote"]),
-                            key="adm_novo_lote"
-                        )
-                        nova_qtd_input = c_ed_qtd.number_input(
-                            "Quantidade correta:",
-                            min_value=1,
-                            value=max(1, qtd_atual_etiq),
-                            step=1,
-                            key="adm_nova_qtd"
-                        )
-                        if st.button("💾 Atualizar Lote e Quantidade", use_container_width=True):
-                            if not novo_lote_input.strip():
-                                st.error("⚠️ O lote não pode ficar em branco.")
-                            else:
-                                col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
-                                sku_alvo_ed = limpar_texto(registro_alvo[col_alvo_sku])
-                                diff_qtd = int(nova_qtd_input) - qtd_atual_etiq
-    
-                                df_cargas_adm = carregar_dados("cargas")
-                                filtro_c = (df_cargas_adm["id_carga"] == carga_selecionada) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_alvo_ed)
-    
-                                if filtro_c.any() and diff_qtd != 0:
-                                    idx_c = df_cargas_adm.index[filtro_c][0]
-                                    qtd_ped_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "pedido_real"], errors="coerce") or 0)
-                                    qtd_bip_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "bipado"], errors="coerce") or 0)
-                                    novo_total_bip = qtd_bip_sku + diff_qtd
-    
-                                    if qtd_ped_sku > 0 and novo_total_bip > qtd_ped_sku:
-                                        st.error(f"🚫 BLOQUEADO! Essa alteração deixaria o SKU '{sku_alvo_ed}' com {novo_total_bip} un., ultrapassando o pedido ({qtd_ped_sku} un.).")
-                                        st.stop()
-    
-                                    df_cargas_adm.at[idx_c, "bipado"] = max(0, novo_total_bip)
-                                    salvar_dados(df_cargas_adm, "cargas")
-    
-                                df_bipes_adm["lote"] = df_bipes_adm["lote"].astype(object)
-                                df_bipes_adm["quantidade"] = pd.to_numeric(df_bipes_adm["quantidade"], errors="coerce").fillna(0).astype(int)
-                                df_bipes_adm.at[idx_selecionado, "lote"] = limpar_texto(novo_lote_input)
-                                df_bipes_adm.at[idx_selecionado, "quantidade"] = int(nova_qtd_input)
-                                salvar_dados(df_bipes_adm, "bipes")
-    
-                                if "relatorio_final" in st.session_state:
-                                    del st.session_state.relatorio_final
-                                st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' atualizada (Lote: {limpar_texto(novo_lote_input)} | Qtd: {int(nova_qtd_input)})!"
-                                st.rerun()
-
-                    with col_estorno:
-                        st.markdown("**2️⃣ Estornar Etiqueta (Solicitar Rebipagem)**")
-                        st.caption("Remove o bipe, abate a quantidade e libera a etiqueta para o conferente bipar novamente.")
-                        confirma_estorno_adm = st.checkbox(f"Confirmar estorno da etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
-                        if st.button("↩️ Estornar Etiqueta", type="primary", disabled=not confirma_estorno_adm, use_container_width=True):
-                            col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
-                            sku_estornar = limpar_texto(registro_alvo[col_alvo_sku])
-                            qtd_estornar = int(float(registro_alvo["quantidade"]))
-
-                            df_cargas_adm = carregar_dados("cargas")
-                            filtro_c = (df_cargas_adm["id_carga"] == carga_selecionada) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_estornar)
-                            if filtro_c.any():
-                                idx_c = df_cargas_adm.index[filtro_c][0]
-                                df_cargas_adm.at[idx_c, "bipado"] = max(0, int(df_cargas_adm.at[idx_c, "bipado"]) - qtd_estornar)
-                                salvar_dados(df_cargas_adm, "cargas")
-
-                            df_bipes_adm = df_bipes_adm.drop(idx_selecionado)
-                            if df_bipes_adm.empty:
-                                df_bipes_adm = pd.DataFrame(columns=["data_hora", "id_carga", "etiqueta", "codigo_bipado", "codigo_vinculado", "tipo", "lote", "quantidade", "conferente"])
-                            salvar_dados(df_bipes_adm, "bipes")
-
-                            if "relatorio_final" in st.session_state:
-                                del st.session_state.relatorio_final
-                            st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' estornada! Liberada para rebipagem."
-                            st.rerun()
+    if pode_corrigir_aud:
+        idx_tab_aud += 1
+        with tabs_aud_obj[idx_tab_aud]:
+            with st.container(border=True):
+                st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:4px;'>🛠️ Corrigir Lote / Quantidade ou Estornar Etiqueta</div>", unsafe_allow_html=True)
+                carga_ajuste_aud = st.selectbox("Selecione a carga para ajuste de etiquetas:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
+                if limpar_texto(carga_ajuste_aud) in cargas_ja_validadas:
+                    st.info("🔒 Esta carga já está validada. Reabra-a na aba **Validação Final** caso precise fazer ajustes.")
                 else:
-                    st.info("Nenhuma etiqueta bipada nesta carga ainda.")
-            else:
-                st.info("Nenhuma etiqueta bipada nesta carga ainda.")
+                    df_bipes_adm = carregar_dados("bipes")
+                    if not df_bipes_adm.empty and "id_carga" in df_bipes_adm.columns:
+                        bipes_da_carga = df_bipes_adm[df_bipes_adm["id_carga"] == carga_ajuste_aud].copy()
+                        if not bipes_da_carga.empty:
+                            opcoes_etiq = {}
+                            for idx_row, r in bipes_da_carga.iterrows():
+                                etiq_str = limpar_texto(r["etiqueta"])
+                                sku_str = limpar_texto(r["codigo_bipado"])
+                                lote_str = limpar_texto(r["lote"])
+                                qtd_str = str(int(float(r["quantidade"]))) if pd.notna(r["quantidade"]) else "0"
+                                label = f"Etiqueta: {etiq_str} | SKU: {sku_str} | Lote atual: {lote_str} | Qtd: {qtd_str}"
+                                opcoes_etiq[label] = idx_row
 
-    with col_aud_dir:
-        arq_cliente = st.file_uploader("Suba o Excel/CSV enviado pelo cliente:", type=["xlsx", "xls", "csv"])    
+                            escolha_adm = st.selectbox("Selecione a etiqueta bipada para corrigir ou estornar:", list(opcoes_etiq.keys()), key="sel_etiq_aud_ajuste")
+                            idx_selecionado = opcoes_etiq[escolha_adm]
+                            registro_alvo = df_bipes_adm.loc[idx_selecionado]
 
-    if arq_cliente:
-        df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
-        cols_cli = list(df_cli.columns)
+                            col_edit, col_estorno = st.columns(2)
+                            with col_edit:
+                                st.markdown("**1️⃣ Corrigir Lote e/ou Quantidade**")
+                                qtd_atual_etiq = int(float(registro_alvo["quantidade"])) if pd.notna(registro_alvo["quantidade"]) else 1
+                                c_ed_lote, c_ed_qtd = st.columns(2)
+                                novo_lote_input = c_ed_lote.text_input("Lote correto:", value=limpar_texto(registro_alvo["lote"]), key="adm_novo_lote")
+                                nova_qtd_input = c_ed_qtd.number_input("Quantidade correta:", min_value=1, value=max(1, qtd_atual_etiq), step=1, key="adm_nova_qtd")
+                                if st.button("💾 Atualizar Lote e Quantidade", use_container_width=True):
+                                    if not novo_lote_input.strip():
+                                        st.error("⚠️ O lote não pode ficar em branco.")
+                                    else:
+                                        col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
+                                        sku_alvo_ed = limpar_texto(registro_alvo[col_alvo_sku])
+                                        diff_qtd = int(nova_qtd_input) - qtd_atual_etiq
 
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            c_cod = st.selectbox("Coluna do SKU / CÓDIGO (Cliente):", cols_cli)
-        with c2:
-            c_qtd = st.selectbox("Coluna da QUANTIDADE (Cliente):", cols_cli)
-        with c3:
-            c_lote = st.selectbox("Coluna do LOTE (Cliente):", ["(Não informar lote)"] + cols_cli)
+                                        df_cargas_adm = carregar_dados("cargas")
+                                        filtro_c = (df_cargas_adm["id_carga"] == carga_ajuste_aud) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_alvo_ed)
 
-        _, col_btn_gerar_aud = st.columns((4.4, 1.0))
-        if col_btn_gerar_aud.button("🔍 Iniciar Validação", type="primary", use_container_width=True):    
-                
-            df_cli_prep = pd.DataFrame({
-                "codigo": df_cli[c_cod].apply(limpar_texto),
-                "informado_cliente": pd.to_numeric(df_cli[c_qtd], errors="coerce").fillna(0).astype(int),
-                "lote_cli": df_cli[c_lote].apply(limpar_texto) if c_lote != "(Não informar lote)" else "N/I"
-            })
-            df_cli_prep = df_cli_prep[df_cli_prep["codigo"] != ""]
+                                        if filtro_c.any() and diff_qtd != 0:
+                                            idx_c = df_cargas_adm.index[filtro_c][0]
+                                            qtd_ped_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "pedido_real"], errors="coerce") or 0)
+                                            qtd_bip_sku = int(pd.to_numeric(df_cargas_adm.at[idx_c, "bipado"], errors="coerce") or 0)
+                                            novo_total_bip = qtd_bip_sku + diff_qtd
 
-            base_cli_qtd = df_cli_prep.groupby("codigo", as_index=False)["informado_cliente"].sum()
-            base_cli_lotes = df_cli_prep.groupby("codigo")["lote_cli"].apply(
-                lambda x: ", ".join(sorted(set(v for v in x if v and v != "NAN")))
-            ).reset_index().rename(columns={"lote_cli": "Lotes Cliente"})
-            base_cli = pd.merge(base_cli_qtd, base_cli_lotes, on="codigo", how="left")
+                                            if qtd_ped_sku > 0 and novo_total_bip > qtd_ped_sku:
+                                                st.error(f"🚫 BLOQUEADO! Essa alteração deixaria o SKU '{sku_alvo_ed}' com {novo_total_bip} un., ultrapassando o pedido ({qtd_ped_sku} un.).")
+                                                st.stop()
 
-            df_bipes_all = carregar_dados("bipes")
-            if not df_bipes_all.empty and "id_carga" in df_bipes_all.columns:
-                bipes_carga = df_bipes_all[df_bipes_all["id_carga"] == carga_selecionada].copy()
-                col_sku_bipe = "codigo_vinculado" if "codigo_vinculado" in bipes_carga.columns else "codigo"
-                bipes_carga[col_sku_bipe] = bipes_carga[col_sku_bipe].apply(limpar_texto)
-                bipes_carga["lote"] = bipes_carga["lote"].apply(limpar_texto)
-                
-                lotes_conf = bipes_carga.groupby(col_sku_bipe)["lote"].apply(
-                    lambda x: ", ".join(sorted(set(v for v in x if v and v != "NAN")))
-                ).reset_index().rename(columns={col_sku_bipe: "codigo", "lote": "Lotes Conferente"})
-            else:
-                lotes_conf = pd.DataFrame(columns=["codigo", "Lotes Conferente"])
+                                            df_cargas_adm.at[idx_c, "bipado"] = max(0, novo_total_bip)
+                                            salvar_dados(df_cargas_adm, "cargas")
 
-            df_conferencia = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada].copy()
-            df_conferencia["codigo"] = df_conferencia["codigo"].apply(limpar_texto)
-            df_conferencia["pedido_real"] = pd.to_numeric(df_conferencia["pedido_real"]).astype(int)
-            df_conferencia["bipado"] = pd.to_numeric(df_conferencia["bipado"]).astype(int)
+                                        df_bipes_adm["lote"] = df_bipes_adm["lote"].astype(object)
+                                        df_bipes_adm["quantidade"] = pd.to_numeric(df_bipes_adm["quantidade"], errors="coerce").fillna(0).astype(int)
+                                        df_bipes_adm.at[idx_selecionado, "lote"] = limpar_texto(novo_lote_input)
+                                        df_bipes_adm.at[idx_selecionado, "quantidade"] = int(nova_qtd_input)
+                                        salvar_dados(df_bipes_adm, "bipes")
 
-            df_validacao = pd.merge(df_conferencia[["codigo", "produto", "pedido_real", "bipado"]], base_cli, on="codigo", how="outer")
-            df_validacao = pd.merge(df_validacao, lotes_conf, on="codigo", how="left")
+                                        if "relatorio_final" in st.session_state:
+                                            del st.session_state.relatorio_final
+                                        st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' atualizada (Lote: {limpar_texto(novo_lote_input)} | Qtd: {int(nova_qtd_input)})!"
+                                        st.rerun()
 
-            df_validacao["produto"] = df_validacao["produto"].fillna("⚠️ ITEM APENAS NO ARQUIVO DO CLIENTE")
-            df_validacao["pedido_real"] = df_validacao["pedido_real"].fillna(0).astype(int)
-            df_validacao["bipado"] = df_validacao["bipado"].fillna(0).astype(int)
-            df_validacao["informado_cliente"] = df_validacao["informado_cliente"].fillna(0).astype(int)
-            df_validacao["Lotes Conferente"] = df_validacao["Lotes Conferente"].fillna("-")
-            df_validacao["Lotes Cliente"] = df_validacao["Lotes Cliente"].fillna("-")
+                            with col_estorno:
+                                st.markdown("**2️⃣ Estornar Etiqueta (Solicitar Rebipagem)**")
+                                st.caption("Remove o bipe, abate a quantidade e libera a etiqueta para o conferente bipar novamente.")
+                                confirma_estorno_adm = st.checkbox(f"Confirmar estorno da etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
+                                if st.button("↩️ Estornar Etiqueta", type="primary", disabled=not confirma_estorno_adm, use_container_width=True):
+                                    col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
+                                    sku_estornar = limpar_texto(registro_alvo[col_alvo_sku])
+                                    qtd_estornar = int(float(registro_alvo["quantidade"]))
 
-            def validar_linha(row):
-                pedido = row["pedido_real"]
-                bipado = row["bipado"]
-                cliente = row["informado_cliente"]
-                l_conf = row["Lotes Conferente"]
-                l_cli = row["Lotes Cliente"]
-                prod_str = str(row["produto"])
-                item_cortado = "[CORTADO:" in prod_str
+                                    df_cargas_adm = carregar_dados("cargas")
+                                    filtro_c = (df_cargas_adm["id_carga"] == carga_ajuste_aud) & (df_cargas_adm["codigo"].apply(limpar_texto) == sku_estornar)
+                                    if filtro_c.any():
+                                        idx_c = df_cargas_adm.index[filtro_c][0]
+                                        df_cargas_adm.at[idx_c, "bipado"] = max(0, int(df_cargas_adm.at[idx_c, "bipado"]) - qtd_estornar)
+                                        salvar_dados(df_cargas_adm, "cargas")
 
-                lote_divergente = False
-                if c_lote != "(Não informar lote)" and l_conf != "-" and l_cli != "-" and l_conf != l_cli:
-                    lote_divergente = True
+                                    df_bipes_adm = df_bipes_adm.drop(idx_selecionado)
+                                    if df_bipes_adm.empty:
+                                        df_bipes_adm = pd.DataFrame(columns=["data_hora", "id_carga", "etiqueta", "codigo_bipado", "codigo_vinculado", "tipo", "lote", "quantidade", "conferente"])
+                                    salvar_dados(df_bipes_adm, "bipes")
 
-                tag_corte_status = " [✂️ ITEM COM CORTE]" if item_cortado else ""
+                                    if "relatorio_final" in st.session_state:
+                                        del st.session_state.relatorio_final
+                                    st.session_state.toast_global = f"Etiqueta '{limpar_texto(registro_alvo['etiqueta'])}' estornada! Liberada para rebipagem."
+                                    st.rerun()
+                        else:
+                            st.info("Nenhuma etiqueta bipada nesta carga ainda.")
+                    else:
+                        st.info("Nenhuma etiqueta bipada nesta carga ainda.")
 
-                if pedido == bipado == cliente:
-                    if lote_divergente:
-                        return f"⚠️ QTD OK, MAS LOTE DIVERGENTE (Conferente x Cliente){tag_corte_status}"
-                    return f"✅ CORRETO (100% Validado){tag_corte_status}"
-                elif pedido == bipado and cliente != pedido:
-                    return f"⚠️ ERRO NO ARQUIVO DO CLIENTE (Pedido e físico batem, cliente informou diferente){tag_corte_status}"
-                elif pedido != cliente and bipado == cliente:
-                    return f"⚠️ DIVERGÊNCIA NO PEDIDO (Bipado bate com cliente, mas difere do seu pedido){tag_corte_status}"
-                elif pedido == cliente and bipado != cliente:
-                    return f"❌ DIVERGÊNCIA FÍSICA (Cliente informou igual ao pedido, mas bipagem divergiu){tag_corte_status}"
-                else:
-                    return f"🚨 DIVERGÊNCIA GERAL (Os três números estão diferentes){tag_corte_status}"
-
-            df_validacao["Dif. Pedido x Bipado"] = df_validacao["bipado"] - df_validacao["pedido_real"]
-            df_validacao["Dif. Cliente x Bipado"] = df_validacao["bipado"] - df_validacao["informado_cliente"]
-            df_validacao["Status Validação"] = df_validacao.apply(validar_linha, axis=1)
-
-            st.session_state.relatorio_final = df_validacao
-
-    if "relatorio_final" in st.session_state:
-        df_res = st.session_state.relatorio_final
-        st.divider()
-
-        total_skus = len(df_res)
-        ok_skus = len(df_res[df_res["Status Validação"].str.contains("✅")])
-        erro_skus = total_skus - ok_skus
-
-        def _card_kpi_aud(icone, titulo, valor, bg, borda, cor_tit, cor_val):
-            return (
-                f"<div style='background:{bg}; border:1px solid {borda}44; border-left:5px solid {borda}; "
-                f"border-radius:12px; padding:12px 16px; margin-bottom:10px; box-shadow:0 3px 8px rgba(0,0,0,0.04);'>"
-                f"<div style='font-size:0.75rem; font-weight:700; color:{cor_tit}; letter-spacing:0.02em;'>{icone} {titulo}</div>"
-                f"<div style='font-size:1.75rem; font-weight:800; color:{cor_val}; margin-top:4px; line-height:1.1;'>{valor}</div>"
-                f"</div>"
-            )
-
-        m1, m2, m3 = st.columns(3, gap="medium")
-        m1.markdown(_card_kpi_aud("📦", "Total de Produtos", total_skus, "#FAF8F5", "#1B5E20", "#374151", "#141A16"), unsafe_allow_html=True)
-        m2.markdown(_card_kpi_aud("✅", "Produtos 100% Corretos", ok_skus, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
-        m3.markdown(_card_kpi_aud("🚨" if erro_skus > 0 else "🎉", "Produtos com Divergência", erro_skus, "#FEF2F2" if erro_skus > 0 else "#F8FAFC", "#DC2626" if erro_skus > 0 else "#64748B", "#991B1B" if erro_skus > 0 else "#475569", "#7F1D1D" if erro_skus > 0 else "#1E293B"), unsafe_allow_html=True)
-
-        apenas_erros = st.checkbox("Mostrar apenas itens com divergência")
-        df_exibir = df_res[~df_res["Status Validação"].str.contains("✅")] if apenas_erros else df_res
-
-        def _cor_linha_aud(row_a):
-            st_a = str(row_a.get("Status Validação", ""))
-            if "✅" in st_a:
-                bg_a = "#DCFCE7"
-            elif "⚠️" in st_a:
-                bg_a = "#FEF9C3"
-            else:
-                bg_a = "#FEE2E2"
-            return [f"background-color: {bg_a}; color: #111827;" for _ in row_a]
-
-        st.dataframe(df_exibir.style.apply(_cor_linha_aud, axis=1), use_container_width=True, hide_index=True)
-
-        df_bipes_rel = carregar_dados("bipes")
-        df_bipes_carga = df_bipes_rel[df_bipes_rel["id_carga"] == carga_selecionada] if not df_bipes_rel.empty else pd.DataFrame()
-
-        buffer_relatorio = io.BytesIO()
-        with pd.ExcelWriter(buffer_relatorio, engine="openpyxl") as writer:
-            df_res.to_excel(writer, index=False, sheet_name="Validacao_Final")
-            if not df_bipes_carga.empty:
-                df_bipes_carga.to_excel(writer, index=False, sheet_name="Etiquetas_e_Lotes")
-
-        ja_esta_validada = limpar_texto(carga_selecionada) in cargas_ja_validadas
-        if ja_esta_validada:
-            st.info(f"✅ Esta carga (**{carga_selecionada}**) já foi validada e liberada para expedição.")
-        elif erro_skus > 0:
-            st.error(f"🚫 Validação bloqueada: existem **{erro_skus} produto(s) com divergência** no cruzamento acima. Corrija antes de liberar o pedido.")
-
-        col_btn_dl_aud, _, col_btn_val_aud = st.columns((1.8, 1.4, 2.0), vertical_alignment="center")
-        with col_btn_dl_aud:
-            st.download_button(
-                label="📥 Baixar Relatório Completo em Excel (.xlsx)",
-                data=buffer_relatorio.getvalue(),
-                file_name=f"validacao_{carga_selecionada}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
-
-        btn_validar_clicado = False
-        if not ja_esta_validada:
-            with col_btn_val_aud:
-                btn_validar_clicado = st.button("✅ Validar Pedido e Liberar para Expedição", type="primary", use_container_width=True)
-
-        if btn_validar_clicado:
-            df_plan_salvar = carregar_dados("planejamento")
-            agora_val = datetime.now(FUSO_BR).strftime("%d/%m/%Y %H:%M")
-            carimbo_val = f"Validado por {st.session_state.nome_usuario} ({agora_val})"
-
-            if df_plan_salvar.empty or "id_carga" not in df_plan_salvar.columns:
-                df_plan_salvar = pd.DataFrame(columns=["id_carga", "cliente", "transportadora", "placa", "data_carregamento", "status", "observacoes", "validado"])
-
-            if "validado" not in df_plan_salvar.columns:
-                df_plan_salvar["validado"] = ""
-
-            df_plan_salvar["validado"] = df_plan_salvar["validado"].astype(object)
-            cid_aud_limpo = limpar_texto(carga_selecionada)
-            padrao_aud = r"(?<![A-Z0-9])" + re.escape(cid_aud_limpo) + r"(?![A-Z0-9])"
-            mask_p = (
-                (df_plan_salvar["id_carga"].apply(limpar_texto) == cid_aud_limpo) |
-                df_plan_salvar["Nº Pedido"].apply(limpar_texto).str.contains(padrao_aud, regex=True, na=False)
-            )
-
-            if mask_p.any():
-                df_plan_salvar.loc[mask_p, "validado"] = carimbo_val
-            else:
-                nova_linha_p = {col: "" for col in df_plan_salvar.columns}
-                nova_linha_p["id_carga"] = carga_selecionada
-                nova_linha_p["status"] = "🟢 Carregado / Liberado"
-                nova_linha_p["validado"] = carimbo_val
-                df_plan_salvar = pd.concat([df_plan_salvar, pd.DataFrame([nova_linha_p])], ignore_index=True)
-
-            salvar_dados(df_plan_salvar, "planejamento")
-            limpar_cache_operacional()
-            st.session_state.toast_global = f"Pedido '{carga_selecionada}' validado e liberado para expedição!"
-            st.rerun()
-                
-    st.divider()
-    if st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR") and cargas_ja_validadas:
-        with st.expander("🗄️ Arquivar Cargas Já Auditadas (Por Período)"):
-            st.caption("Selecione um período para arquivar cargas já auditadas. Os registros encerrados são movidos para o histórico para manter o sistema leve, sem afetar as cargas em andamento.")
-
-            c_arq_dt1, c_arq_dt2 = st.columns(2)
-            hoje_arq = datetime.now(FUSO_BR).date()
-            dt_ini_arq = c_arq_dt1.date_input("📅 Data Inicial:", value=hoje_arq.replace(day=1), format="DD/MM/YYYY", key="dt_ini_arq")
-            dt_fim_arq = c_arq_dt2.date_input("📅 Data Final:", value=hoje_arq, format="DD/MM/YYYY", key="dt_fim_arq")
-
-            if dt_ini_arq > dt_fim_arq:
-                st.warning("⚠️ A Data Inicial não pode ser maior que a Data Final.")
-            else:
-                df_cargas_base_arq = carregar_dados("cargas")
-                df_plan_base_arq = carregar_dados("planejamento")
-                df_bipes_base_arq = carregar_dados("bipes")
-
-                mapa_data_carga = {}
-                if df_plan_base_arq is not None and not df_plan_base_arq.empty and "Data" in df_plan_base_arq.columns:
-                    for _, rp_a in df_plan_base_arq.iterrows():
-                        dt_p_a = interpretar_data_br(rp_a.get("Data", ""))
-                        if dt_p_a is not None:
-                            for col_k_a in ("id_carga", "Nº Pedido"):
-                                val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
-                                if val_k_a:
-                                    mapa_data_carga[val_k_a] = dt_p_a
-                                    for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
-                                        mapa_data_carga[tok_a] = dt_p_a
-
-                if df_bipes_base_arq is not None and not df_bipes_base_arq.empty and "id_carga" in df_bipes_base_arq.columns and "data_hora" in df_bipes_base_arq.columns:
-                    for _, rb_a in df_bipes_base_arq.iterrows():
-                        cid_b_a = limpar_texto(rb_a.get("id_carga", ""))
-                        if cid_b_a and cid_b_a not in mapa_data_carga:
-                            dt_b_a = interpretar_data_br(rb_a.get("data_hora", ""))
-                            if dt_b_a is not None:
-                                mapa_data_carga[cid_b_a] = dt_b_a
-
-                cargas_ativas_aud = [
-                    limpar_texto(c) for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist()
-                    if limpar_texto(c) in cargas_ja_validadas
-                ]
-                cargas_no_periodo = sorted([
-                    cid_chk for cid_chk in cargas_ativas_aud
-                    if (cid_chk in mapa_data_carga) and (dt_ini_arq <= mapa_data_carga[cid_chk] <= dt_fim_arq)
-                ])
-
-                if cargas_no_periodo:
-                    st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** encontrada(s) entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
-                    sel_arq_todas = st.checkbox("Selecionar todas as cargas deste período", value=False, key="chk_arq_todas")
-                    escolhidas_arq = st.multiselect(
-                        "Confirme ou ajuste as cargas que serão arquivadas:",
-                        options=cargas_no_periodo,
-                        default=cargas_no_periodo if sel_arq_todas else list(),
-                        key="ms_cargas_arquivar"
+    if eh_gestao_arq_aud:
+        idx_tab_aud += 1
+        with tabs_aud_obj[idx_tab_aud]:
+            if cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN":
+                with st.container(border=True):
+                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos Selecionados como Auditados</div>", unsafe_allow_html=True)
+                    st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
+                    selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados acima", value=False)
+                    cargas_lote_escolhidas = st.multiselect(
+                        "Pedidos para marcar como Auditado (Histórico):",
+                        options=cargas_disponiveis_aud,
+                        default=cargas_disponiveis_aud if selecionar_todos_lote else list()
                     )
-                    if st.button("🗄️ Mover Selecionadas para o Histórico", type="primary", disabled=len(escolhidas_arq) == 0, key="btn_exec_arquivar"):
-                        with st.spinner("Arquivando cargas, etiquetas e planejamento com segurança..."):
-                            limpar_cache_operacional()
-                            df_c_at = carregar_dados("cargas")
-                            df_b_at = carregar_dados("bipes")
-                            df_p_at = carregar_dados("planejamento")
+                    if st.button("✅ Marcar Selecionados como Auditado (Histórico)", disabled=len(cargas_lote_escolhidas) == 0):
+                        limpar_cache_operacional()
+                        df_plan_lote = carregar_dados("planejamento")
+                        if df_plan_lote is None:
+                            st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
+                            st.stop()
+                        for c_pl in COLUNAS_PLANEJAMENTO:
+                            if c_pl not in df_plan_lote.columns:
+                                df_plan_lote[c_pl] = ""
+                        df_plan_lote = df_plan_lote.fillna("").astype(object)
 
-                            if df_c_at is None or df_c_at.empty:
-                                st.error("⚠️ Falha ao ler a aba 'cargas'. Operação cancelada por segurança.")
-                                st.stop()
+                        novas_linhas_lote = list()
+                        for cid_ant in cargas_lote_escolhidas:
+                            cid_l = limpar_texto(cid_ant)
+                            mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
+                            if mask_match.any():
+                                df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
+                            else:
+                                nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
+                                nl["id_carga"] = cid_ant
+                                nl["Status"] = "✅ Carregado / Liberado"
+                                nl["validado"] = "Auditado (Histórico)"
+                                novas_linhas_lote.append(nl)
 
-                            ids_arq_set = {limpar_texto(x) for x in escolhidas_arq}
+                        if novas_linhas_lote:
+                            df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
 
-                            mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
-                            df_c_mover = df_c_at[mask_c_arq].copy()
-                            df_c_ficar = df_c_at[~mask_c_arq].copy()
+                        salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
+                        limpar_cache_operacional()
+                        st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
+                        st.rerun()
 
-                            if not df_c_mover.empty:
-                                df_c_hist = carregar_dados("cargas_historico")
-                                df_c_hist_final = pd.concat([df_c_hist, df_c_mover], ignore_index=True) if not df_c_hist.empty else df_c_mover
-                                salvar_dados(df_c_hist_final, "cargas_historico")
+            if cargas_ja_validadas:
+                with st.container(border=True):
+                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗄️ Arquivar Cargas Já Auditadas (Por Período)</div>", unsafe_allow_html=True)
+                    st.caption("Selecione um período para arquivar cargas já auditadas. Os registros encerrados são movidos para o histórico para manter o sistema leve, sem afetar as cargas em andamento.")
 
-                                if df_c_ficar.empty:
-                                    linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
-                                    conn.update(worksheet="cargas", data=linha_vazia_c)
-                                else:
-                                    salvar_dados(df_c_ficar, "cargas")
+                    c_arq_dt1, c_arq_dt2 = st.columns(2)
+                    hoje_arq = datetime.now(FUSO_BR).date()
+                    dt_ini_arq = c_arq_dt1.date_input("📅 Data Inicial:", value=hoje_arq.replace(day=1), format="DD/MM/YYYY", key="dt_ini_arq")
+                    dt_fim_arq = c_arq_dt2.date_input("📅 Data Final:", value=hoje_arq, format="DD/MM/YYYY", key="dt_fim_arq")
 
-                            if df_b_at is not None and not df_b_at.empty and "id_carga" in df_b_at.columns:
-                                mask_b_arq = df_b_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
-                                df_b_mover = df_b_at[mask_b_arq].copy()
-                                df_b_ficar = df_b_at[~mask_b_arq].copy()
+                    if dt_ini_arq > dt_fim_arq:
+                        st.warning("⚠️ A Data Inicial não pode ser maior que a Data Final.")
+                    else:
+                        df_cargas_base_arq = carregar_dados("cargas")
+                        df_plan_base_arq = carregar_dados("planejamento")
+                        df_bipes_base_arq = carregar_dados("bipes")
 
-                                if not df_b_mover.empty:
-                                    df_b_hist = carregar_dados("bipes_historico")
-                                    df_b_hist_final = pd.concat([df_b_hist, df_b_mover], ignore_index=True) if not df_b_hist.empty else df_b_mover
-                                    salvar_dados(df_b_hist_final, "bipes_historico")
+                        mapa_data_carga = {}
+                        if df_plan_base_arq is not None and not df_plan_base_arq.empty and "Data" in df_plan_base_arq.columns:
+                            for _, rp_a in df_plan_base_arq.iterrows():
+                                dt_p_a = interpretar_data_br(rp_a.get("Data", ""))
+                                if dt_p_a is not None:
+                                    for col_k_a in ("id_carga", "Nº Pedido"):
+                                        val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
+                                        if val_k_a:
+                                            mapa_data_carga[val_k_a] = dt_p_a
+                                            for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
+                                                mapa_data_carga[tok_a] = dt_p_a
 
-                                    if df_b_ficar.empty:
-                                        linha_vazia_b = pd.DataFrame([{col: "" for col in df_b_at.columns}])
-                                        conn.update(worksheet="bipes", data=linha_vazia_b)
-                                    else:
-                                        salvar_dados(df_b_ficar, "bipes")
+                        if df_bipes_base_arq is not None and not df_bipes_base_arq.empty and "id_carga" in df_bipes_base_arq.columns and "data_hora" in df_bipes_base_arq.columns:
+                            for _, rb_a in df_bipes_base_arq.iterrows():
+                                cid_b_a = limpar_texto(rb_a.get("id_carga", ""))
+                                if cid_b_a and cid_b_a not in mapa_data_carga:
+                                    dt_b_a = interpretar_data_br(rb_a.get("data_hora", ""))
+                                    if dt_b_a is not None:
+                                        mapa_data_carga[cid_b_a] = dt_b_a
 
-                            if df_p_at is not None and not df_p_at.empty:
-                                def _linha_plan_no_arq(row_pa):
-                                    for c_pa in ("id_carga", "Nº Pedido"):
-                                        v_pa = limpar_texto(row_pa.get(c_pa, ""))
-                                        if v_pa in ids_arq_set:
-                                            return True
-                                        for tk in re.findall(r"[A-Z0-9-]+", v_pa):
-                                            if tk in ids_arq_set:
-                                                return True
-                                    return False
+                        cargas_ativas_aud = [
+                            limpar_texto(c) for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist()
+                            if limpar_texto(c) in cargas_ja_validadas
+                        ]
+                        cargas_no_periodo = sorted([
+                            cid_chk for cid_chk in cargas_ativas_aud
+                            if (cid_chk in mapa_data_carga) and (dt_ini_arq <= mapa_data_carga[cid_chk] <= dt_fim_arq)
+                        ])
 
-                                mask_p_arq = df_p_at.apply(_linha_plan_no_arq, axis=1)
-                                df_p_mover = df_p_at[mask_p_arq].copy()
-                                df_p_ficar = df_p_at[~mask_p_arq].copy()
+                        if cargas_no_periodo:
+                            st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** encontrada(s) entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
+                            sel_arq_todas = st.checkbox("Selecionar todas as cargas deste período", value=False, key="chk_arq_todas")
+                            escolhidas_arq = st.multiselect(
+                                "Confirme ou ajuste as cargas que serão arquivadas:",
+                                options=cargas_no_periodo,
+                                default=cargas_no_periodo if sel_arq_todas else list(),
+                                key="ms_cargas_arquivar"
+                            )
+                            if st.button("🗄️ Mover Selecionadas para o Histórico", type="primary", disabled=len(escolhidas_arq) == 0, key="btn_exec_arquivar"):
+                                with st.spinner("Arquivando cargas, etiquetas e planejamento com segurança..."):
+                                    limpar_cache_operacional()
+                                    df_c_at = carregar_dados("cargas")
+                                    df_b_at = carregar_dados("bipes")
+                                    df_p_at = carregar_dados("planejamento")
 
-                                if not df_p_mover.empty:
-                                    df_p_hist = carregar_dados("planejamento_historico")
-                                    df_p_hist_final = pd.concat([df_p_hist, df_p_mover], ignore_index=True) if not df_p_hist.empty else df_p_mover
-                                    salvar_dados(df_p_hist_final, "planejamento_historico")
+                                    if df_c_at is None or df_c_at.empty:
+                                        st.error("⚠️ Falha ao ler a aba 'cargas'. Operação cancelada por segurança.")
+                                        st.stop()
 
-                                    if df_p_ficar.empty:
-                                        linha_vazia_p = pd.DataFrame([{col: "" for col in df_p_at.columns}])
-                                        conn.update(worksheet="planejamento", data=linha_vazia_p)
-                                    else:
-                                        salvar_dados(df_p_ficar, "planejamento")
+                                    ids_arq_set = {limpar_texto(x) for x in escolhidas_arq}
 
-                            limpar_cache_operacional()
-                            st.success(f"🗄️ {len(escolhidas_arq)} carga(s) arquivada(s) com segurança em 'cargas_historico', 'bipes_historico' e 'planejamento_historico'!")
-                            st.rerun()
-                else:
-                    st.caption("Nenhuma carga auditada encontrada neste intervalo de datas.")
+                                    mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
+                                    df_c_mover = df_c_at[mask_c_arq].copy()
+                                    df_c_ficar = df_c_at[~mask_c_arq].copy()
+
+                                    if not df_c_mover.empty:
+                                        df_c_hist = carregar_dados("cargas_historico")
+                                        df_c_hist_final = pd.concat([df_c_hist, df_c_mover], ignore_index=True) if not df_c_hist.empty else df_c_mover
+                                        salvar_dados(df_c_hist_final, "cargas_historico")
+
+                                        if df_c_ficar.empty:
+                                            linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
+                                            conn.update(worksheet="cargas", data=linha_vazia_c)
+                                        else:
+                                            salvar_dados(df_c_ficar, "cargas")
+
+                                    if df_b_at is not None and not df_b_at.empty and "id_carga" in df_b_at.columns:
+                                        mask_b_arq = df_b_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
+                                        df_b_mover = df_b_at[mask_b_arq].copy()
+                                        df_b_ficar = df_b_at[~mask_b_arq].copy()
+
+                                        if not df_b_mover.empty:
+                                            df_b_hist = carregar_dados("bipes_historico")
+                                            df_b_hist_final = pd.concat([df_b_hist, df_b_mover], ignore_index=True) if not df_b_hist.empty else df_b_mover
+                                            salvar_dados(df_b_hist_final, "bipes_historico")
+
+                                            if df_b_ficar.empty:
+                                                linha_vazia_b = pd.DataFrame([{col: "" for col in df_b_at.columns}])
+                                                conn.update(worksheet="bipes", data=linha_vazia_b)
+                                            else:
+                                                salvar_dados(df_b_ficar, "bipes")
+
+                                    if df_p_at is not None and not df_p_at.empty:
+                                        def _linha_plan_no_arq(row_pa):
+                                            for c_pa in ("id_carga", "Nº Pedido"):
+                                                v_pa = limpar_texto(row_pa.get(c_pa, ""))
+                                                if v_pa in ids_arq_set:
+                                                    return True
+                                                for tk in re.findall(r"[A-Z0-9-]+", v_pa):
+                                                    if tk in ids_arq_set:
+                                                        return True
+                                            return False
+
+                                        mask_p_arq = df_p_at.apply(_linha_plan_no_arq, axis=1)
+                                        df_p_mover = df_p_at[mask_p_arq].copy()
+                                        df_p_ficar = df_p_at[~mask_p_arq].copy()
+
+                                        if not df_p_mover.empty:
+                                            df_p_hist = carregar_dados("planejamento_historico")
+                                            df_p_hist_final = pd.concat([df_p_hist, df_p_mover], ignore_index=True) if not df_p_hist.empty else df_p_mover
+                                            salvar_dados(df_p_hist_final, "planejamento_historico")
+
+                                            if df_p_ficar.empty:
+                                                linha_vazia_p = pd.DataFrame([{col: "" for col in df_p_at.columns}])
+                                                conn.update(worksheet="planejamento", data=linha_vazia_p)
+                                            else:
+                                                salvar_dados(df_p_ficar, "planejamento")
+
+                                    limpar_cache_operacional()
+                                    st.success(f"🗄️ {len(escolhidas_arq)} carga(s) arquivada(s) com segurança em 'cargas_historico', 'bipes_historico' e 'planejamento_historico'!")
+                                    st.rerun()
+                        else:
+                            st.caption("Nenhuma carga auditada encontrada neste intervalo de datas.")
+            else:
+                st.info("Nenhuma carga auditada disponível para arquivamento no momento.")
 
 elif aba == "👥 Central de Usuários":
     st.markdown(
