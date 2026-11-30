@@ -6315,12 +6315,14 @@ elif aba == "✅ Auditoria e Ajustes":
     idx_tab_aud = 0
 
     with tabs_aud_obj[idx_tab_aud]:
-        if not cargas_disponiveis_aud:
-            st.success("🎉 Todas as cargas cadastradas já foram validadas!")
         else:
-            col_aud_esq, col_aud_dir, _ = st.columns((1.0, 1.35, 1.65), gap="medium", vertical_alignment="center")
-            with col_aud_esq:
-                carga_selecionada = st.selectbox("Selecione a Carga para Auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
+            with st.container(border=True):
+                col_aud_esq, col_aud_dir, _ = st.columns((0.95, 1.45, 1.60), gap="medium", vertical_alignment="bottom")
+                with col_aud_esq:
+                    carga_selecionada = st.selectbox("Selecione a carga para auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
+
+                with col_aud_dir:
+                    arq_cliente = st.file_uploader("Arquivo enviado pelo cliente (Excel/CSV):", type=["xlsx", "xls", "csv"], key="up_cli_aud")
 
             df_carga_aud = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada]
             if carga_possui_corte(df_carga_aud):
@@ -6339,9 +6341,6 @@ elif aba == "✅ Auditoria e Ajustes":
                             limpar_cache_operacional()
                             st.warning(f"🔓 Carga **{carga_selecionada}** reaberta pela gestão para ajustes!")
                             st.rerun()
-
-            with col_aud_dir:
-                arq_cliente = st.file_uploader("Suba o Excel/CSV enviado pelo cliente:", type=["xlsx", "xls", "csv"], key="up_cli_aud")
 
             if arq_cliente:
                 df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
