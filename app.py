@@ -1498,6 +1498,49 @@ with st.sidebar:
             color: #0284C7 !important;
             fill: #0284C7 !important;
         }
+        /* === FAIXA / PÍLULA VISUAL PARA TODAS AS ABAS INTERNAS === */
+        .stMain [data-baseweb="tab-list"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid rgba(27, 94, 32, 0.28) !important;
+            border-radius: 12px !important;
+            padding: 5px 6px !important;
+            gap: 6px !important;
+            width: fit-content !important;
+            max-width: 100% !important;
+            box-shadow: 0 2px 8px rgba(20, 26, 22, 0.07) !important;
+            margin-bottom: 12px !important;
+        }
+        .stMain [data-baseweb="tab-list"] button[role="tab"],
+        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"] {
+            border-radius: 8px !important;
+            padding: 6px 14px !important;
+            font-weight: 700 !important;
+            font-size: 0.84rem !important;
+            color: #374151 !important;
+            background-color: transparent !important;
+            border: none !important;
+            transition: all 0.18s ease !important;
+        }
+        .stMain [data-baseweb="tab-list"] button[role="tab"]:hover,
+        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"]:hover {
+            background-color: #E8F5E9 !important;
+            color: #143618 !important;
+        }
+        .stMain [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"],
+        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] {
+            background: linear-gradient(135deg, #143618 0%, #1B5E20 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 2px 5px rgba(20, 54, 24, 0.22) !important;
+        }
+        .stMain [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] p,
+        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] p {
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }
+        .stMain [data-baseweb="tab-highlight"],
+        .stMain [data-baseweb="tab-border"] {
+            display: none !important;
+        }
                 
         </style>
         """,
@@ -3009,8 +3052,7 @@ elif aba == "📊 Análise de Pedidos":
     
                 chave_comp = f"{st.session_state.get('bi_assinatura_cols')}|{col_ped_bi}|{col_filial_bi}|{col_cli_bi}|{col_uf_bi}|{col_cid_bi}|{col_dt_cria}|{col_dt_ent}|{col_val_bi}|{col_vol_bi}|{col_nf_bi}"
     
-                _, col_btn_proc_bi = st.columns((3.2, 1.2))
-                if col_btn_proc_bi.button("🚀 Processar e Analisar Carteira do BI", type="primary", use_container_width=True, key="btn_processar_bi_agora"):
+                if st.session_state.get("bi_compilado_cache") is None or st.session_state.get("bi_chave_compilada") != chave_comp:    
                     idx_map = {c: i for i, c in enumerate(cols_bi)}
                     mapa_cols_usar = {
                         "ped": idx_map.get(col_ped_bi, -1),
