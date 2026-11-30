@@ -183,6 +183,20 @@ st.markdown(
         background-color: #C2BBA9 !important;
         border-color: #1B5E20 !important;
         }
+            with f_col2:
+                filtro_status_plan = st.multiselect(
+                    "Status:",
+                    options=STATUS_PLANEJAMENTO,
+                    default=list(),
+                    placeholder="Todos os status...",
+                    key="filtro_fila_status_multi"
+                )
+    
+            if filtro_data_carreg:
+                df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
+            if filtro_status_plan:
+                status_sel_norm = [limpar_texto(s) for s in filtro_status_plan]
+                df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto).isin(status_sel_norm)]        
     </style>
     """,
     unsafe_allow_html=True
