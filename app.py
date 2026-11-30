@@ -3379,8 +3379,8 @@ elif aba == "📊 Análise de Pedidos":
                                             })
 
                         tab_bi_alerta, tab_bi_nf, tab_bi_cart = st.tabs([
-                            f"🚨 1. Alerta Comercial ({len(alteracoes_entrega)})",
-                            f"🧾 2. Notas Fiscais ({len(lista_previa_nf)})",
+                            "🚨 1. Alerta Comercial",
+                            "🧾 2. Notas Fiscais",
                             "📦 3. Carteira & Imputar Pedidos"
                         ])
 
@@ -5471,12 +5471,12 @@ elif aba == "📋 Gestão de Pedidos":
 
     st.divider()
     abas_gp_titulos = [
-        f"📋 1. Painel Geral ({qtd_pend_gp} pend. | {qtd_conc_gp} conf.)",
+        "📋 1. Painel Geral",
         "🔍 2. Consultar Itens & Cortes"
     ]
     mostrar_aba_baixa_gp = (st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR", "ANALISTA")) and bool(lista_pendentes)
     if mostrar_aba_baixa_gp:
-        abas_gp_titulos.append("✅ 3. Concluir Carga Manualmente")
+        abas_gp_titulos.append("✅ 3. Conferência Automática")
 
     tabs_gp_obj = st.tabs(abas_gp_titulos)
 
