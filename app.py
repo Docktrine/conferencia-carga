@@ -7041,51 +7041,23 @@ elif aba == "👥 Central de Usuários":
                 st.success(f"✅ Acessos e dados de **{limpar_texto(eu_nome)}** atualizados com sucesso!")
                 st.rerun()
 
-st.markdown(
-    """
-    <style>
-    section[data-testid="stMain"] div[data-testid="stTabs"] > div > div[role="tablist"],
-    section[data-testid="stMain"] div[data-baseweb="tab-list"] {
-        background: linear-gradient(180deg, #E4ECE3 0%, #D5E2D4 100%) !important;
-        border: 1.5px solid rgba(27, 94, 32, 0.42) !important;
-        border-radius: 12px !important;
-        padding: 5px 6px !important;
-        gap: 6px !important;
-        width: fit-content !important;
-        max-width: 100% !important;
-        box-shadow: 0 2px 8px rgba(20, 26, 22, 0.08) !important;
-        margin-bottom: 12px !important;
-    }
-    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"] {
-        border-radius: 8px !important;
-        padding: 6px 14px !important;
-        font-weight: 700 !important;
-        font-size: 0.84rem !important;
-        color: #1F2922 !important;
-        background-color: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        transition: all 0.18s ease !important;
-    }
-    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"]:hover {
-        background-color: #C8E6C9 !important;
-        color: #143618 !important;
-    }
-    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
-        background: linear-gradient(135deg, #143618 0%, #1B5E20 100%) !important;
-        color: #FFFFFF !important;
-        box-shadow: 0 2px 6px rgba(20, 54, 24, 0.25) !important;
-    }
-    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] * {
-        color: #FFFFFF !important;
-        font-weight: 700 !important;
-    }
-    section[data-testid="stMain"] div[data-baseweb="tab-highlight"],
-    section[data-testid="stMain"] div[data-baseweb="tab-border"] {
-        display: none !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
+components.html("""<script>
+const d = window.parent.document;
+const estilizarAbas = () => {
+    d.querySelectorAll('[role="tablist"]').forEach(list => {
+        if (list.closest('[data-testid="stSidebar"]')) return;
+        list.style.cssText = 'background:linear-gradient(180deg,#E4ECE3 0%,#D5E2D4 100%)!important;border:1.5px solid rgba(27,94,32,0.42)!important;border-radius:12px!important;padding:5px 6px!important;gap:6px!important;width:fit-content!important;max-width:100%!important;box-shadow:0 2px 8px rgba(20,26,22,0.08)!important;margin-bottom:10px!important;';
+        list.querySelectorAll('[role="tab"]').forEach(tab => {
+            const ativo = tab.getAttribute('aria-selected') === 'true';
+            tab.style.cssText = ativo
+                ? 'background:linear-gradient(135deg,#143618 0%,#1B5E20 100%)!important;color:#FFFFFF!important;border-radius:8px!important;padding:6px 14px!important;font-weight:700!important;font-size:0.84rem!important;border:none!important;box-shadow:0 2px 6px rgba(20,54,24,0.25)!important;'
+                : 'background:transparent!important;color:#1F2922!important;border-radius:8px!important;padding:6px 14px!important;font-weight:700!important;font-size:0.84rem!important;border:none!important;';
+            tab.querySelectorAll('*').forEach(el => { el.style.color = ativo ? '#FFFFFF' : '#1F2922'; });
+        });
+        list.parentElement?.querySelectorAll('[data-baseweb="tab-highlight"],[data-baseweb="tab-border"]').forEach(el => el.style.display = 'none');
+    });
+};
+estilizarAbas();
+setTimeout(estilizarAbas, 150);
+new MutationObserver(estilizarAbas).observe(d.body, {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected']});
+</script>""", height=0, width=0)
