@@ -3503,7 +3503,7 @@ elif aba == "📊 Análise de Pedidos":
                             col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
                             col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
 
-                            fa1, fa2, fa3 = st.columns((0.85, 1.85, 2.30), gap="small")
+                            fa1, fa2, fa3, fa4 = st.columns((0.75, 1.55, 1.15, 1.85), gap="small")
                             if col_uf_bi:
                                 ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
                                 filtro_uf_bi = fa1.multiselect("UF:", options=ufs_opcoes_bi, default=list(), placeholder="Todas as UFs")
@@ -3516,8 +3516,15 @@ elif aba == "📊 Análise de Pedidos":
                             else:
                                 filtro_cli_bi = list()
 
+                            filtro_nf_bi = fa3.selectbox(
+                                "🧾 Nota Fiscal:",
+                                options=["Todas", "Sem Nota Fiscal (Em branco)", "Com Nota Fiscal"],
+                                index=0,
+                                key="filtro_nf_bi_sel"
+                            )
+
                             col_escolhida_bi = "(Todas as colunas)"
-                            termo_busca_bi = fa3.text_input("🔍 Buscar na carteira:", placeholder="Digite pedido, cidade, NF, SKU...", key="txt_busca_col_bi").strip()
+                            termo_busca_bi = fa4.text_input("🔍 Buscar na carteira:", placeholder="Digite pedido, cidade, NF, SKU...", key="txt_busca_col_bi").strip()
 
                             cond_bi = (
                                 (df_res_bi["Status SLA"].isin(filtro_sla)) &
@@ -3528,6 +3535,10 @@ elif aba == "📊 Análise de Pedidos":
                                 cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
                             if col_cli_bi and filtro_cli_bi:
                                 cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
+                            if filtro_nf_bi == "Sem Nota Fiscal (Em branco)":
+                                cond_bi = cond_bi & (df_res_bi["NF_Raw"].astype(str).str.strip() == "")
+                            elif filtro_nf_bi == "Com Nota Fiscal":
+                                cond_bi = cond_bi & (df_res_bi["NF_Raw"].astype(str).str.strip() != "")
 
                             df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
 
