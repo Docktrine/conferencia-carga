@@ -6318,8 +6318,9 @@ elif aba == "✅ Auditoria e Ajustes":
         if not cargas_disponiveis_aud:
             st.success("🎉 Todas as cargas cadastradas já foram validadas!")
         else:
-            with st.container(border=True):
-                col_aud_esq, col_aud_dir, _ = st.columns((0.95, 1.45, 1.60), gap="medium", vertical_alignment="bottom")
+            col_card_aud, _ = st.columns((2.5, 1.5))
+            with col_card_aud.container(border=True):
+                col_aud_esq, col_aud_dir = st.columns((0.95, 1.45), gap="medium", vertical_alignment="bottom")
                 with col_aud_esq:
                     carga_selecionada = st.selectbox("Selecione a carga para auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
 
