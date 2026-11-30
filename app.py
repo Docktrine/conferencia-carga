@@ -183,20 +183,6 @@ st.markdown(
         background-color: #C2BBA9 !important;
         border-color: #1B5E20 !important;
         }
-            with f_col2:
-                filtro_status_plan = st.multiselect(
-                    "Status:",
-                    options=STATUS_PLANEJAMENTO,
-                    default=list(),
-                    placeholder="Todos os status...",
-                    key="filtro_fila_status_multi"
-                )
-    
-            if filtro_data_carreg:
-                df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
-            if filtro_status_plan:
-                status_sel_norm = [limpar_texto(s) for s in filtro_status_plan]
-                df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto).isin(status_sel_norm)]        
     </style>
     """,
     unsafe_allow_html=True
@@ -7055,4 +7041,51 @@ elif aba == "👥 Central de Usuários":
                 st.success(f"✅ Acessos e dados de **{limpar_texto(eu_nome)}** atualizados com sucesso!")
                 st.rerun()
 
+st.markdown(
+    """
+    <style>
+    section[data-testid="stMain"] div[data-testid="stTabs"] > div > div[role="tablist"],
+    section[data-testid="stMain"] div[data-baseweb="tab-list"] {
+        background: linear-gradient(180deg, #E4ECE3 0%, #D5E2D4 100%) !important;
+        border: 1.5px solid rgba(27, 94, 32, 0.42) !important;
+        border-radius: 12px !important;
+        padding: 5px 6px !important;
+        gap: 6px !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        box-shadow: 0 2px 8px rgba(20, 26, 22, 0.08) !important;
+        margin-bottom: 12px !important;
+    }
+    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"] {
+        border-radius: 8px !important;
+        padding: 6px 14px !important;
+        font-weight: 700 !important;
+        font-size: 0.84rem !important;
+        color: #1F2922 !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        transition: all 0.18s ease !important;
+    }
+    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"]:hover {
+        background-color: #C8E6C9 !important;
+        color: #143618 !important;
+    }
+    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
+        background: linear-gradient(135deg, #143618 0%, #1B5E20 100%) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 2px 6px rgba(20, 54, 24, 0.25) !important;
+    }
+    section[data-testid="stMain"] div[data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] * {
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+    }
+    section[data-testid="stMain"] div[data-baseweb="tab-highlight"],
+    section[data-testid="stMain"] div[data-baseweb="tab-border"] {
+        display: none !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
