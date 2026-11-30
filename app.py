@@ -6307,7 +6307,7 @@ elif aba == "✅ Auditoria e Ajustes":
     if pode_corrigir_aud:
         abas_aud_titulos.append("🛠️ 2. Corrigir Lote / Estornar")
     if mostrar_baixa_lote:
-        abas_aud_titulos.append("⚙️ 3. Baixa em Lote")
+        abas_aud_titulos.append("✅ 3. Auditoria em Massa")
     if eh_gestao_arq_aud:
         abas_aud_titulos.append("🗄️ 4. Arquivar Histórico")
 
@@ -6649,7 +6649,7 @@ elif aba == "✅ Auditoria e Ajustes":
             col_baixa_tab, _ = st.columns((1.5, 1.5))
             with col_baixa_tab:
                 with st.container(border=True):
-                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
+                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>✅ Auditoria em Massa: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
                     st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
                     selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados", value=False)
                     cargas_lote_escolhidas = st.multiselect(
