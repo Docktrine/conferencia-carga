@@ -1540,7 +1540,8 @@ with st.sidebar:
         [data-testid="stAppViewContainer"] [data-baseweb="tab-highlight"],
         [data-testid="stAppViewContainer"] [data-baseweb="tab-border"] {
             display: none !important;
-        }                
+        }
+        
         </style>
         """,
         unsafe_allow_html=True
