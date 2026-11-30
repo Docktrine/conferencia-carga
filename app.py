@@ -6533,7 +6533,7 @@ elif aba == "✅ Auditoria e Ajustes":
         with tabs_aud_obj[idx_tab_aud]:
             with st.container(border=True):
                 st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:6px;'>🛠️ Corrigir Lote / Quantidade ou Estornar Etiqueta</div>", unsafe_allow_html=True)
-                c_aj_top1, c_aj_top2, c_aj_top3 = st.columns((1.0, 2.0, 1.6), gap="medium", vertical_alignment="bottom")
+                c_aj_top1, c_aj_top2, c_aj_top3 = st.columns((1.0, 2.0, 1.7), gap="medium", vertical_alignment="top")
                 carga_ajuste_aud = c_aj_top1.selectbox("Selecione a carga para ajuste:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
 
                 if limpar_texto(carga_ajuste_aud) in cargas_ja_validadas:
@@ -6557,7 +6557,9 @@ elif aba == "✅ Auditoria e Ajustes":
                             registro_alvo = df_bipes_adm.loc[idx_selecionado]
 
                             with c_aj_top3:
-                                confirma_estorno_adm = st.checkbox(f"Estornar etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
+                                st.markdown("**2️⃣ Estornar Etiqueta (Solicitar Rebipagem)**")
+                                st.caption("Remove o bipe, abate a quantidade e libera a etiqueta para o conferente bipar novamente.")
+                                confirma_estorno_adm = st.checkbox(f"Confirmar estorno da etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
                                 if st.button("↩️ Estornar Etiqueta", type="primary", disabled=not confirma_estorno_adm):
                                     col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
                                     sku_estornar = limpar_texto(registro_alvo[col_alvo_sku])
