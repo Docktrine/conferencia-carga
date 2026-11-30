@@ -591,30 +591,23 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
     def _salvar_mem(chave_m):
         mem_w[chave_m] = st.session_state.get(chave_m)
 
-    aberto_mem = bool(mem_w.get(k_txt) or mem_w.get(k_ms) or mem_w.get(k_c) or (mem_w.get(k_col) and mem_w.get(k_col) != "(Todas as colunas)"))
-    with st.expander("🔍 Filtrar Tabela por Coluna", expanded=aberto_mem):
-        fc1, fc2, fc3, _ = st.columns((1.1, 1.6, 0.95, 1.8), gap="small", vertical_alignment="bottom")
-        opcoes_cols = ["(Todas as colunas)"] + cols_disponiveis
-        idx_col_m = opcoes_cols.index(mem_w[k_col]) if mem_w.get(k_col) in opcoes_cols else 0
-        col_sel = fc1.selectbox("Coluna:", opcoes_cols, index=idx_col_m, key=k_col, on_change=_salvar_mem, args=(k_col,))
-        if col_sel == "(Todas as colunas)":
-            termo_g = fc2.text_input("Buscar em qualquer coluna:", value=str(mem_w.get(k_txt, "")), placeholder="Digite pedido, cliente, cidade, NF, placa...", key=k_txt, on_change=_salvar_mem, args=(k_txt,))
-            if termo_g.strip():
-                t_l = termo_g.strip().lower()
-                mask_g = df_f.apply(lambda r: r.astype(str).str.lower().str.contains(t_l, na=False).any(), axis=1)
-                df_f = df_f[mask_g]
-        else:
-            vals_unicos = sorted([str(v).strip() for v in df_f[col_sel].dropna().unique() if str(v).strip() not in ("", "nan", "None")])
-            if 0 < len(vals_unicos) <= 40:
-                vals_salvos = [v for v in mem_w.get(k_ms, list()) if v in vals_unicos]
-                vals_esc = fc2.multiselect(f"Valores de '{col_sel}':", options=vals_unicos, default=vals_salvos, placeholder="Selecione um ou mais...", key=k_ms, on_change=_salvar_mem, args=(k_ms,))
-                if vals_esc:
-                    df_f = df_f[df_f[col_sel].astype(str).str.strip().isin(vals_esc)]
-            else:
-                termo_c = fc2.text_input(f"Filtrar '{col_sel}':", value=str(mem_w.get(k_c, "")), placeholder="Digite para filtrar...", key=k_c, on_change=_salvar_mem, args=(k_c,))
-                if termo_c.strip():
-                    df_f = df_f[df_f[col_sel].astype(str).str.lower().str.contains(termo_c.strip().lower(), na=False)]
-        fc3.caption(f"📋 Exibindo **{len(df_f)}** de **{len(df_in)}** registro(s)")
+    fc1, fc2, _ = st.columns((1.9, 1.0, 2.5), gap="small", vertical_alignment="bottom")
+    termo_g = fc1.text_input(
+        "🔍 Buscar na tabela:",
+        value=str(mem_w.get(k_txt, "")),
+        placeholder="Digite pedido, cliente, cidade, NF, placa...",
+        key=k_txt,
+        on_change=_salvar_mem,
+        args=(k_txt,)
+    )
+    if termo_g.strip():
+        t_l = termo_g.strip().lower()
+        mask_g = df_f.apply(lambda r: r.astype(str).str.lower().str.contains(t_l, na=False).any(), axis=1)
+        df_f = df_f[mask_g]
+    fc2.markdown(
+        f"<div style='background:#E8F5E9; color:#143618; border:1px solid rgba(27,94,32,0.28); border-radius:8px; height:40px; display:flex; align-items:center; justify-content:center; padding:0 12px; font-size:0.78rem; margin-bottom:16px;'>📋 Exibindo&nbsp;<b>{len(df_f)}</b>&nbsp;de&nbsp;<b>{len(df_in)}</b>&nbsp;registro(s)</div>",
+        unsafe_allow_html=True
+    )
     df_f_reset = df_f.reset_index(drop=True)
 
     cfg_orig = dict(kwargs.get("column_config") or {})
