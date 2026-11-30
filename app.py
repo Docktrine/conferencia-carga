@@ -5125,165 +5125,168 @@ elif aba == "📥 Importação de Pedidos":
         unsafe_allow_html=True
     )
 
-    arquivos_pedidos = st.file_uploader(
-        "Suba o(s) Excel/CSV do(s) pedido(s)",
-        type=["xlsx", "xls", "csv"],
-        accept_multiple_files=True,
-        key=f"uploader_pedido_{st.session_state.upload_key}"
-    )
+    abas_imp_titulos = [
+        "📤 1. Liberar Nova Carga",
+        "✏️ 2. Renomear Carga"
+    ]
+    pode_excluir_imp = tem_permissao("🗑️ Excluir Cargas e Pedidos")
+    if pode_excluir_imp:
+        abas_imp_titulos.append("🗑️ 3. Excluir Carga")
 
-    if st.session_state.msg_sucesso_carga:
-        st.success(st.session_state.msg_sucesso_carga)
-        st.session_state.msg_sucesso_carga = ""
+    tabs_imp_obj = st.tabs(abas_imp_titulos)
 
-    if arquivos_pedidos:
-        df_existente_check = carregar_dados("cargas")
-        cargas_cadastradas = df_existente_check["id_carga"].unique().tolist() if (not df_existente_check.empty and "id_carga" in df_existente_check.columns) else list()
-
-        st.subheader("Identificação da(s) Carga(s)")
-        ids_informados = list()
-        tem_erro_id = False
-
-        if len(arquivos_pedidos) == 1:
-            arq_unico = arquivos_pedidos[0]
-            id_input = st.text_input(
-                "Identificação da Carga / Pedido (Ex: CARGA-105):",
-                placeholder="Digite um código único para esta carga",
-                key=f"id_unico_{st.session_state.upload_key}"
+    with tabs_imp_obj[0]:
+        col_up_imp_card, _ = st.columns((1.6, 1.4))
+        with col_up_imp_card.container(border=True):
+            arquivos_pedidos = st.file_uploader(
+                "Suba o(s) Excel/CSV do(s) pedido(s):",
+                type=["xlsx", "xls", "csv"],
+                accept_multiple_files=True,
+                key=f"uploader_pedido_{st.session_state.upload_key}"
             )
-            id_limpo = limpar_texto(id_input)
-            if id_limpo:
-                if id_limpo in cargas_cadastradas:
-                    st.error(f"🚫 BLOQUEADO! A carga **'{id_limpo}'** já existe no sistema! Digite outro código ou exclua a antiga abaixo.")
+
+        if st.session_state.msg_sucesso_carga:
+            st.success(st.session_state.msg_sucesso_carga)
+            st.session_state.msg_sucesso_carga = ""
+
+        if arquivos_pedidos:
+            df_existente_check = carregar_dados("cargas")
+            cargas_cadastradas = df_existente_check["id_carga"].unique().tolist() if (not df_existente_check.empty and "id_carga" in df_existente_check.columns) else list()
+
+            st.subheader("Identificação da(s) Carga(s)")
+            ids_informados = list()
+            tem_erro_id = False
+
+            if len(arquivos_pedidos) == 1:
+                arq_unico = arquivos_pedidos[0]
+                c_id_u, _ = st.columns((1.4, 2.6))
+                id_input = c_id_u.text_input(
+                    "Identificação da Carga / Pedido (Ex: CARGA-105):",
+                    placeholder="Digite um código único para esta carga",
+                    key=f"id_unico_{st.session_state.upload_key}"
+                )
+                id_limpo = limpar_texto(id_input)
+                if id_limpo:
+                    if id_limpo in cargas_cadastradas:
+                        st.error(f"🚫 BLOQUEADO! A carga **'{id_limpo}'** já existe no sistema! Digite outro código ou exclua a antiga na aba Excluir Carga.")
+                        tem_erro_id = True
+                    ids_informados.append((arq_unico, id_limpo))
+                else:
                     tem_erro_id = True
-                ids_informados.append((arq_unico, id_limpo))
             else:
-                tem_erro_id = True
-        else:
-            st.caption("Informe o código/ID de carga correspondente a cada arquivo selecionado:")
-            vistos_na_remessa = set()
-            for idx_arq, arq in enumerate(arquivos_pedidos):
-                c_nome, c_id = st.columns([2, 3], vertical_alignment="center")
-                with c_nome:
-                    st.markdown(f"📄 **{arq.name}**")
-                with c_id:
-                    sugestao_id = os.path.splitext(arq.name)[0].strip()
-                    val_id = st.text_input(
-                        f"ID da Carga ({arq.name}):",
-                        value=sugestao_id,
-                        label_visibility="collapsed",
-                        placeholder="Digite o ID desta carga...",
-                        key=f"id_massa_{st.session_state.upload_key}_{idx_arq}"
-                    )
-                    val_limpo = limpar_texto(val_id)
-                    if not val_limpo:
-                        tem_erro_id = True
-                    elif val_limpo in cargas_cadastradas:
-                        st.error(f"🚫 A carga '{val_limpo}' já existe no banco!")
-                        tem_erro_id = True
-                    elif val_limpo in vistos_na_remessa:
-                        st.error(f"🚫 Código '{val_limpo}' repetido nesta lista!")
-                        tem_erro_id = True
+                st.caption("Informe o código/ID de carga correspondente a cada arquivo selecionado:")
+                vistos_na_remessa = set()
+                for idx_arq, arq in enumerate(arquivos_pedidos):
+                    c_nome, c_id, _ = st.columns([2, 3, 2], vertical_alignment="center")
+                    with c_nome:
+                        st.markdown(f"📄 **{arq.name}**")
+                    with c_id:
+                        sugestao_id = os.path.splitext(arq.name)[0].strip()
+                        val_id = st.text_input(
+                            f"ID da Carga ({arq.name}):",
+                            value=sugestao_id,
+                            label_visibility="collapsed",
+                            placeholder="Digite o ID desta carga...",
+                            key=f"id_massa_{st.session_state.upload_key}_{idx_arq}"
+                        )
+                        val_limpo = limpar_texto(val_id)
+                        if not val_limpo:
+                            tem_erro_id = True
+                        elif val_limpo in cargas_cadastradas:
+                            st.error(f"🚫 A carga '{val_limpo}' já existe no banco!")
+                            tem_erro_id = True
+                        elif val_limpo in vistos_na_remessa:
+                            st.error(f"🚫 Código '{val_limpo}' repetido nesta lista!")
+                            tem_erro_id = True
+                        else:
+                            vistos_na_remessa.add(val_limpo)
+                            ids_informados.append((arq, val_limpo))
+
+            primeiro_arq = arquivos_pedidos[0]
+            primeiro_arq.seek(0)
+            df_amostra = pd.read_csv(primeiro_arq, sep=None, engine="python", dtype=str) if primeiro_arq.name.endswith(".csv") else pd.read_excel(primeiro_arq, dtype=str)
+            cols_ped = list(df_amostra.columns)
+
+            st.subheader("Mapeamento de Colunas")
+            c1, c2, c3 = st.columns(3)
+            with c1:
+                p_cod = st.selectbox("Coluna do SKU / CÓDIGO:", cols_ped)
+            with c2:
+                p_prod = st.selectbox("Coluna do NOME DO PRODUTO:", cols_ped)
+            with c3:
+                p_qtd = st.selectbox("Coluna da QUANTIDADE PEDIDA:", cols_ped)
+
+            texto_botao = "🚀 Importar Pedido" if len(arquivos_pedidos) == 1 else f"🚀 Enviar {len(arquivos_pedidos)} Pedidos para Conferência"
+
+            _, col_btn_imp = st.columns((4, 1))
+            if col_btn_imp.button(texto_botao, type="primary", use_container_width=True, disabled=tem_erro_id):    
+                try:
+                    df_existente = carregar_dados("cargas")
+                    existentes_agora = df_existente["id_carga"].unique().tolist() if (not df_existente.empty and "id_carga" in df_existente.columns) else list()
+
+                    novas_bases = list()
+                    nomes_enviados = list()
+
+                    for arq_item, id_carga_item in ids_informados:
+                        if id_carga_item in existentes_agora:
+                            st.error(f"🚫 BLOQUEADO! A carga '{id_carga_item}' já está cadastrada.")
+                            st.stop()
+
+                        arq_item.seek(0)
+                        df_ped = pd.read_csv(arq_item, sep=None, engine="python", dtype=str) if arq_item.name.endswith(".csv") else pd.read_excel(arq_item, dtype=str)
+
+                        base_ped = pd.DataFrame({
+                            "id_carga": id_carga_item,
+                            "codigo": df_ped[p_cod].apply(limpar_texto),
+                            "produto": df_ped[p_prod].astype(str).str.strip(),
+                            "pedido_real": pd.to_numeric(df_ped[p_qtd], errors="coerce").fillna(0).astype(int)
+                        })
+                        base_ped = base_ped[base_ped["codigo"] != ""]
+                        base_ped = base_ped.groupby(["id_carga", "codigo", "produto"], as_index=False).sum()
+                        base_ped["bipado"] = 0
+
+                        novas_bases.append(base_ped)
+                        nomes_enviados.append(id_carga_item)
+
+                    df_novos_todos = pd.concat(novas_bases, ignore_index=True)
+
+                    if not df_existente.empty and "id_carga" in df_existente.columns:
+                        df_final = pd.concat([df_existente, df_novos_todos], ignore_index=True)
                     else:
-                        vistos_na_remessa.add(val_limpo)
-                        ids_informados.append((arq, val_limpo))
+                        df_final = df_novos_todos
 
-        primeiro_arq = arquivos_pedidos[0]
-        primeiro_arq.seek(0)
-        df_amostra = pd.read_csv(primeiro_arq, sep=None, engine="python", dtype=str) if primeiro_arq.name.endswith(".csv") else pd.read_excel(primeiro_arq, dtype=str)
-        cols_ped = list(df_amostra.columns)
+                    salvar_dados(df_final, "cargas")
 
-        st.subheader("Mapeamento de Colunas")
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            p_cod = st.selectbox("Coluna do SKU / CÓDIGO:", cols_ped)
-        with c2:
-            p_prod = st.selectbox("Coluna do NOME DO PRODUTO:", cols_ped)
-        with c3:
-            p_qtd = st.selectbox("Coluna da QUANTIDADE PEDIDA:", cols_ped)
+                    if len(nomes_enviados) == 1:
+                        st.session_state.msg_sucesso_carga = f"✅ Carga '{nomes_enviados[0]}' enviada com sucesso! O conferente já pode iniciar a conferência."
+                    else:
+                        lista_str = ", ".join(nomes_enviados)
+                        st.session_state.msg_sucesso_carga = f"✅ Cargas ({lista_str}) enviadas com sucesso! O conferente já pode iniciar a conferência."
 
-        texto_botao = "🚀 Importar Pedido" if len(arquivos_pedidos) == 1 else f"🚀 Enviar {len(arquivos_pedidos)} Pedidos para Conferência"
+                    st.session_state.upload_key += 1
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Erro ao processar arquivo(s): {e}")
 
-        _, col_btn_imp = st.columns((4, 1))
-        if col_btn_imp.button(texto_botao, type="primary", use_container_width=True, disabled=tem_erro_id):    
-            try:
-                df_existente = carregar_dados("cargas")
-                existentes_agora = df_existente["id_carga"].unique().tolist() if (not df_existente.empty and "id_carga" in df_existente.columns) else list()
-
-                novas_bases = list()
-                nomes_enviados = list()
-
-                for arq_item, id_carga_item in ids_informados:
-                    if id_carga_item in existentes_agora:
-                        st.error(f"🚫 BLOQUEADO! A carga '{id_carga_item}' já está cadastrada.")
-                        st.stop()
-
-                    arq_item.seek(0)
-                    df_ped = pd.read_csv(arq_item, sep=None, engine="python", dtype=str) if arq_item.name.endswith(".csv") else pd.read_excel(arq_item, dtype=str)
-
-                    base_ped = pd.DataFrame({
-                        "id_carga": id_carga_item,
-                        "codigo": df_ped[p_cod].apply(limpar_texto),
-                        "produto": df_ped[p_prod].astype(str).str.strip(),
-                        "pedido_real": pd.to_numeric(df_ped[p_qtd], errors="coerce").fillna(0).astype(int)
-                    })
-                    base_ped = base_ped[base_ped["codigo"] != ""]
-                    base_ped = base_ped.groupby(["id_carga", "codigo", "produto"], as_index=False).sum()
-                    base_ped["bipado"] = 0
-
-                    novas_bases.append(base_ped)
-                    nomes_enviados.append(id_carga_item)
-
-                df_novos_todos = pd.concat(novas_bases, ignore_index=True)
-
-                if not df_existente.empty and "id_carga" in df_existente.columns:
-                    df_final = pd.concat([df_existente, df_novos_todos], ignore_index=True)
-                else:
-                    df_final = df_novos_todos
-
-                salvar_dados(df_final, "cargas")
-
-                if len(nomes_enviados) == 1:
-                    st.session_state.msg_sucesso_carga = f"✅ Carga '{nomes_enviados[0]}' enviada com sucesso! O conferente já pode iniciar a conferência."
-                else:
-                    lista_str = ", ".join(nomes_enviados)
-                    st.session_state.msg_sucesso_carga = f"✅ Cargas ({lista_str}) enviadas com sucesso! O conferente já pode iniciar a conferência."
-
-                st.session_state.upload_key += 1
-                st.rerun()
-            except Exception as e:
-                st.error(f"Erro ao processar arquivo(s): {e}")
-
-    st.divider()
-    c_man1, c_man2 = st.columns(2, gap="medium")
-    with c_man1:
-        st.html('<span class="flag-azul"></span>')
-        st.markdown(
-            """
-            <div style="background:#F0F9FF; border:1px solid rgba(2,132,199,0.35); border-left:5px solid #0284C7; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.86rem; font-weight:800; color:#0C4A6E;">✏️ Ajuste de Identificação</span>
-                    <span style="background:#E0F2FE; color:#0369A1; font-size:0.64rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Renomear</span>
-                </div>
-                <div style="font-size:0.75rem; color:#334155; margin-top:3px;">Corrija o número da carga ou pedido já liberado sem perder os itens importados.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        with st.expander("✏️ Renomear Carga Existente"):
+    with tabs_imp_obj[1]:
+        col_ren_card, _ = st.columns((2.4, 1.6))
+        with col_ren_card.container(border=True):
+            st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>✏️ Ajuste de Identificação da Carga</div>", unsafe_allow_html=True)
+            st.caption("Corrija o número da carga ou pedido já liberado sem perder os itens importados nem os bipes já realizados.")
             df_cargas_ren = carregar_dados("cargas")
             if not df_cargas_ren.empty and "id_carga" in df_cargas_ren.columns:
                 lista_cargas_ren = df_cargas_ren["id_carga"].dropna().unique().tolist()
                 if lista_cargas_ren:
-                    carga_antiga = st.selectbox("Selecione a carga que deseja renomear:", lista_cargas_ren, key="sel_renomear_carga")
-                    novo_nome_input = st.text_input(
+                    c_ren1, c_ren2, c_ren3 = st.columns((1.2, 1.5, 1.1), vertical_alignment="bottom")
+                    carga_antiga = c_ren1.selectbox("Carga atual:", lista_cargas_ren, key="sel_renomear_carga")
+                    novo_nome_input = c_ren2.text_input(
                         "Novo código / nome da carga:",
-                        placeholder="Digite o novo ID da carga...",
+                        placeholder="Digite o novo ID...",
                         key="input_novo_nome_carga"
                     )
                     novo_nome_limpo = limpar_texto(novo_nome_input)
 
-                    if st.button("💾 Salvar Novo Nome da Carga", type="primary", disabled=not bool(novo_nome_limpo)):
+                    if c_ren3.button("💾 Salvar Novo Nome", type="primary", disabled=not bool(novo_nome_limpo)):
                         if novo_nome_limpo == carga_antiga:
                             st.warning("⚠️ O novo nome é igual ao nome atual.")
                         elif novo_nome_limpo in lista_cargas_ren:
@@ -5308,22 +5311,12 @@ elif aba == "📥 Importação de Pedidos":
             else:
                 st.info("Nenhuma carga cadastrada no momento.")
 
-    with c_man2:
-        st.html('<span class="flag-verm"></span>')
-        st.markdown(
-            """
-            <div style="background:#FEF2F2; border:1px solid rgba(220,38,38,0.35); border-left:5px solid #DC2626; border-radius:10px; padding:10px 14px; margin-bottom:8px;">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.86rem; font-weight:800; color:#7F1D1D;">🗑️ Limpeza & Remoção</span>
-                    <span style="background:#FEE2E2; color:#991B1B; font-size:0.64rem; font-weight:800; padding:2px 8px; border-radius:6px; text-transform:uppercase;">Gerenciar / Excluir</span>
-                </div>
-                <div style="font-size:0.75rem; color:#334155; margin-top:3px;">Remova cargas duplicadas, canceladas ou de teste da fila de conferência.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        if tem_permissao("🗑️ Excluir Cargas e Pedidos"):
-            with st.expander("🗑️ Gerenciar / Excluir Carga Existente"):
+    if pode_excluir_imp:
+        with tabs_imp_obj[2]:
+            col_exc_card, _ = st.columns((1.8, 2.2))
+            with col_exc_card.container(border=True):
+                st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗑️ Limpeza & Remoção de Carga</div>", unsafe_allow_html=True)
+                st.caption("Remova cargas duplicadas, canceladas ou de teste da fila de conferência e do histórico de bipes.")
                 df_cargas_ger = carregar_dados("cargas")
                 if not df_cargas_ger.empty and "id_carga" in df_cargas_ger.columns:
                     lista_cargas_ex = df_cargas_ger["id_carga"].dropna().unique().tolist()
