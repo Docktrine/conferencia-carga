@@ -6320,7 +6320,7 @@ elif aba == "✅ Auditoria e Ajustes":
         else:
             col_card_aud, _ = st.columns((2.5, 1.5))
             with col_card_aud.container(border=True):
-                col_aud_esq, col_aud_dir = st.columns((0.95, 1.45), gap="medium", vertical_alignment="bottom")
+                col_aud_esq, col_aud_dir = st.columns((0.95, 1.45), gap="medium", vertical_alignment="top")
                 with col_aud_esq:
                     carga_selecionada = st.selectbox("Selecione a carga para auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
 
