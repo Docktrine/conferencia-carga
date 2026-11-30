@@ -605,7 +605,10 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
         mask_g = df_f.apply(lambda r: r.astype(str).str.lower().str.contains(t_l, na=False).any(), axis=1)
         df_f = df_f[mask_g]
     fc2.markdown(
-        f"<div style='background:#E8F5E9; color:#143618; border:1px solid rgba(27,94,32,0.28); border-radius:8px; height:40px; display:flex; align-items:center; justify-content:center; padding:0 12px; font-size:0.78rem; margin-bottom:16px;'>📋 Exibindo&nbsp;<b>{len(df_f)}</b>&nbsp;de&nbsp;<b>{len(df_in)}</b>&nbsp;registro(s)</div>",
+        f"<div style='background:linear-gradient(180deg, #FFFFFF 0%, #F4F7F3 100%); color:#1F2922; border:1px solid rgba(27,94,32,0.32); border-left:4px solid #1B5E20; border-radius:10px; height:40px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; font-size:0.78rem; margin-bottom:16px; box-shadow:0 2px 5px rgba(20,26,22,0.05);'>"
+        f"<span style='display:inline-flex; align-items:center; gap:6px; font-weight:700; color:#374151;'><span style='width:7px; height:7px; border-radius:50%; background:#2E7D32; display:inline-block;'></span>Registros</span>"
+        f"<span style='background:#E8F5E9; color:#143618; border:1px solid rgba(27,94,32,0.22); font-weight:800; padding:2px 9px; border-radius:999px; font-size:0.76rem;'>{len(df_f)} / {len(df_in)}</span>"
+        f"</div>",
         unsafe_allow_html=True
     )
     df_f_reset = df_f.reset_index(drop=True)
