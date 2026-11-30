@@ -3002,7 +3002,8 @@ elif aba == "📊 Análise de Pedidos":
     
                 chave_comp = f"{st.session_state.get('bi_assinatura_cols')}|{col_ped_bi}|{col_filial_bi}|{col_cli_bi}|{col_uf_bi}|{col_cid_bi}|{col_dt_cria}|{col_dt_ent}|{col_val_bi}|{col_vol_bi}|{col_nf_bi}"
     
-                if st.button("🚀 Processar e Analisar Carteira do BI", type="primary", use_container_width=True, key="btn_processar_bi_agora"):
+                _, col_btn_proc_bi = st.columns((3.2, 1.2))
+                if col_btn_proc_bi.button("🚀 Processar e Analisar Carteira do BI", type="primary", use_container_width=True, key="btn_processar_bi_agora"):
                     idx_map = {c: i for i, c in enumerate(cols_bi)}
                     mapa_cols_usar = {
                         "ped": idx_map.get(col_ped_bi, -1),
