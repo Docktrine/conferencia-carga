@@ -3459,23 +3459,22 @@ elif aba == "📊 Análise de Pedidos":
                             col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
                             col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
 
-                            with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
-                                fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
-                                if col_uf_bi:
-                                    ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
-                                    filtro_uf_bi = fa1.multiselect("UF:", options=ufs_opcoes_bi, default=list(), placeholder="Todas as UFs")
-                                else:
-                                    filtro_uf_bi = list()
+                            fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
+                            if col_uf_bi:
+                                ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
+                                filtro_uf_bi = fa1.multiselect("UF:", options=ufs_opcoes_bi, default=list(), placeholder="Todas as UFs")
+                            else:
+                                filtro_uf_bi = list()
 
-                                if col_cli_bi:
-                                    clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
-                                    filtro_cli_bi = fa2.multiselect("Cliente:", options=clientes_opcoes_bi, default=list(), placeholder="Todos os clientes")
-                                else:
-                                    filtro_cli_bi = list()
+                            if col_cli_bi:
+                                clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
+                                filtro_cli_bi = fa2.multiselect("Cliente:", options=clientes_opcoes_bi, default=list(), placeholder="Todos os clientes")
+                            else:
+                                filtro_cli_bi = list()
 
-                                cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
-                                col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
-                                termo_busca_bi = fa4.text_input("Termo de busca:", placeholder="Pedido, cidade, NF, SKU...", key="txt_busca_col_bi").strip()
+                            cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
+                            col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
+                            termo_busca_bi = fa4.text_input("Termo de busca:", placeholder="Pedido, cidade, NF, SKU...", key="txt_busca_col_bi").strip()
 
                             cond_bi = (
                                 (df_res_bi["Status SLA"].isin(filtro_sla)) &
