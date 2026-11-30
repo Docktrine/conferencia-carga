@@ -6601,7 +6601,7 @@ elif aba == "✅ Auditoria e Ajustes":
                                 key=f"adm_nova_qtd_{idx_selecionado}"
                             )
                             campos_ok_ed = bool(novo_lote_input.strip()) and (nova_qtd_input is not None)
-                            if c_ed_btn.button("💾 Atualizar Lote e Quantidade", type="primary", use_container_width=True, disabled=not campos_ok_ed):
+                            if c_ed_btn.button("💾 Atualizar Lote e Quantidade", type="primary", disabled=not campos_ok_ed):
                                 if not novo_lote_input.strip():
                                     st.error("⚠️ O lote não pode ficar em branco.")
                                 else:
