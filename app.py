@@ -6532,8 +6532,10 @@ elif aba == "✅ Auditoria e Ajustes":
         idx_tab_aud += 1
         with tabs_aud_obj[idx_tab_aud]:
             with st.container(border=True):
-                st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:4px;'>🛠️ Corrigir Lote / Quantidade ou Estornar Etiqueta</div>", unsafe_allow_html=True)
-                carga_ajuste_aud = st.selectbox("Selecione a carga para ajuste de etiquetas:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
+                st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:6px;'>🛠️ Corrigir Lote / Quantidade ou Estornar Etiqueta</div>", unsafe_allow_html=True)
+                c_aj_top1, c_aj_top2, _ = st.columns((1.1, 2.1, 1.3), gap="medium", vertical_alignment="bottom")
+                carga_ajuste_aud = c_aj_top1.selectbox("Selecione a carga para ajuste:", cargas_disponiveis_aud, key="sel_carga_aud_ajuste")
+
                 if limpar_texto(carga_ajuste_aud) in cargas_ja_validadas:
                     st.info("🔒 Esta carga já está validada. Reabra-a na aba **Validação Final** caso precise fazer ajustes.")
                 else:
@@ -6547,21 +6549,22 @@ elif aba == "✅ Auditoria e Ajustes":
                                 sku_str = limpar_texto(r["codigo_bipado"])
                                 lote_str = limpar_texto(r["lote"])
                                 qtd_str = str(int(float(r["quantidade"]))) if pd.notna(r["quantidade"]) else "0"
-                                label = f"Etiqueta: {etiq_str} | SKU: {sku_str} | Lote atual: {lote_str} | Qtd: {qtd_str}"
+                                label = f"Etiqueta: {etiq_str} | SKU: {sku_str} | Lote: {lote_str} | Qtd: {qtd_str}"
                                 opcoes_etiq[label] = idx_row
 
-                            escolha_adm = st.selectbox("Selecione a etiqueta bipada para corrigir ou estornar:", list(opcoes_etiq.keys()), key="sel_etiq_aud_ajuste")
+                            escolha_adm = c_aj_top2.selectbox("Selecione a etiqueta bipada:", list(opcoes_etiq.keys()), key="sel_etiq_aud_ajuste")
                             idx_selecionado = opcoes_etiq[escolha_adm]
                             registro_alvo = df_bipes_adm.loc[idx_selecionado]
 
-                            col_edit, col_estorno = st.columns(2)
+                            st.divider()
+                            col_edit, col_estorno = st.columns(2, gap="large")
                             with col_edit:
                                 st.markdown("**1️⃣ Corrigir Lote e/ou Quantidade**")
                                 qtd_atual_etiq = int(float(registro_alvo["quantidade"])) if pd.notna(registro_alvo["quantidade"]) else 1
                                 c_ed_lote, c_ed_qtd = st.columns(2)
                                 novo_lote_input = c_ed_lote.text_input("Lote correto:", value=limpar_texto(registro_alvo["lote"]), key="adm_novo_lote")
                                 nova_qtd_input = c_ed_qtd.number_input("Quantidade correta:", min_value=1, value=max(1, qtd_atual_etiq), step=1, key="adm_nova_qtd")
-                                if st.button("💾 Atualizar Lote e Quantidade", use_container_width=True):
+                                if st.button("💾 Atualizar Lote e Quantidade"):
                                     if not novo_lote_input.strip():
                                         st.error("⚠️ O lote não pode ficar em branco.")
                                     else:
@@ -6600,7 +6603,7 @@ elif aba == "✅ Auditoria e Ajustes":
                                 st.markdown("**2️⃣ Estornar Etiqueta (Solicitar Rebipagem)**")
                                 st.caption("Remove o bipe, abate a quantidade e libera a etiqueta para o conferente bipar novamente.")
                                 confirma_estorno_adm = st.checkbox(f"Confirmar estorno da etiqueta '{limpar_texto(registro_alvo['etiqueta'])}'", key="chk_estorno_adm")
-                                if st.button("↩️ Estornar Etiqueta", type="primary", disabled=not confirma_estorno_adm, use_container_width=True):
+                                if st.button("↩️ Estornar Etiqueta", type="primary", disabled=not confirma_estorno_adm):
                                     col_alvo_sku = "codigo_vinculado" if "codigo_vinculado" in registro_alvo else "codigo_bipado"
                                     sku_estornar = limpar_texto(registro_alvo[col_alvo_sku])
                                     qtd_estornar = int(float(registro_alvo["quantidade"]))
