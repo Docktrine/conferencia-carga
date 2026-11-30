@@ -6301,12 +6301,15 @@ elif aba == "✅ Auditoria e Ajustes":
     cargas_disponiveis_aud = todas_cargas_lista if mostrar_validadas else [c for c in todas_cargas_lista if limpar_texto(c) not in cargas_ja_validadas]
     eh_gestao_arq_aud = st.session_state.perfil_usuario in ("ADMIN", "GERENTE", "SUPERVISOR")
     pode_corrigir_aud = tem_permissao("↩️ Estornar Etiquetas e Corrigir Lotes") and bool(cargas_disponiveis_aud)
+    mostrar_baixa_lote = bool(cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN")
 
     abas_aud_titulos = ["🔍 1. Validação Final"]
     if pode_corrigir_aud:
         abas_aud_titulos.append("🛠️ 2. Corrigir Lote / Estornar")
+    if mostrar_baixa_lote:
+        abas_aud_titulos.append("⚙️ 3. Baixa em Lote")
     if eh_gestao_arq_aud:
-        abas_aud_titulos.append("⚙️ 3. Baixa & Arquivamento")
+        abas_aud_titulos.append("🗄️ 4. Arquivar Histórico")
 
     tabs_aud_obj = st.tabs(abas_aud_titulos)
     idx_tab_aud = 0
@@ -6640,62 +6643,59 @@ elif aba == "✅ Auditoria e Ajustes":
                     else:
                         st.info("Nenhuma etiqueta bipada nesta carga ainda.")
 
+    if mostrar_baixa_lote:
+        idx_tab_aud += 1
+        with tabs_aud_obj[idx_tab_aud]:
+            col_baixa_tab, _ = st.columns((1.5, 1.5))
+            with col_baixa_tab:
+                with st.container(border=True):
+                    st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
+                    st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
+                    selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados", value=False)
+                    cargas_lote_escolhidas = st.multiselect(
+                        "Pedidos para marcar como Auditado (Histórico):",
+                        options=cargas_disponiveis_aud,
+                        default=cargas_disponiveis_aud if selecionar_todos_lote else list()
+                    )
+                    if st.button("✅ Marcar Selecionados como Auditado", type="primary", disabled=len(cargas_lote_escolhidas) == 0):
+                        limpar_cache_operacional()
+                        df_plan_lote = carregar_dados("planejamento")
+                        if df_plan_lote is None:
+                            st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
+                            st.stop()
+                        for c_pl in COLUNAS_PLANEJAMENTO:
+                            if c_pl not in df_plan_lote.columns:
+                                df_plan_lote[c_pl] = ""
+                        df_plan_lote = df_plan_lote.fillna("").astype(object)
+
+                        novas_linhas_lote = list()
+                        for cid_ant in cargas_lote_escolhidas:
+                            cid_l = limpar_texto(cid_ant)
+                            mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
+                            if mask_match.any():
+                                df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
+                            else:
+                                nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
+                                nl["id_carga"] = cid_ant
+                                nl["Status"] = "✅ Carregado / Liberado"
+                                nl["validado"] = "Auditado (Histórico)"
+                                novas_linhas_lote.append(nl)
+
+                        if novas_linhas_lote:
+                            df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
+
+                        salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
+                        limpar_cache_operacional()
+                        st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
+                        st.rerun()
+
     if eh_gestao_arq_aud:
         idx_tab_aud += 1
         with tabs_aud_obj[idx_tab_aud]:
-            mostrar_baixa_lote = bool(cargas_disponiveis_aud and st.session_state.perfil_usuario == "ADMIN")
-            if mostrar_baixa_lote and cargas_ja_validadas:
-                col_baixa_tab, col_arq_tab = st.columns(2, gap="medium")
-            else:
-                col_baixa_tab = st.container()
-                col_arq_tab = st.container()
-
-            if mostrar_baixa_lote:
-                with col_baixa_tab:
-                    with st.container(border=True, height="stretch"):
-                        st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>⚙️ Baixa em Lote: Marcar Pedidos como Auditados</div>", unsafe_allow_html=True)
-                        st.caption("Selecione os pedidos já expedidos que deseja marcar como auditados no histórico.")
-                        selecionar_todos_lote = st.checkbox("Selecionar todos os pedidos listados", value=False)
-                        cargas_lote_escolhidas = st.multiselect(
-                            "Pedidos para marcar como Auditado (Histórico):",
-                            options=cargas_disponiveis_aud,
-                            default=cargas_disponiveis_aud if selecionar_todos_lote else list()
-                        )
-                        if st.button("✅ Marcar Selecionados como Auditado", type="primary", disabled=len(cargas_lote_escolhidas) == 0):
-                            limpar_cache_operacional()
-                            df_plan_lote = carregar_dados("planejamento")
-                            if df_plan_lote is None:
-                                st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
-                                st.stop()
-                            for c_pl in COLUNAS_PLANEJAMENTO:
-                                if c_pl not in df_plan_lote.columns:
-                                    df_plan_lote[c_pl] = ""
-                            df_plan_lote = df_plan_lote.fillna("").astype(object)
-
-                            novas_linhas_lote = list()
-                            for cid_ant in cargas_lote_escolhidas:
-                                cid_l = limpar_texto(cid_ant)
-                                mask_match = (df_plan_lote["id_carga"].apply(limpar_texto) == cid_l) | (df_plan_lote["Nº Pedido"].apply(limpar_texto) == cid_l)
-                                if mask_match.any():
-                                    df_plan_lote.loc[mask_match, "validado"] = "Auditado (Histórico)"
-                                else:
-                                    nl = {col: "" for col in COLUNAS_PLANEJAMENTO}
-                                    nl["id_carga"] = cid_ant
-                                    nl["Status"] = "✅ Carregado / Liberado"
-                                    nl["validado"] = "Auditado (Histórico)"
-                                    novas_linhas_lote.append(nl)
-
-                            if novas_linhas_lote:
-                                df_plan_lote = pd.concat([df_plan_lote[COLUNAS_PLANEJAMENTO], pd.DataFrame(novas_linhas_lote)], ignore_index=True)
-
-                            salvar_dados(df_plan_lote[COLUNAS_PLANEJAMENTO], "planejamento")
-                            limpar_cache_operacional()
-                            st.success(f"🎉 {len(cargas_lote_escolhidas)} pedido(s) marcados como Auditado (Histórico)!")
-                            st.rerun()
-
             if cargas_ja_validadas:
+                col_arq_tab, _ = st.columns((1.65, 1.35))
                 with col_arq_tab:
-                    with st.container(border=True, height="stretch"):
+                    with st.container(border=True):
                         st.markdown("<div style='font-size:0.95rem; font-weight:800; color:#141A16; margin-bottom:2px;'>🗄️ Arquivar Cargas Já Auditadas (Por Período)</div>", unsafe_allow_html=True)
                         st.caption("Mova cargas encerradas para o histórico mantendo o sistema leve, sem afetar as cargas em andamento.")
 
@@ -6741,7 +6741,7 @@ elif aba == "✅ Auditoria e Ajustes":
                             ])
 
                             if cargas_no_periodo:
-                                st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
+                                st.info(f"📋 **{len(cargas_no_periodo)} carga(s) auditada(s)** encontrada(s) entre **{dt_ini_arq.strftime('%d/%m/%Y')}** e **{dt_fim_arq.strftime('%d/%m/%Y')}**.")
                                 sel_arq_todas = st.checkbox("Selecionar todas as cargas deste período", value=False, key="chk_arq_todas")
                                 escolhidas_arq = st.multiselect(
                                     "Confirme ou ajuste as cargas que serão arquivadas:",
@@ -6824,7 +6824,7 @@ elif aba == "✅ Auditoria e Ajustes":
                                         st.rerun()
                             else:
                                 st.caption("Nenhuma carga auditada encontrada neste intervalo de datas.")
-            elif not mostrar_baixa_lote:
+            else:
                 st.info("Nenhuma carga auditada disponível para arquivamento no momento.")
 
 elif aba == "👥 Central de Usuários":
