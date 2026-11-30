@@ -1498,50 +1498,49 @@ with st.sidebar:
             color: #0284C7 !important;
             fill: #0284C7 !important;
         }
-        /* === FAIXA / PÍLULA VISUAL PARA TODAS AS ABAS INTERNAS === */
-        .stMain [data-baseweb="tab-list"] {
-            background-color: #FFFFFF !important;
-            border: 1px solid rgba(27, 94, 32, 0.28) !important;
+        /* === FAIXA / PÍLULA VISUAL HARMÔNICA PARA TODAS AS ABAS INTERNAS === */
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] {
+            background: linear-gradient(180deg, #E4ECE3 0%, #D5E2D4 100%) !important;
+            border: 1.5px solid rgba(27, 94, 32, 0.38) !important;
             border-radius: 12px !important;
             padding: 5px 6px !important;
             gap: 6px !important;
             width: fit-content !important;
             max-width: 100% !important;
-            box-shadow: 0 2px 8px rgba(20, 26, 22, 0.07) !important;
+            box-shadow: 0 2px 8px rgba(20, 26, 22, 0.08) !important;
             margin-bottom: 12px !important;
         }
-        .stMain [data-baseweb="tab-list"] button[role="tab"],
-        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"] {
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] button[role="tab"],
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] [data-baseweb="tab"] {
             border-radius: 8px !important;
             padding: 6px 14px !important;
             font-weight: 700 !important;
             font-size: 0.84rem !important;
-            color: #374151 !important;
+            color: #1F2922 !important;
             background-color: transparent !important;
             border: none !important;
             transition: all 0.18s ease !important;
         }
-        .stMain [data-baseweb="tab-list"] button[role="tab"]:hover,
-        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"]:hover {
-            background-color: #E8F5E9 !important;
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] button[role="tab"]:hover,
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] [data-baseweb="tab"]:hover {
+            background-color: #C8E6C9 !important;
             color: #143618 !important;
         }
-        .stMain [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"],
-        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] {
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"],
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] {
             background: linear-gradient(135deg, #143618 0%, #1B5E20 100%) !important;
             color: #FFFFFF !important;
-            box-shadow: 0 2px 5px rgba(20, 54, 24, 0.22) !important;
+            box-shadow: 0 2px 6px rgba(20, 54, 24, 0.25) !important;
         }
-        .stMain [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] p,
-        .stMain [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] p {
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] button[role="tab"][aria-selected="true"] p,
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-list"] [data-baseweb="tab"][aria-selected="true"] p {
             color: #FFFFFF !important;
             font-weight: 700 !important;
         }
-        .stMain [data-baseweb="tab-highlight"],
-        .stMain [data-baseweb="tab-border"] {
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-highlight"],
+        [data-testid="stAppViewContainer"] [data-baseweb="tab-border"] {
             display: none !important;
-        }
-                
+        }                
         </style>
         """,
         unsafe_allow_html=True
