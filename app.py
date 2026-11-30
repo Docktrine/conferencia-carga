@@ -6586,9 +6586,22 @@ elif aba == "✅ Auditoria e Ajustes":
                             st.markdown("**1️⃣ Corrigir Lote e/ou Quantidade**")
                             qtd_atual_etiq = int(float(registro_alvo["quantidade"])) if pd.notna(registro_alvo["quantidade"]) else 1
                             c_ed_lote, c_ed_qtd, c_ed_btn, _ = st.columns((1.1, 1.0, 1.1, 1.4), gap="medium", vertical_alignment="bottom")
-                            novo_lote_input = c_ed_lote.text_input("Lote correto:", value=limpar_texto(registro_alvo["lote"]), key="adm_novo_lote")
-                            nova_qtd_input = c_ed_qtd.number_input("Quantidade correta:", min_value=1, value=max(1, qtd_atual_etiq), step=1, key="adm_nova_qtd")
-                            if c_ed_btn.button("💾 Atualizar Lote e Quantidade", type="primary", use_container_width=True):
+                            novo_lote_input = c_ed_lote.text_input(
+                                "Lote correto:",
+                                value="",
+                                placeholder="Digite o lote...",
+                                key=f"adm_novo_lote_{idx_selecionado}"
+                            )
+                            nova_qtd_input = c_ed_qtd.number_input(
+                                "Quantidade correta:",
+                                min_value=1,
+                                value=None,
+                                step=1,
+                                placeholder="Digite a qtd...",
+                                key=f"adm_nova_qtd_{idx_selecionado}"
+                            )
+                            campos_ok_ed = bool(novo_lote_input.strip()) and (nova_qtd_input is not None)
+                            if c_ed_btn.button("💾 Atualizar Lote e Quantidade", type="primary", use_container_width=True, disabled=not campos_ok_ed):
                                 if not novo_lote_input.strip():
                                     st.error("⚠️ O lote não pode ficar em branco.")
                                 else:
