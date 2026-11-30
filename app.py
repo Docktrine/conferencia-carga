@@ -3295,47 +3295,16 @@ elif aba == "📊 Análise de Pedidos":
     
                         if total_linhas_lidas > len(df_res_bi):
                             st.info(f"🧩 **Compilação automática:** {total_linhas_lidas} linhas de itens do BI foram consolidadas em **{len(df_res_bi)} pedido(s) único(s)** com valores e volumes somados.")
-    
-                        if alteracoes_entrega:
-                            with st.container(border=True):
-                                st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
-                                st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
-                                if st.button("🔄 Atualizar Datas no Planejamento e Disparar Alerta para a Equipe", type="primary"):
-                                    limpar_cache_operacional()
-                                    df_p_alt = carregar_dados("planejamento")
-                                    for col_p_a in COLUNAS_PLANEJAMENTO:
-                                        if col_p_a not in df_p_alt.columns:
-                                            df_p_alt[col_p_a] = ""
-                                    df_p_alt["Data da entrega"] = df_p_alt["Data da entrega"].astype(object)
-                                    df_p_alt["Notificação"] = df_p_alt["Notificação"].fillna("").astype(object)
-                                    qtd_alt = 0
-                                    for item_alt in alteracoes_entrega:
-                                        i_p = item_alt["idx_plan"]
-                                        if i_p in df_p_alt.index:
-                                            df_p_alt.at[i_p, "Data da entrega"] = item_alt["Nova Entrega (BI)"]
-                                            aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
-                                            nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
-                                            if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
-                                                if aviso_com not in nt_atual:
-                                                    df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
-                                            else:
-                                                df_p_alt.at[i_p, "Notificação"] = aviso_com
-                                            qtd_alt += 1
-                                    if qtd_alt > 0:
-                                        salvar_dados(df_p_alt[COLUNAS_PLANEJAMENTO], "planejamento")
-                                        limpar_cache_operacional()
-                                        st.success(f"🔔 {qtd_alt} pedido(s) atualizados no Planejamento e notificação disparada para toda a equipe!")
-                                        st.rerun()
-    
+
                         if cidades_sem_lt:
                             st.warning(f"⚠️ **{len(cidades_sem_lt)} cidade(s)** não encontrada(s) na aba `lead time`: {', '.join(sorted(list(cidades_sem_lt))[:10])}")
-    
+
                         qtd_atrasados_bi = int(df_res_bi["Prioridade"].isin([1, 2]).sum())
                         qtd_atencao_bi = int((df_res_bi["Prioridade"] == 3).sum())
                         qtd_prazo_bi = int((df_res_bi["Prioridade"] == 4).sum())
                         tot_val_str = f"R$ {df_res_bi['Valor_Num'].sum():,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
                         tot_vol_str = f"{int(df_res_bi['Volumes'].sum()):,}".replace(",", ".")
-    
+
                         def _card_kpi_bi(titulo, valor, bg, borda, cor_tit, cor_val):
                             return (
                                 f"<div style='background:{bg}; border:1px solid {borda}44; border-left:4px solid {borda}; "
@@ -3344,7 +3313,7 @@ elif aba == "📊 Análise de Pedidos":
                                 f"<div style='font-size:1.28rem; font-weight:800; color:{cor_val}; margin-top:2px;'>{valor}</div>"
                                 f"</div>"
                             )
-    
+
                         k1, k2, k3, k4, k5, k6 = st.columns(6, gap="small")
                         k1.markdown(_card_kpi_bi("📦 Pedidos Únicos", f"{len(df_res_bi):,}".replace(",", "."), "#FAF8F5", "#1B5E20", "#4A544D", "#141A16"), unsafe_allow_html=True)
                         k2.markdown(_card_kpi_bi("🔴/🟠 Críticos/Hoje", qtd_atrasados_bi, "#FEF2F2", "#DC2626", "#991B1B", "#7F1D1D"), unsafe_allow_html=True)
@@ -3352,255 +3321,305 @@ elif aba == "📊 Análise de Pedidos":
                         k4.markdown(_card_kpi_bi("🟢 No Prazo", qtd_prazo_bi, "#ECFDF5", "#059669", "#065F46", "#064E3B"), unsafe_allow_html=True)
                         k5.markdown(_card_kpi_bi("💰 Valor Carteira", tot_val_str, "linear-gradient(135deg, #141A16 0%, #1E3323 100%)", "#4CAF50", "#A5D6A7", "#FFFFFF"), unsafe_allow_html=True)
                         k6.markdown(_card_kpi_bi("🧊 Total Volumes", tot_vol_str, "#F0F9FF", "#0284C7", "#075985", "#0C4A6E"), unsafe_allow_html=True)
-    
-                        st.markdown(
-                            """
-                            <style>
-                            div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] {
-                                font-size: 0.72rem !important;
-                                padding: 1px 6px !important;
-                                margin: 2px 3px 2px 0 !important;
-                                height: auto !important;
-                                max-width: 100% !important;
-                            }
-                            div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] span {
-                                white-space: normal !important;
-                                line-height: 1.2 !important;
-                            }
-                            </style>
-                            """,
-                            unsafe_allow_html=True
-                        )
-                        f_bi1, f_bi2, f_bi3 = st.columns((1.75, 1.15, 0.85), gap="small")
-                        filtro_sla = f_bi1.multiselect(
-                            "Filtrar por Indicador de Prazo:",
-                            options=df_res_bi["Status SLA"].unique().tolist(),
-                            default=df_res_bi["Status SLA"].unique().tolist()
-                        )
-                        filtro_wms_bi = f_bi2.multiselect(
-                            "Filtrar por Situação WMS:",
-                            options=df_res_bi["Situação WMS"].unique().tolist(),
-                            default=df_res_bi["Situação WMS"].unique().tolist()
-                        )
-                        filiais_opcoes_bi = sorted(df_res_bi["Filial"].unique().tolist())
-                        filtro_filial_bi = f_bi3.multiselect(
-                            "Filtrar por Filial:",
-                            options=filiais_opcoes_bi,
-                            default=filiais_opcoes_bi
-                        )
-    
-                        col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
-                        col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
-    
-                        with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
-                            fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
-                            if col_uf_bi:
-                                ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
-                                filtro_uf_bi = fa1.multiselect(
-                                    "UF:",
-                                    options=ufs_opcoes_bi,
-                                    default=[],
-                                    placeholder="Todas as UFs"
-                                )
-                            else:
-                                filtro_uf_bi = []
-    
-                            if col_cli_bi:
-                                clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
-                                filtro_cli_bi = fa2.multiselect(
-                                    "Cliente:",
-                                    options=clientes_opcoes_bi,
-                                    default=[],
-                                    placeholder="Todos os clientes"
-                                )
-                            else:
-                                filtro_cli_bi = []
-    
-                            cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
-                            col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
-                            termo_busca_bi = fa4.text_input(
-                                "Termo de busca:",
-                                placeholder="Pedido, cidade, NF, SKU...",
-                                key="txt_busca_col_bi"
-                            ).strip()
-    
-                        cond_bi = (
-                            (df_res_bi["Status SLA"].isin(filtro_sla)) &
-                            (df_res_bi["Situação WMS"].isin(filtro_wms_bi)) &
-                            (df_res_bi["Filial"].isin(filtro_filial_bi))
-                        )
-                        if col_uf_bi and filtro_uf_bi:
-                            cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
-                        if col_cli_bi and filtro_cli_bi:
-                            cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
-    
-                        df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
-                        total_antes_col_bi = len(df_exib_bi)
-    
-                        if termo_busca_bi:
-                            termo_bi_norm = termo_busca_bi.lower()
-                            if col_escolhida_bi == "(Todas as colunas)":
-                                mask_busca_bi = df_exib_bi.astype(str).apply(
-                                    lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
-                                ).any(axis=1)
-                            else:
-                                mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
-                                    termo_bi_norm, regex=False, na=False
-                                )
-                            df_exib_bi = df_exib_bi[mask_busca_bi].copy()
-    
-                        df_pagina_bi = df_exib_bi.head(300).copy()
-    
-                        def _cor_linha_sla_bi(row_bi):
-                            st_txt = str(row_bi.get("Status SLA", ""))
-                            if "Atrasado" in st_txt:
-                                bg = "#FEE2E2"
-                            elif "Hoje" in st_txt:
-                                bg = "#FFEDD5"
-                            elif "Atenção" in st_txt:
-                                bg = "#FEF9C3"
-                            elif "Viável" in st_txt or "Prazo" in st_txt:
-                                bg = "#DCFCE7"
-                            else:
-                                bg = "#F8FAFC"
-                            return [f"background-color: {bg}; color: #111827;" for _ in row_bi]
-    
-                        st.caption("☑️ **Marque a caixinha `Programar` na primeira coluna** nos pedidos que deseja enviar ao Planejamento Logística:")
-                        cols_readonly_bi = [c for c in df_exib_bi.columns if c != "Programar"]
-                        df_editado_bi = st.data_editor(
-                            df_pagina_bi.style.apply(_cor_linha_sla_bi, axis=1),
-                            key="editor_flags_analise_bi",
-                            use_container_width=True,
-                            hide_index=True,
-                            disabled=cols_readonly_bi,
-                            column_config={
-                                "Programar": st.column_config.CheckboxColumn("☑️ Programar", help="Marque para enviar este pedido ao Planejamento Logística", default=False, width="small"),
-                                "Status SLA": st.column_config.TextColumn("🚦 Status SLA", width="medium"),
-                                "Filial": st.column_config.TextColumn("🏭 Filial", width="small"),
-                                "Pedido": st.column_config.TextColumn("📦 Pedido", width="small"),
-                                "SKUs": st.column_config.NumberColumn("🏷️ SKUs", width="small"),
-                                "Nota Fiscal": st.column_config.TextColumn("🧾 NF", width="small"),
-                                "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
-                                "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
-                                "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
-                                "Valor (R$)": st.column_config.TextColumn("💰 Valor Total", width="small"),
-                                "Volumes": st.column_config.NumberColumn("🧊 Volumes", width="small"),
-                                "Criação": st.column_config.TextColumn("📅 Criação", width="small"),
-                                "Tempo Parado": st.column_config.TextColumn("⏳ Tempo Parado", width="medium"),
-                                "Entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
-                                "LT Total (Rota)": st.column_config.TextColumn("⏱️ Lead Time", width="small"),
-                                "Dias Úteis p/ Carregar": st.column_config.NumberColumn("📆 Dias Úteis", width="small"),
-                                "Sugestão Carregamento": st.column_config.TextColumn("🎯 Sugestão Carreg.", width="small"),
-                                "Veículo Sugerido": st.column_config.TextColumn("🚛 Veículo", width="small"),
-                                "Frete Tabela": st.column_config.TextColumn("💵 Frete Tabela", width="small"),
-                                "Situação WMS": st.column_config.TextColumn("📋 Situação WMS", width="medium"),
-                            }
-                        )
-    
-                        df_flagados_novos = df_editado_bi[
-                            (df_editado_bi["Programar"] == True) &
-                            (df_editado_bi["Situação WMS"] == "🆕 Novo (Fora do WMS)")
-                        ]
-                        df_flagados_ja_wms = df_editado_bi[
-                            (df_editado_bi["Programar"] == True) &
-                            (df_editado_bi["Situação WMS"] != "🆕 Novo (Fora do WMS)")
-                        ]
-    
-                        if not df_flagados_ja_wms.empty:
-                            st.warning(f"⚠️ {len(df_flagados_ja_wms)} pedido(s) flagado(s) já estão no Planejamento Logística e serão ignorados para evitar duplicidade.")
-    
-                        c_act1, c_act2 = st.columns((2, 1.5), vertical_alignment="center")
-                        with c_act1:
-                            qtd_flag_ok = len(df_flagados_novos)
-                            if st.button(f"🚚 Imputar {qtd_flag_ok} Pedido(s) Flagado(s) no Planejamento Logística", type="primary", disabled=(qtd_flag_ok == 0), use_container_width=True):
-                                limpar_cache_operacional()
-                                df_p_atual = carregar_dados("planejamento")
-                                if df_p_atual is None:
-                                    st.error("⚠️ Falha temporária ao ler a aba 'planejamento' no Google Sheets. Tente clicar novamente em 3 segundos.")
-                                    st.stop()
-    
-                                for c_p in COLUNAS_PLANEJAMENTO:
-                                    if c_p not in df_p_atual.columns:
-                                        df_p_atual[c_p] = ""
-    
-                                df_p_atual = df_p_atual.dropna(how="all").fillna("")
-                                peds_existentes_agora = df_p_atual["Nº Pedido"].astype(str).tolist()
-                                novos_plan = list()
-    
-                                for p_esc in df_flagados_novos["Pedido"].tolist():
-                                    if any(pedido_contido_no_planejamento(p_esc, p_ex) for p_ex in peds_existentes_agora):
-                                        continue
-                                    linhas_match = df_res_bi[df_res_bi["Pedido"] == p_esc].to_dict(orient="records")
-                                    if not linhas_match:
-                                        continue
-                                    r_esc = linhas_match.pop(0)
-                                    nova_l = {c_p: "" for c_p in COLUNAS_PLANEJAMENTO}
-                                    nova_l["Data"] = r_esc["Sugestão Carregamento"] if r_esc["Sugestão Carregamento"] != "-" else ""
-                                    nova_l["Local de Carregamento"] = r_esc["Filial"] if r_esc.get("Filial", "-") != "-" else ""
-                                    nova_l["Nº Pedido"] = r_esc["Pedido"]
-                                    nova_l["Valor Pedido"] = r_esc["Valor (R$)"]
-                                    nova_l["Cliente"] = r_esc["Cliente"]
-                                    nova_l["UF"] = r_esc["UF"]
-                                    nova_l["Cidade"] = r_esc["Cidade"]
-                                    nova_l["Data da entrega"] = formatar_data_br_str(r_esc["Entrega"]) if r_esc["Entrega"] != "-" else ""
-                                    nova_l["Observação"] = f"SLA BI | {r_esc['SKUs']} SKUs | {r_esc['Volumes']} vol | LT: {r_esc['LT Total (Rota)']} | {r_esc['Tempo Parado']}"
-                                    nova_l["Status"] = "⏳ Aguardando Veículo"
-                                    nova_l["Nota Fiscal"] = f"NF {r_esc['NF_Raw']}" if r_esc.get("NF_Raw") else ""
-                                    nova_l["Tipo de Veículo"] = r_esc.get("Veículo Sugerido", "")
-                                    nova_l["Valor de Frete"] = r_esc.get("Frete Tabela", "") if r_esc.get("Frete Tabela", "-") != "-" else ""
-                                    novos_plan.append(nova_l)
-    
-                                if novos_plan:
-                                    df_p_final = pd.concat([df_p_atual[COLUNAS_PLANEJAMENTO], pd.DataFrame(novos_plan)], ignore_index=True)
-                                    salvar_dados(df_p_final[COLUNAS_PLANEJAMENTO], "planejamento")
-                                    limpar_cache_operacional()
-                                    st.session_state.pop("editor_flags_analise_bi", None)
-                                    st.success(f"🎉 {len(novos_plan)} pedido(s) consolidado(s) adicionado(s) ao Planejamento sem duplicidade!")
-                                    st.rerun()
-    
-                        with c_act2:
-                            buf_bi = io.BytesIO()
-                            with pd.ExcelWriter(buf_bi, engine="openpyxl") as writer:
-                                df_exib_bi.drop(columns=["Programar"], errors="ignore").to_excel(writer, index=False, sheet_name="Analise_Lead_Time")
-                            st.download_button(
-                                "📥 Baixar Análise Consolidada (.xlsx)",
-                                data=buf_bi.getvalue(),
-                                file_name=f"Analise_Pedidos_LeadTime_{datetime.now(FUSO_BR).strftime('%d%m%Y')}.xlsx",
-                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                                use_container_width=True
-                            )
-    
+
                         df_com_nf = df_res_bi[(df_res_bi["NF_Raw"] != "") & (df_res_bi["Situação WMS"] == "🚚 Já no Planejamento")]
-                        if not df_com_nf.empty:
-                            st.info(f"🧾 Encontramos **{len(df_com_nf)} pedido(s) faturado(s)** neste arquivo que já estão no Planejamento Logística.")
-                            if st.button("🧾 Vincular Notas Fiscais no Planejamento e Gestão de Pedidos", type="primary"):
-                                df_p_nf = carregar_dados("planejamento")
-                                if "Nota Fiscal" not in df_p_nf.columns:
-                                    df_p_nf["Nota Fiscal"] = ""
-                                df_p_nf["Nota Fiscal"] = df_p_nf["Nota Fiscal"].fillna("").astype(str)
-    
-                                qtd_vinc = 0
-                                for _, r_nf in df_com_nf.iterrows():
-                                    ped_alvo = r_nf["Pedido"]
-                                    nf_nova = f"NF {r_nf['NF_Raw']}" if not r_nf["NF_Raw"].upper().startswith("NF") else r_nf["NF_Raw"]
-                                    for idx_p, r_p in df_p_nf.iterrows():
-                                        if pedido_contido_no_planejamento(ped_alvo, r_p.get("Nº Pedido", "")):
-                                            atual_nf = str(df_p_nf.at[idx_p, "Nota Fiscal"]).strip()
-                                            if atual_nf.lower() in ("nan", "none", "-"):
-                                                atual_nf = ""
-                                            partes_nf = [x.strip() for x in atual_nf.split("|") if x.strip()]
-                                            if nf_nova not in partes_nf:
-                                                partes_nf.append(nf_nova)
-                                                df_p_nf.at[idx_p, "Nota Fiscal"] = " | ".join(partes_nf)
-                                                qtd_vinc += 1
-    
-                                if qtd_vinc > 0:
-                                    salvar_dados(df_p_nf[COLUNAS_PLANEJAMENTO], "planejamento")
-                                    limpar_cache_operacional()
-                                    st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) com sucesso!")
-                                    st.rerun()
+                        lista_previa_nf = list()
+                        if not df_com_nf.empty and not df_plan_exist.empty:
+                            for _, r_nf_p in df_com_nf.iterrows():
+                                ped_alvo_p = r_nf_p["Pedido"]
+                                nf_nova_p = f"NF {r_nf_p['NF_Raw']}" if not str(r_nf_p["NF_Raw"]).upper().startswith("NF") else str(r_nf_p["NF_Raw"])
+                                for idx_pp, r_pp in df_plan_exist.iterrows():
+                                    if pedido_contido_no_planejamento(ped_alvo_p, r_pp.get("Nº Pedido", "")):
+                                        atual_nf_p = str(r_pp.get("Nota Fiscal", "")).strip()
+                                        if atual_nf_p.lower() in ("nan", "none", "-"):
+                                            atual_nf_p = ""
+                                        partes_nf_p = [x.strip() for x in atual_nf_p.split("|") if x.strip()]
+                                        if nf_nova_p not in partes_nf_p:
+                                            lista_previa_nf.append({
+                                                "Pedido": ped_alvo_p,
+                                                "Cliente": r_nf_p["Cliente"] or str(r_pp.get("Cliente", "")),
+                                                "NF Atual no WMS": atual_nf_p if atual_nf_p else "— (Sem NF)",
+                                                "Nova NF (BI)": nf_nova_p
+                                            })
+
+                        tab_bi_alerta, tab_bi_nf, tab_bi_cart = st.tabs([
+                            f"🚨 1. Alerta Comercial ({len(alteracoes_entrega)})",
+                            f"🧾 2. Notas Fiscais ({len(lista_previa_nf)})",
+                            "📦 3. Carteira & Imputar Pedidos"
+                        ])
+
+                        with tab_bi_alerta:
+                            if alteracoes_entrega:
+                                with st.container(border=True):
+                                    st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
+                                    st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
+                                    if st.button("🔄 Atualizar Datas no Planejamento e Disparar Alerta para a Equipe", type="primary"):
+                                        limpar_cache_operacional()
+                                        df_p_alt = carregar_dados("planejamento")
+                                        for col_p_a in COLUNAS_PLANEJAMENTO:
+                                            if col_p_a not in df_p_alt.columns:
+                                                df_p_alt[col_p_a] = ""
+                                        df_p_alt["Data da entrega"] = df_p_alt["Data da entrega"].astype(object)
+                                        df_p_alt["Notificação"] = df_p_alt["Notificação"].fillna("").astype(object)
+                                        qtd_alt = 0
+                                        for item_alt in alteracoes_entrega:
+                                            i_p = item_alt["idx_plan"]
+                                            if i_p in df_p_alt.index:
+                                                df_p_alt.at[i_p, "Data da entrega"] = item_alt["Nova Entrega (BI)"]
+                                                aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
+                                                nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
+                                                if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
+                                                    if aviso_com not in nt_atual:
+                                                        df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
+                                                else:
+                                                    df_p_alt.at[i_p, "Notificação"] = aviso_com
+                                                qtd_alt += 1
+                                        if qtd_alt > 0:
+                                            salvar_dados(df_p_alt[COLUNAS_PLANEJAMENTO], "planejamento")
+                                            limpar_cache_operacional()
+                                            st.success(f"🔔 {qtd_alt} pedido(s) atualizados no Planejamento e notificação disparada para toda a equipe!")
+                                            st.rerun()
+                            else:
+                                st.success("✅ Nenhuma alteração comercial de data de entrega detectada neste arquivo.")
+
+                        with tab_bi_nf:
+                            if lista_previa_nf:
+                                with st.container(border=True):
+                                    st.info(f"🧾 **Encontramos {len(lista_previa_nf)} pedido(s) faturado(s) pendente(s) de vínculo de Nota Fiscal no Planejamento:**")
+                                    st.dataframe(pd.DataFrame(lista_previa_nf), use_container_width=True, hide_index=True)
+                                    if st.button("🧾 Vincular Notas Fiscais no Planejamento e Gestão de Pedidos", type="primary"):
+                                        df_p_nf = carregar_dados("planejamento")
+                                        if "Nota Fiscal" not in df_p_nf.columns:
+                                            df_p_nf["Nota Fiscal"] = ""
+                                        df_p_nf["Nota Fiscal"] = df_p_nf["Nota Fiscal"].fillna("").astype(str)
+
+                                        qtd_vinc = 0
+                                        for _, r_nf in df_com_nf.iterrows():
+                                            ped_alvo = r_nf["Pedido"]
+                                            nf_nova = f"NF {r_nf['NF_Raw']}" if not r_nf["NF_Raw"].upper().startswith("NF") else r_nf["NF_Raw"]
+                                            for idx_p, r_p in df_p_nf.iterrows():
+                                                if pedido_contido_no_planejamento(ped_alvo, r_p.get("Nº Pedido", "")):
+                                                    atual_nf = str(df_p_nf.at[idx_p, "Nota Fiscal"]).strip()
+                                                    if atual_nf.lower() in ("nan", "none", "-"):
+                                                        atual_nf = ""
+                                                    partes_nf = [x.strip() for x in atual_nf.split("|") if x.strip()]
+                                                    if nf_nova not in partes_nf:
+                                                        partes_nf.append(nf_nova)
+                                                        df_p_nf.at[idx_p, "Nota Fiscal"] = " | ".join(partes_nf)
+                                                        qtd_vinc += 1
+
+                                        if qtd_vinc > 0:
+                                            salvar_dados(df_p_nf[COLUNAS_PLANEJAMENTO], "planejamento")
+                                            limpar_cache_operacional()
+                                            st.success(f"✅ {qtd_vinc} Nota(s) Fiscal(is) vinculada(s) com sucesso!")
+                                            st.rerun()
+                                        else:
+                                            st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
+                            else:
+                                st.success("✅ Nenhuma Nota Fiscal nova pendente de vinculação para os pedidos que já estão no Planejamento.")
+
+                        with tab_bi_cart:
+                            st.markdown(
+                                """
+                                <style>
+                                div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] {
+                                    font-size: 0.72rem !important;
+                                    padding: 1px 6px !important;
+                                    margin: 2px 3px 2px 0 !important;
+                                    height: auto !important;
+                                    max-width: 100% !important;
+                                }
+                                div[data-testid="stMultiSelect"]:has(input[aria-label*="Filtrar"]) span[data-baseweb="tag"] span {
+                                    white-space: normal !important;
+                                    line-height: 1.2 !important;
+                                }
+                                </style>
+                                """,
+                                unsafe_allow_html=True
+                            )
+                            f_bi1, f_bi2, f_bi3 = st.columns((1.75, 1.15, 0.85), gap="small")
+                            filtro_sla = f_bi1.multiselect(
+                                "Filtrar por Indicador de Prazo:",
+                                options=df_res_bi["Status SLA"].unique().tolist(),
+                                default=df_res_bi["Status SLA"].unique().tolist()
+                            )
+                            filtro_wms_bi = f_bi2.multiselect(
+                                "Filtrar por Situação WMS:",
+                                options=df_res_bi["Situação WMS"].unique().tolist(),
+                                default=df_res_bi["Situação WMS"].unique().tolist()
+                            )
+                            filiais_opcoes_bi = sorted(df_res_bi["Filial"].unique().tolist())
+                            filtro_filial_bi = f_bi3.multiselect(
+                                "Filtrar por Filial:",
+                                options=filiais_opcoes_bi,
+                                default=filiais_opcoes_bi
+                            )
+
+                            col_uf_bi = "UF" if "UF" in df_res_bi.columns else next((c for c in df_res_bi.columns if "UF" in str(c).upper() or "ESTADO" in str(c).upper()), None)
+                            col_cli_bi = "Cliente" if "Cliente" in df_res_bi.columns else next((c for c in df_res_bi.columns if "CLIENTE" in str(c).upper()), None)
+
+                            with st.expander("🔍 Filtros Avançados (UF, Cliente e Busca por Coluna)", expanded=False):
+                                fa1, fa2, fa3, fa4 = st.columns((0.85, 1.45, 1.05, 1.65), gap="small")
+                                if col_uf_bi:
+                                    ufs_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_uf_bi].dropna().unique().tolist() if str(x).strip()])
+                                    filtro_uf_bi = fa1.multiselect("UF:", options=ufs_opcoes_bi, default=list(), placeholder="Todas as UFs")
                                 else:
-                                    st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
+                                    filtro_uf_bi = list()
+
+                                if col_cli_bi:
+                                    clientes_opcoes_bi = sorted([str(x).strip() for x in df_res_bi[col_cli_bi].dropna().unique().tolist() if str(x).strip()])
+                                    filtro_cli_bi = fa2.multiselect("Cliente:", options=clientes_opcoes_bi, default=list(), placeholder="Todos os clientes")
+                                else:
+                                    filtro_cli_bi = list()
+
+                                cols_busca_bi = ["(Todas as colunas)"] + [c for c in df_res_bi.columns if c not in ("Programar", "Prioridade", "Valor_Num", "NF_Raw")]
+                                col_escolhida_bi = fa3.selectbox("Coluna:", options=cols_busca_bi, key="sel_col_busca_bi")
+                                termo_busca_bi = fa4.text_input("Termo de busca:", placeholder="Pedido, cidade, NF, SKU...", key="txt_busca_col_bi").strip()
+
+                            cond_bi = (
+                                (df_res_bi["Status SLA"].isin(filtro_sla)) &
+                                (df_res_bi["Situação WMS"].isin(filtro_wms_bi)) &
+                                (df_res_bi["Filial"].isin(filtro_filial_bi))
+                            )
+                            if col_uf_bi and filtro_uf_bi:
+                                cond_bi = cond_bi & (df_res_bi[col_uf_bi].astype(str).str.strip().isin(filtro_uf_bi))
+                            if col_cli_bi and filtro_cli_bi:
+                                cond_bi = cond_bi & (df_res_bi[col_cli_bi].astype(str).str.strip().isin(filtro_cli_bi))
+
+                            df_exib_bi = df_res_bi[cond_bi].drop(columns=["Prioridade", "Valor_Num", "NF_Raw"], errors="ignore").copy()
+
+                            if termo_busca_bi:
+                                termo_bi_norm = termo_busca_bi.lower()
+                                if col_escolhida_bi == "(Todas as colunas)":
+                                    mask_busca_bi = df_exib_bi.astype(str).apply(
+                                        lambda col: col.str.lower().str.contains(termo_bi_norm, regex=False, na=False)
+                                    ).any(axis=1)
+                                else:
+                                    mask_busca_bi = df_exib_bi[col_escolhida_bi].astype(str).str.lower().str.contains(
+                                        termo_bi_norm, regex=False, na=False
+                                    )
+                                df_exib_bi = df_exib_bi[mask_busca_bi].copy()
+
+                            df_pagina_bi = df_exib_bi.head(300).copy()
+
+                            def _cor_linha_sla_bi(row_bi):
+                                st_txt = str(row_bi.get("Status SLA", ""))
+                                if "Atrasado" in st_txt:
+                                    bg = "#FEE2E2"
+                                elif "Hoje" in st_txt:
+                                    bg = "#FFEDD5"
+                                elif "Atenção" in st_txt:
+                                    bg = "#FEF9C3"
+                                elif "Viável" in st_txt or "Prazo" in st_txt:
+                                    bg = "#DCFCE7"
+                                else:
+                                    bg = "#F8FAFC"
+                                return [f"background-color: {bg}; color: #111827;" for _ in row_bi]
+
+                            st.caption("☑️ **Marque a caixinha `Programar` na primeira coluna** nos pedidos que deseja enviar ao Planejamento Logística:")
+                            cols_readonly_bi = [c for c in df_exib_bi.columns if c != "Programar"]
+                            df_editado_bi = st.data_editor(
+                                df_pagina_bi.style.apply(_cor_linha_sla_bi, axis=1),
+                                key="editor_flags_analise_bi",
+                                use_container_width=True,
+                                hide_index=True,
+                                disabled=cols_readonly_bi,
+                                column_config={
+                                    "Programar": st.column_config.CheckboxColumn("☑️ Programar", help="Marque para enviar este pedido ao Planejamento Logística", default=False, width=115),
+                                    "Status SLA": st.column_config.TextColumn("🚦 Status SLA", width=215),
+                                    "Filial": st.column_config.TextColumn("🏭 Filial", width=95),
+                                    "Pedido": st.column_config.TextColumn("📦 Pedido", width=110),
+                                    "SKUs": st.column_config.NumberColumn("🏷️ SKUs", width=90),
+                                    "Nota Fiscal": st.column_config.TextColumn("🧾 NF", width=110),
+                                    "Cliente": st.column_config.TextColumn("🏢 Cliente", width=220),
+                                    "Cidade": st.column_config.TextColumn("📍 Cidade", width=165),
+                                    "UF": st.column_config.TextColumn("🗺️ UF", width=80),
+                                    "Valor (R$)": st.column_config.TextColumn("💰 Valor Total", width=135),
+                                    "Volumes": st.column_config.NumberColumn("🧊 Volumes", width=110),
+                                    "Criação": st.column_config.TextColumn("📅 Criação", width=115),
+                                    "Tempo Parado": st.column_config.TextColumn("⏳ Tempo Parado", width=195),
+                                    "Entrega": st.column_config.TextColumn("🏁 Entrega", width=115),
+                                    "LT Total (Rota)": st.column_config.TextColumn("⏱️ Lead Time", width=185),
+                                    "Dias Úteis p/ Carregar": st.column_config.NumberColumn("📆 Dias Úteis", width=115),
+                                    "Sugestão Carregamento": st.column_config.TextColumn("🎯 Sugestão Carreg.", width=145),
+                                    "Veículo Sugerido": st.column_config.TextColumn("🚛 Veículo", width=110),
+                                    "Frete Tabela": st.column_config.TextColumn("💵 Frete Tabela", width=130),
+                                    "Situação WMS": st.column_config.TextColumn("📋 Situação WMS", width=180),
+                                }
+                            )
+
+                            df_flagados_novos = df_editado_bi[
+                                (df_editado_bi["Programar"] == True) &
+                                (df_editado_bi["Situação WMS"] == "🆕 Novo (Fora do WMS)")
+                            ]
+                            df_flagados_ja_wms = df_editado_bi[
+                                (df_editado_bi["Programar"] == True) &
+                                (df_editado_bi["Situação WMS"] != "🆕 Novo (Fora do WMS)")
+                            ]
+
+                            if not df_flagados_ja_wms.empty:
+                                st.warning(f"⚠️ {len(df_flagados_ja_wms)} pedido(s) flagado(s) já estão no Planejamento Logística e serão ignorados para evitar duplicidade.")
+
+                            c_act1, c_act2 = st.columns((2, 1.5), vertical_alignment="center")
+                            with c_act1:
+                                qtd_flag_ok = len(df_flagados_novos)
+                                if st.button(f"🚚 Imputar {qtd_flag_ok} Pedido(s) Flagado(s) no Planejamento Logística", type="primary", disabled=(qtd_flag_ok == 0), use_container_width=True):
+                                    limpar_cache_operacional()
+                                    df_p_atual = carregar_dados("planejamento")
+                                    if df_p_atual is None:
+                                        st.error("⚠️ Falha temporária ao ler a aba 'planejamento' no Google Sheets. Tente clicar novamente em 3 segundos.")
+                                        st.stop()
+
+                                    for c_p in COLUNAS_PLANEJAMENTO:
+                                        if c_p not in df_p_atual.columns:
+                                            df_p_atual[c_p] = ""
+
+                                    df_p_atual = df_p_atual.dropna(how="all").fillna("")
+                                    peds_existentes_agora = df_p_atual["Nº Pedido"].astype(str).tolist()
+                                    novos_plan = list()
+
+                                    for p_esc in df_flagados_novos["Pedido"].tolist():
+                                        if any(pedido_contido_no_planejamento(p_esc, p_ex) for p_ex in peds_existentes_agora):
+                                            continue
+                                        linhas_match = df_res_bi[df_res_bi["Pedido"] == p_esc].to_dict(orient="records")
+                                        if not linhas_match:
+                                            continue
+                                        r_esc = linhas_match.pop(0)
+                                        nova_l = {c_p: "" for c_p in COLUNAS_PLANEJAMENTO}
+                                        nova_l["Data"] = r_esc["Sugestão Carregamento"] if r_esc["Sugestão Carregamento"] != "-" else ""
+                                        nova_l["Local de Carregamento"] = r_esc["Filial"] if r_esc.get("Filial", "-") != "-" else ""
+                                        nova_l["Nº Pedido"] = r_esc["Pedido"]
+                                        nova_l["Valor Pedido"] = r_esc["Valor (R$)"]
+                                        nova_l["Cliente"] = r_esc["Cliente"]
+                                        nova_l["UF"] = r_esc["UF"]
+                                        nova_l["Cidade"] = r_esc["Cidade"]
+                                        nova_l["Data da entrega"] = formatar_data_br_str(r_esc["Entrega"]) if r_esc["Entrega"] != "-" else ""
+                                        nova_l["Observação"] = f"SLA BI | {r_esc['SKUs']} SKUs | {r_esc['Volumes']} vol | LT: {r_esc['LT Total (Rota)']} | {r_esc['Tempo Parado']}"
+                                        nova_l["Status"] = "⏳ Aguardando Veículo"
+                                        nova_l["Nota Fiscal"] = f"NF {r_esc['NF_Raw']}" if r_esc.get("NF_Raw") else ""
+                                        nova_l["Tipo de Veículo"] = r_esc.get("Veículo Sugerido", "")
+                                        nova_l["Valor de Frete"] = r_esc.get("Frete Tabela", "") if r_esc.get("Frete Tabela", "-") != "-" else ""
+                                        novos_plan.append(nova_l)
+
+                                    if novos_plan:
+                                        df_p_final = pd.concat([df_p_atual[COLUNAS_PLANEJAMENTO], pd.DataFrame(novos_plan)], ignore_index=True)
+                                        salvar_dados(df_p_final[COLUNAS_PLANEJAMENTO], "planejamento")
+                                        limpar_cache_operacional()
+                                        st.session_state.pop("editor_flags_analise_bi", None)
+                                        st.success(f"🎉 {len(novos_plan)} pedido(s) consolidado(s) adicionado(s) ao Planejamento sem duplicidade!")
+                                        st.rerun()
+
+                            with c_act2:
+                                buf_bi = io.BytesIO()
+                                with pd.ExcelWriter(buf_bi, engine="openpyxl") as writer:
+                                    df_exib_bi.drop(columns=["Programar"], errors="ignore").to_excel(writer, index=False, sheet_name="Analise_Lead_Time")
+                                st.download_button(
+                                    "📥 Baixar Análise Consolidada (.xlsx)",
+                                    data=buf_bi.getvalue(),
+                                    file_name=f"Analise_Pedidos_LeadTime_{datetime.now(FUSO_BR).strftime('%d%m%Y')}.xlsx",
+                                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                    use_container_width=True
+                                )
     
             except Exception as e_bi:
                 st.error(f"Erro ao ler a planilha do BI: {e_bi}")
