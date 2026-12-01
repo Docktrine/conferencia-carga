@@ -3392,7 +3392,14 @@ elif aba == "📊 Análise de Pedidos":
                                 with st.container(border=True):
                                     st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
                                     st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
-                                    if st.button("🔄 Atualizar Datas no Planejamento e Disparar Alerta para a Equipe", type="primary"):
+
+                                    enviar_notif_bi = st.checkbox(
+                                        "🔔 Disparar alerta de notificação para toda a equipe no sistema",
+                                        value=True,
+                                        key="chk_enviar_notif_bi"
+                                    )
+
+                                    if st.button("🔄 Atualizar Datas no Planejamento", type="primary"):
                                         limpar_cache_operacional()
                                         df_p_alt = carregar_dados("planejamento")
                                         for col_p_a in COLUNAS_PLANEJAMENTO:
@@ -3400,23 +3407,37 @@ elif aba == "📊 Análise de Pedidos":
                                                 df_p_alt[col_p_a] = ""
                                         df_p_alt["Data da entrega"] = df_p_alt["Data da entrega"].astype(object)
                                         df_p_alt["Notificação"] = df_p_alt["Notificação"].fillna("").astype(object)
-                                        qtd_alt = 0
+
+                                        updates_por_linha = {}
                                         for item_alt in alteracoes_entrega:
                                             i_p = item_alt["idx_plan"]
                                             if i_p in df_p_alt.index:
-                                                df_p_alt.at[i_p, "Data da entrega"] = item_alt["Nova Entrega (BI)"]
-                                                aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
-                                                nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
-                                                if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
-                                                    if aviso_com not in nt_atual:
-                                                        df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
-                                                else:
-                                                    df_p_alt.at[i_p, "Notificação"] = aviso_com
-                                                qtd_alt += 1
+                                                updates_por_linha.setdefault(i_p, list()).append(item_alt)
+
+                                        qtd_alt = 0
+                                        for i_p, itens_linha in updates_por_linha.items():
+                                            item_principal = min(
+                                                itens_linha,
+                                                key=lambda x: datetime.strptime(x["Nova Entrega (BI)"], "%d/%m/%Y")
+                                            )
+                                            df_p_alt.at[i_p, "Data da entrega"] = item_principal["Nova Entrega (BI)"]
+
+                                            if enviar_notif_bi:
+                                                for item_alt in itens_linha:
+                                                    aviso_com = f"[PARA: TODOS] ⚠️ COMERCIAL ALTEROU DATA DE ENTREGA DO PEDIDO {item_alt['Pedido']}: DE {item_alt['Entrega Anterior']} PARA {item_alt['Nova Entrega (BI)']} (NOVA SUGESTÃO CARREG.: {item_alt['Nova Sugestão Carreg.']}) (SISTEMA BI)"
+                                                    nt_atual = str(df_p_alt.at[i_p, "Notificação"]).strip()
+                                                    if nt_atual and nt_atual.lower() not in ("nan", "none", "null"):
+                                                        if aviso_com not in nt_atual:
+                                                            df_p_alt.at[i_p, "Notificação"] = f"{nt_atual} || {aviso_com}"
+                                                    else:
+                                                        df_p_alt.at[i_p, "Notificação"] = aviso_com
+                                            qtd_alt += 1
+
                                         if qtd_alt > 0:
                                             salvar_dados(df_p_alt[COLUNAS_PLANEJAMENTO], "planejamento")
                                             limpar_cache_operacional()
-                                            st.success(f"🔔 {qtd_alt} pedido(s) atualizados no Planejamento e notificação disparada para toda a equipe!")
+                                            msg_ok_bi = f"🔔 {qtd_alt} linha(s) atualizada(s) e notificação disparada!" if enviar_notif_bi else f"✅ {qtd_alt} linha(s) atualizada(s) silenciosamente (sem notificação)!"
+                                            st.success(msg_ok_bi)
                                             st.rerun()
                             else:
                                 st.success("✅ Nenhuma alteração comercial de data de entrega detectada neste arquivo.")
