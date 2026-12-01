@@ -4215,7 +4215,7 @@ elif aba == "🚚 Planejamento Logística":
                     if hr_ag and ":" in hr_ag:
                         hh, mm = [int(x) for x in hr_ag.split(":")[:2]]
                         dt_hr_ag = datetime(dt_ag.year, dt_ag.month, dt_ag.day, hh, mm, tzinfo=FUSO_BR)
-                        if agora_sp > (dt_hr_ag - pd.Timedelta(hours=1))::
+                        if agora_sp > (dt_hr_ag - pd.Timedelta(hours=1)):
                             novo_st = "⚠️ Atrasado / Ocorrência"
                     elif agora_sp.date() > dt_ag:
                         novo_st = "⚠️ Atrasado / Ocorrência"
