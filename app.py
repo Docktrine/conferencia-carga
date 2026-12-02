@@ -5658,6 +5658,40 @@ elif aba == "📋 Gestão de Pedidos":
 
             if linhas_pedido:
                 st.dataframe(pd.DataFrame(linhas_pedido), use_container_width=True, hide_index=True)
+                df_bipes_consulta = carregar_dados("bipes")
+                df_bipes_carga_sel = pd.DataFrame()
+                if not df_bipes_consulta.empty and "id_carga" in df_bipes_consulta.columns:
+                    df_bipes_carga_sel = df_bipes_consulta[df_bipes_consulta["id_carga"].apply(limpar_texto) == limpar_texto(carga_detalhe)].copy()
+
+                if df_bipes_carga_sel.empty:
+                    df_bipes_hist_consulta = carregar_dados("bipes_historico")
+                    if not df_bipes_hist_consulta.empty and "id_carga" in df_bipes_hist_consulta.columns:
+                        df_bipes_carga_sel = df_bipes_hist_consulta[df_bipes_hist_consulta["id_carga"].apply(limpar_texto) == limpar_texto(carga_detalhe)].copy()
+
+                if not df_bipes_carga_sel.empty:
+                    if "quantidade" in df_bipes_carga_sel.columns:
+                        df_bipes_carga_sel["quantidade"] = pd.to_numeric(df_bipes_carga_sel["quantidade"], errors="coerce").fillna(0).astype(int)
+
+                    st.markdown("---")
+                    c_rel_etq1, c_rel_etq2 = st.columns((2.5, 1.5), vertical_alignment="center")
+                    c_rel_etq1.markdown(f"🏷️ **Relatório de Etiquetas e Lotes Bipados:** `{len(df_bipes_carga_sel)}` registro(s) encontrado(s) para a carga **{carga_detalhe}**.")
+
+                    buf_rel_etq = io.BytesIO()
+                    with pd.ExcelWriter(buf_rel_etq, engine="openpyxl") as writer:
+                        pd.DataFrame(linhas_pedido).to_excel(writer, index=False, sheet_name="Resumo_Itens_Pedido")
+                        df_bipes_carga_sel.to_excel(writer, index=False, sheet_name="Etiquetas_e_Lotes_Bipados")
+
+                    c_rel_etq2.download_button(
+                        label="📥 Baixar Relatório de Etiquetas e Lotes (.xlsx)",
+                        data=buf_rel_etq.getvalue(),
+                        file_name=f"etiquetas_lotes_{carga_detalhe}.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        use_container_width=True,
+                        key=f"btn_dl_etq_gestao_{carga_detalhe}"
+                    )
+
+                    with st.expander("👁️ Visualizar Etiquetas e Lotes Bipados na Tela"):
+                        st.dataframe(df_bipes_carga_sel, use_container_width=True, hide_index=True)                
 
                 if itens_cortados_edicao and tem_permissao("✂️ Gerar e Editar Cortes"):
                     st.markdown("---")
