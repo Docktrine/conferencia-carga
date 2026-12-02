@@ -1990,6 +1990,10 @@ if len(abas_nav) > 1:
     
 aba = st.session_state.aba_ativa
 
+if st.session_state.get("perfil_usuario") == "COORDENADOR":
+    def salvar_dados(df, aba):
+        st.warning("🔒 Perfil de Coordenador: apenas consulta e visualização liberadas para esta ação.")
+        st.stop()
 PREFIXOS_MEMORIA_ABA = ("filtro_", "kpi_", "sel_", "in_", "q_lt_", "adm_")
 mem_global = st.session_state.setdefault("_memoria_widgets", {})
 
@@ -7006,6 +7010,7 @@ elif aba == "👥 Central de Usuários":
         "CONFERENTE": (["📦 Conferência dos Pedidos"], list()),
         "AUXILIAR ADMINISTRATIVO": (["🚚 Planejamento Logística", "📥 Importação de Pedidos", "📋 Gestão de Pedidos"], ["🔔 Lançar Notificações"]),
         "ANALISTA": (["📊 Análise de Pedidos", "🚚 Planejamento Logística", "📥 Importação de Pedidos", "📈 Painel de Acompanhamento", "📋 Gestão de Pedidos", "✅ Auditoria e Ajustes"], ["✂️ Gerar e Editar Cortes", "🔔 Lançar Notificações"]),
+        "COORDENADOR": (TODOS_MODULOS_SISTEMA[:-1], list()),
         "SUPERVISOR": (TODOS_MODULOS_SISTEMA[:-1], TODAS_PERMISSOES_CRITICAS),
         "GERENTE": (TODOS_MODULOS_SISTEMA[:-1], TODAS_PERMISSOES_CRITICAS),
         "ADMIN": (TODOS_MODULOS_SISTEMA, TODAS_PERMISSOES_CRITICAS),
@@ -7108,7 +7113,7 @@ elif aba == "👥 Central de Usuários":
 
             mods_atuais = [m.strip() for m in str(reg_u["modulos_liberados"]).split("|") if m.strip() in TODOS_MODULOS_SISTEMA]
             perms_atuais = [p.strip() for p in str(reg_u["permissoes"]).split("|") if p.strip() in TODAS_PERMISSOES_CRITICAS]
-            perfis_lista = ["CONFERENTE", "AUXILIAR ADMINISTRATIVO", "ANALISTA", "SUPERVISOR", "GERENTE", "ADMIN"]
+            perfis_lista = ["CONFERENTE", "AUXILIAR ADMINISTRATIVO", "ANALISTA", "COORDENADOR", "SUPERVISOR", "GERENTE", "ADMIN"]
             idx_perf = perfis_lista.index(limpar_texto(reg_u["perfil"])) if limpar_texto(reg_u["perfil"]) in perfis_lista else 0
 
             with st.form("form_editar_usuario", border=False):
@@ -7163,7 +7168,7 @@ elif aba == "👥 Central de Usuários":
             c_nu_top1, c_nu_top2 = st.columns((1.5, 2.5), vertical_alignment="center")
             nu_perfil = c_nu_top1.selectbox(
                 "1️⃣ Escolha o Perfil Base (preenche acessos automaticamente):",
-                ["CONFERENTE", "AUXILIAR ADMINISTRATIVO", "ANALISTA", "SUPERVISOR", "GERENTE"] + (["ADMIN"] if st.session_state.perfil_usuario == "ADMIN" else list()),
+                ["CONFERENTE", "AUXILIAR ADMINISTRATIVO", "ANALISTA", "COORDENADOR", "SUPERVISOR", "GERENTE"] + (["ADMIN"] if st.session_state.perfil_usuario == "ADMIN" else list()),
                 key="nu_perfil_preset"
             )
             nu_foto = c_nu_top2.file_uploader("📷 Foto de Perfil (Opcional — PNG ou JPG):", type=["png", "jpg", "jpeg"], key="nu_foto_upload")
