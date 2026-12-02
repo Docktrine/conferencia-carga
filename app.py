@@ -6801,7 +6801,7 @@ elif aba == "✅ Auditoria e Ajustes":
     if eh_gestao_arq_aud:
         idx_tab_aud += 1
         with tabs_aud_obj[idx_tab_aud]:
-            if cargas_ja_validadas:
+            if True:
                 col_arq_tab, _ = st.columns((1.65, 1.35))
                 with col_arq_tab:
                     with st.container(border=True):
@@ -6821,16 +6821,25 @@ elif aba == "✅ Auditoria e Ajustes":
                             df_bipes_base_arq = carregar_dados("bipes")
 
                             mapa_data_carga = {}
+                            cargas_carregadas_plan = set()
                             if df_plan_base_arq is not None and not df_plan_base_arq.empty and "Data" in df_plan_base_arq.columns:
                                 for _, rp_a in df_plan_base_arq.iterrows():
                                     dt_p_a = interpretar_data_br(rp_a.get("Data", ""))
-                                    if dt_p_a is not None:
-                                        for col_k_a in ("id_carga", "Nº Pedido"):
-                                            val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
-                                            if val_k_a:
+                                    st_p_a = limpar_texto(rp_a.get("Status", ""))
+                                    eh_carr = ("CARREGADO" in st_p_a) or ("LIBERADO" in st_p_a)
+                                    for col_k_a in ("id_carga", "Nº Pedido"):
+                                        val_k_a = limpar_texto(rp_a.get(col_k_a, ""))
+                                        if val_k_a:
+                                            if dt_p_a is not None:
                                                 mapa_data_carga[val_k_a] = dt_p_a
-                                                for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
-                                                    mapa_data_carga[tok_a] = dt_p_a
+                                            if eh_carr:
+                                                cargas_carregadas_plan.add(val_k_a)
+                                            for tok_a in re.findall(r"[A-Z0-9-]+", val_k_a):
+                                                if len(tok_a) >= 3:
+                                                    if dt_p_a is not None:
+                                                        mapa_data_carga[tok_a] = dt_p_a
+                                                    if eh_carr:
+                                                        cargas_carregadas_plan.add(tok_a)
 
                             if df_bipes_base_arq is not None and not df_bipes_base_arq.empty and "id_carga" in df_bipes_base_arq.columns and "data_hora" in df_bipes_base_arq.columns:
                                 for _, rb_a in df_bipes_base_arq.iterrows():
@@ -6840,12 +6849,15 @@ elif aba == "✅ Auditoria e Ajustes":
                                         if dt_b_a is not None:
                                             mapa_data_carga[cid_b_a] = dt_b_a
 
-                            cargas_ativas_aud = [
-                                limpar_texto(c) for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist()
-                                if limpar_texto(c) in cargas_ja_validadas
-                            ]
+                            candidatas_arq = set(cargas_carregadas_plan)
+                            if df_cargas_base_arq is not None and not df_cargas_base_arq.empty and "id_carga" in df_cargas_base_arq.columns:
+                                for c in df_cargas_base_arq["id_carga"].dropna().unique().tolist():
+                                    c_limp = limpar_texto(c)
+                                    if c_limp and (c_limp in cargas_ja_validadas or c_limp in cargas_carregadas_plan):
+                                        candidatas_arq.add(c_limp)
+
                             cargas_no_periodo = sorted([
-                                cid_chk for cid_chk in cargas_ativas_aud
+                                cid_chk for cid_chk in candidatas_arq
                                 if (cid_chk in mapa_data_carga) and (dt_ini_arq <= mapa_data_carga[cid_chk] <= dt_fim_arq)
                             ])
 
@@ -6865,26 +6877,37 @@ elif aba == "✅ Auditoria e Ajustes":
                                         df_b_at = carregar_dados("bipes")
                                         df_p_at = carregar_dados("planejamento")
 
-                                        if df_c_at is None or df_c_at.empty:
-                                            st.error("⚠️ Falha ao ler a aba 'cargas'. Operação cancelada por segurança.")
+                                        ids_arq_set = {limpar_texto(x) for x in escolhidas_arq if limpar_texto(x)}
+                                        if not ids_arq_set:
+                                            st.error("⚠️ Nenhum identificador válido selecionado. Operação abortada.")
                                             st.stop()
 
-                                        ids_arq_set = {limpar_texto(x) for x in escolhidas_arq}
+                                        def _gravar_hist_seguro(aba_hist, df_novo_bloco):
+                                            if df_novo_bloco is None or df_novo_bloco.empty:
+                                                return True
+                                            df_h_atual = carregar_dados(aba_hist)
+                                            if df_h_atual is None:
+                                                return False
+                                            df_h_final = pd.concat([df_h_atual, df_novo_bloco], ignore_index=True) if not df_h_atual.empty else df_novo_bloco
+                                            if df_h_final.empty or len(df_h_final) < len(df_novo_bloco):
+                                                return False
+                                            salvar_dados(df_h_final, aba_hist)
+                                            return True
 
-                                        mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
-                                        df_c_mover = df_c_at[mask_c_arq].copy()
-                                        df_c_ficar = df_c_at[~mask_c_arq].copy()
+                                        if df_c_at is not None and not df_c_at.empty and "id_carga" in df_c_at.columns:
+                                            mask_c_arq = df_c_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
+                                            df_c_mover = df_c_at[mask_c_arq].copy()
+                                            df_c_ficar = df_c_at[~mask_c_arq].copy()
 
-                                        if not df_c_mover.empty:
-                                            df_c_hist = carregar_dados("cargas_historico")
-                                            df_c_hist_final = pd.concat([df_c_hist, df_c_mover], ignore_index=True) if not df_c_hist.empty else df_c_mover
-                                            salvar_dados(df_c_hist_final, "cargas_historico")
-
-                                            if df_c_ficar.empty:
-                                                linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
-                                                conn.update(worksheet="cargas", data=linha_vazia_c)
-                                            else:
-                                                salvar_dados(df_c_ficar, "cargas")
+                                            if not df_c_mover.empty:
+                                                if not _gravar_hist_seguro("cargas_historico", df_c_mover):
+                                                    st.error("🚫 Falha ao gravar em 'cargas_historico'. Nenhum dado foi apagado.")
+                                                    st.stop()
+                                                if df_c_ficar.empty:
+                                                    linha_vazia_c = pd.DataFrame([{col: "" for col in df_c_at.columns}])
+                                                    conn.update(worksheet="cargas", data=linha_vazia_c)
+                                                else:
+                                                    salvar_dados(df_c_ficar, "cargas")
 
                                         if df_b_at is not None and not df_b_at.empty and "id_carga" in df_b_at.columns:
                                             mask_b_arq = df_b_at["id_carga"].apply(limpar_texto).isin(ids_arq_set)
@@ -6892,10 +6915,9 @@ elif aba == "✅ Auditoria e Ajustes":
                                             df_b_ficar = df_b_at[~mask_b_arq].copy()
 
                                             if not df_b_mover.empty:
-                                                df_b_hist = carregar_dados("bipes_historico")
-                                                df_b_hist_final = pd.concat([df_b_hist, df_b_mover], ignore_index=True) if not df_b_hist.empty else df_b_mover
-                                                salvar_dados(df_b_hist_final, "bipes_historico")
-
+                                                if not _gravar_hist_seguro("bipes_historico", df_b_mover):
+                                                    st.error("🚫 Falha ao gravar em 'bipes_historico'. Nenhum dado foi apagado.")
+                                                    st.stop()
                                                 if df_b_ficar.empty:
                                                     linha_vazia_b = pd.DataFrame([{col: "" for col in df_b_at.columns}])
                                                     conn.update(worksheet="bipes", data=linha_vazia_b)
@@ -6904,12 +6926,18 @@ elif aba == "✅ Auditoria e Ajustes":
 
                                         if df_p_at is not None and not df_p_at.empty:
                                             def _linha_plan_no_arq(row_pa):
+                                                st_l = limpar_texto(row_pa.get("Status", ""))
+                                                val_l = limpar_texto(row_pa.get("validado", ""))
+                                                if not (("CARREGADO" in st_l) or ("LIBERADO" in st_l) or (val_l not in ("", "NAO", "NÃO"))):
+                                                    return False
                                                 for c_pa in ("id_carga", "Nº Pedido"):
                                                     v_pa = limpar_texto(row_pa.get(c_pa, ""))
+                                                    if not v_pa:
+                                                        continue
                                                     if v_pa in ids_arq_set:
                                                         return True
                                                     for tk in re.findall(r"[A-Z0-9-]+", v_pa):
-                                                        if tk in ids_arq_set:
+                                                        if len(tk) >= 3 and tk in ids_arq_set:
                                                             return True
                                                 return False
 
@@ -6918,17 +6946,15 @@ elif aba == "✅ Auditoria e Ajustes":
                                             df_p_ficar = df_p_at[~mask_p_arq].copy()
 
                                             if not df_p_mover.empty:
-                                                df_p_hist = carregar_dados("planejamento_historico")
-                                                df_p_hist_final = pd.concat([df_p_hist, df_p_mover], ignore_index=True) if not df_p_hist.empty else df_p_mover
-                                                salvar_dados(df_p_hist_final, "planejamento_historico")
-
+                                                if not _gravar_hist_seguro("planejamento_historico", df_p_mover):
+                                                    st.error("🚫 Falha ao gravar em 'planejamento_historico'. Nenhum dado foi apagado.")
+                                                    st.stop()
                                                 if df_p_ficar.empty:
                                                     linha_vazia_p = pd.DataFrame([{col: "" for col in df_p_at.columns}])
                                                     conn.update(worksheet="planejamento", data=linha_vazia_p)
                                                 else:
                                                     salvar_dados(df_p_ficar, "planejamento")
-
-                                        limpar_cache_operacional()
+                                                    
                                         st.success(f"🗄️ {len(escolhidas_arq)} carga(s) arquivada(s) com segurança em 'cargas_historico', 'bipes_historico' e 'planejamento_historico'!")
                                         st.rerun()
                             else:
