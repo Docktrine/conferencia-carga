@@ -4249,12 +4249,26 @@ elif aba == "🚚 Planejamento Logística":
             return f"{nome_m}/{partes[2]}"
         return ""
 
-    df_plan["_mes_ano_kpi"] = df_plan["Data"].apply(extrair_mes_ano_label)
+    df_plan_hist_kpi = carregar_dados("planejamento_historico")
+    if df_plan_hist_kpi is not None and not df_plan_hist_kpi.empty:
+        for col_h in COLUNAS_PLANEJAMENTO:
+            if col_h not in df_plan_hist_kpi.columns:
+                df_plan_hist_kpi[col_h] = ""
+        df_plan_hist_kpi = df_plan_hist_kpi[COLUNAS_PLANEJAMENTO].fillna("").astype(object)
+        df_plan_hist_kpi["Nº Pedido"] = df_plan_hist_kpi["Nº Pedido"].apply(limpar_texto)
+        df_plan_hist_kpi["Data"] = df_plan_hist_kpi["Data"].apply(formatar_data_br_str)
+        for col_vl_h in ("Valor Pedido", "Valor de Frete"):
+            df_plan_hist_kpi[col_vl_h] = df_plan_hist_kpi[col_vl_h].apply(formatar_moeda_br_str)
+        df_plan_total_kpi = pd.concat([df_plan[COLUNAS_PLANEJAMENTO], df_plan_hist_kpi], ignore_index=True)
+    else:
+        df_plan_total_kpi = df_plan[COLUNAS_PLANEJAMENTO].copy()
+
+    df_plan_total_kpi["_mes_ano_kpi"] = df_plan_total_kpi["Data"].apply(extrair_mes_ano_label)
     meses_disponiveis = sorted(
-        [m for m in df_plan["_mes_ano_kpi"].unique() if m != ""],
+        [m for m in df_plan_total_kpi["_mes_ano_kpi"].unique() if m != ""],
         key=lambda x: (x.split("/")[1], REV_MESES_PT.get(x.split("/")[0], "00"))
     )
-    
+
     col_f_mes, _ = st.columns([1.6, 3.4])
     meses_escolhidos = col_f_mes.multiselect(
         "📅 Período (Mês):",
@@ -4264,7 +4278,7 @@ elif aba == "🚚 Planejamento Logística":
         key="kpi_plan_meses_selecionados"
     )
 
-    df_plan_ativos = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""].copy()
+    df_plan_ativos = df_plan_total_kpi[df_plan_total_kpi["Nº Pedido"].astype(str).str.strip() != ""].copy()
     df_kpi_plan = df_plan_ativos.copy() if not meses_escolhidos else df_plan_ativos[df_plan_ativos["_mes_ano_kpi"].isin(meses_escolhidos)].copy()
 
     total_prog_kpi = int(len(df_kpi_plan))
