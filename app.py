@@ -5032,7 +5032,7 @@ elif aba == "🚚 Planejamento Logística":
 
             st.markdown("<div style='font-size:0.82rem; font-weight:800; color:#141A16; border-bottom:1px solid rgba(27,94,32,0.2); padding-bottom:4px; margin:12px 0 8px 0;'>🚛 3. Transporte, Frete e Observações</div>", unsafe_allow_html=True)
             r4c1, r4c2, r4c3, r4c4 = st.columns(4)
-            in_transp = r4c1.text_input("Transportadora:", placeholder="Nome da transportadora")
+            in_transp = r4c1.selectbox("Transportadora:", ["A CONTRATAR"], index=0, accept_new_options=True)
             in_placa = r4c2.text_input("Placa do veículo:", placeholder="Ex: ABC1D23")
             in_tipo_veic = r4c3.text_input("Tipo de Veículo:", placeholder="Ex: Carreta / Truck")
             in_val_frete = r4c4.text_input("Valor de Frete (R$):", placeholder="Ex: 3.200,00")
@@ -5134,7 +5134,10 @@ elif aba == "🚚 Planejamento Logística":
 
                 st.markdown("<div style='font-size:0.82rem; font-weight:800; color:#141A16; border-bottom:1px solid rgba(27,94,32,0.2); padding-bottom:4px; margin:12px 0 8px 0;'>🚛 3. Transporte, Frete e Observações</div>", unsafe_allow_html=True)
                 e4c1, e4c2, e4c3, e4c4 = st.columns(4)
-                ed_transp = e4c1.text_input("Transportadora:", value=str(row_ed["Transportadora"]))
+                tr_atual_ed = limpar_texto(row_ed["Transportadora"])
+                opcoes_tr_ed = ["A CONTRATAR"] if (not tr_atual_ed or tr_atual_ed == "A CONTRATAR") else [tr_atual_ed, "A CONTRATAR"]
+                ed_transp = e4c1.selectbox("Transportadora:", opcoes_tr_ed, index=0, accept_new_options=True)
+                
                 ed_placa = e4c2.text_input("Placa do veículo:", value=str(row_ed["Placa do veículo"]))
                 ed_tipo_veic = e4c3.text_input("Tipo de Veículo:", value=str(row_ed["Tipo de Veículo"]))
                 ed_val_frete = e4c4.text_input("Valor de Frete:", value=str(row_ed["Valor de Frete"]))
