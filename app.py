@@ -5019,7 +5019,7 @@ elif aba == "🚚 Planejamento Logística":
 
             r2c1, r2c2, r2c3 = st.columns((1.5, 1.2, 1.3))
             LOCAIS_CARREGAMENTO = ["A DEFINIR", "MATRIZ", "FRIOSUL", "COLOMBO", "SAPUCAIA", "SUPERFRIO", "SERBOM", "BRASFRIGO", "FRIOZEM RECIFE"]
-            in_local = r2c1.selectbox("Local de Carregamento:", LOCAIS_CARREGAMENTO, index=0)            
+            in_local = r2c1.selectbox("Local de Carregamento:", LOCAIS_CARREGAMENTO, index=0, accept_new_options=True)            
             in_data_ent = r2c2.text_input("Data da entrega (DD/MM/AAAA):", placeholder="Ex: 20/11/2026")
             in_status = r2c3.selectbox("Status Inicial:", STATUS_PLANEJAMENTO)
 
@@ -5120,7 +5120,7 @@ elif aba == "🚚 Planejamento Logística":
                 loc_atual_ed = limpar_texto(row_ed["Local de Carregamento"])
                 opcoes_loc_ed = LOCAIS_CARREGAMENTO if (not loc_atual_ed or loc_atual_ed in LOCAIS_CARREGAMENTO) else [loc_atual_ed] + LOCAIS_CARREGAMENTO
                 idx_loc_ed = opcoes_loc_ed.index(loc_atual_ed) if loc_atual_ed in opcoes_loc_ed else 0
-                ed_local = e2c1.selectbox("Local de Carregamento:", opcoes_loc_ed, index=idx_loc_ed)                
+                ed_local = e2c1.selectbox("Local de Carregamento:", opcoes_loc_ed, index=idx_loc_ed, accept_new_options=True)                
                 ed_data_ent = e2c2.text_input("Data da entrega:", value=str(row_ed["Data da entrega"]))
                 idx_st = STATUS_PLANEJAMENTO.index(row_ed["Status"]) if row_ed["Status"] in STATUS_PLANEJAMENTO else 0
                 ed_status = e2c3.selectbox("Status:", STATUS_PLANEJAMENTO, index=idx_st)
