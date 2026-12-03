@@ -4480,7 +4480,7 @@ elif aba == "🚚 Planejamento Logística":
         ferramenta_plan_sel = ""
         if not df_exibir_plan.empty:
             st.markdown("<div style='font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:#334155; margin:4px 0 4px 2px;'>🎯 Filtros Rápidos da Programação</div>", unsafe_allow_html=True)        
-            f_col1, f_col2 = st.columns([1.8, 4.2], gap="small")
+            f_col1, f_col2, _ = st.columns([1.7, 2.5, 1.8], gap="small")
             with f_col1:
                 datas_carreg = sorted(
                     [d for d in df_exibir_plan["Data"].dropna().unique().tolist() if str(d).strip() != ""],
