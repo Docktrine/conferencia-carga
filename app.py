@@ -3295,12 +3295,12 @@ elif aba == "📊 Análise de Pedidos":
                             nova_ent_str = dt_e.strftime("%d/%m/%Y")
                             idx_pe, r_pe = mapa_plan_por_ped[ped_k]
                             ent_ant_str = formatar_data_br_str(r_pe.get("Data da entrega", ""))
-                            if ent_ant_str and ent_ant_str != nova_ent_str:
+                            if ent_ant_str != nova_ent_str:
                                 alteracoes_entrega.append({
                                     "idx_plan": idx_pe,
                                     "Pedido": ped_val,
                                     "Cliente": cli_val or str(r_pe.get("Cliente", "")),
-                                    "Entrega Anterior": ent_ant_str,
+                                    "Entrega Anterior": ent_ant_str if ent_ant_str else "- (Sem data)",
                                     "Nova Entrega (BI)": nova_ent_str,
                                     "Nova Sugestão Carreg.": dt_lim_str
                                 })
