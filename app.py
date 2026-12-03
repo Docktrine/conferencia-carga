@@ -2976,7 +2976,23 @@ elif aba == "📊 Análise de Pedidos":
                 arquivo_bi = st.file_uploader("📂 Planilha de Pedidos do BI (.xls, .xlsx, .csv):", type=("xls", "xlsx", "csv"), key="up_bi_analise")
             with c_cfg_bi:
                 limite_critico = st.number_input("⚠️ Limite Crítico (dias úteis p/ carregar):", min_value=0.0, max_value=15.0, value=2.0, step=0.5)
-
+        if arquivo_bi is not None:
+            st.session_state["bi_mem_cache"] = {
+                "name": arquivo_bi.name,
+                "size": arquivo_bi.size,
+                "bytes": arquivo_bi.getvalue(),
+            }
+        elif "bi_mem_cache" in st.session_state:
+            _bi_c = st.session_state["bi_mem_cache"]
+            arquivo_bi = io.BytesIO(_bi_c["bytes"])
+            arquivo_bi.name = _bi_c["name"]
+            arquivo_bi.size = _bi_c["size"]
+            c_m1, c_m2 = st.columns([4, 1], vertical_alignment="center")
+            c_m1.info(f"📎 Arquivo do BI mantido na memória: **{_bi_c['name']}**")
+            if c_m2.button("🗑️ Limpar", key="btn_limpar_bi_mem", use_container_width=True):
+                del st.session_state["bi_mem_cache"]
+                st.rerun()
+                
         if arquivo_bi is not None:
             assinatura_bi = f"{arquivo_bi.name}_{arquivo_bi.size}"
             if st.session_state.get("bi_assinatura_cols") != assinatura_bi:
