@@ -5142,7 +5142,7 @@ elif aba == "🚚 Planejamento Logística":
                 ed_obs = e5c3.text_input("Observação:", value=str(row_ed["Observação"]))
 
                 st.markdown("<div style='margin-top:10px;'></div>", unsafe_allow_html=True)
-                if tem_permissao("🗑️ Excluir Pedidos"):
+                if tem_permissao("🗑️ Excluir Cargas e Pedidos"):
                     col_b1, col_b2 = st.columns((3, 1.2))
                     btn_atualizar_plan = col_b1.form_submit_button("💾 Salvar Alterações", type="primary", use_container_width=True)
                     btn_excluir_plan = col_b2.form_submit_button("🗑️ Excluir este Pedido", use_container_width=True)
