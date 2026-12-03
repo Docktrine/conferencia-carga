@@ -4502,11 +4502,11 @@ elif aba == "🚚 Planejamento Logística":
                     key="filtro_fila_status"
                 )
     
+            if filtro_data_carreg:
+                df_exibir_plan = df_exibir_plan[df_exibir_plan["Data"].isin(filtro_data_carreg)]
             if filtro_status_plan:
                 status_sel_norm = [limpar_texto(s) for s in filtro_status_plan]
                 df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto).isin(status_sel_norm)]
-            if filtro_status_plan != "Todos os status":
-                df_exibir_plan = df_exibir_plan[df_exibir_plan["Status"].apply(limpar_texto) == limpar_texto(filtro_status_plan)]
     
             st_norm = df_exibir_plan["Status"].apply(limpar_texto)
             tr_norm = df_exibir_plan["Transportadora"].apply(limpar_texto)
