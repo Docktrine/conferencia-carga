@@ -591,7 +591,7 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
     def _salvar_mem(chave_m):
         mem_w[chave_m] = st.session_state.get(chave_m)
 
-    fc1, fc2, _ = st.columns((1.9, 1.0, 2.5), gap="small", vertical_alignment="bottom")
+    fc1, fc2, _, fc3 = st.columns([1.9, 1.0, 1.3, 1.2], gap="small", vertical_alignment="bottom")
     termo_g = fc1.text_input(
         "🔍 Buscar na tabela:",
         value=str(mem_w.get(k_txt, "")),
@@ -611,6 +611,11 @@ def renderizar_tabela_wms(df_in, chave_unica, **kwargs):
         f"</div>",
         unsafe_allow_html=True
     )
+    if "plan" in str(chave_unica).lower():
+        if fc3.button("🔄 Atualizar Planejamento", key=f"btn_att_{chave_unica}", use_container_width=True):
+            limpar_cache_operacional()
+            st.toast("Planejamento atualizado!", icon="✅")
+            st.rerun()    
     df_f_reset = df_f.reset_index(drop=True)
 
     cfg_orig = dict(kwargs.get("column_config") or {})
