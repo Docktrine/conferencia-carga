@@ -4669,7 +4669,7 @@ elif aba == "🚚 Planejamento Logística":
                         df_plan["Status"] = df_plan["Status"].astype(object)
                         df_plan.at[idx_rapido, "Status"] = novo_status_rapido
                         salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
-                        st.toast(f"✅ Status do pedido '{df_plan.at[idx_rapido, 'Nº Pedido']}' alterado para {novo_status_rapido}!", icon="✅")
+                        st.toast(f"Status do pedido '{df_plan.at[idx_rapido, 'Nº Pedido']}' alterado para {novo_status_rapido.replace('✅ ', '')}!", icon="✅")
                         st.rerun()
 
         with col_op_nt:
