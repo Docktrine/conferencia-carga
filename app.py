@@ -5318,14 +5318,42 @@ elif aba == "📥 Importação de Pedidos":
                             ids_informados.append((arq, val_limpo))
 
             if all(a.name.lower().endswith(".txt") for a in arquivos_pedidos):
-                st.info("📄 **Layout EDI (i50) detectado:** Confira abaixo a prévia dos itens lidos antes de confirmar a importação.")
                 for arq_p in arquivos_pedidos:
                     num_edi, df_p_txt = extrair_itens_i50_txt(arq_p, mapa_nomes_sku)
                     if not df_p_txt.empty:
                         df_ag = df_p_txt.groupby(["codigo", "produto"], as_index=False)["pedido_real"].sum()
-                        ref_txt = f" | Pedido no EDI: **{num_edi}**" if num_edi else ""
-                        st.markdown(f"📋 **{arq_p.name}** — **{len(df_ag)} SKU(s)** | **{int(df_ag['pedido_real'].sum())} un.**{ref_txt}")
-                        st.dataframe(df_ag.rename(columns={"codigo": "SKU", "produto": "Produto (Histórico)", "pedido_real": "Qtd Pedida"}), use_container_width=True, hide_index=True)
+                        skus_i50_u = int(len(df_ag))
+                        vol_i50_t = int(df_ag["pedido_real"].sum())
+                        ped_i50_v = num_edi or "—"
+
+                        col_card_i50, _ = st.columns((2.5, 1.5))
+                        with col_card_i50.container(border=True):
+                            st.markdown(
+                                """
+                                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">📄 PEDIDO EDI (i50)</span>
+                                        <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Prévia pronta para importação</span>
+                                    </div>
+                                </div>
+                                """,
+                                unsafe_allow_html=True
+                            )
+                            k_50_1, k_50_2, k_50_3 = st.columns(3, gap="small")
+                            k_50_1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📁 Arquivo</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{arq_p.name}</div></div>", unsafe_allow_html=True)
+                            k_50_2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📦 Pedido EDI</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{ped_i50_v}</div></div>", unsafe_allow_html=True)
+                            k_50_3.markdown(f"<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>🏷️ Volume Pedido</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>{skus_i50_u} SKU(s) • {vol_i50_t:,} un.</div></div>".replace(",", "."), unsafe_allow_html=True)
+
+                        st.dataframe(
+                            df_ag.rename(columns={"codigo": "SKU", "produto": "Produto (Histórico)", "pedido_real": "Qtd Pedida"}),
+                            use_container_width=True,
+                            hide_index=True,
+                            column_config={
+                                "SKU": st.column_config.TextColumn("🔑 SKU", width="small"),
+                                "Produto (Histórico)": st.column_config.TextColumn("📦 Produto (Histórico)", width="large"),
+                                "Qtd Pedida": st.column_config.NumberColumn("📊 Qtd Pedida", width="small"),
+                            }
+                        )
                     else:
                         st.warning(f"⚠️ Nenhuma linha `50.2` encontrada no arquivo **{arq_p.name}**.")
                         tem_erro_id = True
