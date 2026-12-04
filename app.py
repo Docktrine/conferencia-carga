@@ -6514,6 +6514,39 @@ elif aba == "✅ Auditoria e Ajustes":
         if not cargas_disponiveis_aud:
             st.success("🎉 Todas as cargas cadastradas já foram validadas!")
         else:
+            def extrair_retorno_i51_txt(arq_txt):
+                arq_txt.seek(0)
+                raw_bytes = arq_txt.read()
+                try:
+                    conteudo = raw_bytes.decode("utf-8")
+                except UnicodeDecodeError:
+                    conteudo = raw_bytes.decode("latin-1", errors="ignore")
+
+                info_hdr = {"pedido_edi": "", "placa": "", "data_conf": ""}
+                registros = []
+                sku_atual = ""
+
+                for linha in conteudo.splitlines():
+                    if linha.startswith("51.0") and len(linha) >= 139:
+                        info_hdr["pedido_edi"] = limpar_texto(linha[130:139])
+                        if len(linha) >= 153:
+                            dt_raw = linha[139:153].strip()
+                            if len(dt_raw) == 14 and dt_raw.isdigit():
+                                info_hdr["data_conf"] = f"{dt_raw[6:8]}/{dt_raw[4:6]}/{dt_raw[0:4]} {dt_raw[8:10]}:{dt_raw[10:12]}"
+                        if len(linha) >= 161:
+                            info_hdr["placa"] = limpar_texto(linha[153:161])
+                    elif linha.startswith("51.2") and len(linha) >= 57:
+                        sku_atual = limpar_texto(linha[8:33])
+                        qtd_at_raw = linha[45:57].strip()
+                        qtd_at = int(round(int(qtd_at_raw) / 100000)) if qtd_at_raw.isdigit() else 0
+                        if sku_atual:
+                            registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": "N/I"})
+                    elif linha.startswith("51.3") and len(linha) > 109 and sku_atual:
+                        lote_v = limpar_texto(linha[109:])
+                        if lote_v:
+                            registros.append({"codigo": sku_atual, "informado_cliente": 0, "lote_cli": lote_v})
+
+                return info_hdr, pd.DataFrame(registros)            
             col_card_aud, _ = st.columns((2.5, 1.5))
             with col_card_aud.container(border=True):
                 col_aud_esq, col_aud_dir = st.columns((0.95, 1.45), gap="medium", vertical_alignment="top")
@@ -6521,7 +6554,7 @@ elif aba == "✅ Auditoria e Ajustes":
                     carga_selecionada = st.selectbox("Selecione a carga para auditar:", cargas_disponiveis_aud, key="sel_carga_aud_val")
 
                 with col_aud_dir:
-                    arq_cliente = st.file_uploader("Arquivo enviado pelo cliente (Excel/CSV):", type=["xlsx", "xls", "csv"], key="up_cli_aud")
+                    arq_cliente = st.file_uploader("Retorno do operador / cliente (Excel, CSV ou TXT i51):", type=["xlsx", "xls", "csv", "txt"], key="up_cli_aud")
 
             df_carga_aud = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada]
             if carga_possui_corte(df_carga_aud):
@@ -6542,24 +6575,41 @@ elif aba == "✅ Auditoria e Ajustes":
                             st.rerun()
 
             if arq_cliente:
-                df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
-                cols_cli = list(df_cli.columns)
-
-                c1, c2, c3 = st.columns(3)
-                with c1:
-                    c_cod = st.selectbox("Coluna do SKU / CÓDIGO (Cliente):", cols_cli)
-                with c2:
-                    c_qtd = st.selectbox("Coluna da QUANTIDADE (Cliente):", cols_cli)
-                with c3:
-                    c_lote = st.selectbox("Coluna do LOTE (Cliente):", ["(Não informar lote)"] + cols_cli)
+                eh_txt_i51 = arq_cliente.name.lower().endswith(".txt")
+                if eh_txt_i51:
+                    hdr_i51, df_cli_i51 = extrair_retorno_i51_txt(arq_cliente)
+                    c_lote = "LOTE_EDI_I51"
+                    det_hdr = []
+                    if hdr_i51["pedido_edi"]:
+                        det_hdr.append(f"Pedido EDI: **{hdr_i51['pedido_edi']}**")
+                    if hdr_i51["placa"]:
+                        det_hdr.append(f"Placa: **{hdr_i51['placa']}**")
+                    if hdr_i51["data_conf"]:
+                        det_hdr.append(f"Conferido em: **{hdr_i51['data_conf']}**")
+                    resumo_hdr_str = " | ".join(det_hdr) if det_hdr else "Layout posicional 51.2 / 51.3"
+                    st.info(f"📄 **Retorno EDI (i51) detectado:** {resumo_hdr_str}")
+                else:                
+                    df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
+                    cols_cli = list(df_cli.columns)
+    
+                    c1, c2, c3 = st.columns(3)
+                    with c1:
+                        c_cod = st.selectbox("Coluna do SKU / CÓDIGO (Cliente):", cols_cli)
+                    with c2:
+                        c_qtd = st.selectbox("Coluna da QUANTIDADE (Cliente):", cols_cli)
+                    with c3:
+                        c_lote = st.selectbox("Coluna do LOTE (Cliente):", ["(Não informar lote)"] + cols_cli)
 
                 _, col_btn_gerar_aud = st.columns((4.4, 1.0))
                 if col_btn_gerar_aud.button("🔍 Iniciar Validação", type="primary", use_container_width=True):
-                    df_cli_prep = pd.DataFrame({
-                        "codigo": df_cli[c_cod].apply(limpar_texto),
-                        "informado_cliente": pd.to_numeric(df_cli[c_qtd], errors="coerce").fillna(0).astype(int),
-                        "lote_cli": df_cli[c_lote].apply(limpar_texto) if c_lote != "(Não informar lote)" else "N/I"
-                    })
+                    if eh_txt_i51:
+                        df_cli_prep = df_cli_i51.copy()
+                    else:
+                        df_cli_prep = pd.DataFrame({
+                            "codigo": df_cli[c_cod].apply(limpar_texto),
+                            "informado_cliente": pd.to_numeric(df_cli[c_qtd], errors="coerce").fillna(0).astype(int),
+                            "lote_cli": df_cli[c_lote].apply(limpar_texto) if c_lote != "(Não informar lote)" else "N/I"
+                        })
                     df_cli_prep = df_cli_prep[df_cli_prep["codigo"] != ""]
 
                     base_cli_qtd = df_cli_prep.groupby("codigo", as_index=False)["informado_cliente"].sum()
