@@ -6534,15 +6534,21 @@ elif aba == "✅ Auditoria e Ajustes":
                             info_hdr["data_conf"] = m_dt.group(0)
                         m_pl = re.search(r"[A-Z]{3}[0-9][A-Z0-9][0-9]{2}", linha[140:])
                         if m_pl:
-                            info_hdr["placa"] = m_pl.group(0)
-                    elif linha.startswith("51.2") and len(linha) >= 57:
+                            info_hdr["placa"] = m_pl.group(0)                    elif linha.startswith("51.2") and len(linha) >= 45:
                         sku_atual = limpar_texto(linha[8:33])
-                        qtd_at_raw = linha[45:57].strip()
-                        qtd_at = int(round(int(qtd_at_raw) / 100000)) if qtd_at_raw.isdigit() else 0
+                        blocos_12 = re.findall(r"\d{12}", linha[30:95])
+                        if len(blocos_12) >= 3:
+                            qtd_at = int(round(int(blocos_12[2]) / 100000))
+                        elif len(blocos_12) >= 1:
+                            qtd_at = int(round(int(blocos_12[-1]) / 100000))
+                        else:
+                            qtd_raw = linha[57:69].strip()
+                            qtd_at = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
                         if sku_atual:
                             registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": "N/I"})
-                    elif linha.startswith("51.3") and len(linha) > 109 and sku_atual:
-                        lote_v = limpar_texto(linha[109:])
+                    elif linha.startswith("51.3") and sku_atual:
+                        m_lote = re.search(r"\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}:\d{2}\s*\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}:\d{2}\s*([A-Za-z0-9\-/]+)", linha)
+                        lote_v = limpar_texto(m_lote.group(1)) if m_lote else (limpar_texto(linha[105:135]) if len(linha) > 105 else "")
                         if lote_v:
                             registros.append({"codigo": sku_atual, "informado_cliente": 0, "lote_cli": lote_v})
 
