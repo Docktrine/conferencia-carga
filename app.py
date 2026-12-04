@@ -2189,20 +2189,25 @@ if aba == "🏠 Início":
 </div>
 <div style="display:flex; align-items:center; position:relative; z-index:1;">
 <div class="arvore-box-grano">
-<svg width="84" height="92" viewBox="0 0 84 92" fill="none">
+<svg width="88" height="94" viewBox="0 0 88 94" fill="none">
 <defs>
-<linearGradient id="gradCopaClean" x1="15%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="55%" stop-color="#81C784"/><stop offset="100%" stop-color="#388E3C"/></linearGradient>
-<linearGradient id="gradTroncoClean" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6D4C41"/><stop offset="100%" stop-color="#4E342E"/></linearGradient>
+<linearGradient id="gradCopaFundo" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+<linearGradient id="gradCopaMeio" x1="15%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="50%" stop-color="#81C784"/><stop offset="100%" stop-color="#388E3C"/></linearGradient>
+<linearGradient id="gradCopaTopo" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#E8F5E9"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient>
+<linearGradient id="gradTroncoForte" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#795548"/><stop offset="55%" stop-color="#5D4037"/><stop offset="100%" stop-color="#3E2723"/></linearGradient>
 </defs>
-<ellipse cx="42" cy="86" rx="24" ry="2.8" fill="#1B5E20" opacity="0.16"/>
-<line x1="15" y1="85.5" x2="69" y2="85.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M21 85.5 L19 81.5 M24 85.5 L25 82 M60 85.5 L61 81.5 M63 85.5 L65 82.5" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
+<ellipse cx="44" cy="88" rx="28" ry="3.2" fill="#1B5E20" opacity="0.18"/>
+<line x1="13" y1="87.5" x2="75" y2="87.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M19 87.5 L17 83 M22 87.5 L23 83.5 M65 87.5 L66 83 M68 87.5 L70 84" stroke="#2E7D32" stroke-width="1.4" stroke-linecap="round"/>
 <g class="copa-grano-anim">
-<path d="M21 56 C10 54 7 40 16 31 C13 18 26 8 40 10 C49 4 64 9 66 22 C76 26 77 42 66 50 C63 55 57 57 50 56 Z" fill="url(#gradCopaClean)" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M21 29 C22 19 31 13 41 14" stroke="#F1F8E9" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
-<path d="M46 55 C57 56 66 51 69 41 C65 48 56 52 46 52 Z" fill="#1B5E20" opacity="0.22"/>
+<path d="M18 59 C6 58 3 41 13 31 C11 17 24 8 37 11 C45 4 61 6 66 18 C79 20 84 37 74 49 C76 57 68 62 58 60 Z" fill="url(#gradCopaFundo)" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M22 57 C11 55 8 41 17 32 C15 19 28 10 41 13 C50 6 65 11 67 24 C77 28 77 44 66 52 C62 57 55 58 48 57 Z" fill="url(#gradCopaMeio)" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M25 28 C24 17 36 10 47 13 C55 10 64 16 64 25 C55 21 37 21 25 28 Z" fill="url(#gradCopaTopo)" opacity="0.9"/>
+<path d="M23 28 C25 18 34 13 44 14" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" opacity="0.85"/>
+<path d="M22 56 C34 59 54 59 67 51 C61 57 44 60 22 56 Z" fill="#1B5E20" opacity="0.28"/>
 </g>
-<path d="M35.5 85.5 C38 77 39 66 39 48 L30 39 L31.8 37.5 L39.5 45 L40.5 31 L43 31 L43.5 44 L51.5 36.5 L53 38 L44.5 47.5 C44.5 66 45.5 77 48.5 85.5 Z" fill="url(#gradTroncoClean)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M33.5 87.5 C37.5 79 39 67 39 48 L27 38 L29 36.2 L39.5 44.5 L41 29 L44 29 L44.8 43.5 L55.5 35.5 L57.2 37.2 L46 47.5 C46 67 47.5 79 52.5 87.5 Z" fill="url(#gradTroncoForte)" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M41.5 84 V53 M44.2 82 V57" stroke="#3E2723" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
 </svg>
 </div>
 <div style="padding-top: 10px;">
