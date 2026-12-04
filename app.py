@@ -2460,171 +2460,77 @@ if aba == "🏠 Início":
     f(); setTimeout(f, 150); new MutationObserver(f).observe(d.body, {childList:true, subtree:true});
     </script>""", height=0, width=0)
 
-    # 4. Banda de Vegetais Ilustrada 3D (Black Line + Verde Grano)
+    # 4. Banda de Vegetais Ilustrada 3D (Acabamento Premium Grano)
     components.html(
         """
         <style>
         body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
-
-        /* 1. Brócolis Guitarrista: pés fixos no chão, cintura flexiona e guitarra articula */
-        @keyframes troncoGrooveBrocolis {
-            0%, 100% { transform: translateY(0px) rotateZ(-2deg); }
-            50% { transform: translateY(2.5px) rotateZ(2.5deg); }
-        }
-        @keyframes guitarraSolo {
-            0%, 100% { transform: rotateZ(-4deg) translateY(0px); }
-            50% { transform: rotateZ(6deg) translateY(-1.5px); }
-        }
-        @keyframes palhetaRapida {
-            0%, 100% { transform: rotateZ(-18deg); }
-            50% { transform: rotateZ(22deg); }
-        }
-        @keyframes cabecaSolo {
-            0%, 100% { transform: rotateZ(-4deg); }
-            50% { transform: rotateZ(5deg); }
-        }
-
-        /* 2. Cenoura Vocalista: pés e pedestal fixos, cintura balança e braço segura o mic */
-        @keyframes troncoGrooveCenoura {
-            0%, 100% { transform: translateY(0px) rotateZ(-2.5deg); }
-            50% { transform: translateY(2px) rotateZ(2.5deg); }
-        }
-        @keyframes bocaCantaAnim {
-            0%, 100% { transform: scaleY(0.55) scaleX(1.15); }
-            50% { transform: scaleY(1.3) scaleX(0.88); }
-        }
-        @keyframes topeteBalanca {
-            0%, 100% { transform: rotateZ(-7deg); }
-            50% { transform: rotateZ(8deg); }
-        }
-        @keyframes bracoCanta {
-            0%, 100% { transform: rotateZ(0deg); }
-            50% { transform: rotateZ(-18deg); }
-        }
-        @keyframes bracoMicCompensa {
-            0%, 100% { transform: rotateZ(3deg); }
-            50% { transform: rotateZ(-4deg); }
-        }
-
-        /* 3. Tomate Baterista: baqueta voa girando 360° no compasso */
-        @keyframes bateristaShow3D {
-            0%, 100% { transform: translateY(0px) scaleY(1); }
-            50% { transform: translateY(-2.5px) scaleY(0.96); }
-        }
-        @keyframes bumboPulsa {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
-        }
-        @keyframes pratoVibra {
-            0%, 100% { transform: rotateZ(0deg); }
-            25% { transform: rotateZ(-13deg); }
-            75% { transform: rotateZ(13deg); }
-        }
-        @keyframes baqE {
-            0%, 100% { transform: rotateZ(-30deg); }
-            50% { transform: rotateZ(22deg); }
-        }
+        @keyframes troncoGrooveBrocolis { 0%, 100% { transform: translateY(0px) rotateZ(-2deg); } 50% { transform: translateY(2.5px) rotateZ(2.5deg); } }
+        @keyframes guitarraSolo { 0%, 100% { transform: rotateZ(-4deg) translateY(0px); } 50% { transform: rotateZ(6deg) translateY(-1.5px); } }
+        @keyframes palhetaRapida { 0%, 100% { transform: rotateZ(-18deg); } 50% { transform: rotateZ(22deg); } }
+        @keyframes cabecaSolo { 0%, 100% { transform: rotateZ(-4deg); } 50% { transform: rotateZ(5deg); } }
+        @keyframes troncoGrooveCenoura { 0%, 100% { transform: translateY(0px) rotateZ(-2.5deg); } 50% { transform: translateY(2px) rotateZ(2.5deg); } }
+        @keyframes bocaCantaAnim { 0%, 100% { transform: scaleY(0.55) scaleX(1.15); } 50% { transform: scaleY(1.3) scaleX(0.88); } }
+        @keyframes topeteBalanca { 0%, 100% { transform: rotateZ(-7deg); } 50% { transform: rotateZ(8deg); } }
+        @keyframes bracoCanta { 0%, 100% { transform: rotateZ(0deg); } 50% { transform: rotateZ(-18deg); } }
+        @keyframes bracoMicCompensa { 0%, 100% { transform: rotateZ(3deg); } 50% { transform: rotateZ(-4deg); } }
+        @keyframes bateristaShow3D { 0%, 100% { transform: translateY(0px) scaleY(1); } 50% { transform: translateY(-2.5px) scaleY(0.96); } }
+        @keyframes bumboPulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        @keyframes pratoVibra { 0%, 100% { transform: rotateZ(0deg); } 25% { transform: rotateZ(-13deg); } 75% { transform: rotateZ(13deg); } }
+        @keyframes baqE { 0%, 100% { transform: rotateZ(-30deg); } 50% { transform: rotateZ(22deg); } }
         @keyframes baqD {
-            0%   { transform: translate(0px, 0px) rotateZ(20deg); }
-            12%  { transform: translate(0px, 0px) rotateZ(-30deg); }
-            25%  { transform: translate(0px, 0px) rotateZ(20deg); }
-            37%  { transform: translate(0px, 0px) rotateZ(-30deg); }
-            50%  { transform: translate(0px, 0px) rotateZ(15deg); }
-            75%  { transform: translate(6px, -30px) rotateZ(200deg); }
+            0% { transform: translate(0px, 0px) rotateZ(20deg); }
+            12% { transform: translate(0px, 0px) rotateZ(-30deg); }
+            25% { transform: translate(0px, 0px) rotateZ(20deg); }
+            37% { transform: translate(0px, 0px) rotateZ(-30deg); }
+            50% { transform: translate(0px, 0px) rotateZ(15deg); }
+            75% { transform: translate(6px, -30px) rotateZ(200deg); }
             100% { transform: translate(0px, 0px) rotateZ(380deg); }
         }
-
-        /* 4. Milho Baixista */
-        @keyframes baixistaGroove3D {
-            0%, 100% { transform: rotateZ(2deg) translateY(0px); }
-            50% { transform: rotateZ(-2deg) translateY(-2.5px); }
-        }
-        @keyframes dedilhaBaixo {
-            0%, 100% { transform: translateY(-2.5px) rotateZ(-10deg); }
-            50% { transform: translateY(3.5px) rotateZ(14deg); }
-        }
-        @keyframes palhaGroove {
-            0%, 100% { transform: rotateZ(-4deg); }
-            50% { transform: rotateZ(5deg); }
-        }
-
-        /* Gerais: piscada, pés, equalizador, holofotes e notas */
-        @keyframes piscaOlho {
-            0%, 44%, 48%, 100% { transform: scaleY(1); }
-            46% { transform: scaleY(0.1); }
-        }
-        @keyframes peRitmo {
-            0%, 100% { transform: rotateZ(0deg); }
-            50% { transform: rotateZ(-14deg); }
-        }
+        @keyframes baixistaGroove3D { 0%, 100% { transform: rotateZ(2deg) translateY(0px); } 50% { transform: rotateZ(-2deg) translateY(-2.5px); } }
+        @keyframes dedilhaBaixo { 0%, 100% { transform: translateY(-2.5px) rotateZ(-10deg); } 50% { transform: translateY(3.5px) rotateZ(14deg); } }
+        @keyframes palhaGroove { 0%, 100% { transform: rotateZ(-4deg); } 50% { transform: rotateZ(5deg); } }
+        @keyframes piscaOlho { 0%, 44%, 48%, 100% { transform: scaleY(1); } 46% { transform: scaleY(0.1); } }
+        @keyframes peRitmo { 0%, 100% { transform: rotateZ(0deg); } 50% { transform: rotateZ(-14deg); } }
         @keyframes eqBar1 { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
         @keyframes eqBar2 { 0%, 100% { transform: scaleY(0.85); } 50% { transform: scaleY(0.3); } }
         @keyframes eqBar3 { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(0.95); } }
-        @keyframes luzPalco { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.8; } }
-        @keyframes ondaSom {
-            0% { transform: scale(0.6); opacity: 0; }
-            40% { opacity: 0.95; }
-            100% { transform: scale(1.5); opacity: 0; }
-        }
+        @keyframes luzPalco { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
+        @keyframes ondaSom { 0% { transform: scale(0.6); opacity: 0; } 40% { opacity: 0.95; } 100% { transform: scale(1.5); opacity: 0; } }
         @keyframes notaSobe3D {
             0% { transform: perspective(260px) translateY(6px) rotateY(0deg) scale(0.75); opacity: 0; }
             25% { opacity: 1; }
             100% { transform: perspective(260px) translateY(-34px) rotateY(360deg) scale(1.18); opacity: 0; }
         }
-
-        .palco-3d-container {
-            width: 100%;
-            max-width: 920px;
-            margin: 6px auto 0 auto;
-            height: 158px;
-            position: relative;
-        }
-        .musico-box {
-            position: absolute;
-            bottom: 14px;
-            transform-origin: bottom center;
-            filter: drop-shadow(0 4px 5px rgba(20, 26, 22, 0.18));
-        }
-        /* Posições alinhadas exatas com os centros dos holofotes (185, 365, 550, 720) */
+        .palco-3d-container { width: 100%; max-width: 920px; margin: 6px auto 0 auto; height: 158px; position: relative; }
+        .musico-box { position: absolute; bottom: 14px; transform-origin: bottom center; filter: drop-shadow(0 5px 6px rgba(20, 26, 22, 0.22)); }
         .m-brocolis { left: 16.5%; }
-        .m-cenoura  { left: 36.2%; }
-        .m-tomate   { left: 54.8%; bottom: 11px; animation: bateristaShow3D 0.55s ease-in-out infinite; }
-        .m-vagem    { left: 74.2%; animation: baixistaGroove3D 1.45s ease-in-out infinite; }
-
-        /* Articulações Brócolis */
+        .m-cenoura { left: 36.2%; }
+        .m-tomate { left: 54.8%; bottom: 11px; animation: bateristaShow3D 0.55s ease-in-out infinite; }
+        .m-vagem { left: 74.2%; animation: baixistaGroove3D 1.45s ease-in-out infinite; }
         .tronco-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveBrocolis 0.75s ease-in-out infinite; }
         .copa-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: cabecaSolo 0.75s ease-in-out infinite; }
         .guitarra-anim { transform-box: fill-box; transform-origin: 25% 60%; animation: guitarraSolo 0.75s ease-in-out infinite; }
         .palheta-brocolis { transform-box: fill-box; transform-origin: top center; animation: palhetaRapida 0.3s ease-in-out infinite; }
-
-        /* Articulações Cenoura */
         .tronco-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveCenoura 0.85s ease-in-out infinite; }
         .topete-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: topeteBalanca 0.85s ease-in-out infinite; }
         .boca-canta { transform-box: fill-box; transform-origin: center; animation: bocaCantaAnim 0.42s ease-in-out infinite; }
         .braco-cenoura-esq { transform-box: fill-box; transform-origin: top right; animation: bracoCanta 0.85s ease-in-out infinite; }
         .braco-cenoura-mic { transform-box: fill-box; transform-origin: top left; animation: bracoMicCompensa 0.85s ease-in-out infinite; }
-
-        /* Articulações Tomate */
         .bumbo-anim { transform-box: fill-box; transform-origin: center; animation: bumboPulsa 0.55s ease-in-out infinite; }
         .prato-anim { transform-box: fill-box; transform-origin: center; animation: pratoVibra 0.55s ease-in-out infinite; }
         .be-anim { transform-box: fill-box; transform-origin: bottom right; animation: baqE 0.55s ease-in-out infinite; }
         .bd-anim { transform-box: fill-box; transform-origin: center; animation: baqD 2.2s ease-in-out infinite; }
-
-        /* Articulações Milho */
         .dedilha-milho { transform-box: fill-box; transform-origin: top center; animation: dedilhaBaixo 0.4s ease-in-out infinite; }
         .palha-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 1.45s ease-in-out infinite; }
-
         .olho-pisca { transform-box: fill-box; transform-origin: center; animation: piscaOlho 3.6s ease-in-out infinite; }
         .pe-batida { transform-box: fill-box; transform-origin: bottom left; animation: peRitmo 0.55s ease-in-out infinite; }
-
         .eq-1 { transform-box: fill-box; transform-origin: bottom center; animation: eqBar1 0.55s ease-in-out infinite; }
         .eq-2 { transform-box: fill-box; transform-origin: bottom center; animation: eqBar2 0.72s ease-in-out infinite; }
         .eq-3 { transform-box: fill-box; transform-origin: bottom center; animation: eqBar3 0.62s ease-in-out infinite; }
         .holofote-feixe { animation: luzPalco 2.4s ease-in-out infinite; }
-
         .onda-1 { transform-box: fill-box; transform-origin: center; animation: ondaSom 1.3s ease-out infinite; }
         .onda-2 { transform-box: fill-box; transform-origin: center; animation: ondaSom 1.3s ease-out 0.65s infinite; }
-
         .nota-flut { position: absolute; pointer-events: none; }
         .nf-1 { left: 20.5%; top: 26px; animation: notaSobe3D 2.2s ease-out infinite; }
         .nf-2 { left: 40.5%; top: 22px; animation: notaSobe3D 2.5s ease-out 0.6s infinite; }
@@ -2635,240 +2541,98 @@ if aba == "🏠 Início":
         <div class="palco-3d-container">
             <svg width="100%" height="158" viewBox="0 0 920 158" fill="none" style="position:absolute; left:0; top:0;">
                 <defs>
-                    <radialGradient id="holofoteGrano" cx="50%" cy="88%" r="52%">
-                        <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.26"/>
-                        <stop offset="100%" stop-color="#4CAF50" stop-opacity="0"/>
-                    </radialGradient>
-                    <linearGradient id="feixeLuzShow" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stop-color="#81C784" stop-opacity="0.32"/>
-                        <stop offset="100%" stop-color="#81C784" stop-opacity="0"/>
-                    </linearGradient>
+                    <radialGradient id="holofoteGrano" cx="50%" cy="88%" r="52%"><stop offset="0%" stop-color="#4CAF50" stop-opacity="0.30"/><stop offset="100%" stop-color="#4CAF50" stop-opacity="0"/></radialGradient>
+                    <linearGradient id="feixeLuzShow" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#A5D6A7" stop-opacity="0.38"/><stop offset="100%" stop-color="#81C784" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="gradPalcoTopo" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F7F5F0"/><stop offset="100%" stop-color="#DFDBD0"/></linearGradient>
+                    <linearGradient id="gradPalcoFrente" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#CFC9BC"/><stop offset="100%" stop-color="#B5AEA0"/></linearGradient>
                 </defs>
-
-                <!-- Feixes de Holofote Centralizados sobre cada Músico -->
                 <g class="holofote-feixe">
                     <polygon points="186,8 122,134 250,134" fill="url(#feixeLuzShow)"/>
                     <polygon points="366,8 302,134 430,134" fill="url(#feixeLuzShow)"/>
                     <polygon points="552,8 486,134 618,134" fill="url(#feixeLuzShow)"/>
                     <polygon points="718,8 654,134 782,134" fill="url(#feixeLuzShow)"/>
                 </g>
-
-                <!-- Equalizadores Centralizados nos Vãos entre os Músicos -->
-                <g opacity="0.28" fill="#1B5E20">
-                    <rect class="eq-1" x="265" y="108" width="5" height="24" rx="1.5"/>
-                    <rect class="eq-2" x="274" y="102" width="5" height="30" rx="1.5"/>
-                    <rect class="eq-3" x="283" y="110" width="5" height="22" rx="1.5"/>
-                    <rect class="eq-1" x="292" y="105" width="5" height="27" rx="1.5"/>
-
-                    <rect class="eq-2" x="448" y="106" width="5" height="26" rx="1.5"/>
-                    <rect class="eq-3" x="457" y="100" width="5" height="32" rx="1.5"/>
-                    <rect class="eq-1" x="466" y="108" width="5" height="24" rx="1.5"/>
-                    <rect class="eq-2" x="475" y="104" width="5" height="28" rx="1.5"/>
-
-                    <rect class="eq-3" x="625" y="108" width="5" height="24" rx="1.5"/>
-                    <rect class="eq-1" x="634" y="101" width="5" height="31" rx="1.5"/>
-                    <rect class="eq-2" x="643" y="109" width="5" height="23" rx="1.5"/>
-                    <rect class="eq-3" x="652" y="104" width="5" height="28" rx="1.5"/>
-                </g>
-
-                <ellipse cx="460" cy="138" rx="380" ry="22" fill="url(#holofoteGrano)"/>
-                <polygon points="62,134 858,134 882,146 38,146" fill="#EAE7E0" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
-                <rect x="38" y="146" width="844" height="6" rx="1" fill="#D5D0C5" stroke="#141A16" stroke-width="1.6"/>
-                <line x1="190" y1="134" x2="178" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.25"/>
-                <line x1="345" y1="134" x2="339" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.25"/>
-                <line x1="460" y1="134" x2="460" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.25"/>
-                <line x1="575" y1="134" x2="581" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.25"/>
-                <line x1="730" y1="134" x2="742" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.25"/>
-                <polygon points="78,141 102,141 106,146 74,146" fill="#C8E6C9" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
-                <polygon points="818,141 842,141 846,146 814,146" fill="#C8E6C9" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
-                <rect x="225" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-                <rect x="385" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-                <rect x="522" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-                <rect x="682" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-            </svg>
-
-            <svg class="nota-flut nf-1" width="18" height="22" viewBox="0 0 18 22" fill="none">
-                <circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/>
-            </svg>
-            <svg class="nota-flut nf-2" width="16" height="20" viewBox="0 0 16 20" fill="none">
-                <circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <svg class="nota-flut nf-3" width="18" height="22" viewBox="0 0 18 22" fill="none">
-                <circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/>
-            </svg>
-            <svg class="nota-flut nf-4" width="16" height="20" viewBox="0 0 16 20" fill="none">
-                <circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-
-            <!-- 1. BRÓCOLIS GUITARRISTA ARTICULADO (Pernas fixas + cintura flexiona + guitarra independente) -->
-            <div class="musico-box m-brocolis">
-                <svg width="82" height="84" viewBox="0 0 82 84" fill="none" style="overflow:visible;">
-                    <ellipse cx="32" cy="81" rx="18" ry="2.8" fill="#141A16" opacity="0.18"/>
-                    <!-- Pernas e Pés plantados no palco -->
-                    <path d="M25 63 V79 M38 63 V79" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
-                    <path d="M20 80 H27 C27 77.5 22 77.5 20 80 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-                    <path class="pe-batida" d="M36 80 H43 C43 77.5 38 77.5 36 80 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-
-                    <!-- Tronco articulado a partir da cintura -->
-                    <g class="tronco-brocolis">
-                        <path d="M22 41 L24 65 H39 L41 41 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M35 41 L34 65 H39 L41 41 Z" fill="#D5D0C5"/>
-
-                        <g class="copa-brocolis">
-                            <circle cx="16" cy="31" r="10" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.7"/>
-                            <circle cx="47" cy="31" r="10" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.7"/>
-                            <circle cx="31.5" cy="21" r="12" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.7"/>
-                            <path d="M12 40 C6 36 8 25 16 25 C18 16 28 13 33 18 C39 13 49 17 49 26 C56 28 56 38 49 41 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.9" stroke-linejoin="round"/>
-                            <path d="M20 27 C23 23 28 23 30 26 M36 28 C39 25 43 26 44 29" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
-                        </g>
-
-                        <path d="M22 46 H41" stroke="#141A16" stroke-width="1.5"/>
-                        <rect x="23" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
-                        <rect x="32.5" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
-                        <line x1="25" y1="46.5" x2="27" y2="48.5" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
-                        <line x1="34.5" y1="46.5" x2="36.5" y2="48.5" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
-                        <path d="M29 53 Q32 56 35 53" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
-
-                        <!-- Guitarra + Braço esquerdo + Mão palhetando articulados -->
-                        <g class="guitarra-anim">
-                            <path d="M18 59 C14 55 17 49 23 51 L33 54 C36 55 36 61 31 62 L22 62 C19 62 18 60 18 59 Z" fill="#C8E6C9" stroke="#141A16" stroke-width="1.7"/>
-                            <circle cx="25" cy="56.5" r="2.2" fill="#1B5E20"/>
-                            <line x1="34" y1="54" x2="60" y2="43" stroke="#141A16" stroke-width="2.3" stroke-linecap="round"/>
-                            <path d="M59 41 L64 39 L65 43 L60 45 Z" fill="#1B5E20" stroke="#141A16" stroke-width="1.3"/>
-                            <path d="M40 48 Q45 50 48 48" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
-                            <path class="palheta-brocolis" d="M23 48 Q19 54 25 58" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                        </g>
-
-                        <path class="onda-1" d="M67 35 C71 39 71 45 67 49" stroke="#1B5E20" stroke-width="1.6" stroke-linecap="round"/>
-                        <path class="onda-2" d="M72 31 C77 37 77 47 72 53" stroke="#4CAF50" stroke-width="1.4" stroke-linecap="round"/>
-                    </g>
-                </svg>
-            </div>
-
-            <!-- 2. CENOURA VOCALISTA ARTICULADA (Pernas e pedestal fixos + corpo balança na cintura) -->
-            <div class="musico-box m-cenoura">
-                <svg width="74" height="88" viewBox="0 0 74 88" fill="none" style="overflow:visible;">
-                    <ellipse cx="30" cy="85" rx="16" ry="2.8" fill="#141A16" opacity="0.18"/>
-                    <!-- Pernas e Pés plantados no palco -->
-                    <path d="M24 66 V83 M35 66 V83" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
-                    <path d="M19 84 H26 C26 81.5 21 81.5 19 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-                    <path class="pe-batida" d="M34 84 H41 C41 81.5 36 81.5 34 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-
-                    <!-- Pedestal e Microfone fixos no palco -->
-                    <line x1="54" y1="38" x2="54" y2="84" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M47 84 H61" stroke="#141A16" stroke-width="2" stroke-linecap="round"/>
-                    <circle cx="51" cy="36" r="4.2" fill="#1B5E20" stroke="#141A16" stroke-width="1.5"/>
-                    <line x1="48" y1="35" x2="54" y2="37" stroke="#E8F5E9" stroke-width="1"/>
-                    <path class="onda-1" d="M58 29 C62 33 62 39 58 43" stroke="#1B5E20" stroke-width="1.6" stroke-linecap="round"/>
-
-                    <!-- Corpo articulado na cintura -->
-                    <g class="tronco-cenoura">
-                        <g class="topete-cenoura">
-                            <path d="M29 22 C22 10 14 12 19 22 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
-                            <path d="M30 22 C28 8 34 8 32 22 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
-                            <path d="M31 22 C38 10 45 13 39 22 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
-                        </g>
-
-                        <path d="M16 26 C16 19 43 19 43 26 L33 68 C32 71 27 71 26 68 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                        <path d="M37 22 C41 22 43 24 43 26 L33 68 C32 70 31 70 30 70 L37 22 Z" fill="#D5D0C5"/>
-                        <path d="M19 34 H24 M35 44 H40 M21 53 H25" stroke="#141A16" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
-
-                        <g class="olho-pisca">
-                            <circle cx="25" cy="34" r="2.2" fill="#141A16"/>
-                            <circle cx="24.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
-                            <circle cx="34" cy="34" r="2.2" fill="#141A16"/>
-                            <circle cx="33.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
-                        </g>
-                        <ellipse class="boca-canta" cx="29.5" cy="41.5" rx="2.6" ry="3.2" fill="#1B5E20" stroke="#141A16" stroke-width="1.4"/>
-
-                        <path class="braco-cenoura-esq" d="M17 42 Q10 45 17 50" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                        <path class="braco-cenoura-mic" d="M40 43 L50 38" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
-                    </g>
-                </svg>
-            </div>
-
-            <!-- 3. TOMATE BATERISTA -->
+                <g opacity="0.30" fill="#1B5E20">
+                    <rect class="eq-1" x="265" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="274" y="102" width="5" height="30" rx="1.5"/><rect class="eq-3" x="283" y="110" width="5" height="22" rx="1.5"/><rect class="eq-1" x="292" y="105" width="5" height="27" rx="1.5"/>
+                    <rect class="eq-2" x="448" y="106" width="5" height="26" rx="1.5"/><rect class="eq-3" x="457" y="100" width="5" height="32" rx="1.5"/><rect class="eq-1" x="466" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="475" y="104" width="5" height="28" rx="1.5"/>
+            <!-- 3. TOMATE BATERISTA 3D -->
             <div class="musico-box m-tomate">
                 <svg width="94" height="96" viewBox="0 -20 94 96" fill="none" style="overflow:visible;">
-                    <ellipse cx="47" cy="73" rx="30" ry="3.2" fill="#141A16" opacity="0.20"/>
-                    <ellipse cx="47" cy="36" rx="19" ry="15" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8"/>
-                    <path d="M35 28 C37 25 41 24 44 25" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M47 21 L39 16 L44 21 L47 13 L50 21 L55 16 L47 21 Z" fill="#81C784" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
-                    <path d="M28 35 C28 22 66 22 66 35" stroke="#141A16" stroke-width="1.6"/>
-                    <rect x="25.5" y="32" width="3.5" height="7" rx="1.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.2"/>
-                    <rect x="65" y="32" width="3.5" height="7" rx="1.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.2"/>
+                    <defs>
+                        <radialGradient id="gTomateCorpo" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FAF8F5"/><stop offset="60%" stop-color="#E4DFD3"/><stop offset="100%" stop-color="#C4BDB0"/></radialGradient>
+                        <radialGradient id="gBumboPele" cx="40%" cy="35%" r="68%"><stop offset="0%" stop-color="#F5F3EE"/><stop offset="70%" stop-color="#DBD6CA"/><stop offset="100%" stop-color="#B8B1A3"/></radialGradient>
+                        <linearGradient id="gPratoOuro" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A5D6A7"/><stop offset="50%" stop-color="#E8F5E9"/><stop offset="100%" stop-color="#66BB6A"/></linearGradient>
+                    </defs>
+                    <ellipse cx="47" cy="73" rx="30" ry="3.2" fill="#141A16" opacity="0.22"/>
+                    <ellipse cx="47" cy="36" rx="19" ry="15" fill="url(#gTomateCorpo)" stroke="#141A16" stroke-width="1.6"/>
+                    <path d="M35 28 C37 25 41 24 44 25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+                    <path d="M47 21 L39 16 L44 21 L47 13 L50 21 L55 16 L47 21 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M28 35 C28 22 66 22 66 35" stroke="#141A16" stroke-width="1.5"/>
+                    <rect x="25.5" y="32" width="3.5" height="7" rx="1.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.1"/>
+                    <rect x="65" y="32" width="3.5" height="7" rx="1.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.1"/>
                     <g class="olho-pisca">
-                        <circle cx="41.5" cy="35" r="2" fill="#141A16"/>
-                        <circle cx="40.9" cy="34.4" r="0.6" fill="#FFFFFF"/>
-                        <circle cx="52.5" cy="35" r="2" fill="#141A16"/>
-                        <circle cx="51.9" cy="34.4" r="0.6" fill="#FFFFFF"/>
+                        <circle cx="41.5" cy="35" r="2" fill="#141A16"/><circle cx="40.9" cy="34.4" r="0.6" fill="#FFFFFF"/>
+                        <circle cx="52.5" cy="35" r="2" fill="#141A16"/><circle cx="51.9" cy="34.4" r="0.6" fill="#FFFFFF"/>
                     </g>
-                    <path d="M43.5 40.5 Q47 44 50.5 40.5" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <line class="be-anim" x1="31" y1="39" x2="20" y2="26" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
-                    <line class="bd-anim" x1="63" y1="39" x2="74" y2="26" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
-
+                    <path d="M43.5 40.5 Q47 44 50.5 40.5" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
+                    <line class="be-anim" x1="31" y1="39" x2="20" y2="26" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
+                    <line class="bd-anim" x1="63" y1="39" x2="74" y2="26" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
                     <g class="bumbo-anim">
-                        <circle cx="47" cy="58" r="15" fill="#DDD8CE" stroke="#141A16" stroke-width="2"/>
-                        <circle cx="47" cy="58" r="11.5" stroke="#141A16" stroke-width="1" stroke-dasharray="3 3"/>
-                        <circle cx="47" cy="58" r="6" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.6"/>
+                        <circle cx="47" cy="58" r="15" fill="url(#gBumboPele)" stroke="#141A16" stroke-width="1.8"/>
+                        <circle cx="47" cy="58" r="11.5" stroke="#141A16" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.6"/>
+                        <circle cx="47" cy="58" r="6" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.5"/>
                     </g>
-
-                    <rect x="17" y="47" width="15" height="9" rx="1.5" fill="#EAE7E0" stroke="#141A16" stroke-width="1.6"/>
+                    <rect x="17" y="47" width="15" height="9" rx="1.5" fill="url(#gTomateCorpo)" stroke="#141A16" stroke-width="1.5"/>
                     <line x1="17" y1="50" x2="32" y2="50" stroke="#1B5E20" stroke-width="1.3"/>
-                    <line x1="24.5" y1="56" x2="24.5" y2="73" stroke="#141A16" stroke-width="1.7"/>
-                    <line x1="74" y1="33" x2="74" y2="73" stroke="#141A16" stroke-width="1.7"/>
-                    <ellipse class="prato-anim" cx="74" cy="33" rx="13" ry="2.8" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.8"/>
+                    <line x1="24.5" y1="56" x2="24.5" y2="73" stroke="#141A16" stroke-width="1.6"/>
+                    <line x1="74" y1="33" x2="74" y2="73" stroke="#141A16" stroke-width="1.6"/>
+                    <ellipse class="prato-anim" cx="74" cy="33" rx="13" ry="2.8" fill="url(#gPratoOuro)" stroke="#1B5E20" stroke-width="1.6"/>
                 </svg>
             </div>
 
-            <!-- 4. MILHO BAIXISTA -->
+            <!-- 4. MILHO BAIXISTA 3D -->
             <div class="musico-box m-vagem">
                 <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
-                    <ellipse cx="32" cy="85" rx="16" ry="2.8" fill="#141A16" opacity="0.18"/>
-                    <path d="M27 69 V83 M37 69 V83" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
-                    <path d="M22 84 H29 C29 81.5 24 81.5 22 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-                    <path class="pe-batida" d="M36 84 H43 C43 81.5 38 81.5 36 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
-
+                    <defs>
+                        <linearGradient id="gMilhoEspiga" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FAF8F5"/><stop offset="55%" stop-color="#E6E1D5"/><stop offset="100%" stop-color="#C6BEB0"/></linearGradient>
+                        <linearGradient id="gMilhoPalha" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="55%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+                        <linearGradient id="gBaixoVerde" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4CAF50"/><stop offset="100%" stop-color="#143618"/></linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="85" rx="16" ry="2.8" fill="#141A16" opacity="0.20"/>
+                    <path d="M27 69 V83 M37 69 V83" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M22 84 H29 C29 81.5 24 81.5 22 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
+                    <path class="pe-batida" d="M36 84 H43 C43 81.5 38 81.5 36 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
                     <g class="palha-milho">
-                        <path d="M32 69 C22 63 18 44 10 34 C18 35 24 46 28 58 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
-                        <path d="M32 69 C42 63 46 44 54 34 C46 35 40 46 36 58 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M32 69 C22 63 18 44 10 34 C18 35 24 46 28 58 Z" fill="url(#gMilhoPalha)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M32 69 C42 63 46 44 54 34 C46 35 40 46 36 58 Z" fill="url(#gMilhoPalha)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
                     </g>
-
-                    <path d="M29 16 C25 9 20 11 22 16 M32 15 C31 7 35 7 34 15 M35 16 C39 9 43 12 40 17" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <path d="M32 15 C22 15 21 56 32 67 C43 56 42 15 32 15 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                    <path d="M36 17 C41 23 41 53 32 65 C37 54 38 24 36 17 Z" fill="#D5D0C5"/>
-                    <path d="M27 23 V48 M32 20 V50 M37 23 V48" stroke="#141A16" stroke-width="1.1" stroke-dasharray="2 3" stroke-linecap="round" opacity="0.32"/>
-
+                    <path d="M29 16 C25 9 20 11 22 16 M32 15 C31 7 35 7 34 15 M35 16 C39 9 43 12 40 17" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M32 15 C22 15 21 56 32 67 C43 56 42 15 32 15 Z" fill="url(#gMilhoEspiga)" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M27 21 C25 27 25 36 27 42" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                    <path d="M27 23 V48 M32 20 V50 M37 23 V48" stroke="#141A16" stroke-width="1" stroke-dasharray="2 3" stroke-linecap="round" opacity="0.28"/>
                     <g class="olho-pisca">
-                        <circle cx="28.8" cy="28.5" r="1.9" fill="#141A16"/>
-                        <circle cx="28.2" cy="27.9" r="0.65" fill="#FFFFFF"/>
-                        <circle cx="35.5" cy="28.5" r="1.9" fill="#141A16"/>
-                        <circle cx="34.9" cy="27.9" r="0.65" fill="#FFFFFF"/>
+                        <circle cx="28.8" cy="28.5" r="1.9" fill="#141A16"/><circle cx="28.2" cy="27.9" r="0.65" fill="#FFFFFF"/>
+                        <circle cx="35.5" cy="28.5" r="1.9" fill="#141A16"/><circle cx="34.9" cy="27.9" r="0.65" fill="#FFFFFF"/>
                     </g>
                     <path d="M29.5 34 Q32.5 36.5 35.5 33.8" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
-
-                    <path d="M32 70 C19 66 14 53 7 45 C16 45 23 51 32 63 Z" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M28 65 Q20 55 12 48" stroke="#1B5E20" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-                    <path d="M32 70 C45 66 50 53 57 45 C48 45 41 51 32 63 Z" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M36 65 Q44 55 52 48" stroke="#1B5E20" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
-
-                    <ellipse cx="31" cy="52" rx="10" ry="5.8" transform="rotate(-15 31 52)" fill="#2E7D32" stroke="#141A16" stroke-width="1.7"/>
-                    <circle cx="29" cy="52.5" r="2" fill="#EAE7E0"/>
-                    <line x1="40" y1="49" x2="66" y2="41" stroke="#141A16" stroke-width="2.3" stroke-linecap="round"/>
-                    <rect x="65" y="38.5" width="5" height="4" rx="1" transform="rotate(-15 65 38.5)" fill="#1B5E20" stroke="#141A16" stroke-width="1.2"/>
-
-                    <path class="dedilha-milho" d="M22 47 Q20 52 26 53" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M42 45 Q48 46 52 44" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
-
-                    <path class="onda-1" d="M73 34 C77 38 77 44 73 48" stroke="#1B5E20" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M32 70 C19 66 14 53 7 45 C16 45 23 51 32 63 Z" fill="url(#gMilhoPalha)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M28 65 Q20 55 12 48" stroke="#1B5E20" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M32 70 C45 66 50 53 57 45 C48 45 41 51 32 63 Z" fill="url(#gMilhoPalha)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M36 65 Q44 55 52 48" stroke="#1B5E20" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+                    <ellipse cx="31" cy="52" rx="10" ry="5.8" transform="rotate(-15 31 52)" fill="url(#gBaixoVerde)" stroke="#141A16" stroke-width="1.5"/>
+                    <circle cx="29" cy="52.5" r="2" fill="#E8F5E9"/>
+                    <line x1="40" y1="49" x2="66" y2="41" stroke="#141A16" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="65" y="38.5" width="5" height="4" rx="1" transform="rotate(-15 65 38.5)" fill="#1B5E20" stroke="#141A16" stroke-width="1.1"/>
+                    <path class="dedilha-milho" d="M22 47 Q20 52 26 53" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M42 45 Q48 46 52 44" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/>
+                    <path class="onda-1" d="M73 34 C77 38 77 44 73 48" stroke="#1B5E20" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
             </div>
         </div>
         """,
         height=162
     )
+    
 elif aba == "📊 Análise de Pedidos":
     st.markdown(
         """
