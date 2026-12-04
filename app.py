@@ -6589,7 +6589,7 @@ elif aba == "✅ Auditoria e Ajustes":
                     resumo_hdr_str = " | ".join(det_hdr) if det_hdr else "Layout posicional 51.2 / 51.3"
                     st.info(f"📄 **Retorno EDI (i51) detectado:** {resumo_hdr_str}")
                 else:                
-                    df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
+                    df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.lower().endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
                     cols_cli = list(df_cli.columns)
     
                     c1, c2, c3 = st.columns(3)
