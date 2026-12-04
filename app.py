@@ -6588,38 +6588,25 @@ elif aba == "✅ Auditoria e Ajustes":
                     placa_edi_v = hdr_i51["placa"] or "—"
                     dt_edi_v = hdr_i51["data_conf"] or "—"
 
-                    st.markdown(
-                        f"""
-                        <div style="background:#FAF8F5; border:1px solid #B7CEB9; border-left:5px solid #1B5E20; border-radius:12px; padding:12px 16px; margin:8px 0 12px 0; max-width:860px; box-shadow:0 2px 8px rgba(20,26,22,0.06);">
-                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                    col_card_i51, _ = st.columns((2.5, 1.5))
+                    with col_card_i51.container(border=True):
+                        st.markdown(
+                            """
+                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
                                 <div style="display:flex; align-items:center; gap:8px;">
                                     <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">📄 RETORNO EDI (i51)</span>
                                     <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Leitura concluída com sucesso</span>
                                 </div>
-                                <span style="background:#E8F5E9; color:#1B5E20; border:1px solid #81C784; font-size:0.72rem; font-weight:700; padding:2px 9px; border-radius:999px;">● Layout 51.2 / 51.3</span>
+                                <span style="background:#E8F5E9; color:#1B5E20; border:1px solid #81C784; font-size:0.70rem; font-weight:700; padding:2px 8px; border-radius:999px;">● Layout 51.2 / 51.3</span>
                             </div>
-                            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px;">
-                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
-                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">📦 Pedido EDI</div>
-                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{ped_edi_v}</div>
-                                </div>
-                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
-                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">🚛 Placa</div>
-                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{placa_edi_v}</div>
-                                </div>
-                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
-                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">🕒 Conferido em</div>
-                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{dt_edi_v}</div>
-                                </div>
-                                <div style="background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:8px 10px;">
-                                    <div style="font-size:0.68rem; font-weight:700; color:#1B5E20; text-transform:uppercase;">🏷️ Volume Retorno</div>
-                                    <div style="font-size:0.92rem; font-weight:800; color:#1B5E20; margin-top:2px;">{skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</div>
-                                </div>
-                            </div>
-                        </div>
-                        """.replace(",", "."),
-                        unsafe_allow_html=True
-                    )
+                            """,
+                            unsafe_allow_html=True
+                        )
+                        k_i1, k_i2, k_i3, k_i4 = st.columns(4, gap="small")
+                        k_i1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📦 Pedido EDI</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{ped_edi_v}</div></div>", unsafe_allow_html=True)
+                        k_i2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚛 Placa</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{placa_edi_v}</div></div>", unsafe_allow_html=True)
+                        k_i3.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🕒 Conferido em</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{dt_edi_v}</div></div>", unsafe_allow_html=True)
+                        k_i4.markdown(f"<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>🏷️ Volume Retorno</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>{skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</div></div>".replace(",", "."), unsafe_allow_html=True)
                 else:                
                     df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.lower().endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
                     cols_cli = list(df_cli.columns)
