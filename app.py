@@ -2090,50 +2090,63 @@ if aba == "🏠 Início":
             <style>
             @keyframes pulsoVivoGrano {{
                 0%, 100% {{ transform: scale(1); opacity: 1; }}
-                50% {{ transform: scale(1.35); opacity: 0.55; }}
+                50% {{ transform: scale(1.32); opacity: 0.55; }}
             }}
-            @keyframes balancoArvoreGrano {{
-                0%, 100% {{ transform: rotate(-1.5deg); }}
-                50% {{ transform: rotate(2.5deg); }}
+            @keyframes balancoCopaGrano {{
+                0%, 100% {{ transform: rotate(-1.1deg); }}
+                50% {{ transform: rotate(1.6deg); }}
             }}
-            @keyframes rastroVentoGrano {{
-                0% {{ stroke-dashoffset: 330; opacity: 0; }}
-                20% {{ opacity: 0.45; }}
-                80% {{ opacity: 0.38; }}
-                100% {{ stroke-dashoffset: -330; opacity: 0; }}
+            @keyframes planarFolhaA {{
+                0%   {{ transform: translate(26px, 24px) rotate(12deg) scale(0.85); opacity: 0; }}
+                14%  {{ opacity: 0.92; }}
+                35%  {{ transform: translate(46px, 40px) rotate(-24deg) scale(0.95); }}
+                62%  {{ transform: translate(22px, 58px) rotate(22deg) scale(0.92); }}
+                86%  {{ transform: translate(40px, 73px) rotate(-14deg) scale(0.86); opacity: 0.85; }}
+                100% {{ transform: translate(46px, 78px) rotate(-6deg) scale(0.80); opacity: 0; }}
             }}
-            @keyframes pirueta3DFolha1 {{
-                0% {{ transform: perspective(380px) translate(54px, 16px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.95); opacity: 0; }}
-                12% {{ opacity: 1; }}
-                32% {{ transform: perspective(380px) translate(140px, 56px) rotateX(180deg) rotateY(90deg) rotateZ(140deg) scale(1.12); }}
-                60% {{ transform: perspective(380px) translate(240px, 14px) rotateX(360deg) rotateY(220deg) rotateZ(290deg) scale(1.02); }}
-                85% {{ transform: perspective(380px) translate(325px, 50px) rotateX(520deg) rotateY(320deg) rotateZ(440deg) scale(0.95); opacity: 0.92; }}
-                100% {{ transform: perspective(380px) translate(390px, 24px) rotateX(680deg) rotateY(420deg) rotateZ(580deg) scale(0.85); opacity: 0; }}
+            @keyframes planarFolhaB {{
+                0%   {{ transform: translate(48px, 28px) rotate(-15deg) scale(0.80); opacity: 0; }}
+                15%  {{ opacity: 0.88; }}
+                40%  {{ transform: translate(28px, 45px) rotate(26deg) scale(0.92); }}
+                68%  {{ transform: translate(54px, 61px) rotate(-20deg) scale(0.88); }}
+                88%  {{ transform: translate(36px, 74px) rotate(14deg) scale(0.82); opacity: 0.80; }}
+                100% {{ transform: translate(31px, 79px) rotate(8deg) scale(0.76); opacity: 0; }}
             }}
-            @keyframes pirueta3DFolha2 {{
-                0% {{ transform: perspective(380px) translate(60px, 34px) rotateX(40deg) rotateY(0deg) rotateZ(30deg) scale(0.9); opacity: 0; }}
-                15% {{ opacity: 0.95; }}
-                45% {{ transform: perspective(380px) translate(180px, 10px) rotateX(-190deg) rotateY(160deg) rotateZ(-150deg) scale(1.08); }}
-                75% {{ transform: perspective(380px) translate(290px, 54px) rotateX(-380deg) rotateY(300deg) rotateZ(-320deg) scale(0.98); opacity: 0.88; }}
-                100% {{ transform: perspective(380px) translate(380px, 28px) rotateX(-540deg) rotateY(420deg) rotateZ(-460deg) scale(0.85); opacity: 0; }}
+            @keyframes planarFolhaC {{
+                0%   {{ transform: translate(36px, 18px) rotate(8deg) scale(0.78); opacity: 0; }}
+                14%  {{ opacity: 0.85; }}
+                38%  {{ transform: translate(58px, 36px) rotate(-28deg) scale(0.88); }}
+                65%  {{ transform: translate(32px, 55px) rotate(20deg) scale(0.86); }}
+                88%  {{ transform: translate(50px, 72px) rotate(-12deg) scale(0.80); opacity: 0.78; }}
+                100% {{ transform: translate(55px, 78px) rotate(-4deg) scale(0.75); opacity: 0; }}
             }}
-            @keyframes pirueta3DFolha3 {{
-                0% {{ transform: perspective(380px) translate(48px, 24px) rotateX(0deg) rotateY(30deg) rotateZ(-20deg) scale(0.88); opacity: 0; }}
-                15% {{ opacity: 0.9; }}
-                40% {{ transform: perspective(380px) translate(160px, 60px) rotateX(150deg) rotateY(-140deg) rotateZ(180deg) scale(1.04); }}
-                70% {{ transform: perspective(380px) translate(265px, 18px) rotateX(320deg) rotateY(-280deg) rotateZ(350deg) scale(0.95); opacity: 0.82; }}
-                100% {{ transform: perspective(380px) translate(360px, 44px) rotateX(480deg) rotateY(-400deg) rotateZ(500deg) scale(0.82); opacity: 0; }}
+            @keyframes planarFolhaD {{
+                0%   {{ transform: translate(20px, 34px) rotate(-10deg) scale(0.75); opacity: 0; }}
+                16%  {{ opacity: 0.82; }}
+                45%  {{ transform: translate(42px, 51px) rotate(24deg) scale(0.84); }}
+                76%  {{ transform: translate(24px, 67px) rotate(-18deg) scale(0.80); opacity: 0.75; }}
+                100% {{ transform: translate(34px, 78px) rotate(10deg) scale(0.72); opacity: 0; }}
             }}
             .saudacao-wrap-grano {{
                 position: relative;
                 padding-top: 6px;
             }}
-            .arvore-grano-anim {{
-                transform-origin: bottom center;
-                animation: balancoArvoreGrano 4.2s ease-in-out infinite;
+            .arvore-box-grano {{
+                position: relative;
+                width: 78px;
+                height: 88px;
                 margin-right: 14px;
                 flex-shrink: 0;
             }}
+            .copa-grano-anim {{
+                transform-box: fill-box;
+                transform-origin: 50% 92%;
+                animation: balancoCopaGrano 4.8s ease-in-out infinite;
+            }}
+            .folha-caindo-1 {{ position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; animation: planarFolhaA 6.2s ease-in-out infinite; }}
+            .folha-caindo-2 {{ position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; animation: planarFolhaB 7.0s ease-in-out 1.8s infinite; }}
+            .folha-caindo-3 {{ position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; animation: planarFolhaC 6.6s ease-in-out 3.5s infinite; }}
+            .folha-caindo-4 {{ position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; animation: planarFolhaD 5.8s ease-in-out 4.9s infinite; }}
             .ponto-vivo-grano {{
                 display: inline-block;
                 width: 12px;
@@ -2146,68 +2159,52 @@ if aba == "🏠 Início":
                 vertical-align: middle;
                 flex-shrink: 0;
             }}
-            .vento-overlay-grano {{
-                position: absolute;
-                left: 0;
-                top: 0;
-                height: 92px;
-                width: 415px;
-                z-index: 5;
-                overflow: visible;
-                pointer-events: none;
-            }}
-            .linha-brisa-1 {{
-                stroke-dasharray: 120 210;
-                animation: rastroVentoGrano 4.8s ease-in-out infinite;
-            }}
-            .linha-brisa-2 {{
-                stroke-dasharray: 95 235;
-                animation: rastroVentoGrano 5.7s ease-in-out 1.6s infinite;
-            }}
-            .f-voa-1 {{ position: absolute; left: 0px; top: 4px; filter: drop-shadow(0 3px 4px rgba(20,26,22,0.20)); animation: pirueta3DFolha1 6.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
-            .f-voa-2 {{ position: absolute; left: 0px; top: 8px; filter: drop-shadow(0 3px 4px rgba(20,26,22,0.16)); animation: pirueta3DFolha2 7.6s cubic-bezier(0.37, 0, 0.63, 1) 2.0s infinite; }}
-            .f-voa-3 {{ position: absolute; left: 0px; top: 6px; filter: drop-shadow(0 3px 4px rgba(20,26,22,0.16)); animation: pirueta3DFolha3 7.0s cubic-bezier(0.37, 0, 0.63, 1) 3.6s infinite; }}
             </style>
             <div class="saudacao-wrap-grano">
-                <div class="vento-overlay-grano">
-                    <svg width="410" height="92" viewBox="0 0 410 92" fill="none" style="position:absolute; left:0; top:0;">
-                        <path class="linha-brisa-1" d="M58 26 Q 150 62, 240 24 T 400 46" stroke="#1B5E20" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-                        <path class="linha-brisa-2" d="M64 54 Q 170 18, 270 52 T 405 30" stroke="#4CAF50" stroke-width="1.1" stroke-linecap="round" fill="none"/>
-                    </svg>
-                    <svg class="f-voa-1" width="28" height="28" viewBox="0 0 32 32" fill="none">
-                        <path d="M4 27 C6 25 8 23 10 21" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M10 21 C8 12 16 5 27 5 C22 11 16 16 10 21 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M10 21 C19 22 26 15 27 5 C22 11 16 16 10 21 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
-                    </svg>
-                    <svg class="f-voa-2" width="24" height="24" viewBox="0 0 32 32" fill="none">
-                        <path d="M4 27 C6 25 8 23 10 21" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M10 21 C8 12 16 5 27 5 C22 11 16 16 10 21 Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M10 21 C19 22 26 15 27 5 C22 11 16 16 10 21 Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.6" stroke-linejoin="round"/>
-                    </svg>
-                    <svg class="f-voa-3" width="26" height="26" viewBox="0 0 32 32" fill="none">
-                        <path d="M4 27 C6 25 8 23 10 21" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M10 21 C8 12 16 5 27 5 C22 11 16 16 10 21 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
-                        <path d="M10 21 C19 22 26 15 27 5 C22 11 16 16 10 21 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
-                    </svg>
-                </div>
                 <div style="display:flex; align-items:center; position:relative; z-index:1;">
-                    <svg class="arvore-grano-anim" width="74" height="86" viewBox="0 0 74 86" fill="none">
-                        <!-- Solo e gramínea sutil -->
-                        <line x1="12" y1="82" x2="62" y2="82" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
-                        <path d="M18 82 L16 78 M21 82 L22 79 M54 82 L55 78" stroke="#1B5E20" stroke-width="1.4" stroke-linecap="round"/>
-                        <!-- Copa traseira mais escura (profundidade) -->
-                        <circle cx="24" cy="40" r="16" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.6"/>
-                        <circle cx="50" cy="38" r="15" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.6"/>
-                        <circle cx="37" cy="24" r="18" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.6"/>
-                        <!-- Copa frontal clara -->
-                        <path d="M18 48 C10 47 7 37 14 31 C11 21 20 12 30 14 C34 7 46 8 49 16 C59 16 65 26 59 35 C65 42 59 51 50 50 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.8" stroke-linejoin="round"/>
-                        <!-- Detalhes de folhagem interna -->
-                        <path d="M23 26 C27 22 33 22 36 25" stroke="#2E7D32" stroke-width="1.4" stroke-linecap="round"/>
-                        <path d="M43 32 C47 29 52 30 54 34" stroke="#2E7D32" stroke-width="1.4" stroke-linecap="round"/>
-                        <!-- Tronco orgânico com raízes e galhos -->
-                        <path d="M31 82 C34 74 35 62 35 45 M43 82 C40 74 39 62 39 45" stroke="#141A16" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M35 56 L24 44 M39 52 L50 41 M37 46 L37 33" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
-                    </svg>
+                    <div class="arvore-box-grano">
+                        <svg class="folha-caindo-1" width="13" height="13" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 14 C3 7 8 3 14 2 C13 8 9 13 2 14 Z" fill="#4CAF50" stroke="#1B5E20" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M3 13 L11 5" stroke="#1B5E20" stroke-width="0.9" stroke-linecap="round"/>
+                        </svg>
+                        <svg class="folha-caindo-2" width="12" height="12" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 14 C3 7 8 3 14 2 C13 8 9 13 2 14 Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.2" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="folha-caindo-3" width="11" height="11" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 14 C3 7 8 3 14 2 C13 8 9 13 2 14 Z" fill="#D4A359" stroke="#8D6E32" stroke-width="1.1" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="folha-caindo-4" width="11" height="11" viewBox="0 0 16 16" fill="none">
+                            <path d="M2 14 C3 7 8 3 14 2 C13 8 9 13 2 14 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.2" stroke-linejoin="round"/>
+                        </svg>
+
+                        <svg width="78" height="88" viewBox="0 0 78 88" fill="none">
+                            <defs>
+                                <linearGradient id="gradCopaFrente" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F1F8E9"/>
+                                    <stop offset="100%" stop-color="#C8E6C9"/>
+                                </linearGradient>
+                            </defs>
+
+                            <ellipse cx="39" cy="83.5" rx="22" ry="2.6" fill="#1B5E20" opacity="0.14"/>
+                            <line x1="13" y1="83" x2="65" y2="83" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M20 83 L18 79.5 M23 83 L24 80 M55 83 L56 79.5" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
+
+                            <g class="copa-grano-anim">
+                                <circle cx="25" cy="40" r="15.5" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                                <circle cx="53" cy="39" r="14.5" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                                <circle cx="39" cy="24" r="17.5" fill="#B9E1BB" stroke="#1B5E20" stroke-width="1.5"/>
+
+                                <path d="M19 49 C11 48 8 38 15 31 C12 21 21 12 31 14 C36 7 48 8 51 16 C61 16 67 26 61 36 C67 43 61 52 51 51 Z" fill="url(#gradCopaFrente)" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
+
+                                <path d="M24 26 C28 22 34 22 37 25" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M45 31 C49 28 54 29 56 33" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M31 39 C35 36 41 36 44 39" stroke="#4CAF50" stroke-width="1.2" stroke-linecap="round"/>
+                            </g>
+
+                            <path d="M32 83 C35.5 75 36.5 63 36.5 46 M46 83 C42.5 75 41.5 63 41.5 46" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
+                            <path d="M36.5 56 L25 44 M41.5 52 L52 41 M39 47 L39 34" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                    </div>
                     <div style="padding-top: 10px;">
                         <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px; flex-wrap:nowrap;">
                             <span style="font-size:clamp(1.65rem, 2.1vw, 2.35rem); font-weight:800; color:#141A16; letter-spacing:-0.5px; line-height:1.08; white-space:nowrap;">Olá, {primeiro_nome_ini}</span>
