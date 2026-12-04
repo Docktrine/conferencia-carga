@@ -6540,7 +6540,7 @@ elif aba == "✅ Auditoria e Ajustes":
                         it_nums = (n for n in linha[33:105].split() if n.isdigit())
                         b1_num = next(it_nums, "")
                         b2_num = next(it_nums, "")
-                        qtd_at = int(round(int(b2_num[12:28]) / 100000)) if len(b2_num) >= 28 else (int(round(int(b1_num[:12]) / 100000)) if len(b1_num) >= 12 else 0)
+                        qtd_at = int(round(int(b2_num[12:28]) / 10000)) if len(b2_num) >= 28 else (int(round(int(b1_num[:12]) / 10000)) if len(b1_num) >= 12 else 0)
                         if sku_atual:
                             registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": ""})
                     elif linha.startswith("51.3") and sku_atual:
