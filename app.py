@@ -3809,60 +3809,91 @@ elif aba == "📊 Análise de Pedidos":
             unsafe_allow_html=True
         )
         with st.container(border=True):
-            arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.xls ou .xlsx):", type=("xls", "xlsx"), key="up_trizy_analise")
+            arq_trizy = st.file_uploader("📂 Planilha do Portal Trizy (.csv, .xls ou .xlsx):", type=("csv", "xls", "xlsx"), key="up_trizy_analise")
             if arq_trizy is not None:
                 try:
-                    xl_trizy = pd.ExcelFile(arq_trizy)
-                    abas_trizy = xl_trizy.sheet_names
-                    idx_aba_tz = next(
-                        (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
-                        0
-                    )
-                    aba_trizy_sel = st.selectbox(
-                        "📑 Selecione a aba da planilha Trizy:",
-                        options=abas_trizy,
-                        index=idx_aba_tz,
-                        key="sel_aba_trizy"
-                    )
-                    df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
+                    if arq_trizy.name.lower().endswith(".csv"):
+                        primeira_linha_tz = arq_trizy.readline().decode("utf-8-sig", errors="ignore")
+                        arq_trizy.seek(0)
+                        sep_tz = ";" if primeira_linha_tz.count(";") > primeira_linha_tz.count(",") else ","
+                        try:
+                            df_tz_raw = pd.read_csv(arq_trizy, sep=sep_tz, dtype=str, encoding="utf-8-sig", on_bad_lines="skip").dropna(how="all").fillna("")
+                        except Exception:
+                            arq_trizy.seek(0)
+                            df_tz_raw = pd.read_csv(arq_trizy, sep=sep_tz, dtype=str, encoding="latin-1", on_bad_lines="skip").dropna(how="all").fillna("")
+                    else:
+                        xl_trizy = pd.ExcelFile(arq_trizy)
+                        abas_trizy = xl_trizy.sheet_names
+                        idx_aba_tz = next(
+                            (i for i, nm in enumerate(abas_trizy) if "DEMANDA" in limpar_texto(nm) or "AGEND" in limpar_texto(nm)),
+                            0
+                        )
+                        aba_trizy_sel = st.selectbox(
+                            "📑 Selecione a aba da planilha Trizy:",
+                            options=abas_trizy,
+                            index=idx_aba_tz,
+                            key="sel_aba_trizy"
+                        )
+                        df_tz_raw = xl_trizy.parse(aba_trizy_sel, dtype=str).dropna(how="all").fillna("")
+
                     if df_tz_raw.empty:
-                        st.warning("A aba selecionada está vazia.")
+                        st.warning("A planilha do Trizy está vazia.")
                     else:
                         cols_tz = list(df_tz_raw.columns)
-                        col_id_sug = achar_col_bi(cols_tz, ("ID AGENDAMENTO", "ID", "DEMANDA", "PEDIDO", "CODIGO"))
-                        idx_id_tz = cols_tz.index(col_id_sug) if col_id_sug in cols_tz else 0
-    
-                        cols_tz_rest = [c for c in cols_tz if c != cols_tz[idx_id_tz]] or cols_tz
-                        col_dt_sug = achar_col_bi(cols_tz_rest, ("DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO", "DATA ENTREGA", "ENTREGA", "DATA"))
+                        col_obs_sug = achar_col_bi(cols_tz, ("OBS. CRIACAO", "OBS CRIACAO", "OBSERVACAO", "OBS"))
+                        idx_obs_tz = cols_tz.index(col_obs_sug) if col_obs_sug in cols_tz else max(0, len(cols_tz) - 1)
+
+                        col_dt_sug = achar_col_bi(cols_tz, ("DATA DE AGENDAMENTO", "DATA DO AGENDAMENTO", "DATA AGENDAMENTO", "AGENDAMENTO"))
                         idx_dt_tz = cols_tz.index(col_dt_sug) if col_dt_sug in cols_tz else min(1, len(cols_tz) - 1)
-    
-                        tz_c1, tz_c2 = st.columns(2)
-                        col_id_tz = tz_c1.selectbox("🔢 Coluna do ID / Demanda (para buscar na Observação):", options=cols_tz, index=idx_id_tz, key="map_col_id_tz")
-                        col_dt_tz = tz_c2.selectbox("📅 Coluna da Data do Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
-    
-                        mapa_trizy = {}
+
+                        col_dem_sug = next((c for c in cols_tz if limpar_texto(c) == "ID"), achar_col_bi(cols_tz, ("ID DEMANDA", "DEMANDA", "ID")))
+                        idx_dem_tz = cols_tz.index(col_dem_sug) if col_dem_sug in cols_tz else 0
+
+                        col_ag_sug = achar_col_bi(cols_tz, ("ID DE AGENDAMENTO", "ID AGENDAMENTO"))
+                        idx_ag_tz = (cols_tz.index(col_ag_sug) + 1) if col_ag_sug in cols_tz else 0
+
+                        tz_c1, tz_c2, tz_c3, tz_c4 = st.columns((1.4, 1.1, 1.0, 1.1))
+                        col_obs_tz = tz_c1.selectbox("📝 Coluna Pedido Grano (Obs. Criação):", options=cols_tz, index=idx_obs_tz, key="map_col_obs_tz")
+                        col_dt_tz = tz_c2.selectbox("📅 Data de Agendamento:", options=cols_tz, index=idx_dt_tz, key="map_col_dt_tz")
+                        col_dem_tz = tz_c3.selectbox("🔢 Coluna ID Demanda:", options=cols_tz, index=idx_dem_tz, key="map_col_dem_tz")
+                        col_ag_tz = tz_c4.selectbox("🗓️ ID Agendamento (Opc.):", options=["(Ignorar)"] + cols_tz, index=idx_ag_tz, key="map_col_ag_tz")
+
+                        mapa_trizy_ped = {}
                         for _, r_tz in df_tz_raw.iterrows():
-                            id_val = str(r_tz.get(col_id_tz, "")).strip()
-                            if not id_val or id_val.lower() in ("nan", "none", "null", "-"):
+                            obs_tz_val = limpar_texto(r_tz.get(col_obs_tz, ""))
+                            if not obs_tz_val:
                                 continue
-                            if id_val.endswith(".0"):
-                                id_val = id_val[:-2]
-    
+
+                            nums_grano = re.findall(r"PEDIDOS?\s+GRANO\s*[:\-]?\s*(\d+)", obs_tz_val)
+                            if not nums_grano:
+                                m_ped_ini = re.match(r"^PEDIDOS?\s*[:\-]?\s*(\d+)", obs_tz_val)
+                                if m_ped_ini:
+                                    nums_grano = [m_ped_ini.group(1)]
+                            if not nums_grano:
+                                continue
+
                             dt_raw_tz = str(r_tz.get(col_dt_tz, "")).strip()
-                            if not dt_raw_tz or dt_raw_tz.lower() in ("nan", "none", "null", "nat", "-"):
-                                continue
-    
-                            dt_parsed_tz = pd.to_datetime(dt_raw_tz, dayfirst=True, errors="coerce")
-                            if pd.notna(dt_parsed_tz):
-                                dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y")
-                            else:
-                                dt_fmt_tz = formatar_data_br_str(dt_raw_tz)
-    
-                            if id_val and dt_fmt_tz and "/" in dt_fmt_tz:
-                                mapa_trizy[id_val] = dt_fmt_tz
-    
-                        if not mapa_trizy:
-                            st.info("Nenhuma linha válida com ID/Demanda e Data do Agendamento encontrada nas colunas selecionadas.")
+                            dt_fmt_tz = ""
+                            if dt_raw_tz and dt_raw_tz.lower() not in ("nan", "none", "null", "nat", "-"):
+                                dt_parsed_tz = _parse_data_bi_segura(dt_raw_tz)
+                                dt_fmt_tz = dt_parsed_tz.strftime("%d/%m/%Y") if pd.notna(dt_parsed_tz) else formatar_data_br_str(dt_raw_tz)
+                                if "/" not in dt_fmt_tz:
+                                    dt_fmt_tz = ""
+
+                            id_dem_val = limpar_texto(r_tz.get(col_dem_tz, ""))
+                            id_ag_val = limpar_texto(r_tz.get(col_ag_tz, "")) if col_ag_tz != "(Ignorar)" else ""
+
+                            for num_p in nums_grano:
+                                atual_m = mapa_trizy_ped.get(num_p, {"data": "", "id_dem": "", "id_ag": ""})
+                                if dt_fmt_tz:
+                                    atual_m["data"] = dt_fmt_tz
+                                if id_dem_val:
+                                    atual_m["id_dem"] = id_dem_val
+                                if id_ag_val:
+                                    atual_m["id_ag"] = id_ag_val
+                                mapa_trizy_ped[num_p] = atual_m
+                        if not mapa_trizy_ped:
+                            st.info("Nenhum 'PEDIDO GRANO' encontrado na coluna selecionada.")
                         else:
                             df_plan_tz = carregar_dados("planejamento")
                             if df_plan_tz.empty:
@@ -3871,56 +3902,81 @@ elif aba == "📊 Análise de Pedidos":
                                 for col_req_tz in COLUNAS_PLANEJAMENTO:
                                     if col_req_tz not in df_plan_tz.columns:
                                         df_plan_tz[col_req_tz] = ""
-    
+
                                 matches_tz = list()
                                 for idx_ptz, row_ptz in df_plan_tz.iterrows():
-                                    obs_txt_tz = str(row_ptz.get("Observação", "")).strip()
-                                    if not obs_txt_tz or obs_txt_tz.lower() in ("nan", "none", "null"):
+                                    ped_plan_tz = limpar_texto(row_ptz.get("Nº Pedido", ""))
+                                    if not ped_plan_tz:
                                         continue
-                                    nums_obs = re.findall(r"\d+", obs_txt_tz)
-                                    id_encontrado = next((n for n in nums_obs if n in mapa_trizy), None)
-                                    if id_encontrado:
-                                        nova_dt_tz = mapa_trizy[id_encontrado]
+                                    nums_plan = re.findall(r"\d+", ped_plan_tz)
+                                    ped_encontrado = next((n for n in nums_plan if n in mapa_trizy_ped), None)
+                                    if ped_encontrado:
+                                        dados_tz = mapa_trizy_ped[ped_encontrado]
+                                        nova_dt_tz = dados_tz["data"]
+                                        id_dem_tz = dados_tz["id_dem"]
+                                        id_ag_tz = dados_tz["id_ag"]
                                         ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
-                                        precisa_atualizar = (ent_atual_tz != nova_dt_tz)
+                                        obs_atual_tz = str(row_ptz.get("Observação", "")).strip()
+
+                                        precisa_dt = bool(nova_dt_tz and ent_atual_tz != nova_dt_tz)
+                                        precisa_dem = bool(id_dem_tz and id_dem_tz not in obs_atual_tz)
+                                        precisa_ag = bool(id_ag_tz and id_ag_tz not in obs_atual_tz)
+                                        precisa_atualizar = precisa_dt or precisa_dem or precisa_ag
+
                                         matches_tz.append({
                                             "_idx": idx_ptz,
                                             "Ordem": str(row_ptz.get("Ordem de Carregamento", "")).strip(),
-                                            "Pedido": str(row_ptz.get("Nº Pedido", "")).strip(),
+                                            "Pedido": ped_plan_tz,
                                             "Cliente": str(row_ptz.get("Cliente", "")).strip(),
-                                            "ID / Demanda Trizy": id_encontrado,
+                                            "ID Demanda": id_dem_tz or "—",
+                                            "ID Agendamento": id_ag_tz or "—",
                                             "Entrega Atual": ent_atual_tz if ent_atual_tz else "—",
-                                            "Nova Data Trizy": nova_dt_tz,
-                                            "Situação": "🔄 Atualizar Data" if precisa_atualizar else "✅ Já Atualizada",
-                                            "_alterar": precisa_atualizar
+                                            "Nova Data Trizy": nova_dt_tz if nova_dt_tz else "⏳ Aguardando Agend.",
+                                            "Situação": "🔄 Atualizar no WMS" if precisa_atualizar else "✅ Já Atualizado",
+                                            "_alterar": precisa_atualizar,
+                                            "_nova_dt": nova_dt_tz,
+                                            "_id_dem": id_dem_tz,
+                                            "_id_ag": id_ag_tz
                                         })
-    
+
                                 if not matches_tz:
-                                    st.warning(f"Foram lidos {len(mapa_trizy)} registro(s) do Trizy, mas nenhum ID/Demanda foi encontrado na coluna 'Observação' dos pedidos do planejamento.")
+                                    st.warning(f"Foram lido(s) {len(mapa_trizy_ped)} pedido(s) Grano no relatório Trizy, mas nenhum está ativo no Planejamento no momento.")
                                 else:
                                     df_prev_tz = pd.DataFrame(matches_tz)
                                     qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
-                                    st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) pela Observação ({qtd_upd_tz} com data diferente para atualizar).")
+                                    st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) no Planejamento ({qtd_upd_tz} com dados novos do Trizy para gravar).")
                                     st.dataframe(
-                                        df_prev_tz[["Ordem", "Pedido", "Cliente", "ID / Demanda Trizy", "Entrega Atual", "Nova Data Trizy", "Situação"]],
+                                        df_prev_tz[["Ordem", "Pedido", "Cliente", "ID Demanda", "ID Agendamento", "Entrega Atual", "Nova Data Trizy", "Situação"]],
                                         use_container_width=True,
                                         hide_index=True
                                     )
                                     if qtd_upd_tz > 0:
-                                        if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Data(s) de Entrega no Planejamento", type="primary", key="btn_confirmar_trizy"):
-                                            with st.spinner("Gravando datas de agendamento do Trizy no Planejamento..."):
+                                        if st.button(f"💾 Confirmar e Atualizar {qtd_upd_tz} Pedido(s) no Planejamento", type="primary", key="btn_confirmar_trizy"):
+                                            with st.spinner("Gravando demandas e agendamentos do Trizy no Planejamento..."):
                                                 limpar_cache_operacional()
                                                 df_plan_gravar = carregar_dados("planejamento")
                                                 for c_pl_tz in COLUNAS_PLANEJAMENTO:
                                                     if c_pl_tz not in df_plan_gravar.columns:
                                                         df_plan_gravar[c_pl_tz] = ""
                                                 df_plan_gravar["Data da entrega"] = df_plan_gravar["Data da entrega"].astype(object)
+                                                df_plan_gravar["Observação"] = df_plan_gravar["Observação"].fillna("").astype(object)
                                                 for item_tz in matches_tz:
                                                     if item_tz["_alterar"] and item_tz["_idx"] in df_plan_gravar.index:
-                                                        df_plan_gravar.at[item_tz["_idx"], "Data da entrega"] = item_tz["Nova Data Trizy"]
+                                                        i_tz = item_tz["_idx"]
+                                                        if item_tz["_nova_dt"]:
+                                                            df_plan_gravar.at[i_tz, "Data da entrega"] = item_tz["_nova_dt"]
+                                                        obs_ant = str(df_plan_gravar.at[i_tz, "Observação"]).strip()
+                                                        tags_novas = list()
+                                                        if item_tz["_id_dem"] and item_tz["_id_dem"] not in obs_ant:
+                                                            tags_novas.append(f"DEMANDA TRIZY: {item_tz['_id_dem']}")
+                                                        if item_tz["_id_ag"] and item_tz["_id_ag"] not in obs_ant:
+                                                            tags_novas.append(f"AGEND. TRIZY: {item_tz['_id_ag']}")
+                                                        if tags_novas:
+                                                            sufixo = " | ".join(tags_novas)
+                                                            df_plan_gravar.at[i_tz, "Observação"] = f"{obs_ant} | {sufixo}".strip(" |")
                                                 salvar_dados(df_plan_gravar[COLUNAS_PLANEJAMENTO], "planejamento")
                                                 limpar_cache_operacional()
-                                            st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com a Data do Agendamento do Trizy!")
+                                            st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com sucesso!")
                                             st.rerun()
                 except Exception as e_tz:
                     st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
