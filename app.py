@@ -2555,27 +2555,6 @@ if aba == "🏠 Início":
                 <g opacity="0.30" fill="#1B5E20">
                     <rect class="eq-1" x="265" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="274" y="102" width="5" height="30" rx="1.5"/><rect class="eq-3" x="283" y="110" width="5" height="22" rx="1.5"/><rect class="eq-1" x="292" y="105" width="5" height="27" rx="1.5"/>
                     <rect class="eq-2" x="448" y="106" width="5" height="26" rx="1.5"/><rect class="eq-3" x="457" y="100" width="5" height="32" rx="1.5"/><rect class="eq-1" x="466" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="475" y="104" width="5" height="28" rx="1.5"/>
-                    <rect class="eq-3" x="625" y="108" width="5" height="24" rx="1.5"/><rect class="eq-1" x="634" y="101" width="5" height="31" rx="1.5"/><rect class="eq-2" x="643" y="109" width="5" height="23" rx="1.5"/><rect class="eq-3" x="652" y="104" width="5" height="28" rx="1.5"/>
-                </g>
-                <ellipse cx="460" cy="138" rx="380" ry="22" fill="url(#holofoteGrano)"/>
-                <polygon points="62,134 858,134 882,146 38,146" fill="url(#gradPalcoTopo)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
-                <rect x="38" y="146" width="844" height="6" rx="1" fill="url(#gradPalcoFrente)" stroke="#141A16" stroke-width="1.5"/>
-                <line x1="190" y1="134" x2="178" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
-                <line x1="345" y1="134" x2="339" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
-                <line x1="460" y1="134" x2="460" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
-                <line x1="575" y1="134" x2="581" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
-                <line x1="730" y1="134" x2="742" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
-                <polygon points="78,141 102,141 106,146 74,146" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.3" stroke-linejoin="round"/>
-                <polygon points="818,141 842,141 846,146 814,146" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.3" stroke-linejoin="round"/>
-                <rect x="225" y="143" width="13" height="3" rx="1" fill="#1B5E20"/><rect x="385" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-                <rect x="522" y="143" width="13" height="3" rx="1" fill="#1B5E20"/><rect x="682" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
-            </svg>
-
-            <svg class="nota-flut nf-1" width="18" height="22" viewBox="0 0 18 22" fill="none"><circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/></svg>
-            <svg class="nota-flut nf-2" width="16" height="20" viewBox="0 0 16 20" fill="none"><circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <svg class="nota-flut nf-3" width="18" height="22" viewBox="0 0 18 22" fill="none"><circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/></svg>
-            <svg class="nota-flut nf-4" width="16" height="20" viewBox="0 0 16 20" fill="none"><circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/></svg>
-
             <!-- 1. BRÓCOLIS GUITARRISTA 3D -->
             <div class="musico-box m-brocolis">
                 <svg width="82" height="84" viewBox="0 0 82 84" fill="none" style="overflow:visible;">
@@ -2641,6 +2620,19 @@ if aba == "🏠 Início":
                             <path d="M30 22 C28 8 34 8 32 22 Z" fill="url(#gCenouraFolha)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
                             <path d="M31 22 C38 10 45 13 39 22 Z" fill="url(#gCenouraFolha)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
                         </g>
+                        <path d="M16 26 C16 19 43 19 43 26 L33 68 C32 71 27 71 26 68 Z" fill="url(#gCenouraCorpo)" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M20 26 C21 22 25 21 29 21" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M19 34 H24 M35 44 H40 M21 53 H25" stroke="#141A16" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+                        <g class="olho-pisca">
+                            <circle cx="25" cy="34" r="2.2" fill="#141A16"/><circle cx="24.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
+                            <circle cx="34" cy="34" r="2.2" fill="#141A16"/><circle cx="33.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
+                        </g>
+                        <ellipse class="boca-canta" cx="29.5" cy="41.5" rx="2.6" ry="3.2" fill="#1B5E20" stroke="#141A16" stroke-width="1.3"/>
+                        <path class="braco-cenoura-esq" d="M17 42 Q10 45 17 50" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                        <path class="braco-cenoura-mic" d="M40 43 L50 38" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
             <!-- 3. TOMATE BATERISTA 3D -->
             <div class="musico-box m-tomate">
                 <svg width="94" height="96" viewBox="0 -20 94 96" fill="none" style="overflow:visible;">
