@@ -5224,6 +5224,25 @@ elif aba == "📥 Importação de Pedidos":
     tabs_imp_obj = st.tabs(abas_imp_titulos)
 
     with tabs_imp_obj[0]:
+        def extrair_itens_i50_txt(arq_txt, mapa_nomes_sku):
+            arq_txt.seek(0)
+            raw_bytes = arq_txt.read()
+            try:
+                conteudo = raw_bytes.decode("utf-8")
+            except UnicodeDecodeError:
+                conteudo = raw_bytes.decode("latin-1", errors="ignore")
+            num_ped_edi, itens = "", []
+            for linha in conteudo.splitlines():
+                if linha.startswith("50.0") and len(linha) >= 139 and not num_ped_edi:
+                    num_ped_edi = limpar_texto(linha[130:139])
+                elif linha.startswith("50.2") and len(linha) >= 45:
+                    sku_l = limpar_texto(linha[8:33])
+                    qtd_raw = linha[33:45].strip()
+                    qtd_l = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
+                    if sku_l:
+                        itens.append({"codigo": sku_l, "produto": mapa_nomes_sku.get(sku_l, f"PRODUTO SKU {sku_l}"), "pedido_real": qtd_l})
+            return num_ped_edi, pd.DataFrame(itens)
+        
         col_up_imp_card, _ = st.columns((1.6, 1.4))
         with col_up_imp_card.container(border=True):
             arquivos_pedidos = st.file_uploader(
@@ -5269,7 +5288,7 @@ elif aba == "📥 Importação de Pedidos":
                     with c_nome:
                         st.markdown(f"📄 **{arq.name}**")
                     with c_id:
-                        sugestao_id = os.path.splitext(arq.name)[0].strip()
+                        sugestao_id = "" if arq.name.lower().endswith(".txt") else os.path.splitext(arq.name)[0].strip()
                         val_id = st.text_input(
                             f"ID da Carga ({arq.name}):",
                             value=sugestao_id,
@@ -5290,33 +5309,50 @@ elif aba == "📥 Importação de Pedidos":
                             vistos_na_remessa.add(val_limpo)
                             ids_informados.append((arq, val_limpo))
 
-            primeiro_arq = next(iter(arquivos_pedidos))
-            primeiro_arq.seek(0)
-            if primeiro_arq.name.lower().endswith(".csv"):
-                linha_hdr = primeiro_arq.readline().decode("utf-8-sig", errors="ignore")
-                primeiro_arq.seek(0)
-                sep_csv = ";" if linha_hdr.count(";") >= linha_hdr.count(",") else ","
-                try:
-                    df_amostra = pd.read_csv(primeiro_arq, sep=sep_csv, dtype=str, encoding="utf-8-sig")
-                except Exception:
-                    primeiro_arq.seek(0)
-                    df_amostra = pd.read_csv(primeiro_arq, sep=sep_csv, dtype=str, encoding="latin-1")
+            if all(a.name.lower().endswith(".txt") for a in arquivos_pedidos):
+                st.info("📄 **Layout EDI (i50) detectado:** Confira abaixo a prévia dos itens lidos antes de confirmar a importação.")
+                for arq_p in arquivos_pedidos:
+                    num_edi, df_p_txt = extrair_itens_i50_txt(arq_p, mapa_nomes_sku)
+                    if not df_p_txt.empty:
+                        df_ag = df_p_txt.groupby(["codigo", "produto"], as_index=False)["pedido_real"].sum()
+                        ref_txt = f" | Pedido no EDI: **{num_edi}**" if num_edi else ""
+                        st.markdown(f"📋 **{arq_p.name}** — **{len(df_ag)} SKU(s)** | **{int(df_ag['pedido_real'].sum())} un.**{ref_txt}")
+                        st.dataframe(df_ag.rename(columns={"codigo": "SKU", "produto": "Produto (Histórico)", "pedido_real": "Qtd Pedida"}), use_container_width=True, hide_index=True)
+                    else:
+                        st.warning(f"⚠️ Nenhuma linha `50.2` encontrada no arquivo **{arq_p.name}**.")
+                        tem_erro_id = True
+            elif any(a.name.lower().endswith(".txt") for a in arquivos_pedidos):
+                st.error("⚠️ Não misture arquivos `.txt` (EDI i50) com planilhas Excel/CSV no mesmo envio.")
+                tem_erro_id = True
             else:
-                df_amostra = pd.read_excel(primeiro_arq, dtype=str)
-
-            df_amostra.columns = [str(c).replace("\xa0", " ").strip() for c in df_amostra.columns]
-            cols_ped = list(df_amostra.columns)
-
-            st.subheader("Mapeamento de Colunas")
-            c1, c2, c3 = st.columns(3)
-            with c1:
-                p_cod = st.selectbox("Coluna do SKU / CÓDIGO:", cols_ped, index=0, key=f"map_cod_{st.session_state.upload_key}")
-            with c2:
-                idx_prod = 1 if len(cols_ped) > 1 else 0
-                p_prod = st.selectbox("Coluna do NOME DO PRODUTO:", cols_ped, index=idx_prod, key=f"map_prod_{st.session_state.upload_key}")
-            with c3:
-                idx_qtd = 2 if len(cols_ped) > 2 else 0
-                p_qtd = st.selectbox("Coluna da QUANTIDADE PEDIDA:", cols_ped, index=idx_qtd, key=f"map_qtd_{st.session_state.upload_key}")
+            
+                primeiro_arq = next(iter(arquivos_pedidos))
+                primeiro_arq.seek(0)
+                if primeiro_arq.name.lower().endswith(".csv"):
+                    linha_hdr = primeiro_arq.readline().decode("utf-8-sig", errors="ignore")
+                    primeiro_arq.seek(0)
+                    sep_csv = ";" if linha_hdr.count(";") >= linha_hdr.count(",") else ","
+                    try:
+                        df_amostra = pd.read_csv(primeiro_arq, sep=sep_csv, dtype=str, encoding="utf-8-sig")
+                    except Exception:
+                        primeiro_arq.seek(0)
+                        df_amostra = pd.read_csv(primeiro_arq, sep=sep_csv, dtype=str, encoding="latin-1")
+                else:
+                    df_amostra = pd.read_excel(primeiro_arq, dtype=str)
+    
+                df_amostra.columns = [str(c).replace("\xa0", " ").strip() for c in df_amostra.columns]
+                cols_ped = list(df_amostra.columns)
+    
+                st.subheader("Mapeamento de Colunas")
+                c1, c2, c3 = st.columns(3)
+                with c1:
+                    p_cod = st.selectbox("Coluna do SKU / CÓDIGO:", cols_ped, index=0, key=f"map_cod_{st.session_state.upload_key}")
+                with c2:
+                    idx_prod = 1 if len(cols_ped) > 1 else 0
+                    p_prod = st.selectbox("Coluna do NOME DO PRODUTO:", cols_ped, index=idx_prod, key=f"map_prod_{st.session_state.upload_key}")
+                with c3:
+                    idx_qtd = 2 if len(cols_ped) > 2 else 0
+                    p_qtd = st.selectbox("Coluna da QUANTIDADE PEDIDA:", cols_ped, index=idx_qtd, key=f"map_qtd_{st.session_state.upload_key}")
 
             texto_botao = "🚀 Importar Pedido" if len(arquivos_pedidos) == 1 else f"🚀 Enviar {len(arquivos_pedidos)} Pedidos para Conferência"
 
@@ -5333,35 +5369,39 @@ elif aba == "📥 Importação de Pedidos":
                         if id_carga_item in existentes_agora:
                             st.error(f"🚫 BLOQUEADO! A carga '{id_carga_item}' já está cadastrada.")
                             st.stop()
-
-                        arq_item.seek(0)
-                        if arq_item.name.lower().endswith(".csv"):
-                            linha_hdr_item = arq_item.readline().decode("utf-8-sig", errors="ignore")
-                            arq_item.seek(0)
-                            sep_csv_item = ";" if linha_hdr_item.count(";") >= linha_hdr_item.count(",") else ","
-                            try:
-                                df_ped = pd.read_csv(arq_item, sep=sep_csv_item, dtype=str, encoding="utf-8-sig")
-                            except Exception:
-                                arq_item.seek(0)
-                                df_ped = pd.read_csv(arq_item, sep=sep_csv_item, dtype=str, encoding="latin-1")
+                        if arq_item.name.lower().endswith(".txt"):
+                            _, base_ped = extrair_itens_i50_txt(arq_item, mapa_nomes_sku)
+                            base_ped.insert(0, "id_carga", id_carga_item)
                         else:
-                            df_ped = pd.read_excel(arq_item, dtype=str)
-
-                        df_ped.columns = [str(c).replace("\xa0", " ").strip() for c in df_ped.columns]
-                        qtd_limpa = (
-                            df_ped[p_qtd].astype(str)
-                            .str.replace("\xa0", "", regex=False)
-                            .str.replace(".", "", regex=False)
-                            .str.replace(",", ".", regex=False)
-                            .str.strip()
-                        )
-
-                        base_ped = pd.DataFrame({
-                            "id_carga": id_carga_item,
-                            "codigo": df_ped[p_cod].astype(str).str.replace("\xa0", " ", regex=False).apply(limpar_texto),
-                            "produto": df_ped[p_prod].astype(str).str.replace("\xa0", " ", regex=False).str.strip(),
-                            "pedido_real": pd.to_numeric(qtd_limpa, errors="coerce").fillna(0).astype(int)
-                        })
+                        
+                            arq_item.seek(0)
+                            if arq_item.name.lower().endswith(".csv"):
+                                linha_hdr_item = arq_item.readline().decode("utf-8-sig", errors="ignore")
+                                arq_item.seek(0)
+                                sep_csv_item = ";" if linha_hdr_item.count(";") >= linha_hdr_item.count(",") else ","
+                                try:
+                                    df_ped = pd.read_csv(arq_item, sep=sep_csv_item, dtype=str, encoding="utf-8-sig")
+                                except Exception:
+                                    arq_item.seek(0)
+                                    df_ped = pd.read_csv(arq_item, sep=sep_csv_item, dtype=str, encoding="latin-1")
+                            else:
+                                df_ped = pd.read_excel(arq_item, dtype=str)
+    
+                            df_ped.columns = [str(c).replace("\xa0", " ").strip() for c in df_ped.columns]
+                            qtd_limpa = (
+                                df_ped[p_qtd].astype(str)
+                                .str.replace("\xa0", "", regex=False)
+                                .str.replace(".", "", regex=False)
+                                .str.replace(",", ".", regex=False)
+                                .str.strip()
+                            )
+    
+                            base_ped = pd.DataFrame({
+                                "id_carga": id_carga_item,
+                                "codigo": df_ped[p_cod].astype(str).str.replace("\xa0", " ", regex=False).apply(limpar_texto),
+                                "produto": df_ped[p_prod].astype(str).str.replace("\xa0", " ", regex=False).str.strip(),
+                                "pedido_real": pd.to_numeric(qtd_limpa, errors="coerce").fillna(0).astype(int)
+                            })
                         base_ped = base_ped[base_ped["codigo"] != ""]
                         base_ped = base_ped.groupby(["id_carga", "codigo", "produto"], as_index=False).sum()
                         base_ped["bipado"] = 0
