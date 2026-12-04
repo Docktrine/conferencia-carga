@@ -6597,7 +6597,6 @@ elif aba == "✅ Auditoria e Ajustes":
                                     <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">📄 RETORNO EDI (i51)</span>
                                     <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Leitura concluída com sucesso</span>
                                 </div>
-                                <span style="background:#E8F5E9; color:#1B5E20; border:1px solid #81C784; font-size:0.70rem; font-weight:700; padding:2px 8px; border-radius:999px;">● Layout 51.2 / 51.3</span>
                             </div>
                             """,
                             unsafe_allow_html=True
