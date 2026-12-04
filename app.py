@@ -1818,7 +1818,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-if len(abas_nav) > 1:
+if usar_inicio or len(abas_nav) > 1:
     st.markdown(
         """
         <style>
