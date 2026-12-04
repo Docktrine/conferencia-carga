@@ -6529,14 +6529,12 @@ elif aba == "✅ Auditoria e Ajustes":
                 for linha in conteudo.splitlines():
                     if linha.startswith("51.0") and len(linha) >= 139:
                         info_hdr["pedido_edi"] = limpar_texto(linha[130:139])
-                        if len(linha) >= 158:
-                            dt_raw = linha[139:158].strip()
-                            if "/" in dt_raw and ":" in dt_raw:
-                                info_hdr["data_conf"] = dt_raw[:16]
-                            elif len(dt_raw) >= 14 and dt_raw[:14].isdigit():
-                                info_hdr["data_conf"] = f"{dt_raw[6:8]}/{dt_raw[4:6]}/{dt_raw[0:4]} {dt_raw[8:10]}:{dt_raw[10:12]}"
-                        if len(linha) >= 165:
-                            info_hdr["placa"] = limpar_texto(linha[158:166])
+                        m_dt = re.search(r"\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}", linha)
+                        if m_dt:
+                            info_hdr["data_conf"] = m_dt.group(0)
+                        m_pl = re.search(r"[A-Z]{3}[0-9][A-Z0-9][0-9]{2}", linha[140:])
+                        if m_pl:
+                            info_hdr["placa"] = m_pl.group(0)
                     elif linha.startswith("51.2") and len(linha) >= 57:
                         sku_atual = limpar_texto(linha[8:33])
                         qtd_at_raw = linha[45:57].strip()
