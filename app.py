@@ -6590,16 +6590,16 @@ elif aba == "✅ Auditoria e Ajustes":
 
                     st.markdown(
                         f"""
-                        <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:12px 18px; margin:8px 0 12px 0; box-shadow:0 4px 12px rgba(20,26,22,0.12); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                        <div style="background:#FFFFFF; border:1.5px solid #2E7D32; border-left:6px solid #1B5E20; border-radius:12px; padding:10px 16px; margin:8px 0 12px 0; box-shadow:0 3px 10px rgba(20,26,22,0.08); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
                             <div style="display:flex; align-items:center; gap:10px;">
-                                <span style="background:#2E7D32; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:4px 10px; border-radius:8px; letter-spacing:0.05em; text-transform:uppercase;">📄 Retorno EDI (i51)</span>
-                                <span style="color:#E6E1D6; font-size:0.84rem; font-weight:600;">Arquivo lido com sucesso</span>
+                                <span style="background:#1B5E20; color:#FFFFFF; font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:8px; letter-spacing:0.04em;">📄 RETORNO EDI (i51)</span>
+                                <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Arquivo lido com sucesso</span>
                             </div>
                             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">📦 Pedido EDI: <b style="color:#A5D6A7;">{ped_edi_v}</b></span>
-                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">🚛 Placa: <b style="color:#A5D6A7;">{placa_edi_v}</b></span>
-                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">🕒 Conferido: <b style="color:#A5D6A7;">{dt_edi_v}</b></span>
-                                <span style="background:#1B5E20; border:1px solid #4CAF50; color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem; font-weight:700;">🏷️ {skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</span>
+                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">📦 Pedido EDI: <b style="color:#1B5E20;">{ped_edi_v}</b></span>
+                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">🚛 Placa: <b style="color:#1B5E20;">{placa_edi_v}</b></span>
+                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">🕒 Conferido: <b style="color:#1B5E20;">{dt_edi_v}</b></span>
+                                <span style="background:#E8F5E9; border:1.5px solid #2E7D32; color:#143618; padding:4px 11px; border-radius:8px; font-size:0.78rem; font-weight:800;">🏷️ {skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</span>
                             </div>
                         </div>
                         """.replace(",", "."),
