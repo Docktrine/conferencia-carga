@@ -2093,71 +2093,65 @@ if aba == "🏠 Início":
     50% {{ transform: scale(1.32); opacity: 0.55; }}
 }}
 @keyframes balancoCopaGrano {{
-    0%, 100% {{ transform: rotate(-1.4deg); }}
-    50% {{ transform: rotate(2.2deg); }}
+    0%, 100% {{ transform: rotate(-1.3deg); }}
+    50% {{ transform: rotate(2.0deg); }}
 }}
 @keyframes rastroBrisaGrano {{
     0% {{ stroke-dashoffset: 340; opacity: 0; }}
-    18% {{ opacity: 0.34; }}
-    78% {{ opacity: 0.26; }}
+    20% {{ opacity: 0.32; }}
+    80% {{ opacity: 0.25; }}
     100% {{ stroke-dashoffset: -340; opacity: 0; }}
 }}
 @keyframes deslizeVento1 {{
-    0%   {{ transform: translateX(46px) scale(0.45); opacity: 0; }}
-    12%  {{ opacity: 0.95; transform: translateX(78px) scale(0.95); }}
-    82%  {{ opacity: 0.85; transform: translateX(315px) scale(0.92); }}
-    100% {{ opacity: 0; transform: translateX(365px) scale(0.75); }}
+    0%   {{ transform: translateX(48px) scale(0.55); opacity: 0; }}
+    10%  {{ opacity: 0.95; transform: translateX(80px) scale(1); }}
+    85%  {{ opacity: 0.88; transform: translateX(318px) scale(1); }}
+    100% {{ opacity: 0; transform: translateX(365px) scale(0.80); }}
 }}
 @keyframes deslizeVento2 {{
-    0%   {{ transform: translateX(52px) scale(0.45); opacity: 0; }}
-    14%  {{ opacity: 0.90; transform: translateX(88px) scale(0.92); }}
-    80%  {{ opacity: 0.80; transform: translateX(305px) scale(0.88); }}
-    100% {{ opacity: 0; transform: translateX(355px) scale(0.72); }}
+    0%   {{ transform: translateX(52px) scale(0.55); opacity: 0; }}
+    10%  {{ opacity: 0.92; transform: translateX(84px) scale(1); }}
+    85%  {{ opacity: 0.84; transform: translateX(308px) scale(1); }}
+    100% {{ opacity: 0; transform: translateX(355px) scale(0.80); }}
 }}
 @keyframes deslizeVento3 {{
-    0%   {{ transform: translateX(40px) scale(0.45); opacity: 0; }}
-    13%  {{ opacity: 0.88; transform: translateX(74px) scale(0.90); }}
-    84%  {{ opacity: 0.78; transform: translateX(295px) scale(0.86); }}
-    100% {{ opacity: 0; transform: translateX(345px) scale(0.70); }}
+    0%   {{ transform: translateX(42px) scale(0.55); opacity: 0; }}
+    10%  {{ opacity: 0.90; transform: translateX(74px) scale(1); }}
+    85%  {{ opacity: 0.82; transform: translateX(298px) scale(1); }}
+    100% {{ opacity: 0; transform: translateX(345px) scale(0.80); }}
 }}
 @keyframes deslizeVento4 {{
-    0%   {{ transform: translateX(34px) scale(0.45); opacity: 0; }}
-    15%  {{ opacity: 0.84; transform: translateX(64px) scale(0.86); }}
-    82%  {{ opacity: 0.72; transform: translateX(220px) scale(0.80); }}
-    100% {{ opacity: 0; transform: translateX(265px) scale(0.68); }}
+    0%   {{ transform: translateX(36px) scale(0.55); opacity: 0; }}
+    10%  {{ opacity: 0.86; transform: translateX(60px) scale(1); }}
+    85%  {{ opacity: 0.78; transform: translateX(230px) scale(1); }}
+    100% {{ opacity: 0; transform: translateX(270px) scale(0.80); }}
 }}
 @keyframes flutuarOndaA {{
-    0%   {{ transform: translateY(18px) rotate(-14deg) rotateX(0deg); }}
-    30%  {{ transform: translateY(44px) rotate(24deg) rotateX(28deg); }}
-    65%  {{ transform: translateY(16px) rotate(-20deg) rotateX(-24deg); }}
-    100% {{ transform: translateY(38px) rotate(16deg) rotateX(18deg); }}
+    0%, 100% {{ transform: translateY(18px) rotate(-12deg) rotateX(0deg); }}
+    50%      {{ transform: translateY(42px) rotate(22deg) rotateX(24deg); }}
 }}
 @keyframes flutuarOndaB {{
-    0%   {{ transform: translateY(36px) rotate(18deg) rotateY(0deg); }}
-    35%  {{ transform: translateY(14px) rotate(-24deg) rotateY(32deg); }}
-    70%  {{ transform: translateY(46px) rotate(20deg) rotateY(-28deg); }}
-    100% {{ transform: translateY(24px) rotate(-14deg) rotateY(20deg); }}
+    0%, 100% {{ transform: translateY(36px) rotate(16deg) rotateY(0deg); }}
+    50%      {{ transform: translateY(14px) rotate(-20deg) rotateY(26deg); }}
 }}
 @keyframes flutuarOndaC {{
-    0%   {{ transform: translateY(14px) rotate(-10deg) rotateX(15deg); }}
-    40%  {{ transform: translateY(48px) rotate(26deg) rotateX(-25deg); }}
-    75%  {{ transform: translateY(22px) rotate(-18deg) rotateX(22deg); }}
-    100% {{ transform: translateY(40px) rotate(12deg) rotateX(-15deg); }}
+    0%, 100% {{ transform: translateY(14px) rotate(-10deg) rotateX(12deg); }}
+    50%      {{ transform: translateY(44px) rotate(24deg) rotateX(-20deg); }}
 }}
 .saudacao-wrap-grano {{ position: relative; padding-top: 6px; overflow: visible; }}
 .vento-overlay-grano {{ position: absolute; left: 0; top: 0; width: 375px; height: 92px; pointer-events: none; z-index: 4; overflow: visible; }}
-.linha-brisa-1 {{ stroke-dasharray: 110 230; animation: rastroBrisaGrano 5.4s ease-in-out infinite; }}
-.linha-brisa-2 {{ stroke-dasharray: 85 255; animation: rastroBrisaGrano 6.3s ease-in-out 1.9s infinite; }}
+.linha-brisa-1 {{ stroke-dasharray: 110 230; animation: rastroBrisaGrano 7.5s linear infinite; }}
+.linha-brisa-2 {{ stroke-dasharray: 85 255; animation: rastroBrisaGrano 8.8s linear 2.6s infinite; }}
 .arvore-box-grano {{ position: relative; width: 84px; height: 92px; margin-right: 14px; flex-shrink: 0; }}
-.copa-grano-anim {{ transform-box: fill-box; transform-origin: 50% 94%; animation: balancoCopaGrano 4.4s ease-in-out infinite; }}
-.folha-trilha-1 {{ position: absolute; left: 0; top: 0; animation: deslizeVento1 6.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite; }}
-.folha-trilha-2 {{ position: absolute; left: 0; top: 0; animation: deslizeVento2 7.6s cubic-bezier(0.22, 0.61, 0.36, 1) 1.7s infinite; }}
-.folha-trilha-3 {{ position: absolute; left: 0; top: 0; animation: deslizeVento3 7.1s cubic-bezier(0.22, 0.61, 0.36, 1) 3.4s infinite; }}
-.folha-trilha-4 {{ position: absolute; left: 0; top: 0; animation: deslizeVento4 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) 4.9s infinite; }}
-.folha-giro-1 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.16)); animation: flutuarOndaA 3.4s ease-in-out infinite; }}
-.folha-giro-2 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaB 3.8s ease-in-out infinite; }}
-.folha-giro-3 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaC 3.5s ease-in-out infinite; }}
-.folha-giro-4 {{ display: block; filter: drop-shadow(0 2px 2px rgba(20,26,22,0.12)); animation: flutuarOndaB 3.1s ease-in-out infinite; }}
+.copa-grano-anim {{ transform-box: fill-box; transform-origin: 50% 94%; animation: balancoCopaGrano 5.2s ease-in-out infinite; }}
+.folha-trilha-1 {{ position: absolute; left: 0; top: 0; animation: deslizeVento1 11.5s linear infinite; }}
+.folha-trilha-2 {{ position: absolute; left: 0; top: 0; animation: deslizeVento2 12.8s linear 2.9s infinite; }}
+.folha-trilha-3 {{ position: absolute; left: 0; top: 0; animation: deslizeVento3 12.0s linear 5.8s infinite; }}
+.folha-trilha-4 {{ position: absolute; left: 0; top: 0; animation: deslizeVento4 10.8s linear 8.5s infinite; }}
+.folha-giro-1 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.16)); animation: flutuarOndaA 4.8s ease-in-out infinite; }}
+.folha-giro-2 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaB 5.4s ease-in-out infinite; }}
+.folha-giro-3 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaC 5.0s ease-in-out infinite; }}
+.folha-giro-4 {{ display: block; filter: drop-shadow(0 2px 2px rgba(20,26,22,0.12)); animation: flutuarOndaB 4.6s ease-in-out infinite; }}
 .ponto-vivo-grano {{ display: inline-block; width: 12px; height: 12px; border-radius: 50%; background-color: #2E7D32; box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.18); animation: pulsoVivoGrano 2.2s ease-in-out infinite; flex-shrink: 0; }}
 </style>
 <div class="saudacao-wrap-grano">
@@ -2166,10 +2160,10 @@ if aba == "🏠 Início":
 <path class="linha-brisa-1" d="M56 26 Q 145 54, 230 24 T 365 40" stroke="#2E7D32" stroke-width="1.15" stroke-linecap="round" fill="none"/>
 <path class="linha-brisa-2" d="M62 50 Q 160 20, 255 48 T 370 28" stroke="#66BB6A" stroke-width="1.0" stroke-linecap="round" fill="none"/>
 </svg>
-<div class="folha-trilha-1"><svg class="folha-giro-1" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-<div class="folha-trilha-2"><svg class="folha-giro-2" width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
-<div class="folha-trilha-3"><svg class="folha-giro-3" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#5D4037" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#E6C384" stroke="#8D6E32" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#D4A359" stroke="#8D6E32" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
-<div class="folha-trilha-4"><svg class="folha-giro-4" width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<div class="folha-trilha-1"><svg class="folha-giro-1" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#66BB6A" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<div class="folha-trilha-2"><svg class="folha-giro-2" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#81C784" stroke="#2E7D32" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<div class="folha-trilha-3"><svg class="folha-giro-3" width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M3 20 C4.5 19 6 17.5 7.5 16" stroke="#5D4037" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#E6C384" stroke="#8D6E32" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#D4A359" stroke="#8D6E32" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+<div class="folha-trilha-4"><svg class="folha-giro-4" width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M7.5 16 C6 9 12 4 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16 C14.5 17 19.5 11.5 20 4 C16.5 8.5 12 12.5 7.5 16 Z" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
 </div>
 <div style="display:flex; align-items:center; position:relative; z-index:1;">
 <div class="arvore-box-grano">
