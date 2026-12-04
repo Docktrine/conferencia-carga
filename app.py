@@ -6537,14 +6537,13 @@ elif aba == "✅ Auditoria e Ajustes":
                             info_hdr["placa"] = m_pl.group(0)                    
                     elif linha.startswith("51.2") and len(linha) >= 45:
                         sku_atual = limpar_texto(linha[8:33])
-                        blocos_12 = re.findall(r"\d{12}", linha[30:115])
-                        if len(blocos_12) >= 4:
-                            qtd_at = int(round(int(blocos_12[3]) / 100000))
-                        elif len(blocos_12) >= 2:
-                            qtd_at = int(round(int(blocos_12[1]) / 100000))
+                        grupos_num = re.findall(r"\d+", linha[33:105])
+                        if len(grupos_num) >= 2 and len(grupos_num[1]) >= 16:
+                            qtd_at = int(round(int(grupos_num[1][12:28]) / 100000))
+                        elif len(grupos_num) >= 1 and len(grupos_num[0]) >= 12:
+                            qtd_at = int(round(int(grupos_num[0][:12]) / 100000))
                         else:
-                            qtd_raw = linha[57:69].strip()
-                            qtd_at = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
+                            qtd_at = 0
                         if sku_atual:
                             registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": ""})
                     elif linha.startswith("51.3") and sku_atual:
