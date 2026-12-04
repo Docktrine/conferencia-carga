@@ -6590,16 +6590,31 @@ elif aba == "✅ Auditoria e Ajustes":
 
                     st.markdown(
                         f"""
-                        <div style="background:#FFFFFF; border:1.5px solid #2E7D32; border-left:6px solid #1B5E20; border-radius:12px; padding:10px 16px; margin:8px 0 12px 0; box-shadow:0 3px 10px rgba(20,26,22,0.08); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <span style="background:#1B5E20; color:#FFFFFF; font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:8px; letter-spacing:0.04em;">📄 RETORNO EDI (i51)</span>
-                                <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Arquivo lido com sucesso</span>
+                        <div style="background:#FAF8F5; border:1px solid #B7CEB9; border-left:5px solid #1B5E20; border-radius:12px; padding:12px 16px; margin:8px 0 12px 0; max-width:860px; box-shadow:0 2px 8px rgba(20,26,22,0.06);">
+                            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                                <div style="display:flex; align-items:center; gap:8px;">
+                                    <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">📄 RETORNO EDI (i51)</span>
+                                    <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Leitura concluída com sucesso</span>
+                                </div>
+                                <span style="background:#E8F5E9; color:#1B5E20; border:1px solid #81C784; font-size:0.72rem; font-weight:700; padding:2px 9px; border-radius:999px;">● Layout 51.2 / 51.3</span>
                             </div>
-                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">📦 Pedido EDI: <b style="color:#1B5E20;">{ped_edi_v}</b></span>
-                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">🚛 Placa: <b style="color:#1B5E20;">{placa_edi_v}</b></span>
-                                <span style="background:#F1F5F2; border:1px solid #B7CEB9; color:#141A16; padding:4px 10px; border-radius:8px; font-size:0.78rem;">🕒 Conferido: <b style="color:#1B5E20;">{dt_edi_v}</b></span>
-                                <span style="background:#E8F5E9; border:1.5px solid #2E7D32; color:#143618; padding:4px 11px; border-radius:8px; font-size:0.78rem; font-weight:800;">🏷️ {skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</span>
+                            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px;">
+                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
+                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">📦 Pedido EDI</div>
+                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{ped_edi_v}</div>
+                                </div>
+                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
+                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">🚛 Placa</div>
+                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{placa_edi_v}</div>
+                                </div>
+                                <div style="background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:8px 10px;">
+                                    <div style="font-size:0.68rem; font-weight:700; color:#5A665D; text-transform:uppercase;">🕒 Conferido em</div>
+                                    <div style="font-size:0.92rem; font-weight:800; color:#141A16; margin-top:2px;">{dt_edi_v}</div>
+                                </div>
+                                <div style="background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:8px 10px;">
+                                    <div style="font-size:0.68rem; font-weight:700; color:#1B5E20; text-transform:uppercase;">🏷️ Volume Retorno</div>
+                                    <div style="font-size:0.92rem; font-weight:800; color:#1B5E20; margin-top:2px;">{skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</div>
+                                </div>
                             </div>
                         </div>
                         """.replace(",", "."),
