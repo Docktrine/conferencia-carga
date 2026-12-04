@@ -5259,6 +5259,14 @@ elif aba == "📥 Importação de Pedidos":
         if arquivos_pedidos:
             df_existente_check = carregar_dados("cargas")
             cargas_cadastradas = df_existente_check["id_carga"].unique().tolist() if (not df_existente_check.empty and "id_carga" in df_existente_check.columns) else list()
+            mapa_nomes_sku = {}
+            for aba_h in ("cargas", "cargas_historico"):
+                df_h = carregar_dados(aba_h)
+                if df_h is not None and not df_h.empty and "codigo" in df_h.columns and "produto" in df_h.columns:
+                    for _, r_h in df_h.iterrows():
+                        c_h, p_h = limpar_texto(r_h.get("codigo", "")), str(r_h.get("produto", "")).strip()
+                        if c_h and p_h and not p_h.startswith("PRODUTO SKU "):
+                            mapa_nomes_sku[c_h] = p_h            
 
             st.subheader("Identificação da(s) Carga(s)")
             ids_informados = list()
