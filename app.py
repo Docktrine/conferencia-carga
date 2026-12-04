@@ -6537,7 +6537,7 @@ elif aba == "✅ Auditoria e Ajustes":
                             info_hdr["placa"] = m_pl.group(0)                    
                     elif linha.startswith("51.2") and len(linha) >= 45:
                         sku_atual = limpar_texto(linha[8:33])
-                        blocos_12 = re.findall(r"\d{12}", linha[30:100])
+                        blocos_12 = re.findall(r"\d{12}", linha[30:115])
                         if len(blocos_12) >= 4:
                             qtd_at = int(round(int(blocos_12[3]) / 100000))
                         elif len(blocos_12) >= 2:
