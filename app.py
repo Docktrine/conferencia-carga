@@ -2092,13 +2092,9 @@ if aba == "🏠 Início":
     0%, 100% {{ transform: scale(1); opacity: 1; }}
     50% {{ transform: scale(1.32); opacity: 0.55; }}
 }}
-@keyframes copaFundoBrisa {{
-    0%, 100% {{ transform: rotate(-1.0deg); }}
-    50% {{ transform: rotate(1.4deg); }}
-}}
-@keyframes copaFrenteBrisa {{
-    0%, 100% {{ transform: rotate(-1.8deg) translateX(0px); }}
-    50% {{ transform: rotate(2.6deg) translateX(1.2px); }}
+@keyframes balancoCopaGrano {{
+    0%, 100% {{ transform: rotate(-1.4deg); }}
+    50% {{ transform: rotate(2.2deg); }}
 }}
 @keyframes rastroBrisaGrano {{
     0% {{ stroke-dashoffset: 340; opacity: 0; }}
@@ -2140,8 +2136,7 @@ if aba == "🏠 Início":
 .linha-brisa-1 {{ stroke-dasharray: 110 230; animation: rastroBrisaGrano 5.4s ease-in-out infinite; }}
 .linha-brisa-2 {{ stroke-dasharray: 85 255; animation: rastroBrisaGrano 6.3s ease-in-out 1.9s infinite; }}
 .arvore-box-grano {{ position: relative; width: 84px; height: 92px; margin-right: 14px; flex-shrink: 0; }}
-.copa-fundo-anim {{ transform-box: fill-box; transform-origin: 50% 95%; animation: copaFundoBrisa 4.8s ease-in-out infinite; }}
-.copa-frente-anim {{ transform-box: fill-box; transform-origin: 50% 95%; animation: copaFrenteBrisa 4.2s ease-in-out infinite; }}
+.copa-grano-anim {{ transform-box: fill-box; transform-origin: 50% 94%; animation: balancoCopaGrano 4.4s ease-in-out infinite; }}
 .f-brisa-1 {{ position: absolute; left: 0; top: 2px; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.16)); animation: brisaFolha1 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }}
 .f-brisa-2 {{ position: absolute; left: 0; top: 4px; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: brisaFolha2 7.8s cubic-bezier(0.37, 0, 0.63, 1) 1.8s infinite; }}
 .f-brisa-3 {{ position: absolute; left: 0; top: 3px; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: brisaFolha3 7.2s cubic-bezier(0.37, 0, 0.63, 1) 3.4s infinite; }}
@@ -2178,30 +2173,18 @@ if aba == "🏠 Início":
 <div class="arvore-box-grano">
 <svg width="84" height="92" viewBox="0 0 84 92" fill="none">
 <defs>
-<linearGradient id="gradCopaProfunda" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2E7D32"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient>
-<linearGradient id="gradCopaMedia" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#43A047"/></linearGradient>
-<linearGradient id="gradCopaLuz" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F1F8E9"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient>
-<linearGradient id="gradTroncoGrano" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4E342E"/><stop offset="50%" stop-color="#6D4C41"/><stop offset="100%" stop-color="#3E2723"/></linearGradient>
+<linearGradient id="gradCopaClean" x1="15%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="55%" stop-color="#81C784"/><stop offset="100%" stop-color="#388E3C"/></linearGradient>
+<linearGradient id="gradTroncoClean" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#6D4C41"/><stop offset="100%" stop-color="#4E342E"/></linearGradient>
 </defs>
-<ellipse cx="42" cy="86" rx="26" ry="3.2" fill="#1B5E20" opacity="0.16"/>
-<path d="M14 85.5 Q 42 83.5 70 85.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M19 85 L17 81 M22 85 L23 81.5 M61 85 L62 81 M64 85 L66 82" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
-<g class="copa-fundo-anim">
-<path d="M20 53 C10 51 8 37 16 30 C14 18 26 9 39 11 C46 5 61 8 64 19 C75 21 78 36 69 45 C73 53 63 59 53 56 Z" fill="url(#gradCopaProfunda)" stroke="#143618" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="42" cy="86" rx="24" ry="2.8" fill="#1B5E20" opacity="0.16"/>
+<line x1="15" y1="85.5" x2="69" y2="85.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M21 85.5 L19 81.5 M24 85.5 L25 82 M60 85.5 L61 81.5 M63 85.5 L65 82.5" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
+<g class="copa-grano-anim">
+<path d="M21 56 C10 54 7 40 16 31 C13 18 26 8 40 10 C49 4 64 9 66 22 C76 26 77 42 66 50 C63 55 57 57 50 56 Z" fill="url(#gradCopaClean)" stroke="#1B5E20" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M21 29 C22 19 31 13 41 14" stroke="#F1F8E9" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+<path d="M46 55 C57 56 66 51 69 41 C65 48 56 52 46 52 Z" fill="#1B5E20" opacity="0.22"/>
 </g>
-<path d="M33 85 C37 78 38.5 67 38.5 52 L28 41 L30.5 39.5 L39 48.5 L40 34 L43 34 L43.5 47 L53 38 L55 40 L44.5 51 C44.5 67 46 78 51 85 Z" fill="url(#gradTroncoGrano)" stroke="#141A16" stroke-width="1.4" stroke-linejoin="round"/>
-<g class="copa-frente-anim">
-<path d="M16 48 C9 44 10 31 19 28 C21 19 32 16 38 22 C41 31 35 45 24 49 C20 50 18 49 16 48 Z" fill="url(#gradCopaMedia)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M46 47 C43 37 48 23 58 22 C68 21 74 32 69 41 C65 49 53 52 46 47 Z" fill="url(#gradCopaMedia)" stroke="#1B5E20" stroke-width="1.4" stroke-linejoin="round"/>
-<path d="M25 32 C21 22 29 11 41 11 C53 11 61 21 57 31 C53 39 30 40 25 32 Z" fill="url(#gradCopaLuz)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M31 21 C36 17 44 17 49 21" stroke="#2E7D32" stroke-width="1.3" stroke-linecap="round"/>
-<path d="M18 37 C22 34 27 34 30 37" stroke="#E8F5E9" stroke-width="1.2" stroke-linecap="round"/>
-<path d="M53 34 C57 31 62 32 64 35" stroke="#E8F5E9" stroke-width="1.2" stroke-linecap="round"/>
-<circle cx="34" cy="26" r="1.6" fill="#D4A359"/>
-<circle cx="51" cy="25" r="1.5" fill="#D4A359"/>
-<circle cx="24" cy="41" r="1.4" fill="#D4A359"/>
-<circle cx="60" cy="39" r="1.5" fill="#D4A359"/>
-</g>
+<path d="M35.5 85.5 C38 77 39 66 39 48 L30 39 L31.8 37.5 L39.5 45 L40.5 31 L43 31 L43.5 44 L51.5 36.5 L53 38 L44.5 47.5 C44.5 66 45.5 77 48.5 85.5 Z" fill="url(#gradTroncoClean)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
 </svg>
 </div>
 <div style="padding-top: 10px;">
