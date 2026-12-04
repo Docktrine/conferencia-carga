@@ -6534,7 +6534,8 @@ elif aba == "✅ Auditoria e Ajustes":
                             info_hdr["data_conf"] = m_dt.group(0)
                         m_pl = re.search(r"[A-Z]{3}[0-9][A-Z0-9][0-9]{2}", linha[140:])
                         if m_pl:
-                            info_hdr["placa"] = m_pl.group(0)                    elif linha.startswith("51.2") and len(linha) >= 45:
+                            info_hdr["placa"] = m_pl.group(0)                    
+                    elif linha.startswith("51.2") and len(linha) >= 45:
                         sku_atual = limpar_texto(linha[8:33])
                         blocos_12 = re.findall(r"\d{12}", linha[30:95])
                         if len(blocos_12) >= 3:
