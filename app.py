@@ -2555,6 +2555,92 @@ if aba == "🏠 Início":
                 <g opacity="0.30" fill="#1B5E20">
                     <rect class="eq-1" x="265" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="274" y="102" width="5" height="30" rx="1.5"/><rect class="eq-3" x="283" y="110" width="5" height="22" rx="1.5"/><rect class="eq-1" x="292" y="105" width="5" height="27" rx="1.5"/>
                     <rect class="eq-2" x="448" y="106" width="5" height="26" rx="1.5"/><rect class="eq-3" x="457" y="100" width="5" height="32" rx="1.5"/><rect class="eq-1" x="466" y="108" width="5" height="24" rx="1.5"/><rect class="eq-2" x="475" y="104" width="5" height="28" rx="1.5"/>
+                    <rect class="eq-3" x="625" y="108" width="5" height="24" rx="1.5"/><rect class="eq-1" x="634" y="101" width="5" height="31" rx="1.5"/><rect class="eq-2" x="643" y="109" width="5" height="23" rx="1.5"/><rect class="eq-3" x="652" y="104" width="5" height="28" rx="1.5"/>
+                </g>
+                <ellipse cx="460" cy="138" rx="380" ry="22" fill="url(#holofoteGrano)"/>
+                <polygon points="62,134 858,134 882,146 38,146" fill="url(#gradPalcoTopo)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
+                <rect x="38" y="146" width="844" height="6" rx="1" fill="url(#gradPalcoFrente)" stroke="#141A16" stroke-width="1.5"/>
+                <line x1="190" y1="134" x2="178" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
+                <line x1="345" y1="134" x2="339" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
+                <line x1="460" y1="134" x2="460" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
+                <line x1="575" y1="134" x2="581" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
+                <line x1="730" y1="134" x2="742" y2="146" stroke="#141A16" stroke-width="0.9" opacity="0.22"/>
+                <polygon points="78,141 102,141 106,146 74,146" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.3" stroke-linejoin="round"/>
+                <polygon points="818,141 842,141 846,146 814,146" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.3" stroke-linejoin="round"/>
+                <rect x="225" y="143" width="13" height="3" rx="1" fill="#1B5E20"/><rect x="385" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
+                <rect x="522" y="143" width="13" height="3" rx="1" fill="#1B5E20"/><rect x="682" y="143" width="13" height="3" rx="1" fill="#1B5E20"/>
+            </svg>
+
+            <svg class="nota-flut nf-1" width="18" height="22" viewBox="0 0 18 22" fill="none"><circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/></svg>
+            <svg class="nota-flut nf-2" width="16" height="20" viewBox="0 0 16 20" fill="none"><circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg class="nota-flut nf-3" width="18" height="22" viewBox="0 0 18 22" fill="none"><circle cx="5" cy="17" r="3" fill="#1B5E20"/><path d="M8 17 V4 L15 2 V14" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#1B5E20"/></svg>
+            <svg class="nota-flut nf-4" width="16" height="20" viewBox="0 0 16 20" fill="none"><circle cx="5" cy="15" r="3.2" fill="#1B5E20"/><path d="M8.2 15 V3 L14 5" stroke="#1B5E20" stroke-width="1.7" stroke-linecap="round"/></svg>
+
+            <!-- 1. BRÓCOLIS GUITARRISTA 3D -->
+            <div class="musico-box m-brocolis">
+                <svg width="82" height="84" viewBox="0 0 82 84" fill="none" style="overflow:visible;">
+                    <defs>
+                        <linearGradient id="gBrocCaule" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F7F5F0"/><stop offset="65%" stop-color="#E4DFD3"/><stop offset="100%" stop-color="#C8C1B2"/></linearGradient>
+                        <linearGradient id="gBrocCopaFundo" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+                        <linearGradient id="gBrocCopaFrente" x1="20%" y1="5%" x2="80%" y2="95%"><stop offset="0%" stop-color="#E8F5E9"/><stop offset="50%" stop-color="#A5D6A7"/><stop offset="100%" stop-color="#43A047"/></linearGradient>
+                        <linearGradient id="gGuitarra" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="55%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient>
+                    </defs>
+                    <ellipse cx="32" cy="81" rx="18" ry="2.8" fill="#141A16" opacity="0.20"/>
+                    <path d="M25 63 V79 M38 63 V79" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M20 80 H27 C27 77.5 22 77.5 20 80 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
+                    <path class="pe-batida" d="M36 80 H43 C43 77.5 38 77.5 36 80 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
+                    <g class="tronco-brocolis">
+                        <path d="M22 41 L24 65 H39 L41 41 Z" fill="url(#gBrocCaule)" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                        <g class="copa-brocolis">
+                            <circle cx="16" cy="31" r="10.5" fill="url(#gBrocCopaFundo)" stroke="#1B5E20" stroke-width="1.5"/>
+                            <circle cx="47" cy="31" r="10.5" fill="url(#gBrocCopaFundo)" stroke="#1B5E20" stroke-width="1.5"/>
+                            <circle cx="31.5" cy="21" r="12.5" fill="url(#gBrocCopaFundo)" stroke="#1B5E20" stroke-width="1.5"/>
+                            <path d="M12 40 C6 36 8 25 16 25 C18 16 28 13 33 18 C39 13 49 17 49 26 C56 28 56 38 49 41 Z" fill="url(#gBrocCopaFrente)" stroke="#1B5E20" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M19 22 C23 16 30 15 34 18" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+                            <path d="M20 28 C23 24 28 24 30 27 M36 29 C39 26 43 27 44 30" stroke="#1B5E20" stroke-width="1.3" stroke-linecap="round"/>
+                        </g>
+                        <path d="M22 46 H41" stroke="#141A16" stroke-width="1.4"/>
+                        <rect x="23" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
+                        <rect x="32.5" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
+                        <line x1="25" y1="46.5" x2="27" y2="48.5" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+                        <line x1="34.5" y1="46.5" x2="36.5" y2="48.5" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round"/>
+                        <path d="M29 53 Q32 56 35 53" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
+                        <g class="guitarra-anim">
+                            <path d="M18 59 C14 55 17 49 23 51 L33 54 C36 55 36 61 31 62 L22 62 C19 62 18 60 18 59 Z" fill="url(#gGuitarra)" stroke="#141A16" stroke-width="1.5"/>
+                            <circle cx="25" cy="56.5" r="2.2" fill="#E8F5E9" stroke="#141A16" stroke-width="0.9"/>
+                            <line x1="34" y1="54" x2="60" y2="43" stroke="#141A16" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M59 41 L64 39 L65 43 L60 45 Z" fill="#1B5E20" stroke="#141A16" stroke-width="1.2"/>
+                            <path d="M40 48 Q45 50 48 48" stroke="#141A16" stroke-width="1.5" stroke-linecap="round"/>
+                            <path class="palheta-brocolis" d="M23 48 Q19 54 25 58" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                        </g>
+                        <path class="onda-1" d="M67 35 C71 39 71 45 67 49" stroke="#1B5E20" stroke-width="1.5" stroke-linecap="round"/>
+                        <path class="onda-2" d="M72 31 C77 37 77 47 72 53" stroke="#4CAF50" stroke-width="1.3" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- 2. CENOURA VOCALISTA 3D -->
+            <div class="musico-box m-cenoura">
+                <svg width="74" height="88" viewBox="0 0 74 88" fill="none" style="overflow:visible;">
+                    <defs>
+                        <linearGradient id="gCenouraCorpo" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#FAF8F5"/><stop offset="55%" stop-color="#E6E1D5"/><stop offset="100%" stop-color="#C8C0B0"/></linearGradient>
+                        <linearGradient id="gCenouraFolha" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="60%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+                    </defs>
+                    <ellipse cx="30" cy="85" rx="16" ry="2.8" fill="#141A16" opacity="0.20"/>
+                    <path d="M24 66 V83 M35 66 V83" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M19 84 H26 C26 81.5 21 81.5 19 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
+                    <path class="pe-batida" d="M34 84 H41 C41 81.5 36 81.5 34 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.3"/>
+                    <line x1="54" y1="38" x2="54" y2="84" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                    <path d="M47 84 H61" stroke="#141A16" stroke-width="1.9" stroke-linecap="round"/>
+                    <circle cx="51" cy="36" r="4.2" fill="#1B5E20" stroke="#141A16" stroke-width="1.4"/>
+                    <line x1="48" y1="35" x2="54" y2="37" stroke="#E8F5E9" stroke-width="1"/>
+                    <path class="onda-1" d="M58 29 C62 33 62 39 58 43" stroke="#1B5E20" stroke-width="1.5" stroke-linecap="round"/>
+                    <g class="tronco-cenoura">
+                        <g class="topete-cenoura">
+                            <path d="M29 22 C22 10 14 12 19 22 Z" fill="url(#gCenouraFolha)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M30 22 C28 8 34 8 32 22 Z" fill="url(#gCenouraFolha)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M31 22 C38 10 45 13 39 22 Z" fill="url(#gCenouraFolha)" stroke="#1B5E20" stroke-width="1.5" stroke-linejoin="round"/>
+                        </g>
             <!-- 3. TOMATE BATERISTA 3D -->
             <div class="musico-box m-tomate">
                 <svg width="94" height="96" viewBox="0 -20 94 96" fill="none" style="overflow:visible;">
