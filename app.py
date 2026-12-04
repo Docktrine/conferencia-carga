@@ -6764,7 +6764,7 @@ elif aba == "✅ Auditoria e Ajustes":
                 btn_validar_clicado = False
                 if not ja_esta_validada:
                     with col_btn_val_aud:
-                        btn_validar_clicado = st.button("✅ Validar Pedido e Liberar para Expedição", type="primary", use_container_width=True)
+                        btn_validar_clicado = st.button("✅ Validar Pedido e Liberar para Expedição", type="primary", use_container_width=True, disabled=(erro_skus > 0))
 
                 if btn_validar_clicado:
                     df_plan_salvar = carregar_dados("planejamento")
