@@ -5327,7 +5327,7 @@ elif aba == "📥 Importação de Pedidos":
                         ped_i50_v = num_edi or "—"
 
                         col_card_i50, _ = st.columns((2.5, 1.5))
-                        with col_card_i50.container(border=True):
+                        with col_card_i50.container(border=False):
                             st.markdown(
                                 """
                                 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
