@@ -2094,8 +2094,71 @@ if aba == "🏠 Início":
 
     with c_topo_esq:
         import textwrap
+        eh_natal_ini = (datetime.now(FUSO_BR).month == 12)
+        css_natal_ini = """
+@keyframes piscaNatal1 {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); }
+    50% { opacity: 0.25; filter: none; }
+}
+@keyframes piscaNatal2 {
+    0%, 100% { opacity: 0.25; filter: none; }
+    50% { opacity: 1; filter: drop-shadow(0 0 3px #FF8A80); }
+}
+@keyframes brilhoEstrela {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.85)); }
+    50% { transform: scale(1.12); filter: drop-shadow(0 0 7px rgba(255, 238, 88, 1)); }
+}
+.luz-natal-1 { animation: piscaNatal1 1.6s ease-in-out infinite; }
+.luz-natal-2 { animation: piscaNatal2 1.6s ease-in-out infinite; }
+.estrela-natal-topo { transform-box: fill-box; transform-origin: center; animation: brilhoEstrela 2.2s ease-in-out infinite; }
+""" if eh_natal_ini else ""
+
+        enfeites_copa_natal = """
+<path d="M18 39 Q 43 49 69 37" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.55"/>
+<path d="M22 25 Q 44 33 64 23" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.55"/>
+<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
+<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
+<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<circle cx="29.8" cy="32.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
+<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaPerola)" stroke="#9E9E9E" stroke-width="0.8"/>
+<circle cx="53.8" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.9"/>
+<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
+<circle cx="42.8" cy="19.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
+<circle class="luz-natal-1" cx="20" cy="40" r="1.7" fill="#FFEB3B"/>
+<circle class="luz-natal-2" cx="33" cy="43" r="1.7" fill="#FF5252"/>
+<circle class="luz-natal-1" cx="52" cy="42" r="1.7" fill="#40C4FF"/>
+<circle class="luz-natal-2" cx="66" cy="38" r="1.7" fill="#FFEB3B"/>
+<circle class="luz-natal-2" cx="27" cy="26" r="1.6" fill="#FF5252"/>
+<circle class="luz-natal-1" cx="44" cy="28" r="1.6" fill="#FFEB3B"/>
+<circle class="luz-natal-2" cx="59" cy="24" r="1.6" fill="#69F0AE"/>
+<g class="estrela-natal-topo">
+    <polygon points="48,1 50.1,5.6 55,6.2 51.4,9.6 52.3,14.5 48,12.1 43.7,14.5 44.6,9.6 41,6.2 45.9,5.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="1" stroke-linejoin="round"/>
+    <circle cx="46.8" cy="6.2" r="1.1" fill="#FFFFFF" opacity="0.9"/>
+</g>
+""" if eh_natal_ini else ""
+
+        presentes_base_natal = """
+<g>
+    <rect x="21" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradPresenteVermelho)" stroke="#141A16" stroke-width="1.2"/>
+    <rect x="20" y="75.5" width="13" height="2.6" rx="0.8" fill="#E53935" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="25.3" y="75.5" width="2.4" height="12" fill="#FFD54F"/>
+    <path d="M26.5 75.5 C24 72.5 22 73.5 24.5 75.5 M26.5 75.5 C29 72.5 31 73.5 28.5 75.5" stroke="#FBC02D" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <rect x="52.5" y="75.5" width="13" height="12" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.2"/>
+    <rect x="51.5" y="73.3" width="15" height="2.8" rx="0.8" fill="#43A047" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="57.7" y="73.3" width="2.6" height="14.2" fill="#FFD54F"/>
+    <path d="M59 73.3 C56.2 70 54 71.2 56.8 73.3 M59 73.3 C61.8 70 64 71.2 61.2 73.3" stroke="#FBC02D" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <rect x="61.5" y="80.5" width="9.5" height="7" rx="1" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="65.2" y="80.5" width="2" height="7" fill="#D32F2F"/>
+    <path d="M66.2 80.5 C64.2 78.3 63 79.2 65 80.5 M66.2 80.5 C68.2 78.3 69.4 79.2 67.4 80.5" stroke="#D32F2F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</g>
+""" if eh_natal_ini else ""
         html_saudacao_grano = textwrap.dedent(f"""
 <style>
+{css_natal_ini}
 @keyframes pulsoVivoGrano {{
     0%, 100% {{ transform: scale(1); opacity: 1; }}
     50% {{ transform: scale(1.32); opacity: 0.55; }}
@@ -2189,12 +2252,17 @@ if aba == "🏠 Início":
 </div>
 <div style="display:flex; align-items:center; position:relative; z-index:1;">
 <div class="arvore-box-grano">
-<svg width="88" height="94" viewBox="0 0 88 94" fill="none">
+<svg width="88" height="94" viewBox="0 0 88 94" fill="none" style="overflow:visible;">
 <defs>
 <linearGradient id="gradCopaFundo" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
 <linearGradient id="gradCopaMeio" x1="15%" y1="10%" x2="85%" y2="95%"><stop offset="0%" stop-color="#C8E6C9"/><stop offset="50%" stop-color="#81C784"/><stop offset="100%" stop-color="#388E3C"/></linearGradient>
 <linearGradient id="gradCopaTopo" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#E8F5E9"/><stop offset="100%" stop-color="#A5D6A7"/></linearGradient>
 <linearGradient id="gradTroncoForte" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#795548"/><stop offset="55%" stop-color="#5D4037"/><stop offset="100%" stop-color="#3E2723"/></linearGradient>
+<radialGradient id="gradBolaVermelha" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FF8A80"/><stop offset="55%" stop-color="#E53935"/><stop offset="100%" stop-color="#8E0000"/></radialGradient>
+<radialGradient id="gradBolaDourada" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="55%" stop-color="#FBC02D"/><stop offset="100%" stop-color="#F57F17"/></radialGradient>
+<radialGradient id="gradBolaPerola" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F5F5F5"/><stop offset="100%" stop-color="#BDBDBD"/></radialGradient>
+<linearGradient id="gradPresenteVermelho" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/></linearGradient>
+<linearGradient id="gradPresenteVerde" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient>
 </defs>
 <ellipse cx="44" cy="88" rx="28" ry="3.2" fill="#1B5E20" opacity="0.18"/>
 <line x1="13" y1="87.5" x2="75" y2="87.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
@@ -2205,9 +2273,11 @@ if aba == "🏠 Início":
 <path d="M25 28 C24 17 36 10 47 13 C55 10 64 16 64 25 C55 21 37 21 25 28 Z" fill="url(#gradCopaTopo)" opacity="0.9"/>
 <path d="M23 28 C25 18 34 13 44 14" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" opacity="0.85"/>
 <path d="M22 56 C34 59 54 59 67 51 C61 57 44 60 22 56 Z" fill="#1B5E20" opacity="0.28"/>
+{enfeites_copa_natal}
 </g>
 <path d="M33.5 87.5 C37.5 79 39 67 39 48 L27 38 L29 36.2 L39.5 44.5 L41 29 L44 29 L44.8 43.5 L55.5 35.5 L57.2 37.2 L46 47.5 C46 67 47.5 79 52.5 87.5 Z" fill="url(#gradTroncoForte)" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
 <path d="M41.5 84 V53 M44.2 82 V57" stroke="#3E2723" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
+{presentes_base_natal}
 </svg>
 </div>
 <div style="padding-top: 10px;">
