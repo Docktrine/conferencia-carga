@@ -5343,6 +5343,7 @@ elif aba == "📥 Importação de Pedidos":
                             k_50_1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📁 Arquivo</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{arq_p.name}</div></div>", unsafe_allow_html=True)
                             k_50_2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📦 Pedido EDI</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{ped_i50_v}</div></div>", unsafe_allow_html=True)
                             k_50_3.markdown(f"<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>🏷️ Volume Pedido</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>{skus_i50_u} SKU(s) • {vol_i50_t:,} un.</div></div>".replace(",", "."), unsafe_allow_html=True)
+                        st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)
 
                         st.dataframe(
                             df_ag.rename(columns={"codigo": "SKU", "produto": "Produto (Histórico)", "pedido_real": "Qtd Pedida"}),
@@ -6617,7 +6618,7 @@ elif aba == "✅ Auditoria e Ajustes":
                     dt_edi_v = hdr_i51["data_conf"] or "—"
 
                     col_card_i51, _ = st.columns((2.5, 1.5))
-                    with col_card_i51.container(border=True):
+                    with col_card_i51.container(border=False):
                         st.markdown(
                             """
                             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
@@ -6634,6 +6635,7 @@ elif aba == "✅ Auditoria e Ajustes":
                         k_i2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚛 Placa</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{placa_edi_v}</div></div>", unsafe_allow_html=True)
                         k_i3.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🕒 Conferido em</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{dt_edi_v}</div></div>", unsafe_allow_html=True)
                         k_i4.markdown(f"<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>🏷️ Volume Retorno</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>{skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</div></div>".replace(",", "."), unsafe_allow_html=True)
+                    st.markdown("<div style='height: 12px;'></div>", unsafe_allow_html=True)                
                 else:                
                     df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.lower().endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
                     cols_cli = list(df_cli.columns)
