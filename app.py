@@ -2092,14 +2092,22 @@ if aba == "🏠 Início":
     0%, 100% {{ transform: scale(1); opacity: 1; }}
     50% {{ transform: scale(1.32); opacity: 0.55; }}
 }}
-@keyframes balancoCopaGrano {{
-    0%, 100% {{ transform: rotate(-1.3deg); }}
-    50% {{ transform: rotate(2.0deg); }}
+@keyframes chacoalhadaCopaGrano {{
+    0%   {{ transform: rotate(0deg) skewX(0deg); }}
+    12%  {{ transform: rotate(4.8deg) skewX(-2.2deg); }}
+    18%  {{ transform: rotate(2.2deg) skewX(1.2deg); }}
+    24%  {{ transform: rotate(5.4deg) skewX(-2.5deg); }}
+    30%  {{ transform: rotate(2.6deg) skewX(1.0deg); }}
+    36%  {{ transform: rotate(4.2deg) skewX(-1.5deg); }}
+    52%  {{ transform: rotate(-1.8deg) skewX(0.8deg); }}
+    68%  {{ transform: rotate(1.2deg) skewX(-0.5deg); }}
+    82%  {{ transform: rotate(-0.6deg) skewX(0.3deg); }}
+    100% {{ transform: rotate(0deg) skewX(0deg); }}
 }}
 @keyframes rastroBrisaGrano {{
     0% {{ stroke-dashoffset: 340; opacity: 0; }}
-    20% {{ opacity: 0.32; }}
-    80% {{ opacity: 0.25; }}
+    20% {{ opacity: 0.34; }}
+    80% {{ opacity: 0.26; }}
     100% {{ stroke-dashoffset: -340; opacity: 0; }}
 }}
 @keyframes deslizeVento1 {{
@@ -2149,7 +2157,7 @@ if aba == "🏠 Início":
 .linha-brisa-1 {{ stroke-dasharray: 110 230; animation: rastroBrisaGrano 7.5s linear infinite; }}
 .linha-brisa-2 {{ stroke-dasharray: 85 255; animation: rastroBrisaGrano 8.8s linear 2.6s infinite; }}
 .arvore-box-grano {{ position: relative; width: 84px; height: 92px; margin-right: 14px; flex-shrink: 0; }}
-.copa-grano-anim {{ transform-box: fill-box; transform-origin: 50% 94%; animation: balancoCopaGrano 5.2s ease-in-out infinite; }}
+.copa-grano-anim {{ transform-origin: 42px 54px; animation: chacoalhadaCopaGrano 4.2s ease-in-out infinite; }}
 .folha-trilha-1 {{ position: absolute; left: 0; top: 0; animation: deslizeVento1 11.5s linear infinite; }}
 .folha-trilha-2 {{ position: absolute; left: 0; top: 0; animation: deslizeVento2 12.8s linear 2.9s infinite; }}
 .folha-trilha-3 {{ position: absolute; left: 0; top: 0; animation: deslizeVento3 12.0s linear 5.8s infinite; }}
