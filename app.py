@@ -2126,17 +2126,23 @@ if aba == "🏠 Início":
     85%  {{ opacity: 0.78; transform: translateX(230px) scale(1); }}
     100% {{ opacity: 0; transform: translateX(270px) scale(0.80); }}
 }}
-@keyframes flutuarOndaA {{
-    0%, 100% {{ transform: translateY(18px) rotate(-12deg) rotateX(0deg); }}
-    50%      {{ transform: translateY(42px) rotate(22deg) rotateX(24deg); }}
+@keyframes piruetaBrisa1 {{
+    0%   {{ transform: perspective(360px) translateY(18px) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }}
+    28%  {{ transform: perspective(360px) translateY(44px) rotateX(110deg) rotateY(85deg) rotateZ(125deg); }}
+    62%  {{ transform: perspective(360px) translateY(14px) rotateX(240deg) rotateY(210deg) rotateZ(250deg); }}
+    100% {{ transform: perspective(360px) translateY(36px) rotateX(360deg) rotateY(360deg) rotateZ(360deg); }}
 }}
-@keyframes flutuarOndaB {{
-    0%, 100% {{ transform: translateY(36px) rotate(16deg) rotateY(0deg); }}
-    50%      {{ transform: translateY(14px) rotate(-20deg) rotateY(26deg); }}
+@keyframes piruetaBrisa2 {{
+    0%   {{ transform: perspective(360px) translateY(36px) rotateX(20deg) rotateY(0deg) rotateZ(0deg); }}
+    34%  {{ transform: perspective(360px) translateY(14px) rotateX(-130deg) rotateY(120deg) rotateZ(-140deg); }}
+    70%  {{ transform: perspective(360px) translateY(46px) rotateX(-260deg) rotateY(250deg) rotateZ(-275deg); }}
+    100% {{ transform: perspective(360px) translateY(24px) rotateX(-340deg) rotateY(360deg) rotateZ(-360deg); }}
 }}
-@keyframes flutuarOndaC {{
-    0%, 100% {{ transform: translateY(14px) rotate(-10deg) rotateX(12deg); }}
-    50%      {{ transform: translateY(44px) rotate(24deg) rotateX(-20deg); }}
+@keyframes piruetaBrisa3 {{
+    0%   {{ transform: perspective(360px) translateY(14px) rotateX(0deg) rotateY(15deg) rotateZ(10deg); }}
+    38%  {{ transform: perspective(360px) translateY(46px) rotateX(145deg) rotateY(-110deg) rotateZ(165deg); }}
+    76%  {{ transform: perspective(360px) translateY(20px) rotateX(275deg) rotateY(-240deg) rotateZ(290deg); }}
+    100% {{ transform: perspective(360px) translateY(38px) rotateX(360deg) rotateY(-345deg) rotateZ(370deg); }}
 }}
 .saudacao-wrap-grano {{ position: relative; padding-top: 6px; overflow: visible; }}
 .vento-overlay-grano {{ position: absolute; left: 0; top: 0; width: 375px; height: 92px; pointer-events: none; z-index: 4; overflow: visible; }}
@@ -2148,10 +2154,10 @@ if aba == "🏠 Início":
 .folha-trilha-2 {{ position: absolute; left: 0; top: 0; animation: deslizeVento2 12.8s linear 2.9s infinite; }}
 .folha-trilha-3 {{ position: absolute; left: 0; top: 0; animation: deslizeVento3 12.0s linear 5.8s infinite; }}
 .folha-trilha-4 {{ position: absolute; left: 0; top: 0; animation: deslizeVento4 10.8s linear 8.5s infinite; }}
-.folha-giro-1 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.16)); animation: flutuarOndaA 4.8s ease-in-out infinite; }}
-.folha-giro-2 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaB 5.4s ease-in-out infinite; }}
-.folha-giro-3 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: flutuarOndaC 5.0s ease-in-out infinite; }}
-.folha-giro-4 {{ display: block; filter: drop-shadow(0 2px 2px rgba(20,26,22,0.12)); animation: flutuarOndaB 4.6s ease-in-out infinite; }}
+.folha-giro-1 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.16)); animation: piruetaBrisa1 5.6s ease-in-out infinite; }}
+.folha-giro-2 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: piruetaBrisa2 6.4s ease-in-out infinite; }}
+.folha-giro-3 {{ display: block; filter: drop-shadow(0 2px 3px rgba(20,26,22,0.14)); animation: piruetaBrisa3 5.9s ease-in-out infinite; }}
+.folha-giro-4 {{ display: block; filter: drop-shadow(0 2px 2px rgba(20,26,22,0.12)); animation: piruetaBrisa2 5.1s ease-in-out infinite; }}
 .ponto-vivo-grano {{ display: inline-block; width: 12px; height: 12px; border-radius: 50%; background-color: #2E7D32; box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.18); animation: pulsoVivoGrano 2.2s ease-in-out infinite; flex-shrink: 0; }}
 </style>
 <div class="saudacao-wrap-grano">
