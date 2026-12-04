@@ -5246,8 +5246,8 @@ elif aba == "📥 Importação de Pedidos":
         col_up_imp_card, _ = st.columns((1.6, 1.4))
         with col_up_imp_card.container(border=True):
             arquivos_pedidos = st.file_uploader(
-                "Suba o(s) Excel/CSV do(s) pedido(s):",
-                type=["xlsx", "xls", "csv"],
+                "Suba o(s) Excel/CSV/TXT (i50) do(s) pedido(s):",
+                type=["xlsx", "xls", "csv", "txt"],
                 accept_multiple_files=True,
                 key=f"uploader_pedido_{st.session_state.upload_key}"
             )
