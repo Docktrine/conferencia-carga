@@ -6663,7 +6663,9 @@ elif aba == "✅ Auditoria e Ajustes":
                             lote_divergente = True
 
                         tag_corte_status = " [✂️ ITEM COM CORTE]" if item_cortado else ""
-
+                        
+                        if "⚠️ ITEM APENAS NO ARQUIVO DO CLIENTE" in prod_str:
+                            return f"🚨 ITEM FORA DO PEDIDO (Consta apenas no retorno do operador/cliente){tag_corte_status}"
                         if pedido == bipado == cliente:
                             if lote_divergente:
                                 return f"⚠️ QTD OK, MAS LOTE DIVERGENTE (Conferente x Cliente){tag_corte_status}"
