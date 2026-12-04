@@ -6582,15 +6582,29 @@ elif aba == "✅ Auditoria e Ajustes":
                 if eh_txt_i51:
                     hdr_i51, df_cli_i51 = extrair_retorno_i51_txt(arq_cliente)
                     c_lote = "LOTE_EDI_I51"
-                    det_hdr = []
-                    if hdr_i51["pedido_edi"]:
-                        det_hdr.append(f"Pedido EDI: **{hdr_i51['pedido_edi']}**")
-                    if hdr_i51["placa"]:
-                        det_hdr.append(f"Placa: **{hdr_i51['placa']}**")
-                    if hdr_i51["data_conf"]:
-                        det_hdr.append(f"Conferido em: **{hdr_i51['data_conf']}**")
-                    resumo_hdr_str = " | ".join(det_hdr) if det_hdr else "Layout posicional 51.2 / 51.3"
-                    st.info(f"📄 **Retorno EDI (i51) detectado:** {resumo_hdr_str}")
+                    skus_i51_unicos = int(df_cli_i51["codigo"].nunique()) if not df_cli_i51.empty else 0
+                    vol_i51_tot = int(df_cli_i51["informado_cliente"].sum()) if not df_cli_i51.empty else 0
+                    ped_edi_v = hdr_i51["pedido_edi"] or "—"
+                    placa_edi_v = hdr_i51["placa"] or "—"
+                    dt_edi_v = hdr_i51["data_conf"] or "—"
+
+                    st.markdown(
+                        f"""
+                        <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:12px 18px; margin:8px 0 12px 0; box-shadow:0 4px 12px rgba(20,26,22,0.12); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <span style="background:#2E7D32; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:4px 10px; border-radius:8px; letter-spacing:0.05em; text-transform:uppercase;">📄 Retorno EDI (i51)</span>
+                                <span style="color:#E6E1D6; font-size:0.84rem; font-weight:600;">Arquivo lido com sucesso</span>
+                            </div>
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">📦 Pedido EDI: <b style="color:#A5D6A7;">{ped_edi_v}</b></span>
+                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">🚛 Placa: <b style="color:#A5D6A7;">{placa_edi_v}</b></span>
+                                <span style="background:rgba(255,255,255,0.08); border:1px solid rgba(165,214,167,0.35); color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem;">🕒 Conferido: <b style="color:#A5D6A7;">{dt_edi_v}</b></span>
+                                <span style="background:#1B5E20; border:1px solid #4CAF50; color:#FFFFFF; padding:4px 11px; border-radius:8px; font-size:0.78rem; font-weight:700;">🏷️ {skus_i51_unicos} SKU(s) • {vol_i51_tot:,} un.</span>
+                            </div>
+                        </div>
+                        """.replace(",", "."),
+                        unsafe_allow_html=True
+                    )
                 else:                
                     df_cli = pd.read_csv(arq_cliente, sep=None, engine="python", dtype=str) if arq_cliente.name.lower().endswith(".csv") else pd.read_excel(arq_cliente, dtype=str)
                     cols_cli = list(df_cli.columns)
