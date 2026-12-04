@@ -6587,6 +6587,11 @@ elif aba == "✅ Auditoria e Ajustes":
 
                 with col_aud_dir:
                     arq_cliente = st.file_uploader("Retorno do operador / cliente (Excel, CSV ou TXT i51):", type=["xlsx", "xls", "csv", "txt"], key="up_cli_aud")
+            chave_aud_atual = f"{carga_selecionada}|{arq_cliente.name if arq_cliente else ''}|{arq_cliente.size if arq_cliente else 0}"
+            if st.session_state.get("_chave_aud_anterior") != chave_aud_atual:
+                st.session_state.pop("relatorio_final", None)
+                st.session_state["_chave_aud_anterior"] = chave_aud_atual
+                    
 
             df_carga_aud = df_todas_cargas[df_todas_cargas["id_carga"] == carga_selecionada]
             if carga_possui_corte(df_carga_aud):
