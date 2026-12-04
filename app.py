@@ -6537,16 +6537,16 @@ elif aba == "✅ Auditoria e Ajustes":
                             info_hdr["placa"] = m_pl.group(0)                    
                     elif linha.startswith("51.2") and len(linha) >= 45:
                         sku_atual = limpar_texto(linha[8:33])
-                        blocos_12 = re.findall(r"\d{12}", linha[30:95])
-                        if len(blocos_12) >= 3:
-                            qtd_at = int(round(int(blocos_12[2]) / 100000))
-                        elif len(blocos_12) >= 1:
-                            qtd_at = int(round(int(blocos_12[-1]) / 100000))
+                        blocos_12 = re.findall(r"\d{12}", linha[30:100])
+                        if len(blocos_12) >= 4:
+                            qtd_at = int(round(int(blocos_12[3]) / 100000))
+                        elif len(blocos_12) >= 2:
+                            qtd_at = int(round(int(blocos_12[1]) / 100000))
                         else:
                             qtd_raw = linha[57:69].strip()
                             qtd_at = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
                         if sku_atual:
-                            registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": "N/I"})
+                            registros.append({"codigo": sku_atual, "informado_cliente": qtd_at, "lote_cli": ""})
                     elif linha.startswith("51.3") and sku_atual:
                         m_lote = re.search(r"\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}:\d{2}\s*\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}:\d{2}\s*([A-Za-z0-9\-/]+)", linha)
                         lote_v = limpar_texto(m_lote.group(1)) if m_lote else (limpar_texto(linha[105:135]) if len(linha) > 105 else "")
