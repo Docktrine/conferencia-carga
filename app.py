@@ -5408,29 +5408,6 @@ elif aba == "🚚 Planejamento Logística":
                         unsafe_allow_html=True
                     )
 
-            st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#1B5E20; margin:10px 0 6px 2px;'>📋 Visão em Tabela (Sem Valores)</div>", unsafe_allow_html=True)
-            renderizar_tabela_wms(
-                df_tr_limpo,
-                "espelho_transportadora_tab",
-                use_container_width=True,
-                hide_index=True,
-                column_config={
-                    "Data": st.column_config.TextColumn("📅 Data", width="small"),
-                    "Hora": st.column_config.TextColumn("⏰ Hora", width="small"),
-                    "Local de Carregamento": st.column_config.TextColumn("🏭 Local", width="small"),
-                    "Ordem de Carregamento": st.column_config.TextColumn("📄 Ordem", width="small"),
-                    "Nº Pedido": st.column_config.TextColumn("📦 Pedido", width="medium"),
-                    "Cliente": st.column_config.TextColumn("🏢 Cliente", width="medium"),
-                    "Transportadora": st.column_config.TextColumn("🚚 Transportadora", width="medium"),
-                    "Placa do veículo": st.column_config.TextColumn("🚛 Placa", width="small"),
-                    "Tipo de Veículo": st.column_config.TextColumn("🚐 Veículo", width="small"),
-                    "UF": st.column_config.TextColumn("🗺️ UF", width="small"),
-                    "Cidade": st.column_config.TextColumn("📍 Cidade", width="medium"),
-                    "Data da entrega": st.column_config.TextColumn("🏁 Entrega", width="small"),
-                    "Status": st.column_config.TextColumn("🚦 Status", width="medium"),
-                }
-            )
-
 elif aba == "📥 Importação de Pedidos":
     st.markdown(
         """
