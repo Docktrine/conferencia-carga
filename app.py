@@ -5277,69 +5277,6 @@ elif aba == "🚚 Planejamento Logística":
                     <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🚚 Programação de Embarque — Espelho Transportadora</span>
                     <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Uso Externo • Sem Valores</span>
                 </div>
-                <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Visualização limpa com data, local, veículo, placa e pedidos para envio à transportadora (valores comerciais e de frete ocultos).</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-        df_tr_base = df_plan[df_plan["Nº Pedido"].astype(str).str.strip() != ""].copy()
-
-        if df_tr_base.empty:
-            st.info("Nenhum pedido programado disponível para exibir.")
-        else:
-            ft1, ft2, ft3 = st.columns((1.5, 1.3, 1.2), gap="small")
-            transp_opcoes = sorted([str(t).strip() for t in df_tr_base["Transportadora"].dropna().unique().tolist() if str(t).strip() != ""])
-            datas_tr_opcoes = sorted(
-                [str(d).strip() for d in df_tr_base["Data"].dropna().unique().tolist() if str(d).strip() != ""],
-                key=lambda x: interpretar_data_br(x) or datetime.max.date()
-            )
-            locais_tr_opcoes = sorted([str(l).strip() for l in df_tr_base["Local de Carregamento"].dropna().unique().tolist() if str(l).strip() != ""])
-
-            sel_tr_transp = ft1.multiselect("🚚 Transportadora:", options=transp_opcoes, default=[], placeholder="Todas as transportadoras...", key="filtro_espelho_transp")
-            sel_tr_data = ft2.multiselect("📅 Data Carregamento:", options=datas_tr_opcoes, default=[], placeholder="Todas as datas...", key="filtro_espelho_data")
-            sel_tr_local = ft3.multiselect("🏭 Local de Carregamento:", options=locais_tr_opcoes, default=[], placeholder="Todos os locais...", key="filtro_espelho_local")
-
-            if sel_tr_transp:
-                df_tr_base = df_tr_base[df_tr_base["Transportadora"].isin(sel_tr_transp)]
-            if sel_tr_data:
-                df_tr_base = df_tr_base[df_tr_base["Data"].isin(sel_tr_data)]
-            if sel_tr_local:
-                df_tr_base = df_tr_base[df_tr_base["Local de Carregamento"].isin(sel_tr_local)]
-
-            cols_espelho_tr = [
-                "Data", "Hora", "Local de Carregamento", "Ordem de Carregamento",
-                "Nº Pedido", "Cliente", "Transportadora", "Placa do veículo",
-                "Tipo de Veículo", "UF", "Cidade", "Data da entrega", "Observação", "Status"
-            ]
-            for c_chk_tr in cols_espelho_tr:
-                if c_chk_tr not in df_tr_base.columns:
-                    df_tr_base[c_chk_tr] = ""
-            df_tr_limpo = df_tr_base[cols_espelho_tr].fillna("").copy()
-
-            c_res_tr, c_dl_tr = st.columns((2.8, 1.2), vertical_alignment="center")
-            c_res_tr.markdown(f"📦 **{len(df_tr_limpo)} programação(ões)** pronta(s) para apresentação (valores comerciais ocultos).")
-
-            buf_tr_xlsx = io.BytesIO()
-            with pd.ExcelWriter(buf_tr_xlsx, engine="openpyxl") as writer:
-                df_tr_limpo.drop(columns=["Status"], errors="ignore").to_excel(writer, index=False, sheet_name="Programacao_Transportadora")
-            c_dl_tr.download_button(
-                label="📥 Baixar Excel Transportadora (.xlsx)",
-                data=buf_tr_xlsx.getvalue(),
-                file_name=f"Programacao_Transportadora_{datetime.now(FUSO_BR).strftime('%d%m%Y')}.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                type="primary",
-                use_container_width=True,
-                key="btn_dl_espelho_transp"
-            )
-    with sub_tr:
-        st.markdown(
-            """
-            <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 4px 12px rgba(20,26,22,0.12);">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🚚 Programação de Embarque — Espelho Transportadora</span>
-                    <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:0.05em;">Uso Externo • Sem Valores</span>
-                </div>
                 <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Visualização limpa com data, local, veículo, placa e pedidos para envio à transportadora (valores financeiros e observações internas ocultos).</div>
             </div>
             """,
