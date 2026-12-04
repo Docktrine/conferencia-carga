@@ -1785,35 +1785,43 @@ def _ao_mudar_guia():
             st.session_state["_ts_origem_x"] = agora_ms
             st.session_state.aba_ativa = mod_escolhido
 
+st.markdown(
+    """
+    <style>
+    div[data-testid="stDecoration"] {
+        display: none !important;
+    }
+    header[data-testid="stHeader"] {
+        background-color: #141A16 !important;
+        border-bottom: none !important;
+        height: 2.95rem !important;
+        left: 0 !important;
+        width: 100vw !important;
+        z-index: 999995 !important;
+        pointer-events: none !important;
+    }
+    section[data-testid="stSidebar"][aria-expanded="true"] {
+        top: 2.95rem !important;
+        height: calc(100vh - 2.95rem) !important;
+    }
+    section[data-testid="stSidebar"],
+    section[data-testid="stSidebar"] > div {
+        border-right: none !important;
+    }        
+    header[data-testid="stHeader"] *,
+    header[data-testid="stHeader"] button {
+        pointer-events: auto !important;
+        color: #E8EDE9 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
 if len(abas_nav) > 1:
     st.markdown(
         """
         <style>
-        div[data-testid="stDecoration"] {
-            display: none !important;
-        }
-        header[data-testid="stHeader"] {
-            background-color: #141A16 !important;
-            border-bottom: none !important;
-            height: 2.95rem !important;
-            left: 0 !important;
-            width: 100vw !important;
-            z-index: 999995 !important;
-            pointer-events: none !important;
-        }
-        section[data-testid="stSidebar"][aria-expanded="true"] {
-            top: 2.95rem !important;
-            height: calc(100vh - 2.95rem) !important;
-        }
-        section[data-testid="stSidebar"],
-        section[data-testid="stSidebar"] > div {
-            border-right: none !important;
-        }        
-        header[data-testid="stHeader"] *,
-        header[data-testid="stHeader"] button {
-            pointer-events: auto !important;
-            color: #E8EDE9 !important;
-        }
 
         div[data-testid="stMainBlockContainer"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-nav_guia_"]) {
             position: fixed !important;
