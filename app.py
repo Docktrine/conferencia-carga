@@ -2222,44 +2222,92 @@ if aba == "🏠 Início":
 """
         elif tema_arvore == "ANO_NOVO":
             css_natal_ini = """
-@keyframes fogoEstouro1 { 0%, 100% { transform: scale(0.75); opacity: 0.3; } 45% { transform: scale(1.22); opacity: 1; } }
-@keyframes fogoEstouro2 { 0%, 100% { transform: scale(1.18); opacity: 1; } 50% { transform: scale(0.72); opacity: 0.25; } }
-@keyframes faiscaPisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes fogoEstouro1 {
+    0%   { transform: scale(0.2); opacity: 0; }
+    25%  { transform: scale(1.15); opacity: 1; }
+    70%  { transform: scale(1.25); opacity: 0.9; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+@keyframes fogoEstouro2 {
+    0%, 20% { transform: scale(0.2); opacity: 0; }
+    45%     { transform: scale(1.15); opacity: 1; }
+    85%     { transform: scale(1.25); opacity: 0.85; }
+    100%    { transform: scale(1.3); opacity: 0; }
+}
+@keyframes faiscaCai1 {
+    0%, 20% { transform: translateY(0px) scale(0.5); opacity: 0; }
+    35%     { opacity: 1; transform: translateY(3px) scale(1); }
+    100%    { transform: translateY(16px) scale(0.4); opacity: 0; }
+}
+@keyframes faiscaCai2 {
+    0%, 35% { transform: translateY(0px) scale(0.5); opacity: 0; }
+    50%     { opacity: 1; transform: translateY(3px) scale(1); }
+    100%    { transform: translateY(15px) scale(0.4); opacity: 0; }
+}
 @keyframes rolhaVoa { 0%, 100% { transform: translate(0px, 0px) rotate(0deg); } 50% { transform: translate(-3px, -5px) rotate(-25deg); } }
 @keyframes brindeTacaEsq { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
 @keyframes brindeTacaDir { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
-.fogo-an-1 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro1 1.8s ease-in-out infinite; }
-.fogo-an-2 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro2 2.1s ease-in-out infinite; }
-.faisca-an { animation: faiscaPisca 1.3s ease-in-out infinite; }
+.fogo-ceu-1 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro1 2.4s ease-out infinite; }
+.fogo-ceu-2 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro2 2.4s ease-out infinite; }
+.faisca-caindo-1 { transform-box: fill-box; transform-origin: center; animation: faiscaCai1 2.4s ease-in infinite; }
+.faisca-caindo-2 { transform-box: fill-box; transform-origin: center; animation: faiscaCai2 2.4s ease-in infinite; }
 .rolha-an { transform-box: fill-box; transform-origin: center; animation: rolhaVoa 1.9s ease-in-out infinite; }
 .taca-an-esq { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaEsq 1.8s ease-in-out infinite; }
 .taca-an-dir { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaDir 1.8s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M15 44 Q 44 35 72 45" stroke="#FBC02D" stroke-width="1.3" stroke-dasharray="3 2" fill="none" opacity="0.85"/>
-<path d="M21 30 Q 43 22 65 31" stroke="#FFFFFF" stroke-width="1.1" stroke-dasharray="2.5 2" fill="none" opacity="0.85"/>
-<g class="fogo-an-1" stroke="#FFD54F" stroke-width="1.3" stroke-linecap="round">
-    <line x1="25" y1="22" x2="25" y2="32"/><line x1="20" y1="27" x2="30" y2="27"/>
-    <line x1="21.5" y1="23.5" x2="28.5" y2="30.5"/><line x1="28.5" y1="23.5" x2="21.5" y2="30.5"/>
-    <circle cx="25" cy="27" r="1.4" fill="#FFFFFF" stroke="none"/>
+<g>
+    <path d="M12 37 Q 44 48 75 35 L73 43 Q 44 55 14 45 Z" fill="#141A16" stroke="#FFD54F" stroke-width="1" stroke-linejoin="round"/>
+    <text x="44" y="45.2" text-anchor="middle" font-family="sans-serif" font-size="6.2" font-weight="900" fill="#FFD54F" letter-spacing="0.8">FELIZ ANO NOVO</text>
 </g>
-<g class="fogo-an-2" stroke="#40C4FF" stroke-width="1.3" stroke-linecap="round">
-    <line x1="60" y1="34" x2="60" y2="44"/><line x1="55" y1="39" x2="65" y2="39"/>
-    <line x1="56.5" y1="35.5" x2="63.5" y2="42.5"/><line x1="63.5" y1="35.5" x2="56.5" y2="42.5"/>
-    <circle cx="60" cy="39" r="1.4" fill="#FFF9C4" stroke="none"/>
+<polygon points="43,19 44.5,22.2 48,22.7 45.5,25.1 46.1,28.5 43,26.9 39.9,28.5 40.5,25.1 38,22.7 41.5,22.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
+<rect x="23" y="49" width="3.8" height="2" rx="0.5" transform="rotate(-20 23 49)" fill="#FFD54F" stroke="#141A16" stroke-width="0.5"/>
+<rect x="59" y="48" width="3.8" height="2" rx="0.5" transform="rotate(22 59 48)" fill="#FF4081" stroke="#141A16" stroke-width="0.5"/>
+
+<!-- FOGO CENTRAL ACIMA DA COPA (DOURADO/LARANJA) -->
+<g class="fogo-ceu-1" stroke-linecap="round">
+    <line x1="46" y1="-15" x2="46" y2="-1" stroke="#E65100" stroke-width="2.1"/>
+    <line x1="39" y1="-8" x2="53" y2="-8" stroke="#E65100" stroke-width="2.1"/>
+    <line x1="41" y1="-13" x2="51" y2="-3" stroke="#FFD54F" stroke-width="1.7"/>
+    <line x1="51" y1="-13" x2="41" y2="-3" stroke="#FFD54F" stroke-width="1.7"/>
+    <circle cx="46" cy="-8" r="2.3" fill="#FFF9C4" stroke="#141A16" stroke-width="0.8"/>
 </g>
-<polygon points="39,42 40.3,44.8 43.3,45.2 41.1,47.2 41.6,50.2 39,48.7 36.4,50.2 36.9,47.2 34.7,45.2 37.7,44.8" fill="#FFD54F" stroke="#8D6E00" stroke-width="0.6"/>
-<polygon points="48,20 49,22.2 51.4,22.5 49.6,24.1 50,26.5 48,25.3 46,26.5 46.4,24.1 44.6,22.5 47,22.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="0.6"/>
-<rect x="29" y="48" width="3.2" height="1.8" rx="0.5" transform="rotate(-25 29 48)" fill="#FFD54F"/>
-<rect x="50" y="47" width="3.2" height="1.8" rx="0.5" transform="rotate(20 50 47)" fill="#40C4FF"/>
-<rect x="36" y="29" width="3" height="1.7" rx="0.5" transform="rotate(30 36 29)" fill="#FF80AB"/>
-<circle class="faisca-an" cx="19" cy="49" r="1.3" fill="#FFF59D"/>
-<circle class="faisca-an" cx="67" cy="48" r="1.3" fill="#FFFFFF"/>
-<circle class="faisca-an" cx="35" cy="17" r="1.3" fill="#FFD54F"/>
-<g class="fogo-an-1" stroke="#FBC02D" stroke-width="1.5" stroke-linecap="round">
-    <line x1="48" y1="1" x2="48" y2="14"/><line x1="41.5" y1="7.5" x2="54.5" y2="7.5"/>
-    <line x1="43.5" y1="3" x2="52.5" y2="12"/><line x1="52.5" y1="3" x2="43.5" y2="12"/>
-    <circle cx="48" cy="7.5" r="2.2" fill="#FFF9C4" stroke="#8D6E00" stroke-width="0.9"/>
+<g class="faisca-caindo-1">
+    <circle cx="38" cy="-4" r="1.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="42" cy="0" r="1.3" fill="#FF6D00" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="46" cy="2" r="1.2" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="50" cy="0" r="1.3" fill="#FF6D00" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="54" cy="-4" r="1.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.4"/>
+</g>
+
+<!-- FOGO ESQUERDO ACIMA DA COPA (AZUL CELESTE) -->
+<g class="fogo-ceu-2" stroke-linecap="round">
+    <line x1="22" y1="-6" x2="22" y2="6" stroke="#0277BD" stroke-width="1.9"/>
+    <line x1="16" y1="0" x2="28" y2="0" stroke="#0277BD" stroke-width="1.9"/>
+    <line x1="18" y1="-4" x2="26" y2="4" stroke="#40C4FF" stroke-width="1.5"/>
+    <line x1="26" y1="-4" x2="18" y2="4" stroke="#40C4FF" stroke-width="1.5"/>
+    <circle cx="22" cy="0" r="1.8" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
+</g>
+<g class="faisca-caindo-2">
+    <circle cx="16" cy="4" r="1.1" fill="#40C4FF" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="20" cy="7" r="1.2" fill="#FFFFFF" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="24" cy="7" r="1.2" fill="#40C4FF" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="28" cy="4" r="1.1" fill="#80D8FF" stroke="#141A16" stroke-width="0.4"/>
+</g>
+
+<!-- FOGO DIREITO ACIMA DA COPA (ROSA/MAGENTA) -->
+<g class="fogo-ceu-2" stroke-linecap="round">
+    <line x1="69" y1="-4" x2="69" y2="8" stroke="#AD1457" stroke-width="1.9"/>
+    <line x1="63" y1="2" x2="75" y2="2" stroke="#AD1457" stroke-width="1.9"/>
+    <line x1="65" y1="-2" x2="73" y2="6" stroke="#FF80AB" stroke-width="1.5"/>
+    <line x1="73" y1="-2" x2="65" y2="6" stroke="#FF80AB" stroke-width="1.5"/>
+    <circle cx="69" cy="2" r="1.8" fill="#FFF9C4" stroke="#141A16" stroke-width="0.7"/>
+</g>
+<g class="faisca-caindo-2">
+    <circle cx="63" cy="6" r="1.1" fill="#FF80AB" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="67" cy="9" r="1.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="71" cy="9" r="1.2" fill="#FF80AB" stroke="#141A16" stroke-width="0.4"/>
+    <circle cx="75" cy="6" r="1.1" fill="#FFFFFF" stroke="#141A16" stroke-width="0.4"/>
 </g>
 """
             presentes_base_natal = """
@@ -2286,9 +2334,10 @@ if aba == "🏠 Início":
         <line x1="65.1" y1="81" x2="65.1" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
         <line x1="63" y1="87.5" x2="67.3" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
     </g>
-    <circle class="faisca-an" cx="60.8" cy="72.5" r="1.1" fill="#FFD54F"/>
+    <circle cx="60.8" cy="72.5" r="1.1" fill="#FFD54F"/>
 </g>
 """
+
         elif tema_arvore == "CARNAVAL":
             css_natal_ini = """
 @keyframes piscaCarn1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.25; filter: none; } }
