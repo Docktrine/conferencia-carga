@@ -2920,21 +2920,25 @@ if aba == "🏠 Início":
 """
             enfeites_copa_natal = """
 <path d="M16 42 Q 44 50 70 40" stroke="#F48FB1" stroke-width="1.3" fill="none" opacity="0.8"/>
-<g transform="translate(24, 46)">
-<path d="M-2 3.5 L0 -1.5 C1.5 -4 4.5 -4 4.5 -1.5 C4.5 1 1 2.5 -2 3.5 Z" fill="none" stroke="#E91E63" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M6.5 3.5 L4.5 -1.5" stroke="#AD1457" stroke-width="1.6" stroke-linecap="round"/>
+<g>
+<circle cx="23" cy="45" r="1.8" fill="#FF80AB"/><circle cx="26.5" cy="45" r="1.8" fill="#FF80AB"/>
+<circle cx="24.8" cy="43.2" r="1.8" fill="#FF80AB"/><circle cx="24.8" cy="46.8" r="1.8" fill="#FF80AB"/>
+<circle cx="24.8" cy="45" r="1.3" fill="#FFF59D"/>
 </g>
-<g transform="translate(60, 44)">
-<path d="M-2 3.5 L0 -1.5 C1.5 -4 4.5 -4 4.5 -1.5 C4.5 1 1 2.5 -2 3.5 Z" fill="none" stroke="#FF4081" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M6.5 3.5 L4.5 -1.5" stroke="#C2185B" stroke-width="1.6" stroke-linecap="round"/>
+<g>
+<circle cx="60" cy="43" r="1.8" fill="#F48FB1"/><circle cx="63.5" cy="43" r="1.8" fill="#F48FB1"/>
+<circle cx="61.8" cy="41.2" r="1.8" fill="#F48FB1"/><circle cx="61.8" cy="44.8" r="1.8" fill="#F48FB1"/>
+<circle cx="61.8" cy="43" r="1.3" fill="#FFF59D"/>
 </g>
-<g transform="translate(32, 29)">
-<path d="M-1.5 3 L0 -1.2 C1.2 -3.3 3.8 -3.3 3.8 -1.2 C3.8 0.8 0.8 2 -1.5 3 Z" fill="none" stroke="#FF80AB" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M5.3 3 L3.8 -1.2" stroke="#E91E63" stroke-width="1.5" stroke-linecap="round"/>
+<g>
+<circle cx="31" cy="29" r="1.6" fill="#FFFFFF"/><circle cx="34" cy="29" r="1.6" fill="#FFFFFF"/>
+<circle cx="32.5" cy="27.4" r="1.6" fill="#FFFFFF"/><circle cx="32.5" cy="30.6" r="1.6" fill="#FFFFFF"/>
+<circle cx="32.5" cy="29" r="1.2" fill="#FF4081"/>
 </g>
-<g transform="translate(53, 28)">
-<path d="M-1.5 3 L0 -1.2 C1.2 -3.3 3.8 -3.3 3.8 -1.2 C3.8 0.8 0.8 2 -1.5 3 Z" fill="none" stroke="#FF80AB" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M5.3 3 L3.8 -1.2" stroke="#E91E63" stroke-width="1.5" stroke-linecap="round"/>
+<g>
+<circle cx="53" cy="28" r="1.6" fill="#FF80AB"/><circle cx="56" cy="28" r="1.6" fill="#FF80AB"/>
+<circle cx="54.5" cy="26.4" r="1.6" fill="#FF80AB"/><circle cx="54.5" cy="29.6" r="1.6" fill="#FF80AB"/>
+<circle cx="54.5" cy="28" r="1.2" fill="#FFF59D"/>
 </g>
 <path d="M44 45.5 C44 43.8 41.6 43.8 41.6 45.8 C41.6 47.7 44 49.4 44 49.4 C44 49.4 46.4 47.7 46.4 45.8 C46.4 43.8 44 43.8 44 45.5 Z" fill="#FF4081" stroke="#141A16" stroke-width="0.6"/>
 <circle class="luz-rosa-1" cx="19" cy="36" r="1.8" fill="#F8BBD0"/>
@@ -2943,10 +2947,8 @@ if aba == "🏠 Início":
 <circle class="luz-rosa-2" cx="68" cy="35" r="1.8" fill="#FF80AB"/>
 <circle class="luz-rosa-1" cx="44" cy="20" r="1.8" fill="#FFF59D"/>
 <g class="laco-topo-rosa">
-<path d="M44 15.5 L47.2 6.5 C49.5 1.8 54.5 1.8 54.5 6.5 C54.5 10.5 49 13 44 15.5 Z" fill="none" stroke="#141A16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M44 15.5 L47.2 6.5 C49.5 1.8 54.5 1.8 54.5 6.5 C54.5 10.5 49 13 44 15.5 Z" fill="none" stroke="#FF4081" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M54.5 15.5 L51.3 6.5" stroke="#141A16" stroke-width="3.6" stroke-linecap="round"/>
-<path d="M54.5 15.5 L51.3 6.5" stroke="#E91E63" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M44.5 16.5 L50.8 7.5 C52.2 5.2 51.2 2.5 48.5 2.5 C45.8 2.5 44.8 5.2 46.2 7.5 L52.5 16.5" fill="none" stroke="#141A16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M44.5 16.5 L50.8 7.5 C52.2 5.2 51.2 2.5 48.5 2.5 C45.8 2.5 44.8 5.2 46.2 7.5 L52.5 16.5" fill="none" stroke="#FF4081" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 """
             presentes_base_natal = """
@@ -2956,7 +2958,7 @@ if aba == "🏠 Início":
 <circle cx="21.5" cy="77.5" r="2.3" fill="#E91E63" stroke="#141A16" stroke-width="0.8"/>
 <circle cx="24" cy="76" r="2.5" fill="#FF4081" stroke="#141A16" stroke-width="0.8"/>
 <circle cx="26.5" cy="77.5" r="2.3" fill="#F06292" stroke="#141A16" stroke-width="0.8"/>
-<path d="M22.5 85.2 L23.6 82.2 C24.3 80.8 25.8 80.8 25.8 82.2 C25.8 83.5 24 84.5 22.5 85.2 Z" fill="none" stroke="#AD1457" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="24" cy="83.5" r="1.4" fill="#E91E63"/>
 </g>
 <g>
 <rect x="54.5" y="77.5" width="13.5" height="10" rx="1.2" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.2"/>
