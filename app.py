@@ -2745,11 +2745,17 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes vagaLume1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } 50% { opacity: 0.25; filter: none; } }
 @keyframes vagaLume2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #B9F6CA); } }
-@keyframes voaBorboleta { 0%, 100% { transform: translate(0px, 0px) rotate(-6deg); } 50% { transform: translate(2px, -3px) rotate(8deg); } }
+@keyframes bateAsaEsq { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.32); } }
+@keyframes bateAsaDir { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.32); } }
+@keyframes flutuaBorb1 { 0%, 100% { transform: translate(0px, 0px) rotate(-10deg); } 50% { transform: translate(1.5px, -2.5px) rotate(-4deg); } }
+@keyframes flutuaBorb2 { 0%, 100% { transform: translate(0px, 0px) rotate(12deg); } 50% { transform: translate(-1.5px, -2.5px) rotate(6deg); } }
 @keyframes gotaRegador { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
 .vagalume-1 { animation: vagaLume1 1.6s ease-in-out infinite; }
 .vagalume-2 { animation: vagaLume2 1.6s ease-in-out infinite; }
-.borboleta-arv { transform-box: fill-box; transform-origin: center; animation: voaBorboleta 1.8s ease-in-out infinite; }
+.asa-esq { transform-box: fill-box; transform-origin: right center; animation: bateAsaEsq 0.55s ease-in-out infinite; }
+.asa-dir { transform-box: fill-box; transform-origin: left center; animation: bateAsaDir 0.55s ease-in-out infinite; }
+.borb-1 { transform-box: fill-box; transform-origin: center; animation: flutuaBorb1 2.2s ease-in-out infinite; }
+.borb-2 { transform-box: fill-box; transform-origin: center; animation: flutuaBorb2 2.4s ease-in-out infinite; }
 .gota-arv { animation: gotaRegador 1.2s ease-in infinite; }
 """
             enfeites_copa_natal = """
@@ -2784,21 +2790,37 @@ if aba == "🏠 Início":
 <circle class="vagalume-1" cx="19" cy="36" r="1.8" fill="#FFF59D"/>
 <circle class="vagalume-2" cx="44" cy="36" r="1.8" fill="#B9F6CA"/>
 <circle class="vagalume-1" cx="68" cy="34" r="1.8" fill="#FFF59D"/>
-<circle class="vagalume-2" cx="44" cy="20" r="1.8" fill="#FFF59D"/>
-<g class="borboleta-arv">
-<ellipse cx="64" cy="18" rx="2.8" ry="2" transform="rotate(-25 64 18)" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
-<ellipse cx="68.5" cy="18" rx="2.8" ry="2" transform="rotate(25 68.5 18)" fill="#FF8F00" stroke="#141A16" stroke-width="0.8"/>
-<line x1="66.2" y1="16" x2="66.2" y2="20.5" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+<g class="borb-1">
+<g class="asa-esq">
+<path d="M47 9.5 C42 4.5 38.5 7.5 41.5 11.2 C39 12.8 41.5 15.8 47 12.5 Z" fill="#FF8F00" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="42.5" cy="8.5" r="1" fill="#FFF59D"/>
 </g>
-<g>
-<path d="M40 12.2 Q48 16.5 56 12.2 L54 15.2 Q48 17.5 42 15.2 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.1"/>
-<line x1="42.5" y1="13.8" x2="53.5" y2="13.8" stroke="#3E2723" stroke-width="0.9"/>
-<polygon points="41.5,9.5 38.2,7.8 39.5,11.2" fill="#0288D1" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
-<ellipse cx="45.8" cy="10.2" rx="4.4" ry="3.4" fill="#29B6F6" stroke="#141A16" stroke-width="1.1"/>
-<circle cx="49.5" cy="7.5" r="3" fill="#29B6F6" stroke="#141A16" stroke-width="1.1"/>
-<path d="M44 10 Q46.2 8.8 47.8 10.5 Q45.5 11.8 44 10 Z" fill="#81D4FA"/>
-<polygon points="52.2,6.8 55.6,7.8 52.2,8.8" fill="#FF8F00" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
-<circle cx="50.3" cy="7" r="0.8" fill="#141A16"/>
+<g class="asa-dir">
+<path d="M48.5 9.5 C53.5 4.5 57 7.5 54 11.2 C56.5 12.8 54 15.8 48.5 12.5 Z" fill="#FF8F00" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="53" cy="8.5" r="1" fill="#FFF59D"/>
+</g>
+<line x1="47.7" y1="7.5" x2="47.7" y2="14" stroke="#141A16" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M47.3 7.5 Q45.8 5.2 44.8 5.5 M48.1 7.5 Q49.6 5.2 50.6 5.5" stroke="#141A16" stroke-width="0.7" fill="none"/>
+</g>
+<g class="borb-2">
+<g class="asa-esq">
+<path d="M67 16 C63 12 60.2 14.5 62.6 17.4 C60.6 18.8 62.6 21.2 67 18.5 Z" fill="#29B6F6" stroke="#141A16" stroke-width="0.85" stroke-linejoin="round"/>
+</g>
+<g class="asa-dir">
+<path d="M68.2 16 C72.2 12 75 14.5 72.6 17.4 C74.6 18.8 72.6 21.2 68.2 18.5 Z" fill="#29B6F6" stroke="#141A16" stroke-width="0.85" stroke-linejoin="round"/>
+</g>
+<line x1="67.6" y1="14.5" x2="67.6" y2="19.8" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M67.2 14.5 Q66 12.6 65.2 12.9 M68 14.5 Q69.2 12.6 70 12.9" stroke="#141A16" stroke-width="0.65" fill="none"/>
+</g>
+<g class="borb-2">
+<g class="asa-esq">
+<path d="M18 19 C14.5 15.5 12 17.8 14.2 20.3 C12.4 21.5 14.2 23.6 18 21.2 Z" fill="#FDD835" stroke="#141A16" stroke-width="0.85" stroke-linejoin="round"/>
+</g>
+<g class="asa-dir">
+<path d="M19.1 19 C22.6 15.5 25.1 17.8 22.9 20.3 C24.7 21.5 22.9 23.6 19.1 21.2 Z" fill="#FDD835" stroke="#141A16" stroke-width="0.85" stroke-linejoin="round"/>
+</g>
+<line x1="18.5" y1="17.6" x2="18.5" y2="22.4" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+<path d="M18.2 17.6 Q17.1 16 16.4 16.2 M18.9 17.6 Q20 16 20.7 16.2" stroke="#141A16" stroke-width="0.6" fill="none"/>
 </g>
 """
             presentes_base_natal = """
