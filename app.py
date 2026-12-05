@@ -2340,51 +2340,69 @@ if aba == "🏠 Início":
 
         elif tema_arvore == "ANIV_GRANO":
             css_natal_ini = """
-@keyframes piscaGrano1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaGrano2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #69F0AE); } }
-@keyframes chamaVelaGrano { 0%, 100% { transform: scaleY(1) scaleX(1); } 50% { transform: scaleY(1.28) scaleX(0.82); } }
+@keyframes piscaGrano1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.3; filter: none; } }
+@keyframes piscaGrano2 { 0%, 100% { opacity: 0.3; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #69F0AE); } }
+@keyframes chamaVelaGrano { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.22) rotate(4deg); } }
+@keyframes flutuaBalaoGrano { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+@keyframes balancaChapeu { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(15deg); } }
 .luz-gr-1 { animation: piscaGrano1 1.5s ease-in-out infinite; }
 .luz-gr-2 { animation: piscaGrano2 1.5s ease-in-out infinite; }
-.chama-vela { transform-box: fill-box; transform-origin: bottom center; animation: chamaVelaGrano 0.6s ease-in-out infinite; }
+.chama-grano { transform-box: fill-box; transform-origin: bottom center; animation: chamaVelaGrano 0.9s ease-in-out infinite; }
+.baloes-grano { transform-box: fill-box; transform-origin: bottom center; animation: flutuaBalaoGrano 2.4s ease-in-out infinite; }
+.chapeu-grano { transform-box: fill-box; transform-origin: bottom center; animation: balancaChapeu 2.2s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.5"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.5"/>
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaVerde)" stroke="#143618" stroke-width="0.8"/>
-<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
-<circle cx="29.8" cy="32.8" r="0.9" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaVerde)" stroke="#143618" stroke-width="0.8"/>
-<circle cx="53.8" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="42.8" cy="19.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle class="luz-gr-1" cx="20" cy="40" r="1.7" fill="#FFEB3B"/>
-<circle class="luz-gr-2" cx="33" cy="43" r="1.7" fill="#69F0AE"/>
-<circle class="luz-gr-1" cx="52" cy="42" r="1.7" fill="#FFEB3B"/>
-<circle class="luz-gr-2" cx="66" cy="38" r="1.7" fill="#FFFFFF"/>
-<circle class="luz-gr-2" cx="27" cy="26" r="1.6" fill="#69F0AE"/>
-<circle class="luz-gr-1" cx="59" cy="24" r="1.6" fill="#FFEB3B"/>
-<polygon points="48,1 42.5,13 53.5,13" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-<line x1="44.2" y1="9" x2="51.8" y2="9" stroke="#FFD54F" stroke-width="1.8"/>
-<circle cx="48" cy="1" r="2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<path d="M15 41 Q 44 51 71 39" stroke="#141A16" stroke-width="1.1" fill="none"/>
+<polygon points="19,42.5 23,43.8 20.5,47.5" fill="#FDD835" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="27,44.8 31.5,45.8 29,49.8" fill="#2E7D32" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="36,46.3 40.5,46.8 38.2,51" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="45,46.8 49.5,46.3 47.5,50.8" fill="#FDD835" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="54,45.6 58.5,44.5 56.8,49" fill="#2E7D32" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="62.5,43.3 66.8,41.6 65.5,46" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
+<path d="M22 27 Q 44 35 65 25" stroke="#141A16" stroke-width="1" fill="none"/>
+<polygon points="26,28.5 30,29.8 27.6,33.3" fill="#2E7D32" stroke="#141A16" stroke-width="0.6"/>
+<polygon points="35,30.8 39.2,31.4 37,35" fill="#FDD835" stroke="#141A16" stroke-width="0.6"/>
+<polygon points="44.5,31.4 48.8,30.8 46.8,34.6" fill="#FFFFFF" stroke="#141A16" stroke-width="0.6"/>
+<polygon points="53.8,29.8 57.8,28.5 56.2,32.3" fill="#2E7D32" stroke="#141A16" stroke-width="0.6"/>
+<circle class="luz-gr-1" cx="25" cy="38" r="1.6" fill="#FFD54F"/>
+<circle class="luz-gr-2" cx="44" cy="39" r="1.6" fill="#69F0AE"/>
+<circle class="luz-gr-1" cx="61" cy="36" r="1.6" fill="#FFD54F"/>
+<circle class="luz-gr-2" cx="35" cy="21" r="1.5" fill="#FFFFFF"/>
+<circle class="luz-gr-1" cx="53" cy="20" r="1.5" fill="#FFD54F"/>
+<g class="chapeu-grano">
+<polygon points="48,0.5 39.5,14.5 56.5,14.5" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="43.5" y1="8" x2="52.5" y2="8" stroke="#FFD54F" stroke-width="1.8"/>
+<line x1="41" y1="12" x2="55" y2="12" stroke="#FFFFFF" stroke-width="1.4"/>
+<circle cx="48" cy="0.5" r="2.3" fill="#FFD54F" stroke="#141A16" stroke-width="0.9"/>
+</g>
 """
             presentes_base_natal = """
 <g>
-    <rect x="20" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="19" y="75.5" width="13" height="2.6" rx="0.8" fill="#43A047" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="24.3" y="75.5" width="2.4" height="12" fill="#FFD54F"/>
-    <path d="M25.5 75.5 C23 72.5 21 73.5 23.5 75.5 M25.5 75.5 C28 72.5 30 73.5 27.5 75.5" stroke="#FBC02D" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-    <rect x="51.5" y="79.5" width="19" height="8" rx="1.5" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="54.5" y="73.5" width="13" height="6" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1"/>
-    <line x1="51.5" y1="83.5" x2="70.5" y2="83.5" stroke="#1B5E20" stroke-width="1.8"/>
-    <rect x="60" y="68" width="2" height="5.5" fill="#FBC02D" stroke="#141A16" stroke-width="0.8"/>
-    <path class="chama-vela" d="M61 63.5 C62.8 65.8 62.5 67.8 61 67.8 C59.5 67.8 59.2 65.8 61 63.5 Z" fill="#FF7043"/>
+<g class="baloes-grano">
+<path d="M21 66 Q22.5 72 24 77" stroke="#141A16" stroke-width="0.8" fill="none"/>
+<path d="M27.5 64 Q26 71 25 77" stroke="#141A16" stroke-width="0.8" fill="none"/>
+<ellipse cx="20.5" cy="61.5" rx="3.4" ry="4.3" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1"/>
+<ellipse cx="27.5" cy="59.5" rx="3.5" ry="4.5" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1"/>
+<circle cx="19.5" cy="60" r="0.8" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="26.5" cy="58" r="0.8" fill="#FFFFFF" opacity="0.8"/>
+</g>
+<g>
+<rect x="19.5" y="77.5" width="11.5" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.2"/>
+<rect x="18.5" y="75.5" width="13.5" height="2.6" rx="0.8" fill="#2E7D32" stroke="#141A16" stroke-width="1.1"/>
+<rect x="24" y="75.5" width="2.5" height="12" fill="#FFD54F"/>
+<path d="M25.2 75.5 C22.5 72.5 21 75.5 25.2 75.5 C29.5 75.5 28 72.5 25.2 75.5 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.9"/>
+</g>
+<g>
+<rect x="52.5" y="81.5" width="17" height="6" rx="1" fill="#FFF9C4" stroke="#141A16" stroke-width="1.2"/>
+<path d="M52.5 81.5 H69.5 V83.5 Q67.5 85 65.5 83.5 Q63.5 85 61.5 83.5 Q59.5 85 57.5 83.5 Q55.5 85 52.5 83.5 Z" fill="#2E7D32"/>
+<rect x="55.5" y="76.5" width="11" height="5" rx="0.9" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+<path d="M55.5 76.5 H66.5 V78.3 Q64.5 79.5 62.5 78.3 Q60.5 79.5 58.5 78.3 Q57 79.5 55.5 78.3 Z" fill="#FFD54F"/>
+<rect x="60" y="71.5" width="2" height="5" rx="0.5" fill="#FFFFFF" stroke="#141A16" stroke-width="0.9"/>
+<path class="chama-grano" d="M61 66.5 C59.2 69.2 59.5 71.2 61 71.2 C62.5 71.2 62.8 69.2 61 66.5 Z" fill="#FF8F00" stroke="#141A16" stroke-width="0.7"/>
+</g>
 </g>
 """
+            
         elif tema_arvore == "PASCOA":
             css_natal_ini = """
 @keyframes piscaPasc1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #CE93D8); } 50% { opacity: 0.25; filter: none; } }
