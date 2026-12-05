@@ -2847,10 +2847,12 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes balancoInfantil { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @keyframes giraCatavento { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes voaPipa { 0%, 100% { transform: translate(0px, 0px) rotate(12deg); } 50% { transform: translate(1.8px, -2.5px) rotate(18deg); } }
 @keyframes piscaCr1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes piscaCr2 { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 .balanco-criancas { transform-box: fill-box; transform-origin: top center; animation: balancoInfantil 2.2s ease-in-out infinite; }
 .catavento-cr { transform-box: fill-box; transform-origin: center; animation: giraCatavento 4s linear infinite; }
+.pipa-cr { transform-box: fill-box; transform-origin: center; animation: voaPipa 2.1s ease-in-out infinite; }
 .luz-cr-1 { animation: piscaCr1 1.5s ease-in-out infinite; }
 .luz-cr-2 { animation: piscaCr2 1.5s ease-in-out infinite; }
 """
@@ -2877,6 +2879,20 @@ if aba == "🏠 Início":
 <circle cx="48" cy="7.5" r="1.2" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
 </g>
 </g>
+<g>
+<path d="M58 21 Q65 16 71 10" stroke="#141A16" stroke-width="0.7" fill="none" stroke-dasharray="1.5,1"/>
+<g class="pipa-cr">
+<polygon points="71,3.5 75.5,9 71,15.5 66.5,9" fill="#FFEB3B" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="71,3.5 75.5,9 71,9" fill="#E53935"/>
+<polygon points="71,9 66.5,9 71,15.5" fill="#1E88E5"/>
+<line x1="66.5" y1="9" x2="75.5" y2="9" stroke="#141A16" stroke-width="0.7"/>
+<line x1="71" y1="3.5" x2="71" y2="15.5" stroke="#141A16" stroke-width="0.7"/>
+<path d="M71 15.5 Q73.5 18.5 70.5 21.5 Q68.5 24 71.5 26.5" stroke="#141A16" stroke-width="0.7" fill="none"/>
+<line x1="70.5" y1="18.2" x2="73.2" y2="18.8" stroke="#E53935" stroke-width="1.3"/>
+<line x1="69" y1="21.5" x2="71.8" y2="21.8" stroke="#43A047" stroke-width="1.3"/>
+<line x1="69.5" y1="24.5" x2="72.2" y2="24.8" stroke="#FF4081" stroke-width="1.3"/>
+</g>
+</g>
 """
             presentes_base_natal = """
 <g>
@@ -2886,11 +2902,15 @@ if aba == "🏠 Início":
 <rect x="18" y="77.5" width="11" height="2.4" rx="0.8" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
 </g>
 <g>
-<circle cx="53.5" cy="84.5" r="3" fill="#FDD835" stroke="#141A16" stroke-width="1"/>
-<path d="M51 83 Q53.5 85 56 83" stroke="#E53935" stroke-width="1" fill="none"/>
-<rect x="57.5" y="82" width="5.5" height="5.5" rx="0.8" fill="#E53935" stroke="#141A16" stroke-width="1"/>
-<rect x="63" y="82" width="5.5" height="5.5" rx="0.8" fill="#1E88E5" stroke="#141A16" stroke-width="1"/>
-<rect x="60.2" y="76.5" width="5.5" height="5.5" rx="0.8" fill="#FDD835" stroke="#141A16" stroke-width="1"/>
+<circle cx="53.5" cy="83" r="4.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+<polygon points="53.5,81.2 55.2,82.4 54.5,84.4 52.5,84.4 51.8,82.4" fill="#141A16"/>
+<line x1="53.5" y1="81.2" x2="53.5" y2="78.7" stroke="#141A16" stroke-width="0.8"/>
+<line x1="55.2" y1="82.4" x2="57.6" y2="81.6" stroke="#141A16" stroke-width="0.8"/>
+<line x1="51.8" y1="82.4" x2="49.4" y2="81.6" stroke="#141A16" stroke-width="0.8"/>
+<rect x="59.5" y="79.5" width="9.5" height="8" rx="1" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.1"/>
+<rect x="58.8" y="78" width="11" height="2" rx="0.6" fill="#1565C0" stroke="#141A16" stroke-width="0.9"/>
+<rect x="63.3" y="78" width="2" height="9.5" fill="#FFD54F"/>
+<path d="M64.3 78 C62.2 75.5 61 78 64.3 78 C67.5 78 66.3 75.5 64.3 78 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
 </g>
 </g>
 """
