@@ -2743,41 +2743,86 @@ if aba == "🏠 Início":
 
         elif tema_arvore == "DIA_ARVORE":
             css_natal_ini = """
-@keyframes piscaArv1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #A5D6A7); } 50% { opacity: 0.3; filter: none; } }
-@keyframes piscaArv2 { 0%, 100% { opacity: 0.3; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } }
-@keyframes balancaBroto { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-.luz-arv-1 { animation: piscaArv1 1.7s ease-in-out infinite; }
-.luz-arv-2 { animation: piscaArv2 1.7s ease-in-out infinite; }
-.broto-arv-topo { transform-box: fill-box; transform-origin: bottom center; animation: balancaBroto 2s ease-in-out infinite; }
+@keyframes vagaLume1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } 50% { opacity: 0.25; filter: none; } }
+@keyframes vagaLume2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #B9F6CA); } }
+@keyframes voaBorboleta { 0%, 100% { transform: translate(0px, 0px) rotate(-6deg); } 50% { transform: translate(2px, -3px) rotate(8deg); } }
+@keyframes gotaRegador { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
+.vagalume-1 { animation: vagaLume1 1.6s ease-in-out infinite; }
+.vagalume-2 { animation: vagaLume2 1.6s ease-in-out infinite; }
+.borboleta-arv { transform-box: fill-box; transform-origin: center; animation: voaBorboleta 1.8s ease-in-out infinite; }
+.gota-arv { animation: gotaRegador 1.2s ease-in infinite; }
 """
             enfeites_copa_natal = """
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaVerde)" stroke="#143618" stroke-width="0.8"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<circle class="luz-arv-1" cx="20" cy="40" r="1.7" fill="#A5D6A7"/>
-<circle class="luz-arv-2" cx="33" cy="43" r="1.7" fill="#FFF59D"/>
-<circle class="luz-arv-1" cx="52" cy="42" r="1.7" fill="#69F0AE"/>
-<circle class="luz-arv-2" cx="66" cy="38" r="1.7" fill="#FFF59D"/>
-<g class="broto-arv-topo">
-    <line x1="48" y1="14" x2="48" y2="6" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round"/>
-    <ellipse cx="44.8" cy="7.5" rx="3.4" ry="1.8" transform="rotate(-25 44.8 7.5)" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="51.2" cy="6.5" rx="3.4" ry="1.8" transform="rotate(25 51.2 6.5)" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
+<g>
+<circle cx="24" cy="45" r="3" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
+<path d="M24 42 Q26.5 40 27.5 41.8" stroke="#43A047" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<circle cx="23" cy="44" r="0.8" fill="#FFCDD2"/>
+</g>
+<g>
+<circle cx="63" cy="43" r="3" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
+<path d="M63 40 Q65.5 38 66.5 39.8" stroke="#43A047" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<circle cx="62" cy="42" r="0.8" fill="#FFCDD2"/>
+</g>
+<g>
+<circle cx="33" cy="28" r="2.7" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
+<path d="M33 25.3 Q35.2 23.5 36.2 25" stroke="#43A047" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<circle cx="55" cy="27" r="2.7" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
+<path d="M55 24.3 Q57.2 22.5 58.2 24" stroke="#43A047" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<circle cx="34" cy="46" r="1.6" fill="#FFFFFF"/><circle cx="37" cy="46" r="1.6" fill="#FFFFFF"/>
+<circle cx="35.5" cy="44.4" r="1.6" fill="#FFFFFF"/><circle cx="35.5" cy="47.6" r="1.6" fill="#FFFFFF"/>
+<circle cx="35.5" cy="46" r="1.3" fill="#FFD54F"/>
+</g>
+<g>
+<circle cx="50" cy="45" r="1.6" fill="#FFF9C4"/><circle cx="53" cy="45" r="1.6" fill="#FFF9C4"/>
+<circle cx="51.5" cy="43.4" r="1.6" fill="#FFF9C4"/><circle cx="51.5" cy="46.6" r="1.6" fill="#FFF9C4"/>
+<circle cx="51.5" cy="45" r="1.3" fill="#FF8F00"/>
+</g>
+<circle class="vagalume-1" cx="19" cy="36" r="1.8" fill="#FFF59D"/>
+<circle class="vagalume-2" cx="44" cy="36" r="1.8" fill="#B9F6CA"/>
+<circle class="vagalume-1" cx="68" cy="34" r="1.8" fill="#FFF59D"/>
+<circle class="vagalume-2" cx="44" cy="20" r="1.8" fill="#FFF59D"/>
+<g class="borboleta-arv">
+<ellipse cx="64" cy="18" rx="2.8" ry="2" transform="rotate(-25 64 18)" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
+<ellipse cx="68.5" cy="18" rx="2.8" ry="2" transform="rotate(25 68.5 18)" fill="#FF8F00" stroke="#141A16" stroke-width="0.8"/>
+<line x1="66.2" y1="16" x2="66.2" y2="20.5" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+<g>
+<path d="M39 12.2 Q48 16.5 57 12.2 L54.8 15.2 Q48 17.5 41.2 15.2 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1"/>
+<line x1="41.5" y1="13.8" x2="54.5" y2="13.8" stroke="#3E2723" stroke-width="0.8"/>
+<circle cx="44.5" cy="9.8" r="2.7" fill="#29B6F6" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="46.5" cy="8.8" r="2.1" fill="#29B6F6" stroke="#141A16" stroke-width="0.9"/>
+<polygon points="48.5,8.4 50.3,9 48.5,9.6" fill="#FF8F00" stroke="#141A16" stroke-width="0.5"/>
+<circle cx="47.1" cy="8.4" r="0.6" fill="#141A16"/>
+<circle cx="52.5" cy="10" r="2.5" fill="#FDD835" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="50.7" cy="9" r="2" fill="#FDD835" stroke="#141A16" stroke-width="0.9"/>
+<polygon points="48.8,8.6 47.1,9.2 48.8,9.8" fill="#FF8F00" stroke="#141A16" stroke-width="0.5"/>
+<circle cx="50.1" cy="8.6" r="0.6" fill="#141A16"/>
 </g>
 """
             presentes_base_natal = """
 <g>
-    <path d="M21.5 80 H30.5 L29 87.5 H23 Z" fill="#D84315" stroke="#141A16" stroke-width="1.2"/>
-    <line x1="26" y1="80" x2="26" y2="74.5" stroke="#2E7D32" stroke-width="1.5"/>
-    <ellipse cx="23.5" cy="75.5" rx="2.8" ry="1.5" transform="rotate(-20 23.5 75.5)" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="28.5" cy="75.5" rx="2.8" ry="1.5" transform="rotate(20 28.5 75.5)" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
-    <rect x="55" y="79.5" width="9" height="8" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
-    <path d="M64 81.5 H68 V85.5 H64" stroke="#141A16" stroke-width="1.2" fill="none"/>
-    <line x1="55" y1="81" x2="50.5" y2="77.5" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
+<g>
+<polygon points="18.5,79.5 29.5,79.5 28,87.5 20,87.5" fill="#D84315" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<rect x="17.5" y="77.8" width="13" height="2.2" rx="0.6" fill="#BF360C" stroke="#141A16" stroke-width="1"/>
+<line x1="24" y1="77.8" x2="24" y2="71" stroke="#2E7D32" stroke-width="1.5" stroke-linecap="round"/>
+<ellipse cx="20.8" cy="72.5" rx="3.2" ry="1.8" transform="rotate(-25 20.8 72.5)" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
+<ellipse cx="27.2" cy="72.5" rx="3.2" ry="1.8" transform="rotate(25 27.2 72.5)" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
+</g>
+<g>
+<rect x="57.5" y="79" width="10.5" height="8.5" rx="1.4" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
+<path d="M68 80 H70.5 C72 80 72 86 70.5 86 H68" stroke="#141A16" stroke-width="1.2" fill="none"/>
+<line x1="57.5" y1="83.5" x2="52.5" y2="78.5" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="52" cy="78" rx="1.5" ry="2.2" transform="rotate(-35 52 78)" fill="#90CAF9" stroke="#141A16" stroke-width="0.8"/>
+<circle class="gota-arv" cx="49.5" cy="80.5" r="1.1" fill="#40C4FF"/>
+<circle class="gota-arv" cx="48" cy="83.5" r="1.1" fill="#40C4FF"/>
+</g>
 </g>
 """
+
         elif tema_arvore == "CRIANCAS":
             css_natal_ini = """
 @keyframes piscaCri1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.25; filter: none; } }
