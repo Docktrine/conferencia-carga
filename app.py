@@ -2131,8 +2131,6 @@ if aba == "🏠 Início":
             tema_arvore = "ANO_NOVO"
         elif carnaval_ini <= dt_hoje_saz <= carnaval_fim:
             tema_arvore = "CARNAVAL"
-        elif dt_hoje_saz.month == 4 and 6 <= dt_hoje_saz.day <= 12:
-            tema_arvore = "ANIV_GRANO"
         elif pascoa_ini <= dt_hoje_saz <= pascoa_fim:
             tema_arvore = "PASCOA"
         elif maes_ini <= dt_hoje_saz <= dom_maes:
@@ -2141,6 +2139,8 @@ if aba == "🏠 Início":
             tema_arvore = "JUNINA"
         elif pais_ini <= dt_hoje_saz <= dom_pais:
             tema_arvore = "PAIS"
+        elif dt_hoje_saz.month == 9 and 1 <= dt_hoje_saz.day <= 13:
+            tema_arvore = "ANIV_GRANO"            
         elif dt_hoje_saz.month == 9 and 14 <= dt_hoje_saz.day <= 20:
             tema_arvore = "FARROUPILHA"
         elif dt_hoje_saz.month == 9 and 21 <= dt_hoje_saz.day <= 27:
@@ -2153,17 +2153,6 @@ if aba == "🏠 Início":
             tema_arvore = "NOVEMBRO_AZUL"
         elif dt_hoje_saz.month == 12 and 1 <= dt_hoje_saz.day <= 26:
             tema_arvore = "NATAL"
-
-        # === [TEMPORÁRIO] SELETOR DE TESTE DOS TEMAS SAZONAIS ===
-        _temas_teste = [
-            "AUTOMATICO (Data Real)", "NATAL", "ANO_NOVO", "CARNAVAL",
-            "ANIV_GRANO", "PASCOA", "MAES", "JUNINA", "PAIS",
-            "FARROUPILHA", "DIA_ARVORE", "CRIANCAS", "OUTUBRO_ROSA", "NOVEMBRO_AZUL", "PADRAO"
-        ]
-        _sel_tema_teste = st.selectbox("🎨 Testar Tema da Árvore:", _temas_teste, key="teste_tema_arvore_tmp")
-        if _sel_tema_teste != "AUTOMATICO (Data Real)":
-            tema_arvore = _sel_tema_teste
-        # === [FIM DO BLOCO TEMPORÁRIO] ===
 
         css_natal_ini = ""
         enfeites_copa_natal = ""
