@@ -3467,9 +3467,8 @@ if aba == "🏠 Início":
             50% { transform: rotateZ(4.5deg); }
         }
         @keyframes piscaOlho {
-            0%, 42%, 50%, 100% { transform: translate(0px, 0px) scaleY(1); }
-            25%, 75% { transform: translate(-1.6px, -1.2px) scaleY(1); }
-            46% { transform: translate(0px, 0px) scaleY(0.1); }
+            0%, 44%, 48%, 100% { transform: scaleY(1); }
+            46% { transform: scaleY(0.1); }
         }
         @keyframes peRitmo {
             0%, 100% { transform: rotateZ(0deg); }
