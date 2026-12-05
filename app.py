@@ -2919,30 +2919,38 @@ if aba == "🏠 Início":
 .luz-rosa-2 { animation: piscaRosa2 1.6s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M16 42 Q 44 50 70 40" stroke="#F48FB1" stroke-width="1.4" fill="none"/>
-<path d="M21 27 Q 44 34 65 25" stroke="#FF80AB" stroke-width="1.2" fill="none"/>
-<g>
-<circle cx="24" cy="45" r="3" fill="#FF80AB" stroke="#141A16" stroke-width="0.75"/>
-<circle cx="24" cy="45" r="1.2" fill="#FFF59D"/>
+<path d="M16 42 Q 44 50 70 40" stroke="#F48FB1" stroke-width="1.3" fill="none"/>
+<path d="M21 27 Q 44 34 65 25" stroke="#FF80AB" stroke-width="1.1" fill="none"/>
+<g transform="translate(24, 45)">
+<circle cx="0" cy="0" r="3.4" fill="#141A16"/>
+<circle cx="0" cy="-1.7" r="1.5" fill="#FF80AB"/><circle cx="1.6" cy="-0.5" r="1.5" fill="#FF80AB"/>
+<circle cx="1" cy="1.4" r="1.5" fill="#FF80AB"/><circle cx="-1" cy="1.4" r="1.5" fill="#FF80AB"/>
+<circle cx="-1.6" cy="-0.5" r="1.5" fill="#FF80AB"/><circle cx="0" cy="0" r="1.1" fill="#FFF59D"/>
 </g>
-<g>
-<circle cx="62" cy="43" r="3" fill="#F48FB1" stroke="#141A16" stroke-width="0.75"/>
-<circle cx="62" cy="43" r="1.2" fill="#FFF59D"/>
+<g transform="translate(62, 43)">
+<circle cx="0" cy="0" r="3.4" fill="#141A16"/>
+<circle cx="0" cy="-1.7" r="1.5" fill="#F48FB1"/><circle cx="1.6" cy="-0.5" r="1.5" fill="#F48FB1"/>
+<circle cx="1" cy="1.4" r="1.5" fill="#F48FB1"/><circle cx="-1" cy="1.4" r="1.5" fill="#F48FB1"/>
+<circle cx="-1.6" cy="-0.5" r="1.5" fill="#F48FB1"/><circle cx="0" cy="0" r="1.1" fill="#FFF59D"/>
 </g>
-<g>
-<circle cx="32" cy="29" r="2.7" fill="#FFFFFF" stroke="#141A16" stroke-width="0.75"/>
-<circle cx="32" cy="29" r="1.1" fill="#FF4081"/>
+<g transform="translate(32, 29)">
+<circle cx="0" cy="0" r="3.1" fill="#141A16"/>
+<circle cx="0" cy="-1.5" r="1.35" fill="#FFFFFF"/><circle cx="1.4" cy="-0.4" r="1.35" fill="#FFFFFF"/>
+<circle cx="0.9" cy="1.2" r="1.35" fill="#FFFFFF"/><circle cx="-0.9" cy="1.2" r="1.35" fill="#FFFFFF"/>
+<circle cx="-1.4" cy="-0.4" r="1.35" fill="#FFFFFF"/><circle cx="0" cy="0" r="1" fill="#FF4081"/>
 </g>
-<g>
-<circle cx="55" cy="28" r="2.7" fill="#FF80AB" stroke="#141A16" stroke-width="0.75"/>
-<circle cx="55" cy="28" r="1.1" fill="#FFF59D"/>
+<g transform="translate(55, 28)">
+<circle cx="0" cy="0" r="3.1" fill="#141A16"/>
+<circle cx="0" cy="-1.5" r="1.35" fill="#FF80AB"/><circle cx="1.4" cy="-0.4" r="1.35" fill="#FF80AB"/>
+<circle cx="0.9" cy="1.2" r="1.35" fill="#FF80AB"/><circle cx="-0.9" cy="1.2" r="1.35" fill="#FF80AB"/>
+<circle cx="-1.4" cy="-0.4" r="1.35" fill="#FF80AB"/><circle cx="0" cy="0" r="1" fill="#FFF59D"/>
 </g>
 <path d="M44 45.5 C44 43.6 41.3 43.6 41.3 45.9 C41.3 48 44 49.8 44 49.8 C44 49.8 46.7 48 46.7 45.9 C46.7 43.6 44 43.6 44 45.5 Z" fill="#FF4081" stroke="#141A16" stroke-width="0.7"/>
-<circle class="luz-rosa-1" cx="19" cy="36" r="1.8" fill="#F8BBD0" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rosa-2" cx="35" cy="44" r="1.8" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rosa-1" cx="53" cy="43" r="1.8" fill="#FF80AB" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rosa-2" cx="68" cy="35" r="1.8" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rosa-1" cx="44" cy="20" r="1.8" fill="#FF80AB"/>
+<circle class="luz-rosa-1" cx="19" cy="36" r="1.7" fill="#F8BBD0" stroke="#141A16" stroke-width="0.4"/>
+<circle class="luz-rosa-2" cx="35" cy="44" r="1.7" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
+<circle class="luz-rosa-1" cx="53" cy="43" r="1.7" fill="#FF80AB" stroke="#141A16" stroke-width="0.4"/>
+<circle class="luz-rosa-2" cx="68" cy="35" r="1.7" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
+<circle class="luz-rosa-1" cx="44" cy="20" r="1.7" fill="#FF80AB"/>
 <g class="laco-topo-rosa">
 <path d="M44.5 16.5 L50.8 7.5 C52.2 5.2 51.2 2.5 48.5 2.5 C45.8 2.5 44.8 5.2 46.2 7.5 L52.5 16.5" fill="none" stroke="#141A16" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M44.5 16.5 L50.8 7.5 C52.2 5.2 51.2 2.5 48.5 2.5 C45.8 2.5 44.8 5.2 46.2 7.5 L52.5 16.5" fill="none" stroke="#FF4081" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2965,6 +2973,7 @@ if aba == "🏠 Início":
 </g>
 </g>
 """
+
         elif tema_arvore == "NOVEMBRO_AZUL":
             css_natal_ini = """
 @keyframes pulsaLacoAzul { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(64, 196, 255, 0.8)); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 6px rgba(30, 136, 229, 1)); } }
