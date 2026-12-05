@@ -3544,13 +3544,17 @@ if aba == "🏠 Início":
                         <stop offset="0%" stop-color="#66BB6A" stop-opacity="0.34"/>
                         <stop offset="100%" stop-color="#66BB6A" stop-opacity="0"/>
                     </linearGradient>
-                    <linearGradient id="feixeLuzDourado" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stop-color="#FFD54F" stop-opacity="0.32"/>
-                        <stop offset="100%" stop-color="#FFD54F" stop-opacity="0"/>
+                    <linearGradient id="feixeLuzLaranja" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#FFA726" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#FFA726" stop-opacity="0"/>
                     </linearGradient>
-                    <linearGradient id="feixeLuzAzul" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stop-color="#4FC3F7" stop-opacity="0.30"/>
-                        <stop offset="100%" stop-color="#4FC3F7" stop-opacity="0"/>
+                    <linearGradient id="feixeLuzVermelho" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#EF5350" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#EF5350" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="feixeLuzAmarelo" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <stop offset="0%" stop-color="#FDD835" stop-opacity="0.34"/>
+                        <stop offset="100%" stop-color="#FDD835" stop-opacity="0"/>
                     </linearGradient>
                     <linearGradient id="gradPalcoMadeira" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stop-color="#8D6E63"/>
