@@ -2487,49 +2487,65 @@ if aba == "🏠 Início":
 
         elif tema_arvore == "MAES":
             css_natal_ini = """
-@keyframes piscaMaes1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FF80AB); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaMaes2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FF8A80); } }
-@keyframes pulsaCoracao { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
-.luz-maes-1 { animation: piscaMaes1 1.6s ease-in-out infinite; }
-.luz-maes-2 { animation: piscaMaes2 1.6s ease-in-out infinite; }
-.coracao-maes-topo { transform-box: fill-box; transform-origin: center; animation: pulsaCoracao 1.5s ease-in-out infinite; }
+@keyframes bateCoracaoMaes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+@keyframes piscaMaes1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FF80AB); } 50% { opacity: 0.35; filter: none; } }
+@keyframes piscaMaes2 { 0%, 100% { opacity: 0.35; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } }
+.coracao-topo-maes { transform-box: fill-box; transform-origin: center; animation: bateCoracaoMaes 1.5s ease-in-out infinite; }
+.flor-maes-1 { animation: piscaMaes1 1.7s ease-in-out infinite; }
+.flor-maes-2 { animation: piscaMaes2 1.7s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#880E4F" stroke-width="0.9" fill="none" opacity="0.45"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#880E4F" stroke-width="0.9" fill="none" opacity="0.45"/>
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
-<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaPerola)" stroke="#9E9E9E" stroke-width="0.8"/>
-<circle cx="29.8" cy="32.8" r="0.9" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
-<circle cx="53.8" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<circle cx="42.8" cy="19.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle class="luz-maes-1" cx="20" cy="40" r="1.7" fill="#FF80AB"/>
-<circle class="luz-maes-2" cx="33" cy="43" r="1.7" fill="#FF5252"/>
-<circle class="luz-maes-1" cx="52" cy="42" r="1.7" fill="#FCE4EC"/>
-<circle class="luz-maes-2" cx="66" cy="38" r="1.7" fill="#FF80AB"/>
-<circle class="luz-maes-2" cx="27" cy="26" r="1.6" fill="#FF5252"/>
-<circle class="luz-maes-1" cx="59" cy="24" r="1.6" fill="#FF80AB"/>
-<g class="coracao-maes-topo">
-    <path d="M48 13.5 C48 13.5 41 9 41 5.2 C41 3 42.8 1.5 44.8 1.5 C46.2 1.5 47.4 2.3 48 3.5 C48.6 2.3 49.8 1.5 51.2 1.5 C53.2 1.5 55 3 55 5.2 C55 9 48 13.5 48 13.5 Z" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="1"/>
+<path d="M16 42 Q 44 50 70 40" stroke="#F48FB1" stroke-width="1.2" fill="none" opacity="0.75"/>
+<g>
+<circle cx="23" cy="46" r="1.8" fill="#FF80AB"/><circle cx="26.5" cy="46" r="1.8" fill="#FF80AB"/>
+<circle cx="24.8" cy="44" r="1.8" fill="#FF80AB"/><circle cx="24.8" cy="48" r="1.8" fill="#FF80AB"/>
+<circle cx="24.8" cy="46" r="1.4" fill="#FFD54F"/>
+</g>
+<g>
+<circle cx="60" cy="44" r="1.8" fill="#F48FB1"/><circle cx="63.5" cy="44" r="1.8" fill="#F48FB1"/>
+<circle cx="61.8" cy="42" r="1.8" fill="#F48FB1"/><circle cx="61.8" cy="46" r="1.8" fill="#F48FB1"/>
+<circle cx="61.8" cy="44" r="1.4" fill="#FFD54F"/>
+</g>
+<g>
+<circle cx="31" cy="29" r="1.6" fill="#FFFFFF"/><circle cx="34" cy="29" r="1.6" fill="#FFFFFF"/>
+<circle cx="32.5" cy="27.3" r="1.6" fill="#FFFFFF"/><circle cx="32.5" cy="30.7" r="1.6" fill="#FFFFFF"/>
+<circle cx="32.5" cy="29" r="1.3" fill="#FF4081"/>
+</g>
+<g>
+<circle cx="53" cy="28" r="1.6" fill="#FF80AB"/><circle cx="56" cy="28" r="1.6" fill="#FF80AB"/>
+<circle cx="54.5" cy="26.3" r="1.6" fill="#FF80AB"/><circle cx="54.5" cy="29.7" r="1.6" fill="#FF80AB"/>
+<circle cx="54.5" cy="28" r="1.3" fill="#FFD54F"/>
+</g>
+<path d="M44 46.5 C44 44.5 41.2 44.5 41.2 46.8 C41.2 49 44 51 44 51 C44 51 46.8 49 46.8 46.8 C46.8 44.5 44 44.5 44 46.5 Z" fill="#E91E63" stroke="#141A16" stroke-width="0.7"/>
+<path d="M44 19.5 C44 17.8 41.6 17.8 41.6 19.8 C41.6 21.7 44 23.4 44 23.4 C44 23.4 46.4 21.7 46.4 19.8 C46.4 17.8 44 17.8 44 19.5 Z" fill="#FF4081" stroke="#141A16" stroke-width="0.7"/>
+<circle class="flor-maes-1" cx="19" cy="37" r="1.6" fill="#FFF59D"/>
+<circle class="flor-maes-2" cx="35" cy="43" r="1.6" fill="#F8BBD0"/>
+<circle class="flor-maes-1" cx="52" cy="42" r="1.6" fill="#FFF59D"/>
+<circle class="flor-maes-2" cx="67" cy="36" r="1.6" fill="#F8BBD0"/>
+<g class="coracao-topo-maes">
+<path d="M48 5.2 C48 1.5 42 1.5 42 6.2 C42 10.5 48 14.5 48 14.5 C48 14.5 54 10.5 54 6.2 C54 1.5 48 1.5 48 5.2 Z" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="45.2" cy="5.2" r="1.1" fill="#FFFFFF" opacity="0.85"/>
 </g>
 """
             presentes_base_natal = """
 <g>
-    <rect x="21" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="20" y="75.5" width="13" height="2.6" rx="0.8" fill="#EC407A" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="25.3" y="75.5" width="2.4" height="12" fill="#FFFFFF"/>
-    <circle cx="57" cy="79" r="3.2" fill="#F06292" stroke="#141A16" stroke-width="1"/>
-    <circle cx="62" cy="77.5" r="3.2" fill="#E53935" stroke="#141A16" stroke-width="1"/>
-    <circle cx="66" cy="80" r="3" fill="#F48FB1" stroke="#141A16" stroke-width="1"/>
-    <path d="M55 81.5 H68 L65.5 87.5 H57.5 Z" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.1"/>
+<g>
+<polygon points="18,75 31,75 27.5,87.5 21.5,87.5" fill="#F8BBD0" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="21" cy="73.5" r="2.6" fill="#E91E63" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="24.5" cy="72" r="2.8" fill="#FF4081" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="28" cy="73.5" r="2.6" fill="#F06292" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="24.5" cy="72" r="1" fill="#FFD54F"/>
+<path d="M24.5 80 C22.5 78.2 21.5 80.5 24.5 80 C27.5 80.5 26.5 78.2 24.5 80 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.7"/>
+</g>
+<g>
+<rect x="54.5" y="77.5" width="13.5" height="10" rx="1.2" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.2"/>
+<rect x="53.5" y="75.5" width="15.5" height="2.6" rx="0.8" fill="#AD1457" stroke="#141A16" stroke-width="1.1"/>
+<rect x="60" y="75.5" width="2.5" height="12" fill="#FFD54F"/>
+<path d="M61.2 75.5 C58.5 72.2 57 75.5 61.2 75.5 C65.5 75.5 64 72.2 61.2 75.5 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.9"/>
+</g>
 </g>
 """
+
         elif tema_arvore == "JUNINA":
             css_natal_ini = """
 @keyframes piscaJun1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFA726); } 50% { opacity: 0.25; filter: none; } }
