@@ -6108,7 +6108,7 @@ elif aba == "📥 Importação de Pedidos":
                 if linha.startswith("50.0") and len(linha) >= 139 and not num_ped_edi:
                     num_ped_edi = limpar_texto(linha[130:139])
                 elif linha.startswith("50.2") and len(linha) >= 45:
-                    sku_l = limpar_texto(linha[8:33])
+                    sku_l = limpar_texto(linha[8:28])
                     qtd_raw = linha[33:45].strip()
                     qtd_l = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
                     if sku_l:
@@ -7437,7 +7437,7 @@ elif aba == "✅ Auditoria e Ajustes":
                         if m_pl:
                             info_hdr["placa"] = m_pl.group(0)                    
                     elif linha.startswith("51.2") and len(linha) >= 45:
-                        sku_atual = limpar_texto(linha[8:33])
+                        sku_atual = limpar_texto(linha[8:28])
                         it_nums = (n for n in linha[33:105].split() if n.isdigit())
                         b1_num = next(it_nums, "")
                         b2_num = next(it_nums, "")
