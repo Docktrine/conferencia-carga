@@ -5027,155 +5027,178 @@ elif aba == "📊 Análise de Pedidos":
                     st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
     def _mostrar_analista_vazio(subtitulo):
-
         components.html(
             """
             <style>
             body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
             @keyframes digitarEsq {
                 0%, 100% { transform: translateY(0px) rotate(0deg); }
-                50% { transform: translateY(-3px) rotate(-7deg); }
+                50% { transform: translateY(-3px) rotate(-8deg); }
             }
             @keyframes digitarDir {
-                0%, 100% { transform: translateY(-3px) rotate(7deg); }
+                0%, 100% { transform: translateY(-3px) rotate(8deg); }
                 50% { transform: translateY(0px) rotate(0deg); }
             }
             @keyframes cabecaAnalisa {
-                0%, 100% { transform: rotate(0deg) translateY(0px); }
-                50% { transform: rotate(2.5deg) translateY(-1.5px); }
+                0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+                50% { transform: rotate(2.5deg) translateY(-1.8px); }
             }
-            @keyframes barraSobe {
-                0%, 100% { transform: scaleY(0.8); }
-                50% { transform: scaleY(1.15); }
+            @keyframes piscaNerd {
+                0%, 44%, 48%, 100% { transform: scaleY(1); }
+                46% { transform: scaleY(0.1); }
             }
+            @keyframes barraSobe1 { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+            @keyframes barraSobe2 { 0%, 100% { transform: scaleY(0.95); } 50% { transform: scaleY(0.4); } }
+            @keyframes barraSobe3 { 0%, 100% { transform: scaleY(0.6); } 50% { transform: scaleY(1.1); } }
             @keyframes vaporCafe {
                 0% { transform: translateY(0px); opacity: 0; }
-                50% { opacity: 0.75; }
-                100% { transform: translateY(-11px); opacity: 0; }
+                50% { opacity: 0.85; }
+                100% { transform: translateY(-12px); opacity: 0; }
             }
             @keyframes dadoFlutua1 {
-                0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.65; }
-                50% { transform: translateY(-7px) scale(1.05); opacity: 1; }
+                0%, 100% { transform: translateY(0px) scale(0.96); opacity: 0.85; }
+                50% { transform: translateY(-6px) scale(1.05); opacity: 1; }
             }
             @keyframes dadoFlutua2 {
                 0%, 100% { transform: translateY(-5px) scale(1.05); opacity: 1; }
-                50% { transform: translateY(2px) scale(0.95); opacity: 0.65; }
+                50% { transform: translateY(1px) scale(0.96); opacity: 0.85; }
             }
             .analista-wrap {
                 width: 100%;
                 max-width: 480px;
-                margin: 22px auto 0 auto;
+                margin: 18px auto 0 auto;
                 text-align: center;
                 font-family: sans-serif;
             }
-            .cabeca-nerd { transform-box: fill-box; transform-origin: bottom center; animation: cabecaAnalisa 2.5s ease-in-out infinite; }
-            .braco-esq { transform-box: fill-box; transform-origin: top left; animation: digitarEsq 0.4s ease-in-out infinite; }
-            .braco-dir { transform-box: fill-box; transform-origin: top left; animation: digitarDir 0.4s ease-in-out infinite; }
-            .barra-g { transform-box: fill-box; transform-origin: bottom center; animation: barraSobe 1.5s ease-in-out infinite; }
+            .cabeca-nerd { transform-box: fill-box; transform-origin: bottom center; animation: cabecaAnalisa 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+            .olho-nerd { transform-box: fill-box; transform-origin: center; animation: piscaNerd 3.4s ease-in-out infinite; }
+            .braco-esq { transform-box: fill-box; transform-origin: top left; animation: digitarEsq 0.38s ease-in-out infinite; }
+            .braco-dir { transform-box: fill-box; transform-origin: top left; animation: digitarDir 0.38s ease-in-out infinite; }
+            .b-g1 { transform-box: fill-box; transform-origin: bottom center; animation: barraSobe1 1.4s ease-in-out infinite; }
+            .b-g2 { transform-box: fill-box; transform-origin: bottom center; animation: barraSobe2 1.7s ease-in-out infinite; }
+            .b-g3 { transform-box: fill-box; transform-origin: bottom center; animation: barraSobe3 1.5s ease-in-out infinite; }
             .fumaca-cafe { animation: vaporCafe 2.1s ease-in-out infinite; }
-            .flut-1 { animation: dadoFlutua1 2.8s ease-in-out infinite; }
-            .flut-2 { animation: dadoFlutua2 3.1s ease-in-out infinite; }
+            .flut-1 { animation: dadoFlutua1 2.6s ease-in-out infinite; }
+            .flut-2 { animation: dadoFlutua2 2.9s ease-in-out infinite; }
             </style>
             <div class="analista-wrap">
-                <svg width="310" height="168" viewBox="0 0 310 168" fill="none">
-                    <!-- Sombra da Mesa -->
-                    <ellipse cx="155" cy="150" rx="122" ry="4.5" fill="#141A16" opacity="0.15"/>
+                <svg width="320" height="172" viewBox="0 0 320 172" fill="none" style="filter: drop-shadow(0 5px 8px rgba(20, 26, 22, 0.14));">
+                    <defs>
+                        <linearGradient id="nerdCaule3D" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#DCEDC8"/>
+                            <stop offset="55%" stop-color="#AED581"/>
+                            <stop offset="100%" stop-color="#7CB342"/>
+                        </linearGradient>
+                        <linearGradient id="nerdCopa3D" x1="20%" y1="0%" x2="80%" y2="100%">
+                            <stop offset="0%" stop-color="#81C784"/>
+                            <stop offset="55%" stop-color="#388E3C"/>
+                            <stop offset="100%" stop-color="#1B5E20"/>
+                        </linearGradient>
+                        <linearGradient id="nerdNoteTampa" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#37474F"/>
+                            <stop offset="100%" stop-color="#141A16"/>
+                        </linearGradient>
+                        <linearGradient id="nerdTelaLuz" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#C8E6C9" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#C8E6C9" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="nerdCaneca3D" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="65%" stop-color="#F1F8E9"/>
+                            <stop offset="100%" stop-color="#C5E1A5"/>
+                        </linearGradient>
+                    </defs>
 
-                    <!-- Ícones Flutuantes de Análise acima da Tela -->
+                    <ellipse cx="160" cy="153" rx="128" ry="4.8" fill="#141A16" opacity="0.18"/>
+                    <polygon points="180,86 122,76 122,124 174,132" fill="url(#nerdTelaLuz)"/>
+
                     <g class="flut-1">
-                        <rect x="182" y="34" width="22" height="16" rx="4" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.5"/>
-                        <path d="M188 42 L191.5 45.5 L198 38.5" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="184" y="30" width="24" height="17" rx="4.5" fill="#43A047" stroke="#141A16" stroke-width="1.5"/>
+                        <path d="M190.5 38.5 L194.2 42.2 L201.5 34.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </g>
                     <g class="flut-2">
-                        <circle cx="222" cy="48" r="10" fill="#C8E6C9" stroke="#1B5E20" stroke-width="1.5"/>
-                        <text x="222" y="51.5" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#143618">BI</text>
+                        <circle cx="226" cy="45" r="11" fill="#FDD835" stroke="#141A16" stroke-width="1.5"/>
+                        <text x="226" y="48.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="900" fill="#141A16">BI</text>
                     </g>
 
-                    <!-- Caneca de Café Grano + Vapor -->
                     <g>
-                        <path class="fumaca-cafe" d="M44 116 Q42 110 45 105 M50 116 Q48 110 51 105" stroke="#1B5E20" stroke-width="1.4" stroke-linecap="round"/>
-                        <rect x="39" y="121" width="17" height="23" rx="2.5" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8"/>
-                        <path d="M56 126 H60 C63.5 126 63.5 138 60 138 H56" stroke="#141A16" stroke-width="1.8"/>
-                        <rect x="43" y="127.5" width="9" height="9" rx="1.5" fill="#1B5E20"/>
+                        <path class="fumaca-cafe" d="M44 116 Q42 110 45 104 M51 116 Q49 110 52 104" stroke="#6D4C41" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="38" y="121" width="18" height="24" rx="3" fill="url(#nerdCaneca3D)" stroke="#141A16" stroke-width="1.8"/>
+                        <path d="M56 126 H60.5 C64 126 64 139 60.5 139 H56" stroke="#141A16" stroke-width="1.8"/>
+                        <circle cx="47" cy="133" r="5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.2"/>
+                        <text x="47" y="135.4" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="900" fill="#1B5E20">G</text>
                     </g>
 
-                    <!-- Brócolis Nerd Analista (Com volume 3D e textura detalhada) -->
                     <g>
-                        <!-- Corpo / Caule com sombra lateral -->
-                        <path d="M88 86 L92 144 H126 L122 86 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
-                        <path d="M88 86 L92 144 H101 L98 86 Z" fill="#D5D0C5"/>
+                        <path d="M88 86 L92 145 H127 L123 86 Z" fill="url(#nerdCaule3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+                        <path d="M88 86 L92 145 H101 L98 86 Z" fill="#558B2F" opacity="0.35"/>
 
-                        <!-- Cabeça e Copa do Brócolis Detalhada -->
                         <g class="cabeca-nerd">
-                            <!-- Camada traseira da copa (mais escura para profundidade) -->
-                            <circle cx="78" cy="68" r="16" fill="#81C784" stroke="#1B5E20" stroke-width="1.8"/>
-                            <circle cx="128" cy="66" r="15" fill="#81C784" stroke="#1B5E20" stroke-width="1.8"/>
-                            <circle cx="104" cy="50" r="19" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.8"/>
+                            <circle cx="77" cy="68" r="16" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
+                            <circle cx="129" cy="66" r="15" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
+                            <circle cx="104" cy="49" r="19" fill="#43A047" stroke="#141A16" stroke-width="1.8"/>
 
-                            <!-- Camada frontal da copa -->
-                            <path d="M72 82 C62 76 66 57 79 57 C83 43 99 39 108 46 C118 39 132 45 132 59 C142 63 141 79 130 83 Z" fill="#E8F5E9" stroke="#1B5E20" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M72 82 C62 76 66 57 79 57 C83 43 99 39 108 46 C118 39 132 45 132 59 C142 63 141 79 130 83 Z" fill="url(#nerdCopa3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
 
-                            <!-- Cachos internos de textura de brócolis -->
-                            <path d="M82 66 C86 61 93 61 96 66" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round"/>
-                            <path d="M106 60 C110 55 117 55 120 60" stroke="#2E7D32" stroke-width="1.6" stroke-linecap="round"/>
-                            <path d="M93 74 C97 70 103 70 106 74" stroke="#4CAF50" stroke-width="1.4" stroke-linecap="round"/>
-                            <circle cx="86" cy="53" r="1.4" fill="#2E7D32"/>
-                            <circle cx="115" cy="49" r="1.4" fill="#2E7D32"/>
-                            <circle cx="123" cy="69" r="1.4" fill="#2E7D32"/>
+                            <path d="M81 65 C85 60 92 60 95 65" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M106 59 C110 54 117 54 120 59" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M93 74 C97 70 103 70 106 74" stroke="#81C784" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="86" cy="52" r="1.6" fill="#C8E6C9"/>
+                            <circle cx="115" cy="49" r="1.6" fill="#C8E6C9"/>
 
-                            <!-- Óculos de Nerd Quadrado com Aro Grosso + Reflexo -->
-                            <rect x="99" y="86" width="12.5" height="10.5" rx="2.2" fill="#FFFFFF" stroke="#141A16" stroke-width="2.2"/>
-                            <rect x="114.5" y="86" width="12.5" height="10.5" rx="2.2" fill="#FFFFFF" stroke="#141A16" stroke-width="2.2"/>
-                            <line x1="111.5" y1="91" x2="114.5" y2="91" stroke="#141A16" stroke-width="2.2"/>
+                            <rect x="99" y="86" width="13" height="11" rx="2.5" fill="#E1F5FE" stroke="#141A16" stroke-width="2.1"/>
+                            <rect x="115" y="86" width="13" height="11" rx="2.5" fill="#E1F5FE" stroke="#141A16" stroke-width="2.1"/>
+                            <line x1="112" y1="91" x2="115" y2="91" stroke="#141A16" stroke-width="2.1"/>
                             <line x1="91" y1="89" x2="99" y2="90" stroke="#141A16" stroke-width="2"/>
-                            <!-- Pupilas olhando para a tela -->
-                            <circle cx="107.5" cy="91.2" r="2.1" fill="#141A16"/>
-                            <circle cx="123" cy="91.2" r="2.1" fill="#141A16"/>
-                            <!-- Brilho nas lentes -->
-                            <line x1="101.5" y1="88.5" x2="104.5" y2="94" stroke="#81C784" stroke-width="1.3" stroke-linecap="round"/>
-                            <line x1="117" y1="88.5" x2="120" y2="94" stroke="#81C784" stroke-width="1.3" stroke-linecap="round"/>
-                            <!-- Sorriso concentrado -->
-                            <path d="M110 103 Q115 106 120 102" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+
+                            <g class="olho-nerd">
+                                <circle cx="107.5" cy="91.5" r="2.2" fill="#141A16"/>
+                                <circle cx="106.8" cy="90.8" r="0.7" fill="#FFFFFF"/>
+                                <circle cx="123.5" cy="91.5" r="2.2" fill="#141A16"/>
+                                <circle cx="122.8" cy="90.8" r="0.7" fill="#FFFFFF"/>
+                            </g>
+                            <line x1="101.2" y1="88.5" x2="103.5" y2="93.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+                            <line x1="117.2" y1="88.5" x2="119.5" y2="93.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+
+                            <path d="M110 103.5 Q115 106.5 120 102.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
                         </g>
 
-                        <!-- Bracinhos Digitando no Teclado -->
-                        <path class="braco-esq" d="M118 114 L139 132 L154 135" stroke="#141A16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle class="braco-esq" cx="155" cy="135" r="3.6" fill="#A5D6A7" stroke="#141A16" stroke-width="1.5"/>
+                        <path class="braco-esq" d="M118 114 L139 132 L154 135" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="braco-esq" d="M118 114 L139 132 L154 135" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle class="braco-esq" cx="155" cy="135" r="3.8" fill="#AED581" stroke="#141A16" stroke-width="1.5"/>
 
-                        <path class="braco-dir" d="M120 120 L141 137 L160 139" stroke="#141A16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle class="braco-dir" cx="161" cy="139" r="3.6" fill="#A5D6A7" stroke="#141A16" stroke-width="1.5"/>
+                        <path class="braco-dir" d="M120 120 L141 137 L160 139" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="braco-dir" d="M120 120 L141 137 L160 139" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle class="braco-dir" cx="161" cy="139" r="3.8" fill="#AED581" stroke="#141A16" stroke-width="1.5"/>
                     </g>
 
-                    <!-- Notebook Aberto na Mesa -->
                     <g>
-                        <polygon points="176,84 228,78 222,134 170,134" fill="#1F2922" stroke="#141A16" stroke-width="2" stroke-linejoin="round"/>
-                        <polygon points="180,88 223,83 218,129 175,129" fill="#E8F5E9"/>
-                        <!-- Gráficos Animados na Tela -->
-                        <rect class="barra-g" x="182" y="111" width="6" height="14" rx="1" fill="#81C784"/>
-                        <rect class="barra-g" x="191" y="102" width="6" height="23" rx="1" fill="#2E7D32"/>
-                        <rect class="barra-g" x="200" y="94" width="6" height="31" rx="1" fill="#1B5E20"/>
-                        <line x1="209" y1="96" x2="217" y2="95" stroke="#1B5E20" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="209" y1="103" x2="216" y2="102" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="208" y1="110" x2="215" y2="109" stroke="#81C784" stroke-width="1.8" stroke-linecap="round"/>
-                        <!-- Base / Teclado -->
-                        <polygon points="142,134 222,134 230,144 136,144" fill="#D5D0C5" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+                        <polygon points="178,84 232,78 225,135 171,135" fill="url(#nerdNoteTampa)" stroke="#141A16" stroke-width="2" stroke-linejoin="round"/>
+                        <polygon points="182,88 227,83 221,130 176,130" fill="#1B3322"/>
+                        <rect class="b-g1" x="184" y="111" width="6.5" height="15" rx="1.2" fill="#4FC3F7"/>
+                        <rect class="b-g2" x="193.5" y="101" width="6.5" height="25" rx="1.2" fill="#FDD835"/>
+                        <rect class="b-g3" x="203" y="93" width="6.5" height="33" rx="1.2" fill="#66BB6A"/>
+                        <line x1="212.5" y1="96" x2="221" y2="95" stroke="#A5D6A7" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="212" y1="103" x2="219.5" y2="102" stroke="#FDD835" stroke-width="1.8" stroke-linecap="round"/>
+                        <line x1="211.5" y1="110" x2="219" y2="109" stroke="#4FC3F7" stroke-width="1.8" stroke-linecap="round"/>
+                        <polygon points="142,135 225,135 234,145 136,145" fill="#B0BEC5" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
                     </g>
 
-                    <!-- Pilha de Relatórios / Prancheta à Direita -->
                     <g>
-                        <rect x="242" y="139" width="28" height="5" rx="1" fill="#EAE7E0" stroke="#141A16" stroke-width="1.5"/>
-                        <rect x="244" y="134" width="24" height="5" rx="1" fill="#C8E6C9" stroke="#141A16" stroke-width="1.5"/>
+                        <rect x="246" y="140" width="30" height="5" rx="1.2" fill="#1E88E5" stroke="#141A16" stroke-width="1.5"/>
+                        <rect x="248" y="135" width="26" height="5" rx="1.2" fill="#FDD835" stroke="#141A16" stroke-width="1.5"/>
+                        <rect x="250" y="130" width="22" height="5" rx="1.2" fill="#43A047" stroke="#141A16" stroke-width="1.5"/>
                     </g>
 
-                    <!-- Tampo da Mesa -->
-                    <line x1="22" y1="145" x2="288" y2="145" stroke="#141A16" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="22" y1="146" x2="298" y2="146" stroke="#141A16" stroke-width="2.4" stroke-linecap="round"/>
                 </svg>
-                <div style="font-size: 0.9rem; font-weight: 700; color: #141A16; margin-top: 4px;">Aguardando planilha para análise</div>
-                <div style="font-size:0.77rem; color:#5A635C; margin-top:4px;">__SUBTITULO__</div>
+                <div style="font-size: 0.92rem; font-weight: 800; color: #141A16; margin-top: 4px;">Aguardando planilha para análise</div>
+                <div style="font-size:0.78rem; color:#5A635C; margin-top:4px;">__SUBTITULO__</div>
             </div>
             """.replace("__SUBTITULO__", subtitulo),
-            height=248
+            height=252
         )
+
     with sub_bi:
         if arquivo_bi is None:
             _mostrar_analista_vazio("Selecione acima a <b>Planilha de Pedidos do BI</b> para compilar os itens e analisar o SLA.")
