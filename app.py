@@ -3570,9 +3570,9 @@ if aba == "🏠 Início":
 
                 <g class="holofote-feixe">
                     <polygon points="186,8 122,134 250,134" fill="url(#feixeLuzVerde)"/>
-                    <polygon points="366,8 302,134 430,134" fill="url(#feixeLuzDourado)"/>
-                    <polygon points="552,8 486,134 618,134" fill="url(#feixeLuzAzul)"/>
-                    <polygon points="718,8 654,134 782,134" fill="url(#feixeLuzVerde)"/>
+                    <polygon points="366,8 302,134 430,134" fill="url(#feixeLuzLaranja)"/>
+                    <polygon points="552,8 486,134 618,134" fill="url(#feixeLuzVermelho)"/>
+                    <polygon points="712,8 648,134 776,134" fill="url(#feixeLuzAmarelo)"/>
                 </g>
 
                 <g opacity="0.45">
