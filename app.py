@@ -3514,6 +3514,7 @@ if aba == "🏠 Início":
 
         .dedilha-milho { transform-box: fill-box; transform-origin: top center; animation: dedilhaBaixo 0.42s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
         .palha-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .cabelo-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 0.55s ease-in-out infinite; }        
 
         .olho-pisca { transform-box: fill-box; transform-origin: center; animation: piscaOlho 3.6s ease-in-out infinite; }
         .pe-batida { transform-box: fill-box; transform-origin: bottom left; animation: peRitmo 0.55s ease-out infinite; }
@@ -3775,7 +3776,7 @@ if aba == "🏠 Início":
             </div>
 
             <div class="musico-box m-vagem">
-                <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+                <svg width="88" height="88" viewBox="0 0 88 88" fill="none" style="overflow:visible;">
                     <defs>
                         <linearGradient id="gradMilho3D" x1="15%" y1="0%" x2="85%" y2="100%">
                             <stop offset="0%" stop-color="#FFF59D"/>
@@ -3796,6 +3797,13 @@ if aba == "🏠 Início":
                     <g class="palha-milho">
                         <path d="M32 69 C22 63 18 44 10 34 C18 35 24 46 28 58 Z" fill="url(#gradPalhaVerde)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
                         <path d="M32 69 C42 63 46 44 54 34 C46 35 40 46 36 58 Z" fill="url(#gradPalhaVerde)" stroke="#141A16" stroke-width="1.5" stroke-linejoin="round"/>
+                    </g>
+                    <g class="cabelo-milho">
+                        <path d="M31 16 C27 9 20 8 17 12" stroke="#8D6E63" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M32 16 C30 7 24 5 21 8" stroke="#FFB300" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                        <path d="M32 15 C32 6 36 4 39 7" stroke="#6D4C41" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <path d="M33 16 C37 8 43 7 46 11" stroke="#FDD835" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+                        <path d="M32 15 C33 9 30 6 28 5" stroke="#FFF59D" stroke-width="1.4" stroke-linecap="round" fill="none"/>
                     </g>
 
                     <path d="M32 15 C22 15 21 56 32 67 C43 56 42 15 32 15 Z" fill="url(#gradMilho3D)" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
