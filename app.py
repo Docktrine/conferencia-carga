@@ -5107,9 +5107,23 @@ elif aba == "📊 Análise de Pedidos":
                             <stop offset="65%" stop-color="#F1F8E9"/>
                             <stop offset="100%" stop-color="#C5E1A5"/>
                         </linearGradient>
+                        <linearGradient id="nerdLenteAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="50%" stop-color="#E1F5FE"/>
+                            <stop offset="100%" stop-color="#B3E5FC"/>
+                        </linearGradient>
+                        <linearGradient id="nerdBaseTeclado" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#CFD8DC"/>
+                            <stop offset="100%" stop-color="#90A4AE"/>
+                        </linearGradient>
                     </defs>
 
-                    <ellipse cx="160" cy="153" rx="128" ry="4.8" fill="#141A16" opacity="0.18"/>
+                    <ellipse cx="160" cy="153" rx="132" ry="4.5" fill="#141A16" opacity="0.14"/>
+                    <ellipse cx="47" cy="146" rx="12" ry="2.6" fill="#141A16" opacity="0.32"/>
+                    <ellipse cx="109.5" cy="146" rx="21" ry="3.2" fill="#141A16" opacity="0.34"/>
+                    <ellipse cx="185" cy="146" rx="52" ry="3.4" fill="#141A16" opacity="0.34"/>
+                    <ellipse cx="261" cy="146" rx="18" ry="2.8" fill="#141A16" opacity="0.32"/>
+
                     <polygon points="180,86 122,76 122,124 174,132" fill="url(#nerdTelaLuz)"/>
 
                     <g class="flut-1">
@@ -5128,47 +5142,47 @@ elif aba == "📊 Análise de Pedidos":
                         <circle cx="47" cy="133" r="5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.2"/>
                         <text x="47" y="135.4" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="900" fill="#1B5E20">G</text>
                     </g>
-
                     <g>
-                        <path d="M88 86 L92 145 H127 L123 86 Z" fill="url(#nerdCaule3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
-                        <path d="M88 86 L92 145 H101 L98 86 Z" fill="#558B2F" opacity="0.35"/>
+                        <path d="M89 76 L92 145 H127 L122 76 Z" fill="url(#nerdCaule3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+                        <path d="M89 76 L92 145 H101 L98 76 Z" fill="#558B2F" opacity="0.35"/>
+                        <path d="M89 83 Q106 89 122 83 L122 88 Q106 93 89 88 Z" fill="#1B5E20" opacity="0.24"/>
 
                         <g class="cabeca-nerd">
-                            <circle cx="77" cy="68" r="16" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
-                            <circle cx="129" cy="66" r="15" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
-                            <circle cx="104" cy="49" r="19" fill="#43A047" stroke="#141A16" stroke-width="1.8"/>
+                            <circle cx="77" cy="69" r="16" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
+                            <circle cx="129" cy="67" r="15" fill="#2E7D32" stroke="#141A16" stroke-width="1.8"/>
+                            <circle cx="104" cy="50" r="19" fill="#43A047" stroke="#141A16" stroke-width="1.8"/>
 
-                            <path d="M72 82 C62 76 66 57 79 57 C83 43 99 39 108 46 C118 39 132 45 132 59 C142 63 141 79 130 83 Z" fill="url(#nerdCopa3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+                            <path d="M72 84 C62 78 66 58 79 58 C83 44 99 40 108 47 C118 40 132 46 132 60 C142 64 141 80 130 84 Q104 88 72 84 Z" fill="url(#nerdCopa3D)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
 
-                            <path d="M81 65 C85 60 92 60 95 65" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
-                            <path d="M106 59 C110 54 117 54 120 59" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
-                            <path d="M93 74 C97 70 103 70 106 74" stroke="#81C784" stroke-width="1.5" stroke-linecap="round"/>
-                            <circle cx="86" cy="52" r="1.6" fill="#C8E6C9"/>
-                            <circle cx="115" cy="49" r="1.6" fill="#C8E6C9"/>
-
-                            <rect x="99" y="86" width="13" height="11" rx="2.5" fill="#E1F5FE" stroke="#141A16" stroke-width="2.1"/>
-                            <rect x="115" y="86" width="13" height="11" rx="2.5" fill="#E1F5FE" stroke="#141A16" stroke-width="2.1"/>
-                            <line x1="112" y1="91" x2="115" y2="91" stroke="#141A16" stroke-width="2.1"/>
-                            <line x1="91" y1="89" x2="99" y2="90" stroke="#141A16" stroke-width="2"/>
-
-                            <g class="olho-nerd">
-                                <circle cx="107.5" cy="91.5" r="2.2" fill="#141A16"/>
-                                <circle cx="106.8" cy="90.8" r="0.7" fill="#FFFFFF"/>
-                                <circle cx="123.5" cy="91.5" r="2.2" fill="#141A16"/>
-                                <circle cx="122.8" cy="90.8" r="0.7" fill="#FFFFFF"/>
-                            </g>
-                            <line x1="101.2" y1="88.5" x2="103.5" y2="93.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
-                            <line x1="117.2" y1="88.5" x2="119.5" y2="93.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
-
-                            <path d="M110 103.5 Q115 106.5 120 102.5" stroke="#141A16" stroke-width="1.6" stroke-linecap="round"/>
+                            <path d="M81 66 C85 61 92 61 95 66" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M106 60 C110 55 117 55 120 60" stroke="#A5D6A7" stroke-width="1.7" stroke-linecap="round"/>
+                            <path d="M93 75 C97 71 103 71 106 75" stroke="#81C784" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="86" cy="53" r="1.6" fill="#C8E6C9"/>
+                            <circle cx="115" cy="50" r="1.6" fill="#C8E6C9"/>
                         </g>
 
-                        <path class="braco-esq" d="M118 114 L139 132 L154 135" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path class="braco-esq" d="M118 114 L139 132 L154 135" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g style="filter: drop-shadow(0 1.8px 1.6px rgba(20, 26, 22, 0.28));">
+                            <rect x="98.5" y="88.5" width="13.5" height="10.2" rx="3.4" fill="url(#nerdLenteAzul)" stroke="#141A16" stroke-width="1.75"/>
+                            <rect x="115" y="88.5" width="13.5" height="10.2" rx="3.4" fill="url(#nerdLenteAzul)" stroke="#141A16" stroke-width="1.75"/>
+                            <path d="M112 93 Q113.5 91.5 115 93" stroke="#141A16" stroke-width="1.75" fill="none"/>
+                            <line x1="91" y1="91.5" x2="98.5" y2="92.5" stroke="#141A16" stroke-width="1.7" stroke-linecap="round"/>
+                        </g>
+
+                        <g class="olho-nerd">
+                            <circle cx="107.2" cy="93.8" r="2.1" fill="#141A16"/>
+                            <circle cx="106.5" cy="93.1" r="0.75" fill="#FFFFFF"/>
+                            <circle cx="123.7" cy="93.8" r="2.1" fill="#141A16"/>
+                            <circle cx="123" cy="93.1" r="0.75" fill="#FFFFFF"/>
+                        </g>
+                        <line x1="101" y1="90.8" x2="103.5" y2="96.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.92"/>
+                        <line x1="117.5" y1="90.8" x2="120" y2="96.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.92"/>
+
+                        <path class="braco-esq" d="M118 115 L139 132 L154 135" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="braco-esq" d="M118 115 L139 132 L154 135" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle class="braco-esq" cx="155" cy="135" r="3.8" fill="#AED581" stroke="#141A16" stroke-width="1.5"/>
 
-                        <path class="braco-dir" d="M120 120 L141 137 L160 139" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path class="braco-dir" d="M120 120 L141 137 L160 139" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="braco-dir" d="M120 121 L141 137 L160 139" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path class="braco-dir" d="M120 121 L141 137 L160 139" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle class="braco-dir" cx="161" cy="139" r="3.8" fill="#AED581" stroke="#141A16" stroke-width="1.5"/>
                     </g>
 
@@ -5181,7 +5195,10 @@ elif aba == "📊 Análise de Pedidos":
                         <line x1="212.5" y1="96" x2="221" y2="95" stroke="#A5D6A7" stroke-width="1.8" stroke-linecap="round"/>
                         <line x1="212" y1="103" x2="219.5" y2="102" stroke="#FDD835" stroke-width="1.8" stroke-linecap="round"/>
                         <line x1="211.5" y1="110" x2="219" y2="109" stroke="#4FC3F7" stroke-width="1.8" stroke-linecap="round"/>
-                        <polygon points="142,135 225,135 234,145 136,145" fill="#B0BEC5" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+
+                        <polygon points="142,135 225,135 234,145 136,145" fill="url(#nerdBaseTeclado)" stroke="#141A16" stroke-width="1.9" stroke-linejoin="round"/>
+                        <line x1="147" y1="138.5" x2="218" y2="138.5" stroke="#546E7A" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="144" y1="141.5" x2="221" y2="141.5" stroke="#546E7A" stroke-width="1.5" stroke-linecap="round"/>
                     </g>
 
                     <g>
@@ -5198,7 +5215,7 @@ elif aba == "📊 Análise de Pedidos":
             """.replace("__SUBTITULO__", subtitulo),
             height=252
         )
-
+        
     with sub_bi:
         if arquivo_bi is None:
             _mostrar_analista_vazio("Selecione acima a <b>Planilha de Pedidos do BI</b> para compilar os itens e analisar o SLA.")
