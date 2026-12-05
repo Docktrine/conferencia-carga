@@ -2372,17 +2372,28 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes piscaPasc1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #CE93D8); } 50% { opacity: 0.25; filter: none; } }
 @keyframes piscaPasc2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } }
-@keyframes mexeOrelha { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes espiadaCoelho { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+@keyframes mexeOrelha { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 .luz-pasc-1 { animation: piscaPasc1 1.6s ease-in-out infinite; }
 .luz-pasc-2 { animation: piscaPasc2 1.6s ease-in-out infinite; }
-.orelha-pasc { transform-box: fill-box; transform-origin: bottom center; animation: mexeOrelha 2s ease-in-out infinite; }
+.coelho-pasc { animation: espiadaCoelho 2.6s ease-in-out infinite; }
+.orelha-pasc { transform-box: fill-box; transform-origin: bottom center; animation: mexeOrelha 1.8s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
 <path d="M18 39 Q 43 49 69 37" stroke="#6A1B9A" stroke-width="0.9" fill="none" opacity="0.45"/>
 <path d="M22 25 Q 44 33 64 23" stroke="#6A1B9A" stroke-width="0.9" fill="none" opacity="0.45"/>
-<ellipse cx="24" cy="48" rx="3" ry="4" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
-<ellipse cx="43" cy="51" rx="3.2" ry="4.2" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<ellipse cx="62" cy="47" rx="3" ry="4" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
+<g>
+    <ellipse cx="24" cy="48" rx="3.1" ry="4.1" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
+    <path d="M21.2 48 Q24 49.5 26.8 48" stroke="#FFD54F" stroke-width="1" fill="none"/>
+</g>
+<g>
+    <ellipse cx="43" cy="51" rx="3.3" ry="4.3" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
+    <path d="M40 51 Q43 52.5 46 51" stroke="#FFFFFF" stroke-width="1" fill="none"/>
+</g>
+<g>
+    <ellipse cx="62" cy="47" rx="3.1" ry="4.1" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
+    <path d="M59.2 47 Q62 48.5 64.8 47" stroke="#FFF59D" stroke-width="1" fill="none"/>
+</g>
 <ellipse cx="31" cy="34" rx="2.9" ry="3.8" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
 <ellipse cx="55" cy="33" rx="2.9" ry="3.8" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
 <ellipse cx="44" cy="21" rx="2.8" ry="3.6" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
@@ -2392,22 +2403,32 @@ if aba == "🏠 Início":
 <circle class="luz-pasc-2" cx="66" cy="38" r="1.7" fill="#90CAF9"/>
 <circle class="luz-pasc-2" cx="27" cy="26" r="1.6" fill="#FFF59D"/>
 <circle class="luz-pasc-1" cx="59" cy="24" r="1.6" fill="#E1BEE7"/>
-<g class="orelha-pasc">
-    <ellipse cx="45" cy="7.5" rx="2.2" ry="6.2" transform="rotate(-12 45 7.5)" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1"/>
-    <ellipse cx="45" cy="7.5" rx="1" ry="4" transform="rotate(-12 45 7.5)" fill="#F48FB1"/>
-    <ellipse cx="51" cy="7.5" rx="2.2" ry="6.2" transform="rotate(12 51 7.5)" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1"/>
-    <ellipse cx="51" cy="7.5" rx="1" ry="4" transform="rotate(12 51 7.5)" fill="#F48FB1"/>
+<g transform="translate(48, 8) rotate(18)">
+    <path d="M-2.2 -3 L2.2 -3 L0.8 6.5 C0.5 7.5 -0.5 7.5 -0.8 6.5 Z" fill="#FF7043" stroke="#141A16" stroke-width="0.9"/>
+    <path d="M0 -3 C-2 -6.5 -3.5 -5.5 -1 -3 M0 -3 C0 -7.5 1.5 -7.5 0.5 -3 M0 -3 C2 -6.5 3.5 -5.5 1 -3" stroke="#43A047" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 </g>
 """
             presentes_base_natal = """
 <g>
-    <ellipse cx="26" cy="81.5" rx="4.5" ry="6" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="1.2"/>
-    <path d="M21.8 80 Q26 82 30.2 80" stroke="#FFD54F" stroke-width="1.4" fill="none"/>
-    <path d="M21.8 83 Q26 85 30.2 83" stroke="#FFD54F" stroke-width="1.4" fill="none"/>
-    <path d="M53 80 H69 L67 87.5 H55 Z" fill="url(#gradTronco)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
-    <ellipse cx="57" cy="78.5" rx="2.5" ry="3.2" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="61" cy="78" rx="2.5" ry="3.4" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="65" cy="78.5" rx="2.5" ry="3.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="0.9"/>
+    <g class="coelho-pasc">
+        <g class="orelha-pasc">
+            <ellipse cx="22.8" cy="69.5" rx="1.9" ry="5.5" transform="rotate(-10 22.8 69.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+            <ellipse cx="22.8" cy="69.5" rx="0.9" ry="3.5" transform="rotate(-10 22.8 69.5)" fill="#F48FB1"/>
+            <ellipse cx="28.2" cy="69.5" rx="1.9" ry="5.5" transform="rotate(10 28.2 69.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+            <ellipse cx="28.2" cy="69.5" rx="0.9" ry="3.5" transform="rotate(10 28.2 69.5)" fill="#F48FB1"/>
+        </g>
+        <circle cx="25.5" cy="77.5" r="5.2" fill="#FFFFFF" stroke="#141A16" stroke-width="1.2"/>
+        <circle cx="23.7" cy="76.5" r="0.9" fill="#141A16"/>
+        <circle cx="27.3" cy="76.5" r="0.9" fill="#141A16"/>
+        <polygon points="24.7,78.2 26.3,78.2 25.5,79.2" fill="#EC407A"/>
+        <path d="M24.2 80 Q25.5 81 26.8 80" stroke="#141A16" stroke-width="0.8" fill="none"/>
+        <ellipse cx="21.5" cy="83.5" rx="2.1" ry="1.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+        <ellipse cx="29.5" cy="83.5" rx="2.1" ry="1.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+    </g>
+    <path d="M52 79.5 H69 L66.8 87.5 H54.2 Z" fill="url(#gradTronco)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="56.5" cy="78" rx="2.6" ry="3.4" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="0.9"/>
+    <ellipse cx="60.5" cy="77.2" rx="2.7" ry="3.6" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.9"/>
+    <ellipse cx="64.5" cy="78" rx="2.6" ry="3.4" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="0.9"/>
 </g>
 """
         elif tema_arvore == "MAES":
@@ -2623,15 +2644,20 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes piscaCri1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.25; filter: none; } }
 @keyframes piscaCri2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #40C4FF); } }
+@keyframes balancoCrianca { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
 @keyframes giraCatavento { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 .luz-cri-1 { animation: piscaCri1 1.4s ease-in-out infinite; }
 .luz-cri-2 { animation: piscaCri2 1.4s ease-in-out infinite; }
+.balanco-cri { transform-box: fill-box; transform-origin: top center; animation: balancoCrianca 2.4s ease-in-out infinite; }
 .catavento-topo { transform-box: fill-box; transform-origin: center; animation: giraCatavento 4s linear infinite; }
 """
             enfeites_copa_natal = """
 <circle cx="24" cy="48" r="3.4" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
+<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.85"/>
 <circle cx="43" cy="51" r="3.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.85"/>
 <circle cx="62" cy="47" r="3.3" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
+<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.85"/>
 <circle cx="31" cy="34" r="3.2" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
 <circle cx="55" cy="33" r="3.2" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
 <circle cx="44" cy="21" r="3.1" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
@@ -2650,13 +2676,16 @@ if aba == "🏠 Início":
 """
             presentes_base_natal = """
 <g>
-    <rect x="20" y="81" width="6.5" height="6.5" rx="0.8" fill="url(#gradBolaVermelha)" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="26.5" y="81" width="6.5" height="6.5" rx="0.8" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="23.2" y="74.5" width="6.5" height="6.5" rx="0.8" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1.1"/>
-    <ellipse cx="60" cy="77.5" rx="4.2" ry="5.2" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.1"/>
-    <line x1="60" y1="82.7" x2="60" y2="87.5" stroke="#141A16" stroke-width="1.1"/>
-    <ellipse cx="66" cy="79" rx="3.8" ry="4.8" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="1.1"/>
-    <line x1="66" y1="83.8" x2="66" y2="87.5" stroke="#141A16" stroke-width="1.1"/>
+    <g class="balanco-cri">
+        <line x1="21.5" y1="53" x2="21.5" y2="75.5" stroke="#5D4037" stroke-width="1.1"/>
+        <line x1="30.5" y1="53" x2="30.5" y2="75.5" stroke="#5D4037" stroke-width="1.1"/>
+        <rect x="19.5" y="75.5" width="13" height="2.6" rx="1" fill="#D84315" stroke="#141A16" stroke-width="1.1"/>
+    </g>
+    <rect x="53" y="81" width="6.2" height="6.2" rx="0.8" fill="url(#gradBolaVermelha)" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="59.2" y="81" width="6.2" height="6.2" rx="0.8" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="56.1" y="74.8" width="6.2" height="6.2" rx="0.8" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1.1"/>
+    <ellipse cx="68.5" cy="76.5" rx="3.5" ry="4.5" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1"/>
+    <line x1="68.5" y1="81" x2="68.5" y2="87.5" stroke="#141A16" stroke-width="1"/>
 </g>
 """
         elif tema_arvore == "OUTUBRO_ROSA":
