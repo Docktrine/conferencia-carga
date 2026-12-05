@@ -2224,18 +2224,12 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes piscaAN1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
 @keyframes piscaAN2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFFFFF); } }
-@keyframes fogoChorao {
-0% { transform: scale(0.25); opacity: 0; }
-28% { transform: scale(1); opacity: 1; }
-75% { transform: scale(1.08) translateY(3px); opacity: 0.9; }
-100% { transform: scale(1.14) translateY(7px); opacity: 0; }
-}
+@keyframes brilhaEstrelaAN { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.9)); } 50% { transform: scale(1.15); filter: drop-shadow(0 0 7px rgba(255, 255, 255, 1)); } }
 @keyframes brindeTacaEsq { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
 @keyframes brindeTacaDir { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
 .luz-an-1 { animation: piscaAN1 1.6s ease-in-out infinite; }
 .luz-an-2 { animation: piscaAN2 1.6s ease-in-out infinite; }
-.fogo-chorao-1 { transform-box: fill-box; transform-origin: center; animation: fogoChorao 2.8s ease-out infinite; }
-.fogo-chorao-2 { transform-box: fill-box; transform-origin: center; animation: fogoChorao 2.8s ease-out 1.2s infinite; }
+.estrela-an-topo { transform-box: fill-box; transform-origin: center; animation: brilhaEstrelaAN 2s ease-in-out infinite; }
 .taca-an-esq { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaEsq 1.8s ease-in-out infinite; }
 .taca-an-dir { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaDir 1.8s ease-in-out infinite; }
 """
@@ -2252,31 +2246,13 @@ if aba == "🏠 Início":
 <circle class="luz-an-2" cx="59" cy="27" r="1.6" fill="#FFFFFF"/>
 <polygon points="34,19 35.1,21.3 37.6,21.6 35.8,23.3 36.2,25.8 34,24.6 31.8,25.8 32.2,23.3 30.4,21.6 32.9,21.3" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.6"/>
 <polygon points="53,18 54,20.1 56.3,20.4 54.6,21.9 55,24.2 53,23.1 51,24.2 51.4,21.9 49.7,20.4 52,20.1" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.6"/>
+<g class="estrela-an-topo">
+<polygon points="48,1 50.1,5.6 55,6.2 51.4,9.6 52.3,14.5 48,12.1 43.7,14.5 44.6,9.6 41,6.2 45.9,5.6" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="46.8" cy="6.2" r="1.1" fill="#FFFFFF" opacity="0.95"/>
+</g>
 """
             presentes_base_natal = """
 <g>
-<g class="fogo-chorao-1" fill="none" stroke-linecap="round">
-<path d="M44 -6 Q 35 -11 31 -2" stroke="#F57F17" stroke-width="1" stroke-dasharray="1.8 1.5"/>
-<path d="M44 -6 Q 38 -14 36 -5" stroke="#FBC02D" stroke-width="1" stroke-dasharray="1.8 1.5"/>
-<path d="M44 -6 Q 44 -16 44 -7" stroke="#FF8F00" stroke-width="1.1" stroke-dasharray="1.8 1.5"/>
-<path d="M44 -6 Q 50 -14 52 -5" stroke="#FBC02D" stroke-width="1" stroke-dasharray="1.8 1.5"/>
-<path d="M44 -6 Q 53 -11 57 -2" stroke="#F57F17" stroke-width="1" stroke-dasharray="1.8 1.5"/>
-<circle cx="44" cy="-6" r="1.5" fill="#FFF9C4" stroke="none"/>
-<circle cx="31" cy="-1" r="1" fill="#FF8F00" stroke="none"/>
-<circle cx="36" cy="-4" r="1" fill="#FFD54F" stroke="none"/>
-<circle cx="44" cy="-15" r="1.1" fill="#FFD54F" stroke="none"/>
-<circle cx="52" cy="-4" r="1" fill="#FFD54F" stroke="none"/>
-<circle cx="57" cy="-1" r="1" fill="#FF8F00" stroke="none"/>
-</g>
-<g class="fogo-chorao-2" fill="none" stroke-linecap="round">
-<path d="M64 1 Q 58 -4 55 3" stroke="#E65100" stroke-width="0.9" stroke-dasharray="1.5 1.4"/>
-<path d="M64 1 Q 64 -6 64 1" stroke="#FBC02D" stroke-width="1" stroke-dasharray="1.5 1.4"/>
-<path d="M64 1 Q 70 -4 73 3" stroke="#E65100" stroke-width="0.9" stroke-dasharray="1.5 1.4"/>
-<circle cx="64" cy="1" r="1.3" fill="#FFF59D" stroke="none"/>
-<circle cx="55" cy="4" r="0.9" fill="#FF8F00" stroke="none"/>
-<circle cx="64" cy="-6.5" r="0.9" fill="#FFD54F" stroke="none"/>
-<circle cx="73" cy="4" r="0.9" fill="#FF8F00" stroke="none"/>
-</g>
 <g transform="rotate(-18 25 76)">
 <rect x="22.5" y="70" width="5.5" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1"/>
 <rect x="24" y="65.5" width="2.5" height="4.8" fill="#2E7D32" stroke="#141A16" stroke-width="1"/>
