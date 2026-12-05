@@ -3659,6 +3659,75 @@ if aba == "🏠 Início":
                         <rect x="23" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
                         <rect x="32.5" y="45" width="7.5" height="5" rx="1.5" fill="#141A16"/>
                         <line x1="25" y1="46.5" x2="27" y2="48.5" stroke="#4FC3F7" stroke-width="1" stroke-linecap="round"/>
+                        <line x1="34.5" y1="46.5" x2="36.5" y2="48.5" stroke="#4FC3F7" stroke-width="1" stroke-linecap="round"/>
+                        <path d="M29 53 Q32 56 35 53" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
+
+                        <g class="guitarra-anim">
+                            <path d="M18 59 C14 55 17 49 23 51 L33 54 C36 55 36 61 31 62 L22 62 C19 62 18 60 18 59 Z" fill="url(#gradGuitarraRed)" stroke="#141A16" stroke-width="1.7"/>
+                            <path d="M23 53 L29 55 C31 56 31 59 28 60 L23 59 Z" fill="#FFFFFF" opacity="0.9"/>
+                            <circle cx="25.5" cy="56.5" r="1.8" fill="#FFD54F" stroke="#141A16" stroke-width="0.7"/>
+                            <line x1="34" y1="54" x2="60" y2="43" stroke="#5D4037" stroke-width="2.6" stroke-linecap="round"/>
+                            <line x1="34" y1="54" x2="60" y2="43" stroke="#FFD54F" stroke-width="0.8" stroke-linecap="round"/>
+                            <path d="M59 41 L64 39 L65 43 L60 45 Z" fill="#D32F2F" stroke="#141A16" stroke-width="1.3"/>
+                            <path d="M40 48 Q45 50 48 48" stroke="#689F38" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M40 48 Q45 50 48 48" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+                            <path class="palheta-brocolis" d="M23 48 Q19 54 25 58" stroke="#141A16" stroke-width="1.8" stroke-linecap="round"/>
+                        </g>
+
+                        <path class="onda-1" d="M67 35 C71 39 71 45 67 49" stroke="#D32F2F" stroke-width="1.6" stroke-linecap="round"/>
+                        <path class="onda-2" d="M72 31 C77 37 77 47 72 53" stroke="#FF8A80" stroke-width="1.4" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="musico-box m-cenoura">
+                <svg width="74" height="88" viewBox="0 0 74 88" fill="none" style="overflow:visible;">
+                    <defs>
+                        <linearGradient id="gradCenoura3D" x1="15%" y1="0%" x2="85%" y2="100%">
+                            <stop offset="0%" stop-color="#FFB74D"/>
+                            <stop offset="45%" stop-color="#FB8C00"/>
+                            <stop offset="100%" stop-color="#E65100"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="30" cy="85" rx="16" ry="2.8" fill="#141A16" opacity="0.22"/>
+                    <path d="M24 66 V83 M35 66 V83" stroke="#E65100" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M24 66 V83 M35 66 V83" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M19 84 H26 C26 81.5 21 81.5 19 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
+                    <path class="pe-batida" d="M34 84 H41 C41 81.5 36 81.5 34 84 Z" fill="#141A16" stroke="#141A16" stroke-width="1.4"/>
+
+                    <line x1="54" y1="38" x2="54" y2="84" stroke="#37474F" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="54" y1="38" x2="54" y2="84" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M47 84 H61" stroke="#141A16" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="51" cy="36" r="4.4" fill="#CFD8DC" stroke="#141A16" stroke-width="1.5"/>
+                    <line x1="48" y1="35" x2="54" y2="37" stroke="#1B5E20" stroke-width="1.2"/>
+                    <path class="onda-1" d="M58 29 C62 33 62 39 58 43" stroke="#FB8C00" stroke-width="1.6" stroke-linecap="round"/>
+
+                    <g class="tronco-cenoura">
+                        <g class="topete-cenoura">
+                            <path d="M29 22 C22 10 14 12 19 22 Z" fill="#66BB6A" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M30 22 C28 8 34 8 32 22 Z" fill="#2E7D32" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M31 22 C38 10 45 13 39 22 Z" fill="#66BB6A" stroke="#141A16" stroke-width="1.6" stroke-linejoin="round"/>
+                        </g>
+
+                        <path d="M16 26 C16 19 43 19 43 26 L33 68 C32 71 27 71 26 68 Z" fill="url(#gradCenoura3D)" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M20 25 C22 22 25 22 27 23" stroke="#FFE0B2" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M19 34 H24 M35 44 H40 M21 53 H25" stroke="#BF360C" stroke-width="1.3" stroke-linecap="round" opacity="0.65"/>
+
+                        <g class="olho-pisca">
+                            <circle cx="25" cy="34" r="2.2" fill="#141A16"/>
+                            <circle cx="24.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
+                            <circle cx="34" cy="34" r="2.2" fill="#141A16"/>
+                            <circle cx="33.3" cy="33.3" r="0.7" fill="#FFFFFF"/>
+                        </g>
+                        <ellipse class="boca-canta" cx="29.5" cy="41.5" rx="2.6" ry="3.2" fill="#880E4F" stroke="#141A16" stroke-width="1.4"/>
+
+                        <path class="braco-cenoura-esq" d="M17 42 Q10 45 17 50" stroke="#E65100" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="braco-cenoura-esq" d="M17 42 Q10 45 17 50" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+                        <path class="braco-cenoura-mic" d="M40 43 L50 38" stroke="#E65100" stroke-width="2.2" stroke-linecap="round"/>
+                        <path class="braco-cenoura-mic" d="M40 43 L50 38" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
+                    </g>
+                </svg>
+            </div>                        
             <div class="musico-box m-tomate">
                 <svg width="94" height="96" viewBox="0 -20 94 96" fill="none" style="overflow:visible;">
                     <defs>
