@@ -2986,11 +2986,11 @@ if aba == "🏠 Início":
             enfeites_copa_natal = """
 <path d="M16 42 Q 44 50 70 40" stroke="#64B5F6" stroke-width="1.4" fill="none"/>
 <path d="M21 27 Q 44 34 65 25" stroke="#40C4FF" stroke-width="1.2" fill="none"/>
-<polygon points="24,42 25.2,44.4 27.8,44.8 25.9,46.6 26.3,49.2 24,48 21.7,49.2 22.1,46.6 20.2,44.8 22.8,44.4" fill="#40C4FF" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="62,40 63.2,42.4 65.8,42.8 63.9,44.6 64.3,47.2 62,46 59.7,47.2 60.1,44.6 58.2,42.8 60.8,42.4" fill="#1E88E5" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="32,26 33.1,28.2 35.5,28.5 33.7,30.2 34.1,32.6 32,31.4 29.9,32.6 30.3,30.2 28.5,28.5 30.9,28.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="55,25 56.1,27.2 58.5,27.5 56.7,29.2 57.1,31.6 55,30.4 52.9,31.6 53.3,29.2 51.5,27.5 53.9,27.2" fill="#90CAF9" stroke="#141A16" stroke-width="0.7"/>
-<path d="M44 46.5 C42.2 44.8 39.2 45.2 38.5 47.2 C39.8 47.8 42.5 48 44 47.2 C45.5 48 48.2 47.8 49.5 47.2 C48.8 45.2 45.8 44.8 44 46.5 Z" fill="#1565C0" stroke="#141A16" stroke-width="0.75"/>
+<path d="M24 44.5 C22.5 43 19.8 43.3 19 45 C18.6 45.8 19.5 46.5 20.3 45.8 C21.4 46.4 23 46.4 24 45.5 C25 46.4 26.6 46.4 27.7 45.8 C28.5 46.5 29.4 45.8 29 45 C28.2 43.3 25.5 43 24 44.5 Z" fill="#1565C0" stroke="#141A16" stroke-width="0.75"/>
+<path d="M62 42.5 C60.5 41 57.8 41.3 57 43 C56.6 43.8 57.5 44.5 58.3 43.8 C59.4 44.4 61 44.4 62 43.5 C63 44.4 64.6 44.4 65.7 43.8 C66.5 44.5 67.4 43.8 67 43 C66.2 41.3 63.5 41 62 42.5 Z" fill="#1E88E5" stroke="#141A16" stroke-width="0.75"/>
+<path d="M32 28.5 C30.6 27.1 28.1 27.4 27.4 29 C27 29.7 27.8 30.3 28.6 29.7 C29.6 30.2 31.1 30.2 32 29.4 C32.9 30.2 34.4 30.2 35.4 29.7 C36.2 30.3 37 29.7 36.6 29 C35.9 27.4 33.4 27.1 32 28.5 Z" fill="#0D47A1" stroke="#141A16" stroke-width="0.7"/>
+<path d="M55 27.5 C53.6 26.1 51.1 26.4 50.4 28 C50 28.7 50.8 29.3 51.6 28.7 C52.6 29.2 54.1 29.2 55 28.4 C55.9 29.2 57.4 29.2 58.4 28.7 C59.2 29.3 60 28.7 59.6 28 C58.9 26.4 56.4 26.1 55 27.5 Z" fill="#1565C0" stroke="#141A16" stroke-width="0.7"/>
+<path d="M44 57.5 C41.4 54.8 36.8 55.2 35.4 58.2 C34.7 59.6 36.3 60.8 37.7 59.6 C39.6 60.6 42.4 60.6 44 59.2 C45.6 60.6 48.4 60.6 50.3 59.6 C51.7 60.8 53.3 59.6 52.6 58.2 C51.2 55.2 46.6 54.8 44 57.5 Z" fill="#0D47A1" stroke="#141A16" stroke-width="1.05" stroke-linejoin="round"/>
 <circle class="luz-azul-1" cx="19" cy="36" r="1.8" fill="#90CAF9" stroke="#141A16" stroke-width="0.4"/>
 <circle class="luz-azul-2" cx="35" cy="44" r="1.8" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
 <circle class="luz-azul-1" cx="53" cy="43" r="1.8" fill="#40C4FF" stroke="#141A16" stroke-width="0.4"/>
@@ -3004,10 +3004,8 @@ if aba == "🏠 Início":
             presentes_base_natal = """
 <g>
 <g>
-<rect x="18.5" y="79" width="11" height="8.5" rx="1.1" fill="#BBDEFB" stroke="#141A16" stroke-width="1.1"/>
-<rect x="17.7" y="77.4" width="12.6" height="2.2" rx="0.6" fill="#1976D2" stroke="#141A16" stroke-width="0.9"/>
-<rect x="23" y="77.4" width="2" height="10" fill="#1565C0"/>
-<path d="M24 77.4 C21.8 74.8 20.6 77.4 24 77.4 C27.4 77.4 26.2 74.8 24 77.4 Z" fill="#1565C0" stroke="#141A16" stroke-width="0.8"/>
+<path d="M24 78.5 C24 75.5 19.5 75.5 19.5 79.2 C19.5 82.8 24 86 24 86 C24 86 28.5 82.8 28.5 79.2 C28.5 75.5 24 75.5 24 78.5 Z" fill="#1E88E5" stroke="#141A16" stroke-width="1.1"/>
+<path d="M24 81.5 C22.6 80.2 20.5 80.5 20 81.8 C20.8 82.3 22.8 82.5 24 81.9 C25.2 82.5 27.2 82.3 28 81.8 C27.5 80.5 25.4 80.2 24 81.5 Z" fill="#FFFFFF"/>
 </g>
 <g>
 <rect x="54.5" y="77.5" width="13.5" height="10" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
@@ -3015,41 +3013,6 @@ if aba == "🏠 Início":
 <rect x="60" y="75.5" width="2.5" height="12" fill="#FFFFFF"/>
 <path d="M61.2 75.5 C58.5 72.2 57 75.5 61.2 75.5 C65.5 75.5 64 72.2 61.2 75.5 Z" fill="#FFFFFF" stroke="#141A16" stroke-width="0.9"/>
 </g>
-</g>
-"""
-
-        elif tema_arvore == "NOVEMBRO_AZUL":
-            css_natal_ini = """
-@keyframes piscaAzul1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #40C4FF); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaAzul2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFFFFF); } }
-.luz-azul-1 { animation: piscaAzul1 1.6s ease-in-out infinite; }
-.luz-azul-2 { animation: piscaAzul2 1.6s ease-in-out infinite; }
-"""
-            enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#0D47A1" stroke-width="0.9" fill="none" opacity="0.45"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#0D47A1" stroke-width="0.9" fill="none" opacity="0.45"/>
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaPerola)" stroke="#9E9E9E" stroke-width="0.8"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaPerola)" stroke="#9E9E9E" stroke-width="0.8"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle class="luz-azul-1" cx="20" cy="40" r="1.7" fill="#40C4FF"/>
-<circle class="luz-azul-2" cx="33" cy="43" r="1.7" fill="#FFFFFF"/>
-<circle class="luz-azul-1" cx="52" cy="42" r="1.7" fill="#90CAF9"/>
-<circle class="luz-azul-2" cx="66" cy="38" r="1.7" fill="#FFFFFF"/>
-<g>
-    <path d="M44.5 14 L49.5 6.5 C51.2 4 44.8 4 46.5 6.5 L51.5 14" stroke="#1E88E5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M44.5 14 L49.5 6.5 C51.2 4 44.8 4 46.5 6.5 L51.5 14" stroke="#141A16" stroke-width="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-"""
-            presentes_base_natal = """
-<g>
-    <rect x="21" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="20" y="75.5" width="13" height="2.6" rx="0.8" fill="#1E88E5" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="25.3" y="75.5" width="2.4" height="12" fill="#FFFFFF"/>
-    <rect x="54" y="76.5" width="12" height="11" rx="1.2" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="58.8" y="76.5" width="2.4" height="11" fill="#1E88E5"/>
 </g>
 """
             
