@@ -2847,7 +2847,7 @@ if aba == "🏠 Início":
             css_natal_ini = """
 @keyframes balancoInfantil { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 @keyframes giraCatavento { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes voaPipa { 0%, 100% { transform: translate(0px, 0px) rotate(12deg); } 50% { transform: translate(1.8px, -2.5px) rotate(18deg); } }
+@keyframes voaPipa { 0%, 100% { transform: translate(0px, 0px) rotate(14deg); } 50% { transform: translate(1.8px, -2.5px) rotate(20deg); } }
 @keyframes piscaCr1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @keyframes piscaCr2 { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 .balanco-criancas { transform-box: fill-box; transform-origin: top center; animation: balancoInfantil 2.2s ease-in-out infinite; }
@@ -2859,38 +2859,33 @@ if aba == "🏠 Início":
             enfeites_copa_natal = """
 <polygon points="24,42 25.3,44.7 28.3,45.1 26.1,47.2 26.6,50.2 24,48.8 21.4,50.2 21.9,47.2 19.7,45.1 22.7,44.7" fill="#FFEB3B" stroke="#141A16" stroke-width="0.7"/>
 <polygon points="62,40 63.3,42.7 66.3,43.1 64.1,45.2 64.6,48.2 62,46.8 59.4,48.2 59.9,45.2 57.7,43.1 60.7,42.7" fill="#40C4FF" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="34,27 35.1,29.3 37.6,29.7 35.8,31.4 36.2,33.9 34,32.7 31.8,33.9 32.2,31.4 30.4,29.7 32.9,29.3" fill="#FF4081" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="54,26 55.1,28.3 57.6,28.7 55.8,30.4 56.2,32.9 54,31.7 51.8,32.9 52.2,30.4 50.4,28.7 52.9,28.3" fill="#69F0AE" stroke="#141A16" stroke-width="0.7"/>
-<g transform="translate(44, 21) rotate(-12)">
-<polygon points="-5,0 5,-2.5 2,2.5" fill="#FFFFFF" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
-<line x1="-5" y1="0" x2="3.5" y2="0.2" stroke="#1E88E5" stroke-width="0.7"/>
-</g>
+<polygon points="33,27 34.1,29.3 36.6,29.7 34.8,31.4 35.2,33.9 33,32.7 30.8,33.9 31.2,31.4 29.4,29.7 31.9,29.3" fill="#FF4081" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="55,26 56.1,28.3 58.6,28.7 56.8,30.4 57.2,32.9 55,31.7 52.8,32.9 53.2,30.4 51.4,28.7 53.9,28.3" fill="#69F0AE" stroke="#141A16" stroke-width="0.7"/>
 <circle class="luz-cr-1" cx="19" cy="36" r="1.7" fill="#FF5252"/>
-<circle class="luz-cr-2" cx="35" cy="44" r="1.7" fill="#FFEB3B"/>
-<circle class="luz-cr-1" cx="53" cy="43" r="1.7" fill="#40C4FF"/>
-<circle class="luz-cr-2" cx="68" cy="35" r="1.7" fill="#FF4081"/>
+<circle class="luz-cr-2" cx="44" cy="39" r="1.7" fill="#FFEB3B"/>
+<circle class="luz-cr-1" cx="68" cy="35" r="1.7" fill="#FF4081"/>
 <g>
-<line x1="48" y1="7.5" x2="48" y2="15.5" stroke="#5D4037" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="39" y1="8.5" x2="39" y2="16.5" stroke="#5D4037" stroke-width="1.4" stroke-linecap="round"/>
 <g class="catavento-cr">
-<polygon points="48,7.5 48,1.5 52,4.5" fill="#E53935" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
-<polygon points="48,7.5 54,7.5 51,11.5" fill="#FDD835" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
-<polygon points="48,7.5 48,13.5 44,10.5" fill="#1E88E5" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
-<polygon points="48,7.5 42,7.5 45,3.5" fill="#43A047" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
-<circle cx="48" cy="7.5" r="1.2" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="39,8.5 39,2.2 43.2,5.3" fill="#E53935" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="39,8.5 45.3,8.5 42.2,12.7" fill="#FDD835" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="39,8.5 39,14.8 34.8,11.7" fill="#1E88E5" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
+<polygon points="39,8.5 32.7,8.5 35.8,4.3" fill="#43A047" stroke="#141A16" stroke-width="0.7" stroke-linejoin="round"/>
+<circle cx="39" cy="8.5" r="1.2" fill="#FFFFFF" stroke="#141A16" stroke-width="0.7"/>
 </g>
 </g>
 <g>
-<path d="M58 21 Q65 16 71 10" stroke="#141A16" stroke-width="0.7" fill="none" stroke-dasharray="1.5,1"/>
+<path d="M56 36 Q65 25 73 12" stroke="#141A16" stroke-width="0.75" fill="none" stroke-dasharray="1.6,1.1"/>
 <g class="pipa-cr">
-<polygon points="71,3.5 75.5,9 71,15.5 66.5,9" fill="#FFEB3B" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
-<polygon points="71,3.5 75.5,9 71,9" fill="#E53935"/>
-<polygon points="71,9 66.5,9 71,15.5" fill="#1E88E5"/>
-<line x1="66.5" y1="9" x2="75.5" y2="9" stroke="#141A16" stroke-width="0.7"/>
-<line x1="71" y1="3.5" x2="71" y2="15.5" stroke="#141A16" stroke-width="0.7"/>
-<path d="M71 15.5 Q73.5 18.5 70.5 21.5 Q68.5 24 71.5 26.5" stroke="#141A16" stroke-width="0.7" fill="none"/>
-<line x1="70.5" y1="18.2" x2="73.2" y2="18.8" stroke="#E53935" stroke-width="1.3"/>
-<line x1="69" y1="21.5" x2="71.8" y2="21.8" stroke="#43A047" stroke-width="1.3"/>
-<line x1="69.5" y1="24.5" x2="72.2" y2="24.8" stroke="#FF4081" stroke-width="1.3"/>
+<polygon points="73,3 78.2,9 73,16.5 67.8,9" fill="#FFEB3B" stroke="#141A16" stroke-width="0.95" stroke-linejoin="round"/>
+<polygon points="73,3 78.2,9 73,9" fill="#E53935"/>
+<polygon points="73,9 67.8,9 73,16.5" fill="#1E88E5"/>
+<line x1="67.8" y1="9" x2="78.2" y2="9" stroke="#141A16" stroke-width="0.75"/>
+<line x1="73" y1="3" x2="73" y2="16.5" stroke="#141A16" stroke-width="0.75"/>
+<path d="M73 16.5 Q75.8 19.8 72.5 23 Q70.2 25.8 73.5 28.5" stroke="#141A16" stroke-width="0.75" fill="none"/>
+<line x1="72.4" y1="19.5" x2="75.4" y2="20.2" stroke="#E53935" stroke-width="1.4"/>
+<line x1="70.8" y1="23" x2="73.8" y2="23.4" stroke="#43A047" stroke-width="1.4"/>
+<line x1="71.4" y1="26.2" x2="74.4" y2="26.6" stroke="#FF4081" stroke-width="1.4"/>
 </g>
 </g>
 """
@@ -2902,15 +2897,14 @@ if aba == "🏠 Início":
 <rect x="18" y="77.5" width="11" height="2.4" rx="0.8" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
 </g>
 <g>
-<circle cx="53.5" cy="83" r="4.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
-<polygon points="53.5,81.2 55.2,82.4 54.5,84.4 52.5,84.4 51.8,82.4" fill="#141A16"/>
-<line x1="53.5" y1="81.2" x2="53.5" y2="78.7" stroke="#141A16" stroke-width="0.8"/>
-<line x1="55.2" y1="82.4" x2="57.6" y2="81.6" stroke="#141A16" stroke-width="0.8"/>
-<line x1="51.8" y1="82.4" x2="49.4" y2="81.6" stroke="#141A16" stroke-width="0.8"/>
-<rect x="59.5" y="79.5" width="9.5" height="8" rx="1" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.1"/>
-<rect x="58.8" y="78" width="11" height="2" rx="0.6" fill="#1565C0" stroke="#141A16" stroke-width="0.9"/>
-<rect x="63.3" y="78" width="2" height="9.5" fill="#FFD54F"/>
-<path d="M64.3 78 C62.2 75.5 61 78 64.3 78 C67.5 78 66.3 75.5 64.3 78 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
+<rect x="52" y="79" width="9.5" height="8.5" rx="1" fill="url(#gradPresenteVermelho)" stroke="#141A16" stroke-width="1.1"/>
+<rect x="51.2" y="77.4" width="11" height="2" rx="0.6" fill="#C62828" stroke="#141A16" stroke-width="0.9"/>
+<rect x="55.8" y="77.4" width="1.9" height="10" fill="#FFD54F"/>
+<path d="M56.7 77.4 C54.7 75 53.6 77.4 56.7 77.4 C59.8 77.4 58.7 75 56.7 77.4 Z" fill="#FFD54F" stroke="#141A16" stroke-width="0.75"/>
+<rect x="61.5" y="77" width="10.5" height="10.5" rx="1.1" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.15"/>
+<rect x="60.6" y="75.2" width="12.3" height="2.3" rx="0.7" fill="#1565C0" stroke="#141A16" stroke-width="1"/>
+<rect x="65.7" y="75.2" width="2.1" height="12.2" fill="#FFFFFF"/>
+<path d="M66.7 75.2 C64.4 72.4 63.1 75.2 66.7 75.2 C70.3 75.2 69 72.4 66.7 75.2 Z" fill="#FFFFFF" stroke="#141A16" stroke-width="0.8"/>
 </g>
 </g>
 """
