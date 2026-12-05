@@ -2791,16 +2791,14 @@ if aba == "🏠 Início":
 <line x1="66.2" y1="16" x2="66.2" y2="20.5" stroke="#141A16" stroke-width="1.1" stroke-linecap="round"/>
 </g>
 <g>
-<path d="M39 12.2 Q48 16.5 57 12.2 L54.8 15.2 Q48 17.5 41.2 15.2 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1"/>
-<line x1="41.5" y1="13.8" x2="54.5" y2="13.8" stroke="#3E2723" stroke-width="0.8"/>
-<circle cx="44.5" cy="9.8" r="2.7" fill="#29B6F6" stroke="#141A16" stroke-width="0.9"/>
-<circle cx="46.5" cy="8.8" r="2.1" fill="#29B6F6" stroke="#141A16" stroke-width="0.9"/>
-<polygon points="48.5,8.4 50.3,9 48.5,9.6" fill="#FF8F00" stroke="#141A16" stroke-width="0.5"/>
-<circle cx="47.1" cy="8.4" r="0.6" fill="#141A16"/>
-<circle cx="52.5" cy="10" r="2.5" fill="#FDD835" stroke="#141A16" stroke-width="0.9"/>
-<circle cx="50.7" cy="9" r="2" fill="#FDD835" stroke="#141A16" stroke-width="0.9"/>
-<polygon points="48.8,8.6 47.1,9.2 48.8,9.8" fill="#FF8F00" stroke="#141A16" stroke-width="0.5"/>
-<circle cx="50.1" cy="8.6" r="0.6" fill="#141A16"/>
+<path d="M40 12.2 Q48 16.5 56 12.2 L54 15.2 Q48 17.5 42 15.2 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.1"/>
+<line x1="42.5" y1="13.8" x2="53.5" y2="13.8" stroke="#3E2723" stroke-width="0.9"/>
+<polygon points="41.5,9.5 38.2,7.8 39.5,11.2" fill="#0288D1" stroke="#141A16" stroke-width="0.9" stroke-linejoin="round"/>
+<ellipse cx="45.8" cy="10.2" rx="4.4" ry="3.4" fill="#29B6F6" stroke="#141A16" stroke-width="1.1"/>
+<circle cx="49.5" cy="7.5" r="3" fill="#29B6F6" stroke="#141A16" stroke-width="1.1"/>
+<path d="M44 10 Q46.2 8.8 47.8 10.5 Q45.5 11.8 44 10 Z" fill="#81D4FA"/>
+<polygon points="52.2,6.8 55.6,7.8 52.2,8.8" fill="#FF8F00" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="50.3" cy="7" r="0.8" fill="#141A16"/>
 </g>
 """
             presentes_base_natal = """
