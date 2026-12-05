@@ -3467,9 +3467,9 @@ if aba == "🏠 Início":
             50% { transform: rotateZ(4.5deg); }
         }
         @keyframes piscaOlho {
-            0%, 42%, 50%, 100% { transform: translateY(0px) scaleY(1); }
-            25%, 75% { transform: translateY(-0.9px) scaleY(1); }
-            46% { transform: translateY(0px) scaleY(0.1); }
+            0%, 42%, 50%, 100% { transform: translate(0px, 0px) scaleY(1); }
+            25%, 75% { transform: translate(-1.6px, -1.2px) scaleY(1); }
+            46% { transform: translate(0px, 0px) scaleY(0.1); }
         }
         @keyframes peRitmo {
             0%, 100% { transform: rotateZ(0deg); }
@@ -3606,9 +3606,9 @@ if aba == "🏠 Início":
                 <polygon points="818,140 842,140 846,146 814,146" fill="#263238" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
                 <line x1="821" y1="143" x2="839" y2="143" stroke="#4CAF50" stroke-width="1.4"/>
                 <rect x="225" y="147.5" width="14" height="2.8" rx="1" fill="#4CAF50"/>
-                <rect x="385" y="147.5" width="14" height="2.8" rx="1" fill="#FFD54F"/>
-                <rect x="522" y="147.5" width="14" height="2.8" rx="1" fill="#4FC3F7"/>
-                <rect x="682" y="147.5" width="14" height="2.8" rx="1" fill="#4CAF50"/>
+                <rect x="385" y="147.5" width="14" height="2.8" rx="1" fill="#FFA726"/>
+                <rect x="522" y="147.5" width="14" height="2.8" rx="1" fill="#EF5350"/>
+                <rect x="682" y="147.5" width="14" height="2.8" rx="1" fill="#FDD835"/>
                 <g class="bumbo-anim">
                     <rect x="68" y="88" width="26" height="46" rx="3" fill="#1F2922" stroke="#141A16" stroke-width="1.6"/>
                     <circle cx="81" cy="101" r="6" fill="#263238" stroke="#4CAF50" stroke-width="1.4"/>
