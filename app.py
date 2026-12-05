@@ -3489,7 +3489,7 @@ if aba == "🏠 Início":
             100% { transform: perspective(260px) translateY(-34px) rotateY(360deg) scale(1.18); opacity: 0; }
         }
 
-        .palco-3d-container { width: 100%; max-width: 920px; margin: 6px auto; height: 158px; position: relative; left: 50%; transform: translateX(-50%); }
+        .palco-3d-container { width: 100%; max-width: 920px; margin: 12px auto 0 auto; height: 158px; position: relative; filter: saturate(0.86); }
         .musico-box { position: absolute; bottom: 14px; transform-origin: bottom center; filter: drop-shadow(0 4px 6px rgba(20, 26, 22, 0.22)); will-change: transform; }
         .m-brocolis { left: 16.5%; }
         .m-cenoura  { left: 36.2%; }
