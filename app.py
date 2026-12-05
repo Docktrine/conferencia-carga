@@ -2679,12 +2679,12 @@ if aba == "🏠 Início":
 
         elif tema_arvore == "FARROUPILHA":
             css_natal_ini = """
-@keyframes piscaRS1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.35; filter: none; } }
-@keyframes piscaRS2 { 0%, 100% { opacity: 0.35; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FF5252); } }
+@keyframes piscaRS1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.3; filter: none; } }
+@keyframes piscaRS2 { 0%, 100% { opacity: 0.3; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FF5252); } }
 @keyframes fumacaMate { 0% { transform: translateY(0px); opacity: 0.9; } 100% { transform: translateY(-6px); opacity: 0; } }
 @keyframes tremulaBandeiraRS { 0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-4deg); } }
-.luz-rs-1 { animation: piscaRS1 1.6s ease-in-out infinite; }
-.luz-rs-2 { animation: piscaRS2 1.6s ease-in-out infinite; }
+.luz-rs-1 { animation: piscaRS1 1.5s ease-in-out infinite; }
+.luz-rs-2 { animation: piscaRS2 1.5s ease-in-out infinite; }
 .fumaca-chimarrao { animation: fumacaMate 1.9s ease-out infinite; }
 .bandeira-rs { transform-box: fill-box; transform-origin: left center; animation: tremulaBandeiraRS 1.8s ease-in-out infinite; }
 """
@@ -2692,18 +2692,22 @@ if aba == "🏠 Início":
 <path d="M15 41 Q 44 50 71 39" stroke="#2E7D32" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <path d="M15 42.8 Q 44 51.8 71 40.8" stroke="#D32F2F" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <path d="M15 44.6 Q 44 53.6 71 42.6" stroke="#FBC02D" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-<path d="M21 26 Q 44 33 65 25" stroke="#D32F2F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-<path d="M21 27.5 Q 44 34.5 65 26.5" stroke="#FBC02D" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M21 26 Q 44 33 65 25" stroke="#D32F2F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M21 27.6 Q 44 34.6 65 26.6" stroke="#FBC02D" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 <g>
 <polygon points="39.5,53 48.5,53 44,61" fill="#D32F2F" stroke="#141A16" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="41.5,55 46.5,55 44,59" fill="#B71C1C"/>
 <circle cx="44" cy="53.5" r="1.6" fill="#FFD54F" stroke="#141A16" stroke-width="0.7"/>
 </g>
-<circle class="luz-rs-1" cx="23" cy="36" r="1.8" fill="#2E7D32" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rs-2" cx="33" cy="38" r="1.8" fill="#D32F2F" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rs-1" cx="55" cy="37" r="1.8" fill="#FFD54F" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rs-2" cx="65" cy="34" r="1.8" fill="#2E7D32" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-rs-1" cx="44" cy="20" r="1.8" fill="#FFD54F"/>
+<circle class="luz-rs-1" cx="21" cy="46.5" r="2" fill="#2E7D32" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-2" cx="31" cy="49.5" r="2" fill="#D32F2F" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-1" cx="56.5" cy="48.5" r="2" fill="#FFD54F" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-2" cx="66" cy="45" r="2" fill="#2E7D32" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-2" cx="28" cy="30.5" r="1.9" fill="#D32F2F" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-1" cx="44" cy="32.5" r="2" fill="#FFD54F" stroke="#141A16" stroke-width="0.5"/>
+<circle class="luz-rs-2" cx="59" cy="29.5" r="1.9" fill="#2E7D32" stroke="#141A16" stroke-width="0.5"/>
+<polygon points="34,19 35.1,21.2 37.5,21.5 35.7,23.2 36.1,25.6 34,24.4 31.9,25.6 32.3,23.2 30.5,21.5 32.9,21.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.6"/>
+<polygon points="53,18 54.1,20.2 56.5,20.5 54.7,22.2 55.1,24.6 53,23.4 50.9,24.6 51.3,22.2 49.5,20.5 51.9,20.2" fill="#D32F2F" stroke="#141A16" stroke-width="0.6"/>
 <g transform="rotate(-7 48 11)">
 <ellipse cx="48" cy="12.8" rx="15" ry="2.8" fill="#3E2723" stroke="#141A16" stroke-width="1.1"/>
 <path d="M40.5 12.5 L41.5 5.2 Q48 4.2 54.5 5.2 L55.5 12.5 Z" fill="#4E342E" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
@@ -2714,11 +2718,14 @@ if aba == "🏠 Início":
             presentes_base_natal = """
 <g>
 <g>
-<path d="M22.5 76.5 H29.5 C31.5 79.5 31 84.5 28.5 86.2 L29.2 87.5 H22.8 L23.5 86.2 C21 84.5 20.5 79.5 22.5 76.5 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
-<ellipse cx="26" cy="76.5" rx="3.8" ry="1.4" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
-<line x1="27.2" y1="76.2" x2="31.5" y2="69" stroke="#CFD8DC" stroke-width="1.6" stroke-linecap="round"/>
-<circle cx="31.5" cy="69" r="1" fill="#FFD54F" stroke="#141A16" stroke-width="0.5"/>
-<path class="fumaca-chimarrao" d="M24.2 73.5 Q23 71.5 24.2 69.5" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<rect x="16" y="74.5" width="5.2" height="13" rx="1" fill="#B0BEC5" stroke="#141A16" stroke-width="1.1"/>
+<rect x="16.5" y="72.5" width="4.2" height="2" rx="0.5" fill="#D32F2F" stroke="#141A16" stroke-width="0.8"/>
+<path d="M16 77 H14.5 V83 H16" stroke="#141A16" stroke-width="1" fill="none"/>
+<path d="M24.5 76.5 H31.5 C33.5 79.5 33 84.5 30.5 86.2 L31.2 87.5 H24.8 L25.5 86.2 C23 84.5 22.5 79.5 24.5 76.5 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+<ellipse cx="28" cy="76.5" rx="3.8" ry="1.4" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
+<line x1="29.2" y1="76.2" x2="33.5" y2="69" stroke="#CFD8DC" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="33.5" cy="69" r="1" fill="#FFD54F" stroke="#141A16" stroke-width="0.5"/>
+<path class="fumaca-chimarrao" d="M26.2 73.5 Q25 71.5 26.2 69.5" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
 </g>
 <g>
 <line x1="54.5" y1="71.5" x2="54.5" y2="87.5" stroke="#3E2723" stroke-width="1.5" stroke-linecap="round"/>
@@ -2727,6 +2734,7 @@ if aba == "🏠 Início":
 <rect x="55" y="72.5" width="15" height="9.8" rx="0.6" fill="#D32F2F" stroke="#141A16" stroke-width="1.1"/>
 <polygon points="55,72.5 64.5,72.5 55,79.5" fill="#2E7D32"/>
 <polygon points="60.5,82.3 70,82.3 70,75.3" fill="#FDD835"/>
+<ellipse cx="62.5" cy="77.4" rx="1.5" ry="2" fill="#FFFFFF" stroke="#141A16" stroke-width="0.5"/>
 <rect x="55" y="72.5" width="15" height="9.8" rx="0.6" fill="none" stroke="#141A16" stroke-width="1.1"/>
 </g>
 </g>
