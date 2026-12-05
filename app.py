@@ -5176,7 +5176,7 @@ elif aba == "📊 Análise de Pedidos":
                         </g>
                         <line x1="101" y1="90.8" x2="103.5" y2="96.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.92"/>
                         <line x1="117.5" y1="90.8" x2="120" y2="96.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.92"/>
-
+                        <path d="M110.5 104.5 Q115.5 108.2 120.5 104" stroke="#141A16" stroke-width="1.65" stroke-linecap="round"/>
                         <path class="braco-esq" d="M118 115 L139 132 L154 135" stroke="#689F38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         <path class="braco-esq" d="M118 115 L139 132 L154 135" stroke="#141A16" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle class="braco-esq" cx="155" cy="135" r="3.8" fill="#AED581" stroke="#141A16" stroke-width="1.5"/>
