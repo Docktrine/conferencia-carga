@@ -3510,7 +3510,7 @@ if aba == "🏠 Início":
         .bumbo-anim { transform-box: fill-box; transform-origin: center; animation: bumboPulsa 0.65s ease-out infinite; }
         .prato-anim { transform-box: fill-box; transform-origin: center; animation: pratoVibra 0.65s ease-out infinite; }
         .be-anim { transform-box: fill-box; transform-origin: bottom right; animation: baqE 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-        .bd-anim { transform-box: fill-box; transform-origin: bottom left; animation: baqE 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.325s infinite; }
+        .bd-anim { transform-box: fill-box; transform-origin: center; animation: baqD 2.6s linear infinite; }
 
         .dedilha-milho { transform-box: fill-box; transform-origin: top center; animation: dedilhaBaixo 0.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
         .palha-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
