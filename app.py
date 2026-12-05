@@ -2222,38 +2222,41 @@ if aba == "🏠 Início":
 """
         elif tema_arvore == "ANO_NOVO":
             css_natal_ini = """
-@keyframes piscaAN1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaAN2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFFFFF); } }
-@keyframes brindeTacas { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
-@keyframes fogoEstouro { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.22); opacity: 0.35; } }
-.luz-an-1 { animation: piscaAN1 1.5s ease-in-out infinite; }
-.luz-an-2 { animation: piscaAN2 1.5s ease-in-out infinite; }
-.taca-an { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacas 1.8s ease-in-out infinite; }
-.fogo-an-topo { transform-box: fill-box; transform-origin: center; animation: fogoEstouro 1.6s ease-in-out infinite; }
+@keyframes fogoEstouro1 { 0%, 100% { transform: scale(0.75); opacity: 0.3; } 45% { transform: scale(1.22); opacity: 1; } }
+@keyframes fogoEstouro2 { 0%, 100% { transform: scale(1.18); opacity: 1; } 50% { transform: scale(0.72); opacity: 0.25; } }
+@keyframes faiscaPisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+@keyframes rolhaVoa { 0%, 100% { transform: translate(0px, 0px) rotate(0deg); } 50% { transform: translate(-3px, -5px) rotate(-25deg); } }
+@keyframes brindeTacaEsq { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(12deg); } }
+@keyframes brindeTacaDir { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+.fogo-an-1 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro1 1.8s ease-in-out infinite; }
+.fogo-an-2 { transform-box: fill-box; transform-origin: center; animation: fogoEstouro2 2.1s ease-in-out infinite; }
+.faisca-an { animation: faiscaPisca 1.3s ease-in-out infinite; }
+.rolha-an { transform-box: fill-box; transform-origin: center; animation: rolhaVoa 1.9s ease-in-out infinite; }
+.taca-an-esq { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaEsq 1.8s ease-in-out infinite; }
+.taca-an-dir { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacaDir 1.8s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#8D6E00" stroke-width="0.9" fill="none" opacity="0.5"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#8D6E00" stroke-width="0.9" fill="none" opacity="0.5"/>
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
-<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.95"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
-<circle cx="29.8" cy="32.8" r="0.9" fill="#FFFFFF" opacity="0.95"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="53.8" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
-<circle cx="42.8" cy="19.8" r="0.9" fill="#FFFFFF" opacity="0.95"/>
-<circle class="luz-an-1" cx="20" cy="40" r="1.7" fill="#FFEB3B"/>
-<circle class="luz-an-2" cx="33" cy="43" r="1.7" fill="#FFFFFF"/>
-<circle class="luz-an-1" cx="52" cy="42" r="1.7" fill="#FFD54F"/>
-<circle class="luz-an-2" cx="66" cy="38" r="1.7" fill="#FFFFFF"/>
-<circle class="luz-an-2" cx="27" cy="26" r="1.6" fill="#FFEB3B"/>
-<circle class="luz-an-1" cx="44" cy="28" r="1.6" fill="#FFFFFF"/>
-<circle class="luz-an-2" cx="59" cy="24" r="1.6" fill="#FFD54F"/>
-<g class="fogo-an-topo" stroke="#FBC02D" stroke-width="1.5" stroke-linecap="round">
+<path d="M15 44 Q 44 35 72 45" stroke="#FBC02D" stroke-width="1.3" stroke-dasharray="3 2" fill="none" opacity="0.85"/>
+<path d="M21 30 Q 43 22 65 31" stroke="#FFFFFF" stroke-width="1.1" stroke-dasharray="2.5 2" fill="none" opacity="0.85"/>
+<g class="fogo-an-1" stroke="#FFD54F" stroke-width="1.3" stroke-linecap="round">
+    <line x1="25" y1="22" x2="25" y2="32"/><line x1="20" y1="27" x2="30" y2="27"/>
+    <line x1="21.5" y1="23.5" x2="28.5" y2="30.5"/><line x1="28.5" y1="23.5" x2="21.5" y2="30.5"/>
+    <circle cx="25" cy="27" r="1.4" fill="#FFFFFF" stroke="none"/>
+</g>
+<g class="fogo-an-2" stroke="#40C4FF" stroke-width="1.3" stroke-linecap="round">
+    <line x1="60" y1="34" x2="60" y2="44"/><line x1="55" y1="39" x2="65" y2="39"/>
+    <line x1="56.5" y1="35.5" x2="63.5" y2="42.5"/><line x1="63.5" y1="35.5" x2="56.5" y2="42.5"/>
+    <circle cx="60" cy="39" r="1.4" fill="#FFF9C4" stroke="none"/>
+</g>
+<polygon points="39,42 40.3,44.8 43.3,45.2 41.1,47.2 41.6,50.2 39,48.7 36.4,50.2 36.9,47.2 34.7,45.2 37.7,44.8" fill="#FFD54F" stroke="#8D6E00" stroke-width="0.6"/>
+<polygon points="48,20 49,22.2 51.4,22.5 49.6,24.1 50,26.5 48,25.3 46,26.5 46.4,24.1 44.6,22.5 47,22.2" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="0.6"/>
+<rect x="29" y="48" width="3.2" height="1.8" rx="0.5" transform="rotate(-25 29 48)" fill="#FFD54F"/>
+<rect x="50" y="47" width="3.2" height="1.8" rx="0.5" transform="rotate(20 50 47)" fill="#40C4FF"/>
+<rect x="36" y="29" width="3" height="1.7" rx="0.5" transform="rotate(30 36 29)" fill="#FF80AB"/>
+<circle class="faisca-an" cx="19" cy="49" r="1.3" fill="#FFF59D"/>
+<circle class="faisca-an" cx="67" cy="48" r="1.3" fill="#FFFFFF"/>
+<circle class="faisca-an" cx="35" cy="17" r="1.3" fill="#FFD54F"/>
+<g class="fogo-an-1" stroke="#FBC02D" stroke-width="1.5" stroke-linecap="round">
     <line x1="48" y1="1" x2="48" y2="14"/><line x1="41.5" y1="7.5" x2="54.5" y2="7.5"/>
     <line x1="43.5" y1="3" x2="52.5" y2="12"/><line x1="52.5" y1="3" x2="43.5" y2="12"/>
     <circle cx="48" cy="7.5" r="2.2" fill="#FFF9C4" stroke="#8D6E00" stroke-width="0.9"/>
@@ -2261,18 +2264,29 @@ if aba == "🏠 Início":
 """
             presentes_base_natal = """
 <g>
-    <rect x="22" y="75" width="7.5" height="12.5" rx="1.5" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="24.2" y="70" width="3" height="5.5" fill="#2E7D32" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="23.5" y="69" width="4.4" height="2" rx="0.5" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
-    <rect x="22.5" y="79" width="6.5" height="3.2" fill="url(#gradBolaDourada)"/>
-    <g class="taca-an">
-        <path d="M53.5 74.5 H59 L58 81 H54.5 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-        <line x1="56.2" y1="81" x2="56.2" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
-        <line x1="54" y1="87.5" x2="58.5" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M61.5 74.5 H67 L66 81 H62.5 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-        <line x1="64.2" y1="81" x2="64.2" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
-        <line x1="62" y1="87.5" x2="66.5" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+    <g transform="rotate(-18 25 76)">
+        <rect x="22.5" y="70" width="5.5" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1"/>
+        <rect x="24" y="65.5" width="2.5" height="4.8" fill="#2E7D32" stroke="#141A16" stroke-width="1"/>
+        <rect x="23" y="73.5" width="4.5" height="2.4" fill="url(#gradBolaDourada)"/>
     </g>
+    <g class="rolha-an">
+        <rect x="19" y="60.5" width="2.6" height="3.2" rx="0.6" transform="rotate(-22 19 60.5)" fill="#D7CCC8" stroke="#141A16" stroke-width="0.9"/>
+        <circle cx="17" cy="64" r="1.1" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6"/>
+        <circle cx="22.5" cy="62" r="1" fill="#FFF9C4"/>
+    </g>
+    <path d="M20.5 79.5 H31.5 L30 87.5 H22 Z" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+    <line x1="20.5" y1="81.5" x2="31.5" y2="81.5" stroke="#757575" stroke-width="1"/>
+    <g class="taca-an-esq">
+        <path d="M54 74.5 H59.2 L58.2 81 H55 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+        <line x1="56.6" y1="81" x2="56.6" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
+        <line x1="54.5" y1="87.5" x2="58.8" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g class="taca-an-dir">
+        <path d="M62.5 74.5 H67.7 L66.7 81 H63.5 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+        <line x1="65.1" y1="81" x2="65.1" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
+        <line x1="63" y1="87.5" x2="67.3" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <circle class="faisca-an" cx="60.8" cy="72.5" r="1.1" fill="#FFD54F"/>
 </g>
 """
         elif tema_arvore == "CARNAVAL":
