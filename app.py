@@ -2225,16 +2225,16 @@ if aba == "🏠 Início":
 @keyframes piscaAN1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
 @keyframes piscaAN2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFFFFF); } }
 @keyframes fogoLeque1 {
-    0%   { transform: scale(0.3); opacity: 0; }
-    30%  { transform: scale(1); opacity: 1; }
-    75%  { transform: scale(1.12) translateY(2px); opacity: 0.85; }
-    100% { transform: scale(1.2) translateY(5px); opacity: 0; }
+0% { transform: scale(0.3); opacity: 0; }
+30% { transform: scale(1); opacity: 1; }
+75% { transform: scale(1.12) translateY(2px); opacity: 0.85; }
+100% { transform: scale(1.2) translateY(5px); opacity: 0; }
 }
 @keyframes fogoLeque2 {
-    0%, 25% { transform: scale(0.3); opacity: 0; }
-    55%     { transform: scale(1); opacity: 1; }
-    85%     { transform: scale(1.12) translateY(2px); opacity: 0.8; }
-    100%    { transform: scale(1.2) translateY(5px); opacity: 0; }
+0%, 25% { transform: scale(0.3); opacity: 0; }
+55% { transform: scale(1); opacity: 1; }
+85% { transform: scale(1.12) translateY(2px); opacity: 0.8; }
+100% { transform: scale(1.2) translateY(5px); opacity: 0; }
 }
 @keyframes rolhaVoa { 0%, 100% { transform: translate(0px, 0px) rotate(0deg); } 50% { transform: translate(-2px, -4px) rotate(-20deg); } }
 @keyframes brindeTacaEsq { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
@@ -2263,73 +2263,68 @@ if aba == "🏠 Início":
 """
             presentes_base_natal = """
 <g>
-    <!-- FOGOS FINOS E DELICADOS NO CÉU ACIMA DA ÁRVORE -->
-    <g class="fogo-leque-1" stroke-linecap="round">
-        <line x1="46" y1="-6" x2="46" y2="-13" stroke="#F57F17" stroke-width="1.1"/>
-        <line x1="46" y1="-6" x2="40" y2="-11" stroke="#FBC02D" stroke-width="1"/>
-        <line x1="46" y1="-6" x2="52" y2="-11" stroke="#FBC02D" stroke-width="1"/>
-        <line x1="46" y1="-6" x2="38" y2="-6" stroke="#F57F17" stroke-width="1"/>
-        <line x1="46" y1="-6" x2="54" y2="-6" stroke="#F57F17" stroke-width="1"/>
-        <line x1="46" y1="-6" x2="41" y2="-1" stroke="#FBC02D" stroke-width="0.9"/>
-        <line x1="46" y1="-6" x2="51" y2="-1" stroke="#FBC02D" stroke-width="0.9"/>
-        <circle cx="46" cy="-14.5" r="0.9" fill="#FFD54F"/>
-        <circle cx="38.5" cy="-12" r="0.9" fill="#FF8F00"/>
-        <circle cx="53.5" cy="-12" r="0.9" fill="#FF8F00"/>
-        <circle cx="36.5" cy="-6" r="0.8" fill="#FFD54F"/>
-        <circle cx="55.5" cy="-6" r="0.8" fill="#FFD54F"/>
-        <circle cx="40" cy="0.5" r="0.8" fill="#FF8F00"/>
-        <circle cx="52" cy="0.5" r="0.8" fill="#FF8F00"/>
-    </g>
-    <g class="fogo-leque-2" stroke-linecap="round">
-        <line x1="23" y1="-1" x2="23" y2="-6" stroke="#0288D1" stroke-width="1"/>
-        <line x1="23" y1="-1" x2="18.5" y2="-4.5" stroke="#29B6F6" stroke-width="0.9"/>
-        <line x1="23" y1="-1" x2="27.5" y2="-4.5" stroke="#29B6F6" stroke-width="0.9"/>
-        <line x1="23" y1="-1" x2="17.5" y2="-0.5" stroke="#0288D1" stroke-width="0.9"/>
-        <line x1="23" y1="-1" x2="28.5" y2="-0.5" stroke="#0288D1" stroke-width="0.9"/>
-        <circle cx="23" cy="-7.2" r="0.8" fill="#40C4FF"/>
-        <circle cx="17.5" cy="-5.2" r="0.8" fill="#80D8FF"/>
-        <circle cx="28.5" cy="-5.2" r="0.8" fill="#80D8FF"/>
-    </g>
-    <g class="fogo-leque-2" stroke-linecap="round">
-        <line x1="68" y1="0" x2="68" y2="-5" stroke="#C2185B" stroke-width="1"/>
-        <line x1="68" y1="0" x2="63.5" y2="-3.5" stroke="#F06292" stroke-width="0.9"/>
-        <line x1="68" y1="0" x2="72.5" y2="-3.5" stroke="#F06292" stroke-width="0.9"/>
-        <line x1="68" y1="0" x2="62.5" y2="0.5" stroke="#C2185B" stroke-width="0.9"/>
-        <line x1="68" y1="0" x2="73.5" y2="0.5" stroke="#C2185B" stroke-width="0.9"/>
-        <circle cx="68" cy="-6.2" r="0.8" fill="#FF80AB"/>
-        <circle cx="62.5" cy="-4.2" r="0.8" fill="#F48FB1"/>
-        <circle cx="73.5" cy="-4.2" r="0.8" fill="#F48FB1"/>
-    </g>
-
-    <!-- BALDE COM ESPUMANTE E ROLHA -->
-    <g transform="rotate(-18 25 76)">
-        <rect x="22.5" y="70" width="5.5" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1"/>
-        <rect x="24" y="65.5" width="2.5" height="4.8" fill="#2E7D32" stroke="#141A16" stroke-width="1"/>
-        <rect x="23" y="73.5" width="4.5" height="2.4" fill="url(#gradBolaDourada)"/>
-    </g>
-    <g class="rolha-an">
-        <rect x="19" y="60.5" width="2.6" height="3.2" rx="0.6" transform="rotate(-22 19 60.5)" fill="#D7CCC8" stroke="#141A16" stroke-width="0.9"/>
-        <circle cx="17" cy="64" r="1.1" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6"/>
-        <circle cx="22.5" cy="62" r="1" fill="#FFF9C4"/>
-    </g>
-    <path d="M20.5 79.5 H31.5 L30 87.5 H22 Z" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
-    <line x1="20.5" y1="81.5" x2="31.5" y2="81.5" stroke="#757575" stroke-width="1"/>
-
-    <!-- DUAS TAÇAS BRINDANDO -->
-    <g class="taca-an-esq">
-        <path d="M54 74.5 H59.2 L58.2 81 H55 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-        <line x1="56.6" y1="81" x2="56.6" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
-        <line x1="54.5" y1="87.5" x2="58.8" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
-    </g>
-    <g class="taca-an-dir">
-        <path d="M62.5 74.5 H67.7 L66.7 81 H63.5 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-        <line x1="65.1" y1="81" x2="65.1" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
-        <line x1="63" y1="87.5" x2="67.3" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
-    </g>
-    <circle cx="60.8" cy="72.5" r="1.1" fill="#FFD54F"/>
+<g class="fogo-leque-1" stroke-linecap="round">
+<line x1="46" y1="-6" x2="46" y2="-13" stroke="#F57F17" stroke-width="1.1"/>
+<line x1="46" y1="-6" x2="40" y2="-11" stroke="#FBC02D" stroke-width="1"/>
+<line x1="46" y1="-6" x2="52" y2="-11" stroke="#FBC02D" stroke-width="1"/>
+<line x1="46" y1="-6" x2="38" y2="-6" stroke="#F57F17" stroke-width="1"/>
+<line x1="46" y1="-6" x2="54" y2="-6" stroke="#F57F17" stroke-width="1"/>
+<line x1="46" y1="-6" x2="41" y2="-1" stroke="#FBC02D" stroke-width="0.9"/>
+<line x1="46" y1="-6" x2="51" y2="-1" stroke="#FBC02D" stroke-width="0.9"/>
+<circle cx="46" cy="-14.5" r="0.9" fill="#FFD54F"/>
+<circle cx="38.5" cy="-12" r="0.9" fill="#FF8F00"/>
+<circle cx="53.5" cy="-12" r="0.9" fill="#FF8F00"/>
+<circle cx="36.5" cy="-6" r="0.8" fill="#FFD54F"/>
+<circle cx="55.5" cy="-6" r="0.8" fill="#FFD54F"/>
+<circle cx="40" cy="0.5" r="0.8" fill="#FF8F00"/>
+<circle cx="52" cy="0.5" r="0.8" fill="#FF8F00"/>
+</g>
+<g class="fogo-leque-2" stroke-linecap="round">
+<line x1="23" y1="-1" x2="23" y2="-6" stroke="#0288D1" stroke-width="1"/>
+<line x1="23" y1="-1" x2="18.5" y2="-4.5" stroke="#29B6F6" stroke-width="0.9"/>
+<line x1="23" y1="-1" x2="27.5" y2="-4.5" stroke="#29B6F6" stroke-width="0.9"/>
+<line x1="23" y1="-1" x2="17.5" y2="-0.5" stroke="#0288D1" stroke-width="0.9"/>
+<line x1="23" y1="-1" x2="28.5" y2="-0.5" stroke="#0288D1" stroke-width="0.9"/>
+<circle cx="23" cy="-7.2" r="0.8" fill="#40C4FF"/>
+<circle cx="17.5" cy="-5.2" r="0.8" fill="#80D8FF"/>
+<circle cx="28.5" cy="-5.2" r="0.8" fill="#80D8FF"/>
+</g>
+<g class="fogo-leque-2" stroke-linecap="round">
+<line x1="68" y1="0" x2="68" y2="-5" stroke="#C2185B" stroke-width="1"/>
+<line x1="68" y1="0" x2="63.5" y2="-3.5" stroke="#F06292" stroke-width="0.9"/>
+<line x1="68" y1="0" x2="72.5" y2="-3.5" stroke="#F06292" stroke-width="0.9"/>
+<line x1="68" y1="0" x2="62.5" y2="0.5" stroke="#C2185B" stroke-width="0.9"/>
+<line x1="68" y1="0" x2="73.5" y2="0.5" stroke="#C2185B" stroke-width="0.9"/>
+<circle cx="68" cy="-6.2" r="0.8" fill="#FF80AB"/>
+<circle cx="62.5" cy="-4.2" r="0.8" fill="#F48FB1"/>
+<circle cx="73.5" cy="-4.2" r="0.8" fill="#F48FB1"/>
+</g>
+<g transform="rotate(-18 25 76)">
+<rect x="22.5" y="70" width="5.5" height="10" rx="1.2" fill="url(#gradPresenteVerde)" stroke="#141A16" stroke-width="1.1"/>
+<rect x="24" y="65.5" width="2.5" height="4.8" fill="#2E7D32" stroke="#141A16" stroke-width="1"/>
+<rect x="23" y="73.5" width="4.5" height="2.4" fill="url(#gradBolaDourada)"/>
+</g>
+<g class="rolha-an">
+<rect x="19" y="60.5" width="2.6" height="3.2" rx="0.6" transform="rotate(-22 19 60.5)" fill="#D7CCC8" stroke="#141A16" stroke-width="0.9"/>
+<circle cx="17" cy="64" r="1.1" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6"/>
+<circle cx="22.5" cy="62" r="1" fill="#FFF9C4"/>
+</g>
+<path d="M20.5 79.5 H31.5 L30 87.5 H22 Z" fill="url(#gradBolaPerola)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="20.5" y1="81.5" x2="31.5" y2="81.5" stroke="#757575" stroke-width="1"/>
+<g class="taca-an-esq">
+<path d="M54 74.5 H59.2 L58.2 81 H55 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="56.6" y1="81" x2="56.6" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
+<line x1="54.5" y1="87.5" x2="58.8" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+<g class="taca-an-dir">
+<path d="M62.5 74.5 H67.7 L66.7 81 H63.5 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="65.1" y1="81" x2="65.1" y2="87.5" stroke="#141A16" stroke-width="1.2"/>
+<line x1="63" y1="87.5" x2="67.3" y2="87.5" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
+</g>
+<circle cx="60.8" cy="72.5" r="1.1" fill="#FFD54F"/>
 </g>
 """
-            
+
         elif tema_arvore == "CARNAVAL":
             css_natal_ini = """
 @keyframes piscaCarn1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFEB3B); } 50% { opacity: 0.25; filter: none; } }
