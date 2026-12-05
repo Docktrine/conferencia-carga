@@ -2618,49 +2618,65 @@ if aba == "🏠 Início":
 
         elif tema_arvore == "PAIS":
             css_natal_ini = """
-@keyframes piscaPais1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #42A5F5); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaPais2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } }
-@keyframes brilhaTrofeu { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-.luz-pais-1 { animation: piscaPais1 1.6s ease-in-out infinite; }
-.luz-pais-2 { animation: piscaPais2 1.6s ease-in-out infinite; }
-.trofeu-pais-topo { transform-box: fill-box; transform-origin: center; animation: brilhaTrofeu 2s ease-in-out infinite; }
+@keyframes brilhoTrofeu { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(255, 213, 79, 0.8)); } 50% { transform: scale(1.1); filter: drop-shadow(0 0 6px rgba(255, 213, 79, 1)); } }
+@keyframes piscaPais1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes piscaPais2 { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes vaporCaneca { 0% { transform: translateY(0px); opacity: 0.9; } 100% { transform: translateY(-5px); opacity: 0; } }
+.trofeu-pais { transform-box: fill-box; transform-origin: bottom center; animation: brilhoTrofeu 2.2s ease-in-out infinite; }
+.luz-pais-1 { animation: piscaPais1 1.7s ease-in-out infinite; }
+.luz-pais-2 { animation: piscaPais2 1.7s ease-in-out infinite; }
+.vapor-pais { animation: vaporCaneca 1.8s ease-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#0D47A1" stroke-width="0.9" fill="none" opacity="0.5"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#0D47A1" stroke-width="0.9" fill="none" opacity="0.5"/>
-<circle cx="24" cy="48" r="3.4" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="22.8" cy="46.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="43" cy="51" r="3.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="41.8" cy="49.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="62" cy="47" r="3.3" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="60.8" cy="45.8" r="1" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="31" cy="34" r="3.2" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
-<circle cx="29.8" cy="32.8" r="0.9" fill="#FFFFFF" opacity="0.9"/>
-<circle cx="55" cy="33" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<circle cx="53.8" cy="31.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle cx="44" cy="21" r="3.1" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-<circle cx="42.8" cy="19.8" r="0.9" fill="#FFFFFF" opacity="0.85"/>
-<circle class="luz-pais-1" cx="20" cy="40" r="1.7" fill="#40C4FF"/>
-<circle class="luz-pais-2" cx="33" cy="43" r="1.7" fill="#FFEB3B"/>
-<circle class="luz-pais-1" cx="52" cy="42" r="1.7" fill="#FFFFFF"/>
-<circle class="luz-pais-2" cx="66" cy="38" r="1.7" fill="#40C4FF"/>
-<circle class="luz-pais-2" cx="27" cy="26" r="1.6" fill="#FFEB3B"/>
-<circle class="luz-pais-1" cx="59" cy="24" r="1.6" fill="#40C4FF"/>
-<g class="trofeu-pais-topo">
-    <path d="M44 2 H52 L50.5 8.5 H45.5 Z" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="1" stroke-linejoin="round"/>
-    <rect x="46.8" y="8.5" width="2.4" height="3" fill="#FBC02D"/>
-    <rect x="44.8" y="11.5" width="6.4" height="2" rx="0.5" fill="#5D4037" stroke="#141A16" stroke-width="0.9"/>
+<path d="M16 42 Q 44 50 70 40" stroke="#1565C0" stroke-width="1.2" fill="none" opacity="0.7"/>
+<g>
+<polygon points="24,43 26.5,43 25.8,45 27.3,51.5 25.2,54 23.2,51.5 24.7,45" fill="#1565C0" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="24.2" y1="47.5" x2="26.5" y2="49" stroke="#FFD54F" stroke-width="1"/>
+</g>
+<g>
+<polygon points="43,45 45.5,45 44.8,47 46.3,53.5 44.2,56 42.2,53.5 43.7,47" fill="#C62828" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="43.2" y1="49.5" x2="45.5" y2="51" stroke="#FFFFFF" stroke-width="1"/>
+</g>
+<g>
+<polygon points="62,41 64.5,41 63.8,43 65.3,49.5 63.2,52 61.2,49.5 62.7,43" fill="#F9A825" stroke="#141A16" stroke-width="0.8" stroke-linejoin="round"/>
+<line x1="62.2" y1="45.5" x2="64.5" y2="47" stroke="#1565C0" stroke-width="1"/>
+</g>
+<polygon points="32,26 33.2,28.5 36,28.9 34,30.8 34.5,33.5 32,32.2 29.5,33.5 30,30.8 28,28.9 30.8,28.5" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.7"/>
+<polygon points="55,25 56.2,27.5 59,27.9 57,29.8 57.5,32.5 55,31.2 52.5,32.5 53,29.8 51,27.9 53.8,27.5" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.7"/>
+<circle class="luz-pais-1" cx="19" cy="36" r="1.7" fill="#90CAF9"/>
+<circle class="luz-pais-2" cx="35" cy="43" r="1.7" fill="#FFD54F"/>
+<circle class="luz-pais-1" cx="53" cy="42" r="1.7" fill="#90CAF9"/>
+<circle class="luz-pais-2" cx="68" cy="35" r="1.7" fill="#FFD54F"/>
+<circle class="luz-pais-1" cx="44" cy="20" r="1.7" fill="#FFF59D"/>
+<g class="trofeu-pais">
+<path d="M43 4.5 H53 L51.5 10.5 C51 12.2 45 12.2 44.5 10.5 Z" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M43 5.5 C40.5 5.5 40.5 9 43.5 9" stroke="#141A16" stroke-width="1.1" fill="none"/>
+<path d="M53 5.5 C55.5 5.5 55.5 9 52.5 9" stroke="#141A16" stroke-width="1.1" fill="none"/>
+<rect x="46.8" y="11.8" width="2.4" height="2.4" fill="#FBC02D" stroke="#141A16" stroke-width="0.9"/>
+<rect x="44.2" y="14.2" width="7.6" height="2" rx="0.6" fill="#3E2723" stroke="#141A16" stroke-width="0.9"/>
 </g>
 """
             presentes_base_natal = """
 <g>
-    <rect x="21" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="20" y="75.5" width="13" height="2.6" rx="0.8" fill="#1E88E5" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="25.3" y="75.5" width="2.4" height="12" fill="#FFD54F"/>
-    <rect x="54" y="76.5" width="13" height="11" rx="1.2" fill="#FFFFFF" stroke="#141A16" stroke-width="1.2"/>
-    <polygon points="59,77 62,77 61.3,79.5 62.5,85 60.5,86.8 58.5,85 59.7,79.5" fill="#1565C0" stroke="#0D47A1" stroke-width="0.8"/>
+<g>
+<path d="M28 77.5 H30.5 C31.8 77.5 31.8 84 30.5 84 H28" stroke="#141A16" stroke-width="1.2" fill="none"/>
+<rect x="20" y="75.5" width="8.5" height="12" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
+<path d="M19.5 75.5 C19.5 73.2 22.5 73 24.2 74 C26 73 29 73.2 29 75.5 Z" fill="#FFFFFF" stroke="#141A16" stroke-width="0.9"/>
+<polygon points="24.2,79 25,80.6 26.8,80.8 25.5,82 25.8,83.8 24.2,82.9 22.6,83.8 22.9,82 21.6,80.8 23.4,80.6" fill="#FFD54F"/>
+<path class="vapor-pais" d="M22.5 71 Q21.5 69 22.5 67" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path class="vapor-pais" d="M25.8 71 Q26.8 69 25.8 67" stroke="#FFFFFF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<rect x="54.5" y="77.5" width="13.5" height="10" rx="1.2" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1.2"/>
+<rect x="53.5" y="75.5" width="15.5" height="2.6" rx="0.8" fill="#0D47A1" stroke="#141A16" stroke-width="1.1"/>
+<rect x="60" y="75.5" width="2.5" height="12" fill="#FFD54F"/>
+<polygon points="57.5,73.5 61.2,75.5 57.5,77.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="65,73.5 61.2,75.5 65,77.2" fill="#FFD54F" stroke="#141A16" stroke-width="0.8"/>
+<circle cx="61.2" cy="75.5" r="1.2" fill="#FFF9C4" stroke="#141A16" stroke-width="0.7"/>
+</g>
 </g>
 """
+
         elif tema_arvore == "FARROUPILHA":
             css_natal_ini = """
 @keyframes piscaFar1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #69F0AE); } 50% { opacity: 0.25; filter: none; } }
