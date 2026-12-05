@@ -3493,29 +3493,28 @@ if aba == "🏠 Início":
         .musico-box { position: absolute; bottom: 14px; transform-origin: bottom center; filter: drop-shadow(0 4px 6px rgba(20, 26, 22, 0.22)); will-change: transform; }
         .m-brocolis { left: 16.5%; }
         .m-cenoura  { left: 36.2%; }
-        .m-tomate   { left: 54.8%; bottom: 11px; animation: bateristaShow3D 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .m-vagem    { left: 74.2%; animation: baixistaGroove3D 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .m-tomate   { left: 54.8%; bottom: 11px; animation: bateristaShow3D 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .m-vagem    { left: 74.2%; animation: baixistaGroove3D 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
 
-        .tronco-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveBrocolis 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .copa-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: cabecaSolo 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .guitarra-anim { transform-box: fill-box; transform-origin: 25% 60%; animation: guitarraSolo 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .palheta-brocolis { transform-box: fill-box; transform-origin: top center; animation: palhetaRapida 0.275s ease-in-out infinite; }
+        .tronco-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveBrocolis 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .copa-brocolis { transform-box: fill-box; transform-origin: bottom center; animation: cabecaSolo 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .guitarra-anim { transform-box: fill-box; transform-origin: 25% 60%; animation: guitarraSolo 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .palheta-brocolis { transform-box: fill-box; transform-origin: top center; animation: palhetaRapida 0.45s ease-in-out infinite; }
 
-        .tronco-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveCenoura 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .topete-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: topeteBalanca 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .boca-canta { transform-box: fill-box; transform-origin: center; animation: bocaCantaAnim 0.825s ease-in-out infinite; }
-        .braco-cenoura-esq { transform-box: fill-box; transform-origin: top right; animation: bracoCanta 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .braco-cenoura-mic { transform-box: fill-box; transform-origin: top left; animation: bracoMicCompensa 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .tronco-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: troncoGrooveCenoura 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .topete-cenoura { transform-box: fill-box; transform-origin: bottom center; animation: topeteBalanca 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .boca-canta { transform-box: fill-box; transform-origin: center; animation: bocaCantaAnim 0.65s ease-in-out infinite; }
+        .braco-cenoura-esq { transform-box: fill-box; transform-origin: top right; animation: bracoCanta 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .braco-cenoura-mic { transform-box: fill-box; transform-origin: top left; animation: bracoMicCompensa 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
 
-        .bumbo-anim { transform-box: fill-box; transform-origin: center; animation: bumboPulsa 0.55s ease-out infinite; }
-        .prato-anim { transform-box: fill-box; transform-origin: center; animation: pratoVibra 0.55s ease-out infinite; }
-        .be-anim { transform-box: fill-box; transform-origin: bottom right; animation: baqE 0.55s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-        .bd-anim { transform-box: fill-box; transform-origin: center; animation: baqD 2.2s linear infinite; }
+        .bumbo-anim { transform-box: fill-box; transform-origin: center; animation: bumboPulsa 0.65s ease-out infinite; }
+        .prato-anim { transform-box: fill-box; transform-origin: center; animation: pratoVibra 0.65s ease-out infinite; }
+        .be-anim { transform-box: fill-box; transform-origin: bottom right; animation: baqE 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        .bd-anim { transform-box: fill-box; transform-origin: bottom left; animation: baqE 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.325s infinite; }
 
-        .dedilha-milho { transform-box: fill-box; transform-origin: top center; animation: dedilhaBaixo 0.55s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .palha-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 1.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
-        .cabelo-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 0.55s ease-in-out infinite; }
-
+        .dedilha-milho { transform-box: fill-box; transform-origin: top center; animation: dedilhaBaixo 0.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .palha-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+        .cabelo-milho { transform-box: fill-box; transform-origin: bottom center; animation: palhaGroove 0.65s ease-in-out infinite; }
         .olho-pisca { transform-box: fill-box; transform-origin: center; animation: piscaOlho 3.3s ease-in-out infinite; }
         .pe-batida { transform-box: fill-box; transform-origin: bottom left; animation: peRitmo 0.55s ease-out infinite; }
 
