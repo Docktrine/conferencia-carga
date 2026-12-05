@@ -2260,25 +2260,29 @@ if aba == "🏠 Início":
 """
         elif tema_arvore == "CARNAVAL":
             css_natal_ini = """
-@keyframes confeteCai { 0% { transform: translateY(-4px) rotate(0deg); opacity: 1; } 100% { transform: translateY(8px) rotate(180deg); opacity: 0.2; } }
-@keyframes balancaMascara { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-.conf-carn { animation: confeteCai 1.6s linear infinite; }
-.masc-carn { transform-box: fill-box; transform-origin: center; animation: balancaMascara 2s ease-in-out infinite; }
+@keyframes giraFrevo { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+@keyframes piscaConfete { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.25; transform: scale(1.35); } }
+.frevo-topo { transform-box: fill-box; transform-origin: bottom center; animation: giraFrevo 1.4s ease-in-out infinite; }
+.conf1 { animation: piscaConfete 0.9s ease-in-out infinite; }
+.conf2 { animation: piscaConfete 0.9s ease-in-out 0.45s infinite; }
 """
             enfeites_copa_natal = """
 <path d="M16 40 Q 32 49 45 38 T 71 41" stroke="#FBC02D" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <path d="M20 27 Q 36 36 48 25 T 67 28" stroke="#E53935" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M26 17 Q 42 23 60 17" stroke="#1E88E5" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<g class="conf-carn">
-    <rect x="19" y="32" width="3" height="3" fill="#FF5252"/><rect x="30" y="45" width="3" height="3" fill="#FBC02D"/>
-    <rect x="44" y="34" width="3" height="3" fill="#40C4FF"/><rect x="57" y="44" width="3" height="3" fill="#69F0AE"/>
-    <rect x="68" y="31" width="3" height="3" fill="#FF4081"/><circle cx="25" cy="22" r="2" fill="#FFD54F"/>
-    <circle cx="62" cy="21" r="2" fill="#40C4FF"/>
+<g class="conf1">
+    <circle cx="23" cy="46" r="2.6" fill="#FF5252"/><circle cx="43" cy="49" r="2.6" fill="#40C4FF"/>
+    <circle cx="62" cy="45" r="2.6" fill="#FBC02D"/><circle cx="33" cy="31" r="2.4" fill="#69F0AE"/>
 </g>
-<g class="masc-carn">
-    <path d="M48 6 L43 1 M48 6 L48 0 M48 6 L53 1" stroke="#FF4081" stroke-width="2" stroke-linecap="round"/>
-    <path d="M35 10 C39 5 46 5 48 9 C50 5 57 5 61 10 C61 16 54 18 48 15 C42 18 35 16 35 10 Z" fill="#FBC02D" stroke="#141A16" stroke-width="1.2"/>
-    <circle cx="42.5" cy="10.5" r="2" fill="#FFFFFF"/><circle cx="53.5" cy="10.5" r="2" fill="#FFFFFF"/>
+<g class="conf2">
+    <circle cx="32" cy="46" r="2.5" fill="#FBC02D"/><circle cx="53" cy="47" r="2.5" fill="#FF4081"/>
+    <circle cx="54" cy="30" r="2.4" fill="#FF5252"/><circle cx="43" cy="21" r="2.3" fill="#40C4FF"/>
+</g>
+<g class="frevo-topo">
+    <path d="M48 11 V16 C48 17.5 46 17.5 46 16" stroke="#141A16" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M37 11 C38 4 58 4 59 11 Z" fill="#FBC02D" stroke="#141A16" stroke-width="1.1"/>
+    <path d="M37 11 C38 5 43 4 44.5 11 Z" fill="#E53935" stroke="#141A16" stroke-width="0.9"/>
+    <path d="M51.5 11 C53 4 58 5 59 11 Z" fill="#1E88E5" stroke="#141A16" stroke-width="0.9"/>
+    <path d="M44.5 11 C45.5 4 50.5 4 51.5 11 Z" fill="#43A047" stroke="#141A16" stroke-width="0.9"/>
 </g>
 """
             presentes_base_natal = """
@@ -2393,7 +2397,10 @@ if aba == "🏠 Início":
         elif tema_arvore == "JUNINA":
             css_natal_ini = """
 @keyframes fogoJunino { 0%, 100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(1.22) skewX(-3deg); } }
+@keyframes piscaJunina { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } 50% { opacity: 0.2; filter: none; } }
 .chama-junina { transform-box: fill-box; transform-origin: bottom center; animation: fogoJunino 0.55s ease-in-out infinite; }
+.luz-jun1 { animation: piscaJunina 1.1s ease-in-out infinite; }
+.luz-jun2 { animation: piscaJunina 1.1s ease-in-out 0.55s infinite; }
 """
             enfeites_copa_natal = """
 <path d="M16 41 Q 43 52 70 39" stroke="#141A16" stroke-width="1.1" fill="none"/>
@@ -2403,6 +2410,14 @@ if aba == "🏠 Início":
 <path d="M22 26 Q 44 34 65 25" stroke="#141A16" stroke-width="1" fill="none"/>
 <polygon points="28,28 32,28 30,33" fill="#FBC02D"/><polygon points="41,30 45,30 43,35" fill="#E53935"/>
 <polygon points="54,28 58,28 56,33" fill="#1E88E5"/>
+<g class="luz-jun1">
+    <circle cx="28.5" cy="45" r="2.2" fill="#FFF59D"/><circle cx="48.5" cy="46.5" r="2.2" fill="#FF5252"/>
+    <circle cx="36.5" cy="29.5" r="2.1" fill="#40C4FF"/>
+</g>
+<g class="luz-jun2">
+    <circle cx="38.5" cy="46.5" r="2.2" fill="#FFEB3B"/><circle cx="58.5" cy="44" r="2.2" fill="#69F0AE"/>
+    <circle cx="49.5" cy="29" r="2.1" fill="#FFEB3B"/>
+</g>
 <ellipse cx="48" cy="11" rx="13" ry="3.2" fill="#FBC02D" stroke="#141A16" stroke-width="1.2"/>
 <path d="M41 11 L43.5 3.5 H52.5 L55 11 Z" fill="#FBC02D" stroke="#141A16" stroke-width="1.2"/>
 <line x1="42" y1="9" x2="54" y2="9" stroke="#E53935" stroke-width="1.8"/>
@@ -2417,36 +2432,6 @@ if aba == "🏠 Início":
     <path class="chama-junina" d="M60 74 C63 78.5 63 82.5 60 84 C57 82.5 57 78.5 60 74 Z" fill="#FFEB3B"/>
 </g>
 """
-        elif tema_arvore == "PAIS":
-            css_natal_ini = """
-@keyframes brilhoTrofeuPais { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px #FFD54F); } 50% { transform: scale(1.15); filter: drop-shadow(0 0 7px #FFEB3B); } }
-@keyframes vaporCafePais { 0%, 100% { transform: translateY(0px); opacity: 0.9; } 50% { transform: translateY(-3.5px); opacity: 0.25; } }
-.trofeu-pais { transform-box: fill-box; transform-origin: center; animation: brilhoTrofeuPais 1.8s ease-in-out infinite; }
-.vapor-pais { animation: vaporCafePais 1.6s ease-in-out infinite; }
-"""
-            enfeites_copa_natal = """
-<polygon points="24,44 25.5,47.2 29,47.7 26.5,50.1 27.1,53.5 24,51.9 20.9,53.5 21.5,50.1 19,47.7 22.5,47.2" fill="#FBC02D" stroke="#8D6E00" stroke-width="0.8"/>
-<polygon points="62,43 63.5,46.2 67,46.7 64.5,49.1 65.1,52.5 62,50.9 58.9,52.5 59.5,49.1 57,46.7 60.5,46.2" fill="#FBC02D" stroke="#8D6E00" stroke-width="0.8"/>
-<polygon points="32,27 33.4,30 36.6,30.5 34.3,32.7 34.8,35.9 32,34.4 29.2,35.9 29.7,32.7 27.4,30.5 30.6,30" fill="#42A5F5" stroke="#0D47A1" stroke-width="0.8"/>
-<polygon points="56,26 57.4,29 60.6,29.5 58.3,31.7 58.8,34.9 56,33.4 53.2,34.9 53.7,31.7 51.4,29.5 54.6,29" fill="#42A5F5" stroke="#0D47A1" stroke-width="0.8"/>
-<g class="trofeu-pais">
-    <path d="M42 2 H54 L52 10.5 C51.2 12.5 44.8 12.5 44 10.5 Z" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M42 4 H39.5 C39 6.5 40 8.5 42.5 8.5 M54 4 H56.5 C57 6.5 56 8.5 53.5 8.5" stroke="#8D6E00" stroke-width="1.1" fill="none"/>
-    <line x1="48" y1="12" x2="48" y2="15.5" stroke="#8D6E00" stroke-width="1.6"/>
-    <rect x="44.5" y="15" width="7" height="2.4" rx="0.5" fill="#5D4037" stroke="#141A16" stroke-width="0.9"/>
-</g>
-"""
-            presentes_base_natal = """
-<g>
-    <rect x="20" y="77.5" width="12" height="10" rx="1.2" fill="#1E88E5" stroke="#141A16" stroke-width="1.2"/>
-    <rect x="19" y="75.5" width="14" height="2.6" rx="0.8" fill="#42A5F5" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="25" y="75.5" width="2.2" height="12" fill="#FFD54F"/>
-    <polygon points="41.2,61 44.4,61 45.3,72 42.8,75.5 40.3,72" fill="#1565C0" stroke="#141A16" stroke-width="1.1"/>
-    <rect x="54" y="79" width="9" height="8.5" rx="1.2" fill="#EAE7E0" stroke="#141A16" stroke-width="1.2"/>
-    <path d="M63 81 H65.5 C67 81 67 86 65.5 86 H63" stroke="#141A16" stroke-width="1.2" fill="none"/>
-    <path class="vapor-pais" d="M57 77 Q55.8 74 57.5 72 M60 77 Q58.8 74 60.5 72" stroke="#5A635C" stroke-width="1.2" stroke-linecap="round"/>
-</g>
-"""
         elif tema_arvore == "FARROUPILHA":
             css_natal_ini = """
 @keyframes vaporChimarrao { 0%, 100% { transform: translateY(0px); opacity: 0.9; } 50% { transform: translateY(-3.5px); opacity: 0.2; } }
@@ -2458,6 +2443,9 @@ if aba == "🏠 Início":
 <ellipse cx="48" cy="11" rx="13" ry="3" fill="#5D4037" stroke="#141A16" stroke-width="1.2"/>
 <path d="M41.5 11 L43.5 4.5 H52.5 L54.5 11 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.2"/>
 <line x1="42" y1="9.5" x2="54" y2="9.5" stroke="#D32F2F" stroke-width="1.6"/>
+<circle cx="25" cy="46" r="2.8" fill="#1B5E20" stroke="#141A16" stroke-width="0.8"/>
+<circle cx="43" cy="49" r="3" fill="#D32F2F" stroke="#141A16" stroke-width="0.8"/>
+<circle cx="61" cy="45" r="2.8" fill="#FBC02D" stroke="#141A16" stroke-width="0.8"/>
 """
             presentes_base_natal = """
 <g>
@@ -2468,9 +2456,10 @@ if aba == "🏠 Início":
         <polygon points="26,71 32,71 20,79 20,75" fill="#D32F2F"/>
         <rect x="20" y="71" width="12" height="8" fill="none" stroke="#141A16" stroke-width="1"/>
     </g>
-    <path d="M38 61 H47.5 L42.8 70 Z" fill="#D32F2F" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
-    <line x1="39.2" y1="63.2" x2="46.3" y2="63.2" stroke="#1B5E20" stroke-width="1.4"/>
-    <line x1="40.3" y1="65.4" x2="45.2" y2="65.4" stroke="#FBC02D" stroke-width="1.4"/>
+    <path d="M42.8 64 C38.5 60.5 35.5 63.5 38.5 66.5 L42.8 64.5 L47.1 66.5 C50.1 63.5 47.1 60.5 42.8 64 Z" fill="#D32F2F" stroke="#141A16" stroke-width="1"/>
+    <polygon points="41.5,64.5 38.5,73 41.5,71.5" fill="#D32F2F" stroke="#141A16" stroke-width="1"/>
+    <polygon points="44.1,64.5 47.1,73 44.1,71.5" fill="#D32F2F" stroke="#141A16" stroke-width="1"/>
+    <circle cx="42.8" cy="64.3" r="1.7" fill="#B71C1C" stroke="#141A16" stroke-width="0.9"/>
     <path d="M54 79.5 H63 L61.5 87.5 H55.5 Z" fill="#6D4C41" stroke="#141A16" stroke-width="1.2"/>
     <ellipse cx="58.5" cy="79.5" rx="4.5" ry="1.5" fill="#43A047"/>
     <line x1="60.5" y1="79" x2="65" y2="73" stroke="#E0E0E0" stroke-width="1.6" stroke-linecap="round"/>
@@ -2479,9 +2468,9 @@ if aba == "🏠 Início":
 """
         elif tema_arvore == "DIA_ARVORE":
             css_natal_ini = """
-@keyframes borboletaVoa { 0%, 100% { transform: translate(0, 0) scaleX(1); } 50% { transform: translate(4px, -4px) scaleX(0.65); } }
+@keyframes borboletaBateAsas { 0%, 100% { transform: scaleX(1) translateY(0px); } 50% { transform: scaleX(0.45) translateY(-3px); } }
 @keyframes giraSol { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-.borboleta-saz { transform-box: fill-box; transform-origin: center; animation: borboletaVoa 1.2s ease-in-out infinite; }
+.borboleta-saz { transform-box: fill-box; transform-origin: center; animation: borboletaBateAsas 0.7s ease-in-out infinite; }
 .sol-arvore { transform-box: fill-box; transform-origin: center; animation: giraSol 12s linear infinite; }
 """
             enfeites_copa_natal = """
@@ -2499,8 +2488,12 @@ if aba == "🏠 Início":
 <circle cx="32" cy="30" r="3" fill="#FFF59D" stroke="#FBC02D" stroke-width="1.1"/>
 <circle cx="54" cy="29" r="3" fill="#FFFFFF" stroke="#EC407A" stroke-width="1.1"/>
 <g class="borboleta-saz">
-    <ellipse cx="69" cy="19" rx="4" ry="2.6" transform="rotate(-25 69 19)" fill="#FFB300" stroke="#141A16" stroke-width="1"/>
-    <ellipse cx="74.5" cy="21" rx="4" ry="2.6" transform="rotate(25 74.5 21)" fill="#FFCA28" stroke="#141A16" stroke-width="1"/>
+    <ellipse cx="70" cy="14" rx="3.8" ry="3.2" fill="#FFB300" stroke="#141A16" stroke-width="0.9"/>
+    <ellipse cx="78" cy="14" rx="3.8" ry="3.2" fill="#FFB300" stroke="#141A16" stroke-width="0.9"/>
+    <ellipse cx="70.8" cy="19" rx="2.8" ry="2.4" fill="#FFCA28" stroke="#141A16" stroke-width="0.9"/>
+    <ellipse cx="77.2" cy="19" rx="2.8" ry="2.4" fill="#FFCA28" stroke="#141A16" stroke-width="0.9"/>
+    <rect x="73.2" y="12" width="1.6" height="9" rx="0.8" fill="#141A16"/>
+    <path d="M73.5 12 L71.5 9.5 M74.5 12 L76.5 9.5" stroke="#141A16" stroke-width="0.9" stroke-linecap="round"/>
 </g>
 """
             presentes_base_natal = """
@@ -2548,41 +2541,50 @@ if aba == "🏠 Início":
 """
         elif tema_arvore == "OUTUBRO_ROSA":
             css_natal_ini = """
-@keyframes brilhoLacoCamp { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px #F48FB1); } 50% { transform: scale(1.16); filter: drop-shadow(0 0 6px #EC407A); } }
-.laco-camp { transform-box: fill-box; transform-origin: center; animation: brilhoLacoCamp 1.6s ease-in-out infinite; }
+@keyframes brilhoLacoCamp { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #F48FB1); } 50% { transform: scale(1.14); filter: drop-shadow(0 0 5px #EC407A); } }
+@keyframes piscaRosa { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.laco-camp { transform-box: fill-box; transform-origin: center; animation: brilhoLacoCamp 1.8s ease-in-out infinite; }
+.luz-rosa { animation: piscaRosa 1.4s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path class="laco-camp" d="M44 14 L48 4 L52 14 M45 7 C45 2 51 2 51 7" stroke="#EC407A" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<circle cx="24" cy="46" r="3.4" fill="#F48FB1" stroke="#AD1457" stroke-width="0.9"/>
-<circle cx="43" cy="49" r="3.6" fill="#F06292" stroke="#AD1457" stroke-width="0.9"/>
-<circle cx="62" cy="45" r="3.4" fill="#F48FB1" stroke="#AD1457" stroke-width="0.9"/>
+<g class="laco-camp">
+    <path d="M44.5 14 L50 6.5 C51.8 4 44.2 4 46 6.5 L51.5 14" stroke="#EC407A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<circle class="luz-rosa" cx="24" cy="46" r="3.4" fill="#F48FB1" stroke="#AD1457" stroke-width="0.9"/>
+<circle cx="43" cy="49" r="3.6" fill="#EC407A" stroke="#880E4F" stroke-width="0.9"/>
+<circle class="luz-rosa" cx="62" cy="45" r="3.4" fill="#F48FB1" stroke="#AD1457" stroke-width="0.9"/>
 <circle cx="32" cy="31" r="3.2" fill="#F8BBD0" stroke="#AD1457" stroke-width="0.9"/>
-<circle cx="55" cy="30" r="3.2" fill="#F48FB1" stroke="#AD1457" stroke-width="0.9"/>
+<circle class="luz-rosa" cx="55" cy="30" r="3.2" fill="#F06292" stroke="#880E4F" stroke-width="0.9"/>
 """
             presentes_base_natal = """
 <g>
-    <path class="laco-camp" d="M39.5 72 L43 63.5 L46.5 72 M40.5 66 C40.5 62 45.5 62 45.5 66" stroke="#EC407A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path class="laco-camp" d="M23 80 C23 77.5 19.5 77.5 19.5 80 C19.5 82.5 23 85 23 85 C23 85 26.5 82.5 26.5 80 C26.5 77.5 23 77.5 23 80 Z" fill="#EC407A" stroke="#141A16" stroke-width="1"/>
     <rect x="54" y="78" width="12" height="9.5" rx="1.2" fill="#F8BBD0" stroke="#141A16" stroke-width="1.1"/>
     <rect x="59" y="78" width="2" height="9.5" fill="#EC407A"/>
 </g>
 """
         elif tema_arvore == "NOVEMBRO_AZUL":
             css_natal_ini = """
-@keyframes brilhoLacoCamp { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px #64B5F6); } 50% { transform: scale(1.16); filter: drop-shadow(0 0 6px #1E88E5); } }
-.laco-camp { transform-box: fill-box; transform-origin: center; animation: brilhoLacoCamp 1.6s ease-in-out infinite; }
+@keyframes brilhoLacoCamp { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px #64B5F6); } 50% { transform: scale(1.14); filter: drop-shadow(0 0 5px #1E88E5); } }
+@keyframes piscaAzul { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.laco-camp { transform-box: fill-box; transform-origin: center; animation: brilhoLacoCamp 1.8s ease-in-out infinite; }
+.luz-azul { animation: piscaAzul 1.4s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path class="laco-camp" d="M44 14 L48 4 L52 14 M45 7 C45 2 51 2 51 7" stroke="#1976D2" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-<circle cx="24" cy="46" r="3.4" fill="#64B5F6" stroke="#0D47A1" stroke-width="0.9"/>
+<g class="laco-camp">
+    <path d="M44.5 14 L50 6.5 C51.8 4 44.2 4 46 6.5 L51.5 14" stroke="#1976D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<circle class="luz-azul" cx="24" cy="46" r="3.4" fill="#64B5F6" stroke="#0D47A1" stroke-width="0.9"/>
 <circle cx="43" cy="49" r="3.6" fill="#1E88E5" stroke="#0D47A1" stroke-width="0.9"/>
-<circle cx="62" cy="45" r="3.4" fill="#64B5F6" stroke="#0D47A1" stroke-width="0.9"/>
+<circle class="luz-azul" cx="62" cy="45" r="3.4" fill="#64B5F6" stroke="#0D47A1" stroke-width="0.9"/>
 <circle cx="32" cy="31" r="3.2" fill="#90CAF9" stroke="#0D47A1" stroke-width="0.9"/>
-<circle cx="55" cy="30" r="3.2" fill="#64B5F6" stroke="#0D47A1" stroke-width="0.9"/>
+<circle class="luz-azul" cx="55" cy="30" r="3.2" fill="#42A5F5" stroke="#0D47A1" stroke-width="0.9"/>
 """
             presentes_base_natal = """
 <g>
-    <path class="laco-camp" d="M39.5 72 L43 63.5 L46.5 72 M40.5 66 C40.5 62 45.5 62 45.5 66" stroke="#1976D2" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-    <path d="M53 84 C55 81 58 81 60 83.5 C62 81 65 81 67 84 C65 86 62 85.5 60 84.5 C58 85.5 55 86 53 84 Z" fill="#1565C0" stroke="#141A16" stroke-width="1.1"/>
+    <path class="laco-camp" d="M20.5 86 L25 79.5 C26.5 77.5 20.5 77.5 22 79.5 L26.5 86" stroke="#1976D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="54" y="78" width="12" height="9.5" rx="1.2" fill="#90CAF9" stroke="#141A16" stroke-width="1.1"/>
+    <rect x="59" y="78" width="2" height="9.5" fill="#1976D2"/>
 </g>
 """
 
