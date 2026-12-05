@@ -2405,67 +2405,86 @@ if aba == "🏠 Início":
             
         elif tema_arvore == "PASCOA":
             css_natal_ini = """
-@keyframes piscaPasc1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #CE93D8); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaPasc2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } }
-@keyframes espiadaCoelho { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+@keyframes piscaPasc1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #CE93D8); } 50% { opacity: 0.3; filter: none; } }
+@keyframes piscaPasc2 { 0%, 100% { opacity: 0.3; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FFF59D); } }
+@keyframes espiadaCoelho { 0%, 100% { transform: translateY(3.5px); } 50% { transform: translateY(-2.5px); } }
 @keyframes mexeOrelha { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 .luz-pasc-1 { animation: piscaPasc1 1.6s ease-in-out infinite; }
 .luz-pasc-2 { animation: piscaPasc2 1.6s ease-in-out infinite; }
 .coelho-pasc { animation: espiadaCoelho 2.6s ease-in-out infinite; }
-.orelha-pasc { transform-box: fill-box; transform-origin: bottom center; animation: mexeOrelha 1.8s ease-in-out infinite; }
+.orelha-pasc { transform-box: fill-box; transform-origin: bottom center; animation: mexeOrelha 1.7s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M18 39 Q 43 49 69 37" stroke="#6A1B9A" stroke-width="0.9" fill="none" opacity="0.45"/>
-<path d="M22 25 Q 44 33 64 23" stroke="#6A1B9A" stroke-width="0.9" fill="none" opacity="0.45"/>
+<path d="M15 41 Q 44 50 71 39" stroke="#F48FB1" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M21 26 Q 44 33 65 25" stroke="#CE93D8" stroke-width="1.3" fill="none" stroke-linecap="round"/>
 <g>
-    <ellipse cx="24" cy="48" rx="3.1" ry="4.1" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
-    <path d="M21.2 48 Q24 49.5 26.8 48" stroke="#FFD54F" stroke-width="1" fill="none"/>
+<line x1="25" y1="43" x2="25" y2="46" stroke="#141A16" stroke-width="0.8"/>
+<ellipse cx="25" cy="49.5" rx="3.4" ry="4.5" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="0.9"/>
+<path d="M22 49.5 L23.5 48.2 L25 49.5 L26.5 48.2 L28 49.5" stroke="#FFD54F" stroke-width="1" fill="none"/>
 </g>
 <g>
-    <ellipse cx="43" cy="51" rx="3.3" ry="4.3" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-    <path d="M40 51 Q43 52.5 46 51" stroke="#FFFFFF" stroke-width="1" fill="none"/>
+<line x1="44" y1="45" x2="44" y2="48" stroke="#141A16" stroke-width="0.8"/>
+<ellipse cx="44" cy="51.5" rx="3.5" ry="4.6" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="0.9"/>
+<path d="M40.8 51.5 Q44 53.2 47.2 51.5" stroke="#FFFFFF" stroke-width="1.2" fill="none"/>
 </g>
 <g>
-    <ellipse cx="62" cy="47" rx="3.1" ry="4.1" fill="url(#gradBolaAzul)" stroke="#0D47A1" stroke-width="0.8"/>
-    <path d="M59.2 47 Q62 48.5 64.8 47" stroke="#FFF59D" stroke-width="1" fill="none"/>
+<line x1="63" y1="41" x2="63" y2="44" stroke="#141A16" stroke-width="0.8"/>
+<ellipse cx="63" cy="47.5" rx="3.4" ry="4.5" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.9"/>
+<path d="M60 47.5 L61.5 46.2 L63 47.5 L64.5 46.2 L66 47.5" stroke="#8E24AA" stroke-width="1" fill="none"/>
 </g>
-<ellipse cx="31" cy="34" rx="2.9" ry="3.8" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
-<ellipse cx="55" cy="33" rx="2.9" ry="3.8" fill="url(#gradBolaRoxa)" stroke="#4A148C" stroke-width="0.8"/>
-<ellipse cx="44" cy="21" rx="2.8" ry="3.6" fill="url(#gradBolaRosa)" stroke="#880E4F" stroke-width="0.8"/>
-<circle class="luz-pasc-1" cx="20" cy="40" r="1.7" fill="#E1BEE7"/>
-<circle class="luz-pasc-2" cx="33" cy="43" r="1.7" fill="#FFF59D"/>
-<circle class="luz-pasc-1" cx="52" cy="42" r="1.7" fill="#F48FB1"/>
-<circle class="luz-pasc-2" cx="66" cy="38" r="1.7" fill="#90CAF9"/>
-<circle class="luz-pasc-2" cx="27" cy="26" r="1.6" fill="#FFF59D"/>
-<circle class="luz-pasc-1" cx="59" cy="24" r="1.6" fill="#E1BEE7"/>
-<g transform="translate(48, 8) rotate(18)">
-    <path d="M-2.2 -3 L2.2 -3 L0.8 6.5 C0.5 7.5 -0.5 7.5 -0.8 6.5 Z" fill="#FF7043" stroke="#141A16" stroke-width="0.9"/>
-    <path d="M0 -3 C-2 -6.5 -3.5 -5.5 -1 -3 M0 -3 C0 -7.5 1.5 -7.5 0.5 -3 M0 -3 C2 -6.5 3.5 -5.5 1 -3" stroke="#43A047" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<g>
+<ellipse cx="33" cy="32" rx="3.1" ry="4.1" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="0.9"/>
+<path d="M30.2 32 Q33 33.5 35.8 32" stroke="#FFF59D" stroke-width="1.1" fill="none"/>
+</g>
+<g>
+<ellipse cx="55" cy="31" rx="3.1" ry="4.1" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="0.9"/>
+<path d="M52.2 31 Q55 32.5 57.8 31" stroke="#F48FB1" stroke-width="1.1" fill="none"/>
+</g>
+<circle class="luz-pasc-1" cx="19" cy="42" r="1.8" fill="#FFF59D"/>
+<circle class="luz-pasc-2" cx="35" cy="46" r="1.8" fill="#E1BEE7"/>
+<circle class="luz-pasc-1" cx="53" cy="45" r="1.8" fill="#FFF59D"/>
+<circle class="luz-pasc-2" cx="68" cy="39" r="1.8" fill="#F48FB1"/>
+<circle class="luz-pasc-1" cx="44" cy="21" r="1.8" fill="#FFD54F"/>
+<g transform="translate(48, 7) rotate(22)">
+<path d="M-2.8 -3.5 L2.8 -3.5 L1 8 C0.6 9.2 -0.6 9.2 -1 8 Z" fill="#FF7043" stroke="#141A16" stroke-width="1"/>
+<path d="M-1.8 0 H1.8 M-1.2 3.5 H1.2" stroke="#E64A19" stroke-width="0.8"/>
+<path d="M0 -3.5 C-2.5 -8 -4.5 -6.5 -1.2 -3.5 M0 -3.5 C0 -9 2 -9 0.6 -3.5 M0 -3.5 C2.5 -8 4.5 -6.5 1.2 -3.5" stroke="#43A047" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 </g>
 """
             presentes_base_natal = """
 <g>
-    <g class="coelho-pasc">
-        <g class="orelha-pasc">
-            <ellipse cx="22.8" cy="69.5" rx="1.9" ry="5.5" transform="rotate(-10 22.8 69.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
-            <ellipse cx="22.8" cy="69.5" rx="0.9" ry="3.5" transform="rotate(-10 22.8 69.5)" fill="#F48FB1"/>
-            <ellipse cx="28.2" cy="69.5" rx="1.9" ry="5.5" transform="rotate(10 28.2 69.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
-            <ellipse cx="28.2" cy="69.5" rx="0.9" ry="3.5" transform="rotate(10 28.2 69.5)" fill="#F48FB1"/>
-        </g>
-        <circle cx="25.5" cy="77.5" r="5.2" fill="#FFFFFF" stroke="#141A16" stroke-width="1.2"/>
-        <circle cx="23.7" cy="76.5" r="0.9" fill="#141A16"/>
-        <circle cx="27.3" cy="76.5" r="0.9" fill="#141A16"/>
-        <polygon points="24.7,78.2 26.3,78.2 25.5,79.2" fill="#EC407A"/>
-        <path d="M24.2 80 Q25.5 81 26.8 80" stroke="#141A16" stroke-width="0.8" fill="none"/>
-        <ellipse cx="21.5" cy="83.5" rx="2.1" ry="1.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
-        <ellipse cx="29.5" cy="83.5" rx="2.1" ry="1.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
-    </g>
-    <path d="M52 79.5 H69 L66.8 87.5 H54.2 Z" fill="url(#gradTronco)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
-    <ellipse cx="56.5" cy="78" rx="2.6" ry="3.4" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="60.5" cy="77.2" rx="2.7" ry="3.6" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="0.9"/>
-    <ellipse cx="64.5" cy="78" rx="2.6" ry="3.4" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="0.9"/>
+<g class="coelho-pasc">
+<g class="orelha-pasc">
+<ellipse cx="22.8" cy="65.5" rx="2.1" ry="6" transform="rotate(-10 22.8 65.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+<ellipse cx="22.8" cy="65.5" rx="1" ry="3.8" transform="rotate(-10 22.8 65.5)" fill="#F48FB1"/>
+<ellipse cx="29.2" cy="65.5" rx="2.1" ry="6" transform="rotate(10 29.2 65.5)" fill="#FFFFFF" stroke="#141A16" stroke-width="1.1"/>
+<ellipse cx="29.2" cy="65.5" rx="1" ry="3.8" transform="rotate(10 29.2 65.5)" fill="#F48FB1"/>
+</g>
+<circle cx="26" cy="73.8" r="5.5" fill="#FFFFFF" stroke="#141A16" stroke-width="1.2"/>
+<circle cx="24" cy="72.8" r="1" fill="#141A16"/>
+<circle cx="28" cy="72.8" r="1" fill="#141A16"/>
+<polygon points="25.1,74.5 26.9,74.5 26,75.6" fill="#EC407A"/>
+<path d="M24.6 76.4 Q26 77.5 27.4 76.4" stroke="#141A16" stroke-width="0.9" fill="none"/>
+</g>
+<g>
+<ellipse cx="21" cy="81.2" rx="4.6" ry="6.2" fill="url(#gradBolaRoxa)" stroke="#141A16" stroke-width="1.2"/>
+<path d="M16.8 81.2 L19 79.5 L21 81.2 L23 79.5 L25.2 81.2" stroke="#FFD54F" stroke-width="1.4" fill="none"/>
+<ellipse cx="30" cy="81.6" rx="4.4" ry="5.8" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1.2"/>
+<path d="M26 81.6 Q30 83.4 34 81.6" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+<ellipse cx="25.5" cy="83.2" rx="3.8" ry="4.6" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1.2"/>
+</g>
+<g>
+<path d="M51 79.5 H70.5 L68 87.5 H53.5 Z" fill="url(#gradTronco)" stroke="#141A16" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="51.5" y1="82.5" x2="70" y2="82.5" stroke="#3E2723" stroke-width="0.9"/>
+<line x1="52.5" y1="85" x2="69" y2="85" stroke="#3E2723" stroke-width="0.9"/>
+<ellipse cx="56" cy="77.5" rx="3" ry="4" fill="url(#gradBolaRosa)" stroke="#141A16" stroke-width="1"/>
+<ellipse cx="61" cy="76.5" rx="3.2" ry="4.3" fill="url(#gradBolaDourada)" stroke="#141A16" stroke-width="1"/>
+<ellipse cx="66" cy="77.5" rx="3" ry="4" fill="url(#gradBolaAzul)" stroke="#141A16" stroke-width="1"/>
+<path d="M60.8 81 C58.5 79 57.5 81.5 60.8 81 C64 81.5 63 79 60.8 81 Z" fill="#EC407A" stroke="#141A16" stroke-width="0.8"/>
+</g>
 </g>
 """
+
         elif tema_arvore == "MAES":
             css_natal_ini = """
 @keyframes piscaMaes1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FF80AB); } 50% { opacity: 0.25; filter: none; } }
