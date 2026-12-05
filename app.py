@@ -2094,26 +2094,91 @@ if aba == "🏠 Início":
 
     with c_topo_esq:
         import textwrap
-        eh_natal_ini = (datetime.now(FUSO_BR).month == 12)
-        css_natal_ini = """
-@keyframes piscaNatal1 {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); }
-    50% { opacity: 0.25; filter: none; }
-}
-@keyframes piscaNatal2 {
-    0%, 100% { opacity: 0.25; filter: none; }
-    50% { opacity: 1; filter: drop-shadow(0 0 3px #FF8A80); }
-}
-@keyframes brilhoEstrela {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.85)); }
-    50% { transform: scale(1.12); filter: drop-shadow(0 0 7px rgba(255, 238, 88, 1)); }
-}
+        dt_hoje_saz = datetime.now(FUSO_BR).date()
+        ano_saz = dt_hoje_saz.year
+        try:
+            pascoa_saz = _calcular_pascoa(ano_saz)
+        except Exception:
+            a_p, b_p, c_p = ano_saz % 19, ano_saz // 100, ano_saz % 100
+            d_p, e_p = b_p // 4, b_p % 4
+            f_p = (b_p + 8) // 25
+            g_p = (b_p - f_p + 1) // 3
+            h_p = (19 * a_p + b_p - d_p - g_p + 15) % 30
+            i_p, k_p = c_p // 4, c_p % 4
+            l_p = (32 + 2 * e_p + 2 * i_p - h_p - k_p) % 7
+            m_p = (a_p + 11 * h_p + 22 * l_p) // 451
+            mes_p = (h_p + l_p - 7 * m_p + 114) // 31
+            dia_p = ((h_p + l_p - 7 * m_p + 114) % 31) + 1
+            pascoa_saz = datetime(ano_saz, mes_p, dia_p).date()
+
+        carnaval_ini = (pd.Timestamp(pascoa_saz) - pd.Timedelta(days=48)).date()
+        carnaval_fim = (pd.Timestamp(pascoa_saz) - pd.Timedelta(days=44)).date()
+        pascoa_ini = (pd.Timestamp(pascoa_saz) - pd.Timedelta(days=6)).date()
+        pascoa_fim = pascoa_saz
+
+        def _segundo_domingo(ano_ref, mes_ref):
+            d1 = datetime(ano_ref, mes_ref, 1).date()
+            offset_dom = (6 - d1.weekday()) % 7
+            return (pd.Timestamp(d1) + pd.Timedelta(days=offset_dom + 7)).date()
+
+        dom_maes = _segundo_domingo(ano_saz, 5)
+        maes_ini = (pd.Timestamp(dom_maes) - pd.Timedelta(days=6)).date()
+        dom_pais = _segundo_domingo(ano_saz, 8)
+        pais_ini = (pd.Timestamp(dom_pais) - pd.Timedelta(days=6)).date()
+
+        tema_arvore = "PADRAO"
+        if (dt_hoje_saz.month == 12 and dt_hoje_saz.day >= 27) or (dt_hoje_saz.month == 1 and dt_hoje_saz.day <= 5):
+            tema_arvore = "ANO_NOVO"
+        elif carnaval_ini <= dt_hoje_saz <= carnaval_fim:
+            tema_arvore = "CARNAVAL"
+        elif dt_hoje_saz.month == 4 and 6 <= dt_hoje_saz.day <= 12:
+            tema_arvore = "ANIV_GRANO"
+        elif pascoa_ini <= dt_hoje_saz <= pascoa_fim:
+            tema_arvore = "PASCOA"
+        elif maes_ini <= dt_hoje_saz <= dom_maes:
+            tema_arvore = "MAES"
+        elif dt_hoje_saz.month == 6:
+            tema_arvore = "JUNINA"
+        elif pais_ini <= dt_hoje_saz <= dom_pais:
+            tema_arvore = "PAIS"
+        elif dt_hoje_saz.month == 9 and 14 <= dt_hoje_saz.day <= 20:
+            tema_arvore = "FARROUPILHA"
+        elif dt_hoje_saz.month == 9 and 21 <= dt_hoje_saz.day <= 27:
+            tema_arvore = "DIA_ARVORE"
+        elif dt_hoje_saz.month == 10 and 5 <= dt_hoje_saz.day <= 12:
+            tema_arvore = "CRIANCAS"
+        elif dt_hoje_saz.month == 10 and 13 <= dt_hoje_saz.day <= 31:
+            tema_arvore = "OUTUBRO_ROSA"
+        elif dt_hoje_saz.month == 11:
+            tema_arvore = "NOVEMBRO_AZUL"
+        elif dt_hoje_saz.month == 12 and 1 <= dt_hoje_saz.day <= 26:
+            tema_arvore = "NATAL"
+
+        # === [TEMPORÁRIO] SELETOR DE TESTE DOS TEMAS SAZONAIS ===
+        _temas_teste = [
+            "AUTOMATICO (Data Real)", "NATAL", "ANO_NOVO", "CARNAVAL",
+            "ANIV_GRANO", "PASCOA", "MAES", "JUNINA", "PAIS",
+            "FARROUPILHA", "DIA_ARVORE", "CRIANCAS", "OUTUBRO_ROSA", "NOVEMBRO_AZUL", "PADRAO"
+        ]
+        _sel_tema_teste = st.selectbox("🎨 Testar Tema da Árvore:", _temas_teste, key="teste_tema_arvore_tmp")
+        if _sel_tema_teste != "AUTOMATICO (Data Real)":
+            tema_arvore = _sel_tema_teste
+        # === [FIM DO BLOCO TEMPORÁRIO] ===
+
+        css_natal_ini = ""
+        enfeites_copa_natal = ""
+        presentes_base_natal = ""
+
+        if tema_arvore == "NATAL":
+            css_natal_ini = """
+@keyframes piscaNatal1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
+@keyframes piscaNatal2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FF8A80); } }
+@keyframes brilhoEstrela { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.85)); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 7px rgba(255, 238, 88, 1)); } }
 .luz-natal-1 { animation: piscaNatal1 1.6s ease-in-out infinite; }
 .luz-natal-2 { animation: piscaNatal2 1.6s ease-in-out infinite; }
 .estrela-natal-topo { transform-box: fill-box; transform-origin: center; animation: brilhoEstrela 2.2s ease-in-out infinite; }
-""" if eh_natal_ini else ""
-
-        enfeites_copa_natal = """
+"""
+            enfeites_copa_natal = """
 <path d="M18 39 Q 43 49 69 37" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.55"/>
 <path d="M22 25 Q 44 33 64 23" stroke="#141A16" stroke-width="0.9" fill="none" opacity="0.55"/>
 <circle cx="24" cy="48" r="3.4" fill="url(#gradBolaVermelha)" stroke="#7F0000" stroke-width="0.8"/>
@@ -2139,9 +2204,8 @@ if aba == "🏠 Início":
     <polygon points="48,1 50.1,5.6 55,6.2 51.4,9.6 52.3,14.5 48,12.1 43.7,14.5 44.6,9.6 41,6.2 45.9,5.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="1" stroke-linejoin="round"/>
     <circle cx="46.8" cy="6.2" r="1.1" fill="#FFFFFF" opacity="0.9"/>
 </g>
-""" if eh_natal_ini else ""
-
-        presentes_base_natal = """
+"""
+            presentes_base_natal = """
 <g>
     <rect x="21" y="77.5" width="11" height="10" rx="1.2" fill="url(#gradPresenteVermelho)" stroke="#141A16" stroke-width="1.2"/>
     <rect x="20" y="75.5" width="13" height="2.6" rx="0.8" fill="#E53935" stroke="#141A16" stroke-width="1.1"/>
@@ -2155,7 +2219,39 @@ if aba == "🏠 Início":
     <rect x="65.2" y="80.5" width="2" height="7" fill="#D32F2F"/>
     <path d="M66.2 80.5 C64.2 78.3 63 79.2 65 80.5 M66.2 80.5 C68.2 78.3 69.4 79.2 67.4 80.5" stroke="#D32F2F" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 </g>
-""" if eh_natal_ini else ""
+"""
+        elif tema_arvore == "ANO_NOVO":
+            css_natal_ini = """
+@keyframes brilhoAnoNovo { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(1.25); } }
+@keyframes brindeTacas { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+.fogo-an1 { transform-box: fill-box; transform-origin: center; animation: brilhoAnoNovo 1.3s ease-in-out infinite; }
+.fogo-an2 { transform-box: fill-box; transform-origin: center; animation: brilhoAnoNovo 1.3s ease-in-out 0.65s infinite; }
+.taca-an { transform-box: fill-box; transform-origin: bottom center; animation: brindeTacas 2.2s ease-in-out infinite; }
+"""
+            enfeites_copa_natal = """
+<circle cx="26" cy="46" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<circle cx="44" cy="49" r="3.4" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
+<circle cx="61" cy="45" r="3.2" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<circle cx="34" cy="31" r="3.1" fill="url(#gradBolaPerola)" stroke="#757575" stroke-width="0.8"/>
+<circle cx="54" cy="30" r="3.1" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="0.8"/>
+<polygon class="fogo-an1" points="48,1 50.1,5.6 55,6.2 51.4,9.6 52.3,14.5 48,12.1 43.7,14.5 44.6,9.6 41,6.2 45.9,5.6" fill="url(#gradBolaDourada)" stroke="#8D6E00" stroke-width="1"/>
+<g class="fogo-an2" stroke="#FBC02D" stroke-width="1.3" stroke-linecap="round">
+    <line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/>
+    <line x1="76" y1="11" x2="76" y2="17"/><line x1="73" y1="14" x2="79" y2="14"/>
+</g>
+"""
+            presentes_base_natal = """
+<g class="taca-an">
+    <path d="M55 77 H59 L58.3 82.5 H55.7 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1"/>
+    <line x1="57" y1="82.5" x2="57" y2="87" stroke="#141A16" stroke-width="1.1"/>
+    <line x1="55" y1="87" x2="59" y2="87" stroke="#141A16" stroke-width="1.1"/>
+    <path d="M61 77 H65 L64.3 82.5 H61.7 Z" fill="#FFF59D" stroke="#141A16" stroke-width="1"/>
+    <line x1="63" y1="82.5" x2="63" y2="87" stroke="#141A16" stroke-width="1.1"/>
+    <line x1="61" y1="87" x2="65" y2="87" stroke="#141A16" stroke-width="1.1"/>
+</g>
+"""
+        elif tema_arvore == "CARNAVAL":
+            css_natal_ini = """
         html_saudacao_grano = textwrap.dedent(f"""
 <style>
 {css_natal_ini}
