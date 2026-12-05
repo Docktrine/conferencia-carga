@@ -2549,47 +2549,46 @@ if aba == "🏠 Início":
         elif tema_arvore == "JUNINA":
             css_natal_ini = """
 @keyframes chamaFogueira { 0%, 100% { transform: scale(1) skewX(-3deg); } 50% { transform: scale(1.16) skewX(3deg); } }
-@keyframes balancaBalaoJun { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 @keyframes faiscaFogueira { 0% { transform: translateY(0px); opacity: 1; } 100% { transform: translateY(-9px); opacity: 0; } }
-@keyframes piscaJun1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px #FFD54F); } 50% { opacity: 0.25; filter: none; } }
-@keyframes piscaJun2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3px #FF8F00); } }
+@keyframes piscaJun1 { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 3.5px #FFEB3B); } 50% { opacity: 0.25; filter: none; } }
+@keyframes piscaJun2 { 0%, 100% { opacity: 0.25; filter: none; } 50% { opacity: 1; filter: drop-shadow(0 0 3.5px #FF6D00); } }
 .fogo-junina { transform-box: fill-box; transform-origin: bottom center; animation: chamaFogueira 0.85s ease-in-out infinite; }
-.balao-junina { transform-box: fill-box; transform-origin: top center; animation: balancaBalaoJun 2.2s ease-in-out infinite; }
 .faisca-jun { animation: faiscaFogueira 1.4s ease-out infinite; }
-.luz-jun-1 { animation: piscaJun1 1.4s ease-in-out infinite; }
-.luz-jun-2 { animation: piscaJun2 1.4s ease-in-out infinite; }
+.luz-jun-1 { animation: piscaJun1 1.3s ease-in-out infinite; }
+.luz-jun-2 { animation: piscaJun2 1.3s ease-in-out infinite; }
 """
             enfeites_copa_natal = """
-<path d="M14 42 Q 44 52 72 40" stroke="#141A16" stroke-width="1.1" fill="none"/>
-<polygon points="17,43.2 21.5,44.7 18.8,48.8" fill="#E53935" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="26,45.8 30.8,46.8 28.2,51.2" fill="#FDD835" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="35.5,47.3 40.3,47.8 37.8,52.2" fill="#1E88E5" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="45,47.8 49.8,47.2 47.6,51.8" fill="#43A047" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="54.2,46.5 58.8,45.2 57,49.8" fill="#FF6D00" stroke="#141A16" stroke-width="0.7"/>
-<polygon points="63,43.8 67.5,42 66.2,46.6" fill="#E53935" stroke="#141A16" stroke-width="0.7"/>
-<path d="M21 27 Q 44 35 66 25" stroke="#141A16" stroke-width="1" fill="none"/>
-<polygon points="24.5,28.3 28.8,29.7 26.2,33.5" fill="#FDD835" stroke="#141A16" stroke-width="0.6"/>
-<polygon points="33.5,30.8 38,31.5 35.6,35.4" fill="#E53935" stroke="#141A16" stroke-width="0.6"/>
-<polygon points="43,31.5 47.5,30.8 45.4,34.8" fill="#1E88E5" stroke="#141A16" stroke-width="0.6"/>
-<polygon points="52.5,29.8 56.8,28.4 55,32.4" fill="#FF6D00" stroke="#141A16" stroke-width="0.6"/>
-<circle class="luz-jun-1" cx="23.5" cy="44.8" r="1.7" fill="#FFEB3B" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-2" cx="33" cy="46.8" r="1.7" fill="#FF6D00" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-1" cx="42.5" cy="47.8" r="1.7" fill="#FFF59D" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-2" cx="52" cy="47" r="1.7" fill="#FF5252" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-1" cx="61" cy="44.8" r="1.7" fill="#FFEB3B" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-2" cx="31" cy="30.2" r="1.5" fill="#FFEB3B" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-1" cx="40.5" cy="31.5" r="1.5" fill="#40C4FF" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-2" cx="50" cy="30.5" r="1.5" fill="#FF6D00" stroke="#141A16" stroke-width="0.4"/>
-<circle class="luz-jun-1" cx="44" cy="21" r="1.7" fill="#FFF59D"/>
-<g class="balao-junina">
-<polygon points="62,28 57.5,34.5 62,41 66.5,34.5" fill="#FFEB3B" stroke="#141A16" stroke-width="0.9"/>
-<polygon points="62,28 59.8,34.5 62,41 64.2,34.5" fill="#E53935"/>
-<rect x="60.5" y="41" width="3" height="1.8" fill="#5D4037"/>
-</g>
-<g transform="rotate(-8 48 11)">
-<ellipse cx="48" cy="12.5" rx="13" ry="3.2" fill="#FBC02D" stroke="#141A16" stroke-width="1.1"/>
-<path d="M40.5 12.2 C41.5 4.5 54.5 4.5 55.5 12.2 Z" fill="#FDD835" stroke="#141A16" stroke-width="1.1"/>
-<path d="M41 10.5 Q48 11.8 55 10.5" stroke="#E53935" stroke-width="1.6" fill="none"/>
+<path d="M19 26 Q 44 35 67 24" stroke="#141A16" stroke-width="1.2" fill="none"/>
+<rect x="23" y="27.2" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-1" cx="24" cy="30.6" r="2.2" fill="#FFEB3B" stroke="#141A16" stroke-width="0.6"/>
+<rect x="31" y="29.8" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-2" cx="32" cy="33.2" r="2.2" fill="#FF5252" stroke="#141A16" stroke-width="0.6"/>
+<rect x="39.5" y="31.2" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-1" cx="40.5" cy="34.6" r="2.2" fill="#FFF59D" stroke="#141A16" stroke-width="0.6"/>
+<rect x="48" y="31" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-2" cx="49" cy="34.4" r="2.2" fill="#40C4FF" stroke="#141A16" stroke-width="0.6"/>
+<rect x="56.5" y="29.4" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-1" cx="57.5" cy="32.8" r="2.2" fill="#FF6D00" stroke="#141A16" stroke-width="0.6"/>
+<rect x="63.5" y="26.5" width="2" height="1.6" fill="#141A16"/>
+<circle class="luz-jun-2" cx="64.5" cy="29.9" r="2.2" fill="#FFEB3B" stroke="#141A16" stroke-width="0.6"/>
+<path d="M14 43 Q 44 53 72 41" stroke="#141A16" stroke-width="1.2" fill="none"/>
+<polygon points="16.5,44.2 22,45.8 18.8,50.5" fill="#E53935" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="25.5,46.8 31.2,48 28.2,52.8" fill="#FDD835" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="35,48.5 40.8,49 37.8,53.8" fill="#1E88E5" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="44.8,49 50.5,48.4 47.8,53.2" fill="#43A047" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="54.2,47.6 59.8,46.2 57.5,51" fill="#FF6D00" stroke="#141A16" stroke-width="0.8"/>
+<polygon points="63,45 68.5,43 66.8,48" fill="#E53935" stroke="#141A16" stroke-width="0.8"/>
+<g transform="rotate(-10 48 11)">
+<ellipse cx="48" cy="13.2" rx="15.5" ry="3.8" fill="#FBC02D" stroke="#141A16" stroke-width="1.1"/>
+<line x1="33" y1="12.5" x2="31" y2="11.8" stroke="#141A16" stroke-width="0.9"/>
+<line x1="33.5" y1="14.2" x2="31.2" y2="15" stroke="#141A16" stroke-width="0.9"/>
+<line x1="63" y1="12.5" x2="65" y2="11.8" stroke="#141A16" stroke-width="0.9"/>
+<line x1="62.5" y1="14.2" x2="64.8" y2="15" stroke="#141A16" stroke-width="0.9"/>
+<path d="M40 12.8 L42 4.2 Q48 2.8 54 4.2 L56 12.8 Z" fill="#FDD835" stroke="#141A16" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M40.5 11.2 Q48 12.6 55.5 11.2" stroke="#E53935" stroke-width="1.8" fill="none"/>
+<rect x="48.5" y="5.5" width="3.6" height="3.2" rx="0.4" transform="rotate(10 48.5 5.5)" fill="#E53935" stroke="#141A16" stroke-width="0.6"/>
+<line x1="50.3" y1="5.5" x2="50.3" y2="8.7" stroke="#FFFFFF" stroke-width="0.6"/>
+<line x1="48.5" y1="7.1" x2="52.1" y2="7.1" stroke="#FFFFFF" stroke-width="0.6"/>
 </g>
 """
             presentes_base_natal = """
