@@ -3489,7 +3489,7 @@ if aba == "🏠 Início":
             100% { transform: perspective(260px) translateY(-34px) rotateY(360deg) scale(1.18); opacity: 0; }
         }
 
-        .palco-3d-container { width: 100%; max-width: 920px; margin: 6px auto 0 auto; height: 158px; position: relative; }
+        .palco-3d-container { width: 100%; max-width: 920px; margin: 6px auto; height: 158px; position: relative; left: 50%; transform: translateX(-50%); }
         .musico-box { position: absolute; bottom: 14px; transform-origin: bottom center; filter: drop-shadow(0 4px 6px rgba(20, 26, 22, 0.22)); will-change: transform; }
         .m-brocolis { left: 16.5%; }
         .m-cenoura  { left: 36.2%; }
@@ -3604,6 +3604,20 @@ if aba == "🏠 Início":
                 <rect x="385" y="147.5" width="14" height="2.8" rx="1" fill="#FFD54F"/>
                 <rect x="522" y="147.5" width="14" height="2.8" rx="1" fill="#4FC3F7"/>
                 <rect x="682" y="147.5" width="14" height="2.8" rx="1" fill="#4CAF50"/>
+                <g class="bumbo-anim">
+                    <rect x="68" y="88" width="26" height="46" rx="3" fill="#1F2922" stroke="#141A16" stroke-width="1.6"/>
+                    <circle cx="81" cy="101" r="6" fill="#263238" stroke="#4CAF50" stroke-width="1.4"/>
+                    <circle cx="81" cy="101" r="2.2" fill="#141A16"/>
+                    <circle cx="81" cy="120" r="8.5" fill="#263238" stroke="#4CAF50" stroke-width="1.6"/>
+                    <circle cx="81" cy="120" r="3.2" fill="#141A16"/>
+                </g>
+                <g class="bumbo-anim">
+                    <rect x="826" y="88" width="26" height="46" rx="3" fill="#1F2922" stroke="#141A16" stroke-width="1.6"/>
+                    <circle cx="839" cy="101" r="6" fill="#263238" stroke="#4CAF50" stroke-width="1.4"/>
+                    <circle cx="839" cy="101" r="2.2" fill="#141A16"/>
+                    <circle cx="839" cy="120" r="8.5" fill="#263238" stroke="#4CAF50" stroke-width="1.6"/>
+                    <circle cx="839" cy="120" r="3.2" fill="#141A16"/>
+                </g>                
             </svg>
 
             <svg class="nota-flut nf-1" width="18" height="22" viewBox="0 0 18 22" fill="none">
