@@ -943,6 +943,7 @@ if not st.session_state.usuario_autenticado:
                 background-image: repeating-linear-gradient(to right, rgba(20, 26, 22, 0.45) 0 10px, transparent 10px 22px);
             }
             .carreta-grupo { animation: viagemCarretaGrano 16s ease-in-out infinite; }
+            .carreta-pista { transform: translateY(8px); }
             .carreta-carroceria { animation: suspensaoCarreta 0.45s ease-in-out infinite; }
             .sinal-re-wrap { animation: sinalManobraRe 16s ease-in-out infinite; }
             .giroflex-luz { animation: piscaGiroflex 0.35s ease-in-out infinite; }
@@ -1145,7 +1146,7 @@ if not st.session_state.usuario_autenticado:
                         </g>
                     </g>
 
-                    <g class="carreta-grupo">
+                    <g class="carreta-pista"><g class="carreta-grupo">
                         <ellipse cx="115" cy="110" rx="66" ry="3.4" fill="#141A16" opacity="0.26"/>
 
                         <circle class="fumo-1" cx="144" cy="63" r="2.6" fill="#78909C"/>
