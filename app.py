@@ -966,231 +966,266 @@ if not st.session_state.usuario_autenticado:
                 <div class="asfalto-full"></div>
                 <div class="faixa-full"></div>
 
-                <svg width="100%" height="145" viewBox="0 0 880 132" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://w3.org" style="position:relative; z-index:2; overflow:visible;">
+                <svg width="100%" height="145" viewBox="0 0 880 132" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://w3.org" style="position:relative; z-index:2; overflow:visible; filter: drop-shadow(0 3px 6px rgba(20, 26, 22, 0.14));">
                     <defs>
                         <linearGradient id="feixeFarol" x1="0%" y1="50%" x2="100%" y2="50%">
-                            <stop offset="0%" stop-color="#C8E6C9" stop-opacity="0.82"/>
+                            <stop offset="0%" stop-color="#FFF59D" stop-opacity="0.88"/>
+                            <stop offset="55%" stop-color="#C8E6C9" stop-opacity="0.45"/>
                             <stop offset="100%" stop-color="#C8E6C9" stop-opacity="0"/>
                         </linearGradient>
                         <linearGradient id="feixeRe" x1="100%" y1="50%" x2="0%" y2="50%">
                             <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
                             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                         </linearGradient>
+                        <linearGradient id="gradNuvem3D" x1="25%" y1="0%" x2="75%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="62%" stop-color="#EBF3F8"/>
+                            <stop offset="100%" stop-color="#B0C4D4"/>
+                        </linearGradient>
+                        <linearGradient id="gradParedeGalpao" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="65%" stop-color="#F1EFEA"/>
+                            <stop offset="100%" stop-color="#DCD8CE"/>
+                        </linearGradient>
+                        <linearGradient id="gradBlocoLateral" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E6E2D8"/>
+                            <stop offset="100%" stop-color="#C8C3B8"/>
+                        </linearGradient>
+                        <linearGradient id="gradTelhadoVerde" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#2E7D32"/>
+                            <stop offset="100%" stop-color="#143618"/>
+                        </linearGradient>
+                        <linearGradient id="gradPortaDoca" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#CFD8DC"/>
+                            <stop offset="50%" stop-color="#ECEFF1"/>
+                            <stop offset="100%" stop-color="#B0BEC5"/>
+                        </linearGradient>
+                        <linearGradient id="gradVidroReflexo" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E0F7FA"/>
+                            <stop offset="55%" stop-color="#80DEEA"/>
+                            <stop offset="100%" stop-color="#26A69A"/>
+                        </linearGradient>
+                        <linearGradient id="gradBau3D" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="72%" stop-color="#F3F1EC"/>
+                            <stop offset="100%" stop-color="#D7D3C8"/>
+                        </linearGradient>
+                        <linearGradient id="gradCabine3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="60%" stop-color="#ECE9E1"/>
+                            <stop offset="100%" stop-color="#CFCBC0"/>
+                        </linearGradient>
+                        <radialGradient id="gradCopaArvore3D" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#A5D6A7"/>
+                            <stop offset="55%" stop-color="#43A047"/>
+                            <stop offset="100%" stop-color="#1B5E20"/>
+                        </radialGradient>
                     </defs>
 
-                    <!-- Nuvens de Chuva Minimalistas -->
-                    <g class="nuvem-1" opacity="0.84">
-                        <path d="M95 16 H131 C135 16 138 13 138 9.5 C138 6.2 135.5 3.6 132.2 3.3 C130.8 0 127.5 -2 123.6 -2 C120.2 -2 117.2 -0.4 115.6 2.1 C114.4 1.4 113 1 111.5 1 C107.2 1 103.6 4.2 103.1 8.3 C99 8.6 95.8 12 95.8 16 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
+                    <g class="nuvem-1">
+                        <path d="M95 16 H131 C135 16 138 13 138 9.5 C138 6.2 135.5 3.6 132.2 3.3 C130.8 0 127.5 -2 123.6 -2 C120.2 -2 117.2 -0.4 115.6 2.1 C114.4 1.4 113 1 111.5 1 C107.2 1 103.6 4.2 103.1 8.3 C99 8.6 95.8 12 95.8 16 Z" fill="url(#gradNuvem3D)" stroke="#37474F" stroke-width="1.35" stroke-linejoin="round"/>
+                        <path d="M106 6.5 C107.5 4 110.5 3.2 113 4.2" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+                        <path d="M118 2.5 C120.5 0.2 124.8 0.2 127.5 2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
                     </g>
-                    <g class="nuvem-2" opacity="0.84">
-                        <path d="M430 15 H474 C479 15 482.5 11.5 482.5 7.2 C482.5 3.3 479.5 0.2 475.6 0 C473.8 -3.8 469.8 -6 465.2 -6 C461.1 -6 457.5 -4.1 455.5 -1.1 C454 -1.9 452.3 -2.4 450.5 -2.4 C445.3 -2.4 441 1.4 440.4 6.4 C435.5 6.8 431.8 10.8 431.8 15 Z" transform="translate(0, 7)" fill="#EAE7E0" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
+                    <g class="nuvem-2">
+                        <g transform="translate(0, 7)">
+                            <path d="M430 15 H474 C479 15 482.5 11.5 482.5 7.2 C482.5 3.3 479.5 0.2 475.6 0 C473.8 -3.8 469.8 -6 465.2 -6 C461.1 -6 457.5 -4.1 455.5 -1.1 C454 -1.9 452.3 -2.4 450.5 -2.4 C445.3 -2.4 441 1.4 440.4 6.4 C435.5 6.8 431.8 10.8 431.8 15 Z" fill="url(#gradNuvem3D)" stroke="#37474F" stroke-width="1.35" stroke-linejoin="round"/>
+                            <path d="M444 4 C446 1 449.5 0.2 452.5 1.4" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.9"/>
+                            <path d="M458 -1 C461 -3.8 466.5 -3.8 470 -1" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.95"/>
+                        </g>
                     </g>
-                    <g class="nuvem-1" opacity="0.84">
-                        <path d="M745 17 H783 C787.2 17 790.5 13.8 790.5 9.8 C790.5 6.1 787.8 3.2 784.2 2.9 C782.7 -0.6 779.2 -2.8 775 -2.8 C771.3 -2.8 768.1 -1.1 766.3 1.6 C765 0.8 763.5 0.4 761.8 0.4 C757.2 0.4 753.3 3.9 752.8 8.3 C748.4 8.6 745 12.2 745 17 Z" transform="translate(0, 4)" fill="#EAE7E0" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
+                    <g class="nuvem-1">
+                        <g transform="translate(0, 4)">
+                            <path d="M745 17 H783 C787.2 17 790.5 13.8 790.5 9.8 C790.5 6.1 787.8 3.2 784.2 2.9 C782.7 -0.6 779.2 -2.8 775 -2.8 C771.3 -2.8 768.1 -1.1 766.3 1.6 C765 0.8 763.5 0.4 761.8 0.4 C757.2 0.4 753.3 3.9 752.8 8.3 C748.4 8.6 745 12.2 745 17 Z" fill="url(#gradNuvem3D)" stroke="#37474F" stroke-width="1.35" stroke-linejoin="round"/>
+                            <path d="M768 2 C770.8 -0.6 775.5 -0.6 778.5 2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+                        </g>
                     </g>
-
-                    <!-- 1. CENTRO DE DISTRIBUIÇÃO GRANO (Estrutura Ampliada + Letreiro Encaixado + Paletes + Árvores) -->
                     <g>
-                        <ellipse cx="185" cy="110" rx="90" ry="3.6" fill="#141A16" opacity="0.16"/>
+                        <ellipse cx="185" cy="110" rx="92" ry="3.8" fill="#141A16" opacity="0.22"/>
+                        <line x1="88" y1="110" x2="88" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="83" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="93" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="88" cy="74" r="8.8" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.5"/>
+                        <path d="M84 70 C86 68 89 68 91 70" stroke="#E8F5E9" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
 
-                        <!-- Árvore Copada à Esquerda -->
-                        <line x1="88" y1="110" x2="88" y2="85" stroke="#141A16" stroke-width="1.7"/>
-                        <circle cx="83" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="93" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="88" cy="74" r="8.5" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                        <rect x="103" y="65" width="30" height="45" fill="url(#gradBlocoLateral)" stroke="#141A16" stroke-width="1.7" stroke-linejoin="round"/>
+                        <rect x="103" y="65" width="30" height="3.5" fill="#2E7D32"/>
+                        <rect x="108" y="72" width="8.5" height="7.5" rx="1.2" fill="url(#gradVidroReflexo)" stroke="#141A16" stroke-width="1.1"/>
+                        <rect x="120" y="72" width="8.5" height="7.5" rx="1.2" fill="url(#gradVidroReflexo)" stroke="#141A16" stroke-width="1.1"/>
+                        <rect x="113" y="89" width="10" height="21" fill="#37474F" stroke="#141A16" stroke-width="1.3"/>
+                        <circle cx="121" cy="100" r="1" fill="#FFD54F"/>
 
-                        <!-- Bloco Administrativo Lateral -->
-                        <rect x="103" y="65" width="30" height="45" fill="#DDD8CE" stroke="#141A16" stroke-width="1.7" stroke-linejoin="round"/>
-                        <rect x="108" y="71" width="8.5" height="7.5" rx="1" fill="#E8F5E9" stroke="#141A16" stroke-width="1.1"/>
-                        <rect x="120" y="71" width="8.5" height="7.5" rx="1" fill="#E8F5E9" stroke="#141A16" stroke-width="1.1"/>
-                        <rect x="113" y="89" width="10" height="21" fill="#EAE7E0" stroke="#141A16" stroke-width="1.3"/>
+                        <path d="M133 110 V49 L191 25 L249 49 V110 Z" fill="url(#gradParedeGalpao)" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
+                        <polygon points="134,51 191,28 248,51 248,57 191,34 134,57" fill="#1B5E20" opacity="0.16"/>
+                        <path d="M125 52 L191 22.5 L257 52" stroke="#141A16" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M125 52 L191 22.5 L257 52" stroke="#2E7D32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="178" y="17.5" width="26" height="5" rx="1.5" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.3"/>
 
-                        <!-- Galpão Principal Mais Largo e Alto (Placa 100% interna) -->
-                        <path d="M133 110 V49 L191 25 L249 49 V110 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                        <polygon points="134,51 191,28 248,51 248,56 191,33 134,56" fill="#D5D0C5"/>
-                        <path d="M126 52 L191 23 L256 52" stroke="#1B5E20" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-                        <rect x="178" y="18" width="26" height="5" rx="1.5" fill="#C8E6C9" stroke="#141A16" stroke-width="1.3"/>
+                        <rect x="159" y="41.5" width="64" height="13.5" rx="3" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.3"/>
+                        <text x="191" y="51" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">CD GRANO</text>
 
-                        <!-- Placa CD GRANO totalmente dentro da fachada -->
-                        <rect x="160" y="42" width="62" height="13" rx="2.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.3"/>
-                        <text x="191" y="51.2" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">CD GRANO</text>
+                        <rect x="138" y="102" width="106" height="8" fill="#90A4AE" stroke="#141A16" stroke-width="1.4"/>
 
-                        <!-- Plataforma das Docas -->
-                        <rect x="138" y="102" width="106" height="8" fill="#D5D0C5" stroke="#141A16" stroke-width="1.4"/>
-
-                        <!-- Doca 01 -->
-                        <rect x="145" y="62" width="27" height="40" rx="1" fill="#DDD8CE" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="145" y1="69" x2="172" y2="69" stroke="#141A16" stroke-width="1" opacity="0.5"/>
-                        <line x1="145" y1="76" x2="172" y2="76" stroke="#141A16" stroke-width="1" opacity="0.5"/>
+                        <rect x="145" y="62" width="27" height="40" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
+                        <line x1="145" y1="69" x2="172" y2="69" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
+                        <line x1="145" y1="76" x2="172" y2="76" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
                         <rect x="143" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="171" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <!-- Doca 02 (Onde a traseira da carreta encosta de ré) -->
-                        <rect class="doca-cd-luz" x="178" y="62" width="27" height="40" rx="1" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="178" y1="69" x2="205" y2="69" stroke="#141A16" stroke-width="1" opacity="0.5"/>
-                        <line x1="178" y1="76" x2="205" y2="76" stroke="#141A16" stroke-width="1" opacity="0.5"/>
+                        <rect class="doca-cd-luz" x="178" y="62" width="27" height="40" rx="1.2" stroke="#141A16" stroke-width="1.5"/>
+                        <line x1="178" y1="69" x2="205" y2="69" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
+                        <line x1="178" y1="76" x2="205" y2="76" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
                         <rect x="176" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="204" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <!-- Doca 03 -->
-                        <rect x="211" y="62" width="27" height="40" rx="1" fill="#DDD8CE" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="211" y1="69" x2="238" y2="69" stroke="#141A16" stroke-width="1" opacity="0.5"/>
-                        <line x1="211" y1="76" x2="238" y2="76" stroke="#141A16" stroke-width="1" opacity="0.5"/>
+                        <rect x="211" y="62" width="27" height="40" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
+                        <line x1="211" y1="69" x2="238" y2="69" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
+                        <line x1="211" y1="76" x2="238" y2="76" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
                         <rect x="209" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="237" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <!-- Pilha de Paletes com Caixas + Árvore Copada à Direita do CD -->
-                        <line x1="251" y1="109" x2="266" y2="109" stroke="#141A16" stroke-width="1.6"/>
-                        <rect x="252" y="103" width="6.5" height="5.5" fill="#C8E6C9" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="258.5" y="103" width="6.5" height="5.5" fill="#A5D6A7" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="255" y="97.5" width="7" height="5.5" fill="#E8F5E9" stroke="#141A16" stroke-width="1.2"/>
-                        <line x1="274" y1="110" x2="274" y2="85" stroke="#141A16" stroke-width="1.7"/>
-                        <circle cx="269" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="279" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="274" cy="74" r="8.5" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                        <line x1="251" y1="109" x2="266" y2="109" stroke="#5D4037" stroke-width="1.8"/>
+                        <rect x="252" y="103" width="6.5" height="5.5" fill="#66BB6A" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="258.5" y="103" width="6.5" height="5.5" fill="#FFA726" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="255" y="97.5" width="7" height="5.5" fill="#42A5F5" stroke="#141A16" stroke-width="1.2"/>
+                        <line x1="274" y1="110" x2="274" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="269" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="279" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="274" cy="74" r="8.8" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.5"/>
                     </g>
-
-                    <!-- 2. CD MERCADO / CENTRO DE DISTRIBUIÇÃO DO CLIENTE (Direita + Paletes + Árvore) -->
                     <g>
-                        <ellipse cx="654" cy="110" rx="76" ry="3.4" fill="#141A16" opacity="0.16"/>
+                        <ellipse cx="654" cy="110" rx="78" ry="3.6" fill="#141A16" opacity="0.22"/>
 
-                        <!-- Guarita / Controle de Acesso à Esquerda -->
-                        <rect x="586" y="72" width="24" height="38" fill="#DDD8CE" stroke="#141A16" stroke-width="1.7" stroke-linejoin="round"/>
-                        <rect x="591" y="78" width="14" height="8" rx="1" fill="#E8F5E9" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="593" y="92" width="10" height="18" fill="#EAE7E0" stroke="#141A16" stroke-width="1.3"/>
+                        <rect x="586" y="72" width="24" height="38" fill="url(#gradBlocoLateral)" stroke="#141A16" stroke-width="1.7" stroke-linejoin="round"/>
+                        <rect x="591" y="78" width="14" height="8" rx="1.2" fill="url(#gradVidroReflexo)" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="593" y="92" width="10" height="18" fill="#37474F" stroke="#141A16" stroke-width="1.3"/>
 
-                        <!-- Galpão Logístico Principal -->
-                        <rect x="610" y="52" width="88" height="58" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                        <rect x="610" y="52" width="88" height="6" fill="#C8E6C9" stroke="#141A16" stroke-width="1.4"/>
+                        <rect x="610" y="52" width="88" height="58" fill="url(#gradParedeGalpao)" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
+                        <rect x="610" y="52" width="88" height="6.5" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.4"/>
 
-                        <!-- Placa CD MERCADO -->
-                        <rect x="619" y="38" width="70" height="14" rx="2.5" fill="#1B5E20" stroke="#141A16" stroke-width="1.3"/>
-                        <text x="654" y="47.8" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">CD MERCADO</text>
+                        <rect x="618" y="37.5" width="72" height="14.5" rx="3" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.3"/>
+                        <text x="654" y="47.5" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">CD MERCADO</text>
 
-                        <!-- Plataforma Elevada de Recebimento -->
-                        <rect x="614" y="102" width="80" height="8" fill="#D5D0C5" stroke="#141A16" stroke-width="1.4"/>
+                        <rect x="614" y="102" width="80" height="8" fill="#90A4AE" stroke="#141A16" stroke-width="1.4"/>
 
-                        <!-- Doca de Recebimento 01 (Onde a traseira da carreta encosta de ré) -->
-                        <rect class="doca-dest-luz" x="621" y="65" width="30" height="37" rx="1" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="621" y1="72" x2="651" y2="72" stroke="#141A16" stroke-width="1" opacity="0.5"/>
-                        <line x1="621" y1="79" x2="651" y2="79" stroke="#141A16" stroke-width="1" opacity="0.5"/>
+                        <rect class="doca-dest-luz" x="621" y="65" width="30" height="37" rx="1.2" stroke="#141A16" stroke-width="1.5"/>
+                        <line x1="621" y1="72" x2="651" y2="72" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
+                        <line x1="621" y1="79" x2="651" y2="79" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
                         <rect x="619" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="650" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <!-- Doca de Recebimento 02 -->
-                        <rect x="658" y="65" width="30" height="37" rx="1" fill="#DDD8CE" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="658" y1="72" x2="688" y2="72" stroke="#141A16" stroke-width="1" opacity="0.5"/>
-                        <line x1="658" y1="79" x2="688" y2="79" stroke="#141A16" stroke-width="1" opacity="0.5"/>
+                        <rect x="658" y="65" width="30" height="37" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
+                        <line x1="658" y1="72" x2="688" y2="72" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
+                        <line x1="658" y1="79" x2="688" y2="79" stroke="#546E7A" stroke-width="1" opacity="0.6"/>
                         <rect x="656" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="687" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <!-- Palete Recebido + Árvore Copada à Direita do CD Mercado -->
-                        <line x1="700" y1="109" x2="713" y2="109" stroke="#141A16" stroke-width="1.6"/>
-                        <rect x="701" y="103.5" width="5.5" height="5" fill="#C8E6C9" stroke="#141A16" stroke-width="1.1"/>
-                        <rect x="706.5" y="103.5" width="5.5" height="5" fill="#A5D6A7" stroke="#141A16" stroke-width="1.1"/>
-                        <line x1="722" y1="110" x2="722" y2="85" stroke="#141A16" stroke-width="1.7"/>
-                        <circle cx="717" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="727" cy="81" r="7" fill="#81C784" stroke="#1B5E20" stroke-width="1.4"/>
-                        <circle cx="722" cy="74" r="8.5" fill="#A5D6A7" stroke="#1B5E20" stroke-width="1.5"/>
+                        <line x1="700" y1="109" x2="713" y2="109" stroke="#5D4037" stroke-width="1.8"/>
+                        <rect x="701" y="103.5" width="5.5" height="5" fill="#66BB6A" stroke="#141A16" stroke-width="1.1"/>
+                        <rect x="706.5" y="103.5" width="5.5" height="5" fill="#FFA726" stroke="#141A16" stroke-width="1.1"/>
+                        <line x1="722" y1="110" x2="722" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="717" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="727" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
+                        <circle cx="722" cy="74" r="8.8" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.5"/>
 
-                        <!-- Selo Verde de Descarga Concluída -->
                         <g class="badge-entregue">
-                            <circle cx="654" cy="21" r="10" fill="#1B5E20" stroke="#141A16" stroke-width="1.5"/>
-                            <path d="M649.5 21 L653 24.5 L659.5 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="654" cy="21" r="10.5" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.5"/>
+                            <path d="M649.5 21 L653 24.5 L659.5 18" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                         </g>
                     </g>
 
-                    <!-- 3. CARRETA BAÚ REFRIGERADA GRANO -->
                     <g class="carreta-grupo">
-                        <ellipse cx="115" cy="110" rx="64" ry="3" fill="#141A16" opacity="0.20"/>
+                        <ellipse cx="115" cy="110" rx="66" ry="3.4" fill="#141A16" opacity="0.26"/>
 
-                        <circle class="fumo-1" cx="144" cy="63" r="2.6" fill="#8A928C"/>
-                        <circle class="fumo-2" cx="141" cy="60" r="2.1" fill="#8A928C"/>
+                        <circle class="fumo-1" cx="144" cy="63" r="2.6" fill="#78909C"/>
+                        <circle class="fumo-2" cx="141" cy="60" r="2.1" fill="#90A4AE"/>
 
                         <g class="carreta-carroceria">
-                            <polygon points="178,94 216,86 216,103" fill="url(#feixeFarol)"/>
+                            <polygon points="178,94 218,85 218,104" fill="url(#feixeFarol)"/>
 
                             <g class="sinal-re-wrap">
                                 <polygon points="50,94 16,86 16,102" fill="url(#feixeRe)"/>
                                 <circle cx="50" cy="94" r="2.5" fill="#FFFFFF" stroke="#141A16" stroke-width="0.9"/>
-                                <rect class="giroflex-luz" x="155" y="62.5" width="4" height="3.5" rx="1" stroke="#141A16" stroke-width="0.9"/>
+                                <rect class="giroflex-luz" x="155" y="62.5" width="4.5" height="3.8" rx="1" stroke="#141A16" stroke-width="0.9"/>
                             </g>
 
-                            <rect x="50" y="59" width="92" height="39" rx="2.5" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8"/>
-                            <rect x="51" y="93" width="90" height="4" fill="#D5D0C5"/>
-                            <rect x="136" y="61" width="6" height="13" rx="1" fill="#C8E6C9" stroke="#141A16" stroke-width="1.3"/>
+                            <rect x="50" y="59" width="92" height="39" rx="2.8" fill="url(#gradBau3D)" stroke="#141A16" stroke-width="1.8"/>
+                            <rect x="51" y="92.5" width="90" height="4.5" fill="#2E7D32"/>
+                            <rect x="135" y="61" width="6.5" height="14" rx="1.2" fill="#43A047" stroke="#141A16" stroke-width="1.3"/>
+                            <line x1="136.5" y1="64" x2="140" y2="64" stroke="#E8F5E9" stroke-width="1"/>
+                            <line x1="136.5" y1="67" x2="140" y2="67" stroke="#E8F5E9" stroke-width="1"/>
 
-                            <line x1="56" y1="75" x2="80" y2="75" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
-                            <line x1="112" y1="75" x2="132" y2="75" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
-                            <line x1="56" y1="80" x2="77" y2="80" stroke="#4CAF50" stroke-width="1.3" stroke-linecap="round"/>
-                            <line x1="115" y1="80" x2="132" y2="80" stroke="#4CAF50" stroke-width="1.3" stroke-linecap="round"/>
+                            <line x1="56" y1="75" x2="80" y2="75" stroke="#1B5E20" stroke-width="2.4" stroke-linecap="round"/>
+                            <line x1="112" y1="75" x2="132" y2="75" stroke="#1B5E20" stroke-width="2.4" stroke-linecap="round"/>
+                            <line x1="56" y1="80" x2="77" y2="80" stroke="#66BB6A" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="115" y1="80" x2="132" y2="80" stroke="#66BB6A" stroke-width="1.6" stroke-linecap="round"/>
 
-                            <circle cx="96" cy="76" r="11.5" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.5"/>
-                            <path d="M101.5 72.5 C100.2 70.6 98.2 69.8 95.8 69.8 C91.8 69.8 89 72.6 89 76.2 C89 79.8 91.8 82.5 96 82.5 C99.6 82.5 102 80.3 102 77.2 H96.5" stroke="#1B5E20" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <circle cx="96" cy="76" r="11.8" fill="#E8F5E9" stroke="#1B5E20" stroke-width="1.7"/>
+                            <path d="M101.5 72.5 C100.2 70.6 98.2 69.8 95.8 69.8 C91.8 69.8 89 72.6 89 76.2 C89 79.8 91.8 82.5 96 82.5 C99.6 82.5 102 80.3 102 77.2 H96.5" stroke="#1B5E20" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 
                             <rect x="134" y="98" width="16" height="4" rx="1" fill="#141A16"/>
                             <rect x="122" y="99" width="53" height="4" rx="1" fill="#141A16"/>
+                            <rect x="148" y="99.5" width="10" height="3" rx="0.8" fill="#546E7A"/>
 
-                            <path d="M147 99 V65 L144 63" stroke="#141A16" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M150 72 L161 66 V72 Z" fill="#C8E6C9" stroke="#141A16" stroke-width="1.4" stroke-linejoin="round"/>
+                            <path d="M147 99 V65 L144 63" stroke="#37474F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M150 72 L161 66 V72 Z" fill="url(#gradTelhadoVerde)" stroke="#141A16" stroke-width="1.4" stroke-linejoin="round"/>
 
-                            <path d="M150 72 H165 L177 85 V99 H150 Z" fill="#EAE7E0" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
-                            <path d="M161 74.5 H164.5 L173.5 84.5 H161 Z" fill="#C8E6C9" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
+                            <path d="M150 72 H165 L177 85 V99 H150 Z" fill="url(#gradCabine3D)" stroke="#141A16" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M150 93 H177 V98.5 H150 Z" fill="#2E7D32"/>
+                            <path d="M161 74.5 H164.5 L173.5 84.5 H161 Z" fill="url(#gradVidroReflexo)" stroke="#141A16" stroke-width="1.3" stroke-linejoin="round"/>
                             <line class="limpador-anim" x1="173" y1="84" x2="167" y2="77" stroke="#141A16" stroke-width="1.2" stroke-linecap="round"/>
-                            <rect x="153" y="75" width="5.5" height="9" rx="0.8" fill="#E8F5E9" stroke="#141A16" stroke-width="1.1"/>
+                            <rect x="153" y="75" width="5.5" height="9" rx="0.8" fill="url(#gradVidroReflexo)" stroke="#141A16" stroke-width="1.1"/>
                             <line x1="160" y1="76" x2="158" y2="82" stroke="#141A16" stroke-width="1.4" stroke-linecap="round"/>
-                            <line x1="177" y1="89" x2="177" y2="96" stroke="#1B5E20" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="177" cy="94" r="1.9" fill="#1B5E20"/>
+                            <line x1="177" y1="89" x2="177" y2="96" stroke="#1B5E20" stroke-width="2.2" stroke-linecap="round"/>
+                            <circle cx="177" cy="94" r="2.2" fill="#FFF59D" stroke="#F57F17" stroke-width="0.9"/>
                         </g>
-
                         <g>
-                            <circle cx="66" cy="104.5" r="5.2" fill="#141A16"/>
-                            <circle cx="66" cy="104.5" r="2.1" fill="#EAE7E0"/>
-                            <circle cx="79" cy="104.5" r="5.2" fill="#141A16"/>
-                            <circle cx="79" cy="104.5" r="2.1" fill="#EAE7E0"/>
+                            <circle cx="66" cy="104.5" r="5.3" fill="#141A16"/>
+                            <circle cx="66" cy="104.5" r="2.3" fill="#CFD8DC" stroke="#546E7A" stroke-width="0.7"/>
+                            <circle cx="79" cy="104.5" r="5.3" fill="#141A16"/>
+                            <circle cx="79" cy="104.5" r="2.3" fill="#CFD8DC" stroke="#546E7A" stroke-width="0.7"/>
 
-                            <circle cx="129" cy="104.5" r="5.2" fill="#141A16"/>
-                            <circle cx="129" cy="104.5" r="2.1" fill="#EAE7E0"/>
-                            <circle cx="142" cy="104.5" r="5.2" fill="#141A16"/>
-                            <circle cx="142" cy="104.5" r="2.1" fill="#EAE7E0"/>
+                            <circle cx="129" cy="104.5" r="5.3" fill="#141A16"/>
+                            <circle cx="129" cy="104.5" r="2.3" fill="#CFD8DC" stroke="#546E7A" stroke-width="0.7"/>
+                            <circle cx="142" cy="104.5" r="5.3" fill="#141A16"/>
+                            <circle cx="142" cy="104.5" r="2.3" fill="#CFD8DC" stroke="#546E7A" stroke-width="0.7"/>
 
-                            <circle cx="166" cy="104.5" r="5.2" fill="#141A16"/>
-                            <circle cx="166" cy="104.5" r="2.1" fill="#EAE7E0"/>
+                            <circle cx="166" cy="104.5" r="5.3" fill="#141A16"/>
+                            <circle cx="166" cy="104.5" r="2.3" fill="#CFD8DC" stroke="#546E7A" stroke-width="0.7"/>
                         </g>
                     </g>
 
-                    <!-- 4. CAMADA DE CHUVA SUAVE E RESPINGOS -->
-                    <g stroke="#1B5E20" stroke-width="1.1" stroke-linecap="round" opacity="0.55">
+                    <g stroke="#29B6F6" stroke-width="1.35" stroke-linecap="round" opacity="0.78">
                         <g class="gota-chuva-1">
-                            <line x1="85" y1="0" x2="81" y2="11"/><line x1="185" y1="8" x2="181" y2="19"/>
-                            <line x1="295" y1="2" x2="291" y2="13"/><line x1="415" y1="10" x2="411" y2="21"/>
-                            <line x1="535" y1="4" x2="531" y2="15"/><line x1="655" y1="12" x2="651" y2="23"/>
-                            <line x1="775" y1="3" x2="771" y2="14"/>
+                            <line x1="85" y1="0" x2="80.5" y2="12"/><line x1="185" y1="8" x2="180.5" y2="20"/>
+                            <line x1="295" y1="2" x2="290.5" y2="14"/><line x1="415" y1="10" x2="410.5" y2="22"/>
+                            <line x1="535" y1="4" x2="530.5" y2="16"/><line x1="655" y1="12" x2="650.5" y2="24"/>
+                            <line x1="775" y1="3" x2="770.5" y2="15"/>
                         </g>
                         <g class="gota-chuva-2">
-                            <line x1="115" y1="5" x2="111" y2="16"/><line x1="225" y1="0" x2="221" y2="11"/>
-                            <line x1="335" y1="9" x2="331" y2="20"/><line x1="455" y1="3" x2="451" y2="14"/>
-                            <line x1="575" y1="11" x2="571" y2="22"/><line x1="695" y1="4" x2="691" y2="15"/>
-                            <line x1="805" y1="8" x2="801" y2="19"/>
+                            <line x1="115" y1="5" x2="110.5" y2="17"/><line x1="225" y1="0" x2="220.5" y2="12"/>
+                            <line x1="335" y1="9" x2="330.5" y2="21"/><line x1="455" y1="3" x2="450.5" y2="15"/>
+                            <line x1="575" y1="11" x2="570.5" y2="23"/><line x1="695" y1="4" x2="690.5" y2="16"/>
+                            <line x1="805" y1="8" x2="800.5" y2="20"/>
                         </g>
-                        <g class="gota-chuva-3">
-                            <line x1="145" y1="10" x2="141" y2="21"/><line x1="255" y1="4" x2="251" y2="15"/>
-                            <line x1="375" y1="12" x2="371" y2="23"/><line x1="495" y1="2" x2="491" y2="13"/>
-                            <line x1="615" y1="8" x2="611" y2="19"/><line x1="735" y1="5" x2="731" y2="16"/>
+                        <g class="gota-chuva-3" stroke="#81D4FA">
+                            <line x1="145" y1="10" x2="140.5" y2="22"/><line x1="255" y1="4" x2="250.5" y2="16"/>
+                            <line x1="375" y1="12" x2="370.5" y2="24"/><line x1="495" y1="2" x2="490.5" y2="14"/>
+                            <line x1="615" y1="8" x2="610.5" y2="20"/><line x1="735" y1="5" x2="730.5" y2="17"/>
                         </g>
-                        <g class="gota-chuva-4">
-                            <line x1="70" y1="6" x2="66" y2="17"/><line x1="165" y1="12" x2="161" y2="23"/>
-                            <line x1="275" y1="3" x2="271" y2="14"/><line x1="395" y1="9" x2="391" y2="20"/>
-                            <line x1="515" y1="5" x2="511" y2="16"/><line x1="635" y1="11" x2="631" y2="22"/>
-                            <line x1="755" y1="2" x2="751" y2="13"/>
+                        <g class="gota-chuva-4" stroke="#0288D1">
+                            <line x1="70" y1="6" x2="65.5" y2="18"/><line x1="165" y1="12" x2="160.5" y2="24"/>
+                            <line x1="275" y1="3" x2="270.5" y2="15"/><line x1="395" y1="9" x2="390.5" y2="21"/>
+                            <line x1="515" y1="5" x2="510.5" y2="17"/><line x1="635" y1="11" x2="630.5" y2="23"/>
+                            <line x1="755" y1="2" x2="750.5" y2="14"/>
                         </g>
                     </g>
 
-                    <g stroke="#1B5E20" stroke-width="1" stroke-linecap="round" fill="none">
-                        <path class="respingo-1" d="M120 110 Q123 106 126 110"/>
-                        <path class="respingo-2" d="M350 110 Q353 106 356 110"/>
-                        <path class="respingo-1" d="M510 110 Q513 106 516 110"/>
-                        <path class="respingo-2" d="M760 110 Q763 106 766 110"/>
+                    <g stroke="#29B6F6" stroke-width="1.25" stroke-linecap="round" fill="none" opacity="0.85">
+                        <path class="respingo-1" d="M120 110 Q123 105.5 126 110"/>
+                        <path class="respingo-2" d="M350 110 Q353 105.5 356 110"/>
+                        <path class="respingo-1" d="M510 110 Q513 105.5 516 110"/>
+                        <path class="respingo-2" d="M760 110 Q763 105.5 766 110"/>
                     </g>
                 </svg>
             </div>
