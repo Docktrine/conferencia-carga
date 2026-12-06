@@ -1093,10 +1093,6 @@ if not st.session_state.usuario_autenticado:
                         <rect x="209" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="237" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <line x1="251" y1="109" x2="266" y2="109" stroke="#5D4037" stroke-width="1.8"/>
-                        <rect x="252" y="103" width="6.5" height="5.5" fill="#C69254" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="258.5" y="103" width="6.5" height="5.5" fill="#D7A86E" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="255" y="97.5" width="7" height="5.5" fill="#A9743A" stroke="#141A16" stroke-width="1.2"/>
                         <line x1="274" y1="110" x2="274" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="269" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
                         <circle cx="279" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
@@ -1138,10 +1134,7 @@ if not st.session_state.usuario_autenticado:
                         <rect x="656" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="687" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <line x1="700" y1="109" x2="713" y2="109" stroke="#5D4037" stroke-width="1.8"/>
-                        <rect x="701" y="103.5" width="5.5" height="5" fill="#C69254" stroke="#141A16" stroke-width="1.1"/>
-                        <rect x="706.5" y="103.5" width="5.5" height="5" fill="#D7A86E" stroke="#141A16" stroke-width="1.1"/>
-                        <line x1="722" y1="110" x2="722" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
+                     <line x1="722" y1="110" x2="722" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="717" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
                         <circle cx="727" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
                         <circle cx="722" cy="74" r="8.8" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.5"/>
