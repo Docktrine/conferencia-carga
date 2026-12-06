@@ -4876,10 +4876,24 @@ elif aba == "📊 Análise de Pedidos":
                                     atual_m["id_ag"] = id_ag_val
                                 mapa_trizy_ped[num_p] = atual_m
                         if not mapa_trizy_ped:
-                            st.info("Nenhum 'PEDIDO GRANO' encontrado na coluna selecionada.")
+                            col_card_tz_vazio, _ = st.columns((2.5, 1.5))
+                            with col_card_tz_vazio.container(border=False):
+                                st.markdown(
+                                    """
+                                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                        <span style="background:#D97706; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🚚 PORTAL TRIZY • LEITURA</span>
+                                        <span style="color:#78350F; font-size:0.84rem; font-weight:700;">Nenhum 'PEDIDO GRANO' identificado</span>
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True
+                                )
+                                ktz1, ktz2, ktz3 = st.columns(3, gap="small")
+                                ktz1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📄 Linhas Lidas</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(df_tz_raw)} registro(s)</div></div>", unsafe_allow_html=True)
+                                ktz2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📝 Coluna Mapeada</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{col_obs_tz}</div></div>", unsafe_allow_html=True)
+                                ktz3.markdown("<div style='background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#92400E; text-transform:uppercase;'>⚠️ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#78350F; margin-top:2px;'>Verifique a coluna acima</div></div>", unsafe_allow_html=True)
                         else:
                             df_plan_tz = carregar_dados("planejamento")
-                            if df_plan_tz.empty:
+                            if df_plan_tz is None or df_plan_tz.empty:
                                 st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
                             else:
                                 for col_req_tz in COLUNAS_PLANEJAMENTO:
@@ -4895,9 +4909,9 @@ elif aba == "📊 Análise de Pedidos":
                                     ped_encontrado = next((n for n in nums_plan if n in mapa_trizy_ped), None)
                                     if ped_encontrado:
                                         dados_tz = mapa_trizy_ped[ped_encontrado]
-                                        nova_dt_tz = dados_tz["data"]
-                                        id_dem_tz = dados_tz["id_dem"]
-                                        id_ag_tz = dados_tz["id_ag"]
+                                        nova_dt_tz = dados_tz.get("data", "")
+                                        id_dem_tz = dados_tz.get("id_dem", "")
+                                        id_ag_tz = dados_tz.get("id_ag", "")
                                         ent_atual_tz = formatar_data_br_str(row_ptz.get("Data da entrega", ""))
                                         obs_atual_tz = str(row_ptz.get("Observação", "")).strip()
 
@@ -4921,13 +4935,43 @@ elif aba == "📊 Análise de Pedidos":
                                             "_id_dem": id_dem_tz,
                                             "_id_ag": id_ag_tz
                                         })
-
                                 if not matches_tz:
-                                    st.warning(f"Foram lido(s) {len(mapa_trizy_ped)} pedido(s) Grano no relatório Trizy, mas nenhum está ativo no Planejamento no momento.")
+                                    col_card_tz_nomatch, _ = st.columns((2.5, 1.5))
+                                    with col_card_tz_nomatch.container(border=False):
+                                        st.markdown(
+                                            """
+                                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                                <span style="background:#D97706; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🚚 PORTAL TRIZY • CRUZAMENTO</span>
+                                                <span style="color:#78350F; font-size:0.84rem; font-weight:700;">Nenhum pedido ativo correspondente no WMS</span>
+                                            </div>
+                                            """,
+                                            unsafe_allow_html=True
+                                        )
+                                        ktz1, ktz2, ktz3 = st.columns(3, gap="small")
+                                        ktz1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📦 Pedidos no Trizy</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(mapa_trizy_ped)} pedido(s) lido(s)</div></div>", unsafe_allow_html=True)
+                                        ktz2.markdown("<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Vínculo WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>0 no Planejamento</div></div>", unsafe_allow_html=True)
+                                        ktz3.markdown("<div style='background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#92400E; text-transform:uppercase;'>ℹ️ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#78350F; margin-top:2px;'>Fora da agenda ativa</div></div>", unsafe_allow_html=True)
                                 else:
                                     df_prev_tz = pd.DataFrame(matches_tz)
                                     qtd_upd_tz = int(df_prev_tz["_alterar"].sum())
-                                    st.success(f"✅ {len(df_prev_tz)} pedido(s) localizado(s) no Planejamento ({qtd_upd_tz} com dados novos do Trizy para gravar).")
+
+                                    col_card_tz_ok, _ = st.columns((2.5, 1.5))
+                                    with col_card_tz_ok.container(border=False):
+                                        st.markdown(
+                                            """
+                                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                                <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🚚 PORTAL TRIZY • CONCILIAÇÃO</span>
+                                                <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Cruzamento concluído</span>
+                                            </div>
+                                            """,
+                                            unsafe_allow_html=True
+                                        )
+                                        ktz1, ktz2, ktz3 = st.columns(3, gap="small")
+                                        ktz1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📦 Pedidos no Trizy</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(mapa_trizy_ped)} lido(s)</div></div>", unsafe_allow_html=True)
+                                        ktz2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Localizados WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(df_prev_tz)} pedido(s)</div></div>", unsafe_allow_html=True)
+                                        ktz3.markdown(f"<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>🔄 Para Atualizar</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>{qtd_upd_tz} registro(s) novo(s)</div></div>", unsafe_allow_html=True)
+                                    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
                                     st.dataframe(
                                         df_prev_tz[["Ordem", "Pedido", "Cliente", "ID Demanda", "ID Agendamento", "Entrega Atual", "Nova Data Trizy", "Situação"]],
                                         use_container_width=True,
@@ -4938,6 +4982,9 @@ elif aba == "📊 Análise de Pedidos":
                                             with st.spinner("Gravando demandas e agendamentos do Trizy no Planejamento..."):
                                                 limpar_cache_operacional()
                                                 df_plan_gravar = carregar_dados("planejamento")
+                                                if df_plan_gravar is None or df_plan_gravar.empty:
+                                                    st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
+                                                    st.stop()
                                                 for c_pl_tz in COLUNAS_PLANEJAMENTO:
                                                     if c_pl_tz not in df_plan_gravar.columns:
                                                         df_plan_gravar[c_pl_tz] = ""
@@ -4949,6 +4996,8 @@ elif aba == "📊 Análise de Pedidos":
                                                         if item_tz["_nova_dt"]:
                                                             df_plan_gravar.at[i_tz, "Data da entrega"] = item_tz["_nova_dt"]
                                                         obs_ant = str(df_plan_gravar.at[i_tz, "Observação"]).strip()
+                                                        if obs_ant.lower() in ("nan", "none", "null"):
+                                                            obs_ant = ""
                                                         tags_novas = list()
                                                         if item_tz["_id_dem"] and item_tz["_id_dem"] not in obs_ant:
                                                             tags_novas.append(f"DEMANDA TRIZY: {item_tz['_id_dem']}")
@@ -4961,6 +5010,7 @@ elif aba == "📊 Análise de Pedidos":
                                                 limpar_cache_operacional()
                                             st.success(f"🎉 {qtd_upd_tz} pedido(s) atualizado(s) com sucesso!")
                                             st.rerun()
+
                 except Exception as e_tz:
                     st.error(f"Erro ao processar a planilha do Trizy: {e_tz}")
                     
@@ -5025,16 +5075,30 @@ elif aba == "📊 Análise de Pedidos":
                                 mapa_atacadao[senha_val] = dt_fmt_at
     
                         if not mapa_atacadao:
-                            st.info("Nenhuma linha válida com Senha e Data do Agendamento encontrada nas colunas selecionadas.")
+                            col_card_at_vazio, _ = st.columns((2.5, 1.5))
+                            with col_card_at_vazio.container(border=False):
+                                st.markdown(
+                                    """
+                                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                        <span style="background:#D97706; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🛒 PORTAL ATACADÃO • LEITURA</span>
+                                        <span style="color:#78350F; font-size:0.84rem; font-weight:700;">Nenhuma Senha / Data válida identificada</span>
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True
+                                )
+                                kat1, kat2, kat3 = st.columns(3, gap="small")
+                                kat1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📄 Linhas Lidas</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(df_at_raw)} registro(s)</div></div>", unsafe_allow_html=True)
+                                kat2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🔑 Coluna Senha</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{col_senha_at}</div></div>", unsafe_allow_html=True)
+                                kat3.markdown("<div style='background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#92400E; text-transform:uppercase;'>⚠️ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#78350F; margin-top:2px;'>Verifique as colunas acima</div></div>", unsafe_allow_html=True)
                         else:
                             df_plan_at = carregar_dados("planejamento")
-                            if df_plan_at.empty:
+                            if df_plan_at is None or df_plan_at.empty:
                                 st.warning("Nenhum pedido cadastrado no Planejamento Logística para cruzar.")
                             else:
                                 for col_req_at in COLUNAS_PLANEJAMENTO:
                                     if col_req_at not in df_plan_at.columns:
                                         df_plan_at[col_req_at] = ""
-    
+
                                 matches_at = list()
                                 for idx_pat, row_pat in df_plan_at.iterrows():
                                     obs_limpa_at = limpar_texto(row_pat.get("Observação", ""))
@@ -5044,7 +5108,7 @@ elif aba == "📊 Análise de Pedidos":
                                     senha_encontrada = next((tk for tk in tokens_obs_at if tk in mapa_atacadao), None)
                                     if not senha_encontrada:
                                         senha_encontrada = next((s_k for s_k in mapa_atacadao if len(s_k) >= 4 and s_k in obs_limpa_at), None)
-    
+
                                     if senha_encontrada:
                                         nova_dt_at = mapa_atacadao[senha_encontrada]
                                         ent_atual_at = formatar_data_br_str(row_pat.get("Data da entrega", ""))
@@ -5060,13 +5124,42 @@ elif aba == "📊 Análise de Pedidos":
                                             "Situação": "🔄 Atualizar Data" if precisa_atualizar_at else "✅ Já Atualizada",
                                             "_alterar": precisa_atualizar_at
                                         })
-    
                                 if not matches_at:
-                                    st.warning(f"Foram lido(s) {len(mapa_atacadao)} registro(s) do Portal Atacadão, mas nenhuma Senha foi encontrada na coluna 'Observação' dos pedidos do planejamento.")
+                                    col_card_at_nomatch, _ = st.columns((2.5, 1.5))
+                                    with col_card_at_nomatch.container(border=False):
+                                        st.markdown(
+                                            """
+                                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                                <span style="background:#D97706; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🛒 PORTAL ATACADÃO • CRUZAMENTO</span>
+                                                <span style="color:#78350F; font-size:0.84rem; font-weight:700;">Nenhuma Senha localizada na Observação do WMS</span>
+                                            </div>
+                                            """,
+                                            unsafe_allow_html=True
+                                        )
+                                        kat1, kat2, kat3 = st.columns(3, gap="small")
+                                        kat1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🔑 Senhas no Arquivo</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(mapa_atacadao)} registro(s)</div></div>", unsafe_allow_html=True)
+                                        kat2.markdown("<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Vínculo WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>0 na Observação</div></div>", unsafe_allow_html=True)
+                                        kat3.markdown("<div style='background:#FFFBEB; border:1px solid #F59E0B; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#92400E; text-transform:uppercase;'>ℹ️ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#78350F; margin-top:2px;'>Sem correspondência ativa</div></div>", unsafe_allow_html=True)
                                 else:
                                     df_prev_at = pd.DataFrame(matches_at)
                                     qtd_upd_at = int(df_prev_at["_alterar"].sum())
-                                    st.success(f"✅ {len(df_prev_at)} pedido(s) localizado(s) pela Senha na Observação ({qtd_upd_at} com data diferente para atualizar).")
+
+                                    col_card_at_ok, _ = st.columns((2.5, 1.5))
+                                    with col_card_at_ok.container(border=False):
+                                        st.markdown(
+                                            """
+                                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; margin-top:6px;">
+                                                <span style="background:#0284C7; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🛒 PORTAL ATACADÃO • CONCILIAÇÃO</span>
+                                                <span style="color:#0C4A6E; font-size:0.84rem; font-weight:700;">Cruzamento concluído</span>
+                                            </div>
+                                            """,
+                                            unsafe_allow_html=True
+                                        )
+                                        kat1, kat2, kat3 = st.columns(3, gap="small")
+                                        kat1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🔑 Senhas Lidas</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(mapa_atacadao)} registro(s)</div></div>", unsafe_allow_html=True)
+                                        kat2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Localizados WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{len(df_prev_at)} pedido(s)</div></div>", unsafe_allow_html=True)
+                                        kat3.markdown(f"<div style='background:#E0F2FE; border:1px solid #38BDF8; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#0369A1; text-transform:uppercase;'>🔄 Para Atualizar</div><div style='font-size:0.86rem; font-weight:800; color:#0C4A6E; margin-top:2px;'>{qtd_upd_at} data(s) diferente(s)</div></div>", unsafe_allow_html=True)
+                                    st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
                                     st.dataframe(
                                         df_prev_at[["Ordem", "Pedido", "Cliente", "Senha Atacadão", "Data Anterior", "Data Atual", "Situação"]],
                                         use_container_width=True,
@@ -5077,6 +5170,9 @@ elif aba == "📊 Análise de Pedidos":
                                             with st.spinner("Gravando datas de agendamento do Portal Atacadão no Planejamento..."):
                                                 limpar_cache_operacional()
                                                 df_plan_gravar_at = carregar_dados("planejamento")
+                                                if df_plan_gravar_at is None or df_plan_gravar_at.empty:
+                                                    st.error("⚠️ Falha temporária ao ler a aba 'planejamento'. Tente novamente em 3 segundos.")
+                                                    st.stop()
                                                 for c_pl_at in COLUNAS_PLANEJAMENTO:
                                                     if c_pl_at not in df_plan_gravar_at.columns:
                                                         df_plan_gravar_at[c_pl_at] = ""
@@ -5088,6 +5184,7 @@ elif aba == "📊 Análise de Pedidos":
                                                 limpar_cache_operacional()
                                             st.success(f"🎉 {qtd_upd_at} pedido(s) atualizado(s) com a Data do Agendamento do Portal Atacadão!")
                                             st.rerun()
+
                 except Exception as e_at:
                     st.error(f"Erro ao processar a planilha do Portal Atacadão: {e_at}")
 
