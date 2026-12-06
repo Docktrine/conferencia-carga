@@ -888,13 +888,13 @@ if not st.session_state.usuario_autenticado:
                 0% { transform: translate(0, 0) scale(0.5); opacity: 0.75; }
                 100% { transform: translate(-20px, -12px) scale(1.6); opacity: 0; }
             }
-            @keyframes brilhoDocaCD {
-                0%, 27.5%, 40.5%, 100% { fill: #D5D0C5; }
-                29%, 39% { fill: #C8E6C9; }
+            @keyframes portaSobeCD {
+                0%, 27.5%, 40.8%, 100% { transform: scaleY(1); }
+                29.5%, 38.8% { transform: scaleY(0.14); }
             }
-            @keyframes brilhoDocaDestino {
-                0%, 71.5%, 84.5%, 100% { fill: #D5D0C5; }
-                73%, 83% { fill: #C8E6C9; }
+            @keyframes portaSobeDestino {
+                0%, 71.5%, 84.8%, 100% { transform: scaleY(1); }
+                73.5%, 82.8% { transform: scaleY(0.14); }
             }
             @keyframes checkEntregaLoja {
                 0%, 72%, 85.5%, 100% { transform: scale(0); opacity: 0; }
@@ -951,8 +951,8 @@ if not st.session_state.usuario_autenticado:
             .nuvem-2 { animation: nuvemFlutua 24s ease-in-out 4s infinite; }
             .fumo-1 { transform-box: fill-box; transform-origin: center; animation: fumoEscapamento 0.9s ease-out infinite; }
             .fumo-2 { transform-box: fill-box; transform-origin: center; animation: fumoEscapamento 0.9s ease-out 0.45s infinite; }
-            .doca-cd-luz { animation: brilhoDocaCD 16s ease-in-out infinite; }
-            .doca-dest-luz { animation: brilhoDocaDestino 16s ease-in-out infinite; }
+            .porta-doca-cd { transform-box: fill-box; transform-origin: top center; animation: portaSobeCD 16s ease-in-out infinite; }
+            .porta-doca-dest { transform-box: fill-box; transform-origin: top center; animation: portaSobeDestino 16s ease-in-out infinite; }
             .badge-entregue { transform-box: fill-box; transform-origin: center; animation: checkEntregaLoja 16s ease-out infinite; }
             .gota-chuva-1 { animation: chuvaCaindo 0.85s linear infinite; }
             .gota-chuva-2 { animation: chuvaCaindo 0.95s linear 0.25s infinite; }
@@ -1072,9 +1072,18 @@ if not st.session_state.usuario_autenticado:
                         <rect x="143" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="171" y="102" width="3" height="8" fill="#141A16"/>
 
-                        <rect class="doca-cd-luz" x="178" y="62" width="27" height="40" rx="1.2" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="178" y1="69" x2="205" y2="69" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
-                        <line x1="178" y1="76" x2="205" y2="76" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
+                        <rect x="178" y="62" width="27" height="40" rx="1.2" fill="#FFF9C4" stroke="#141A16" stroke-width="1.5"/>
+                        <rect x="182" y="94" width="7" height="8" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="190" y="95" width="7" height="7" fill="#FFA726" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="185" y="88" width="7" height="6" fill="#42A5F5" stroke="#141A16" stroke-width="0.9"/>
+                        <g class="porta-doca-cd">
+                            <rect x="178" y="62" width="27" height="40" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
+                            <line x1="178" y1="69" x2="205" y2="69" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="178" y1="76" x2="205" y2="76" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="178" y1="83" x2="205" y2="83" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="178" y1="90" x2="205" y2="90" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <rect x="178" y="99" width="27" height="3" fill="#2E7D32"/>
+                        </g>
                         <rect x="176" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="204" y="102" width="3" height="8" fill="#141A16"/>
 
@@ -1108,9 +1117,18 @@ if not st.session_state.usuario_autenticado:
 
                         <rect x="614" y="102" width="80" height="8" fill="#90A4AE" stroke="#141A16" stroke-width="1.4"/>
 
-                        <rect class="doca-dest-luz" x="621" y="65" width="30" height="37" rx="1.2" stroke="#141A16" stroke-width="1.5"/>
-                        <line x1="621" y1="72" x2="651" y2="72" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
-                        <line x1="621" y1="79" x2="651" y2="79" stroke="#2E7D32" stroke-width="1" opacity="0.55"/>
+                        <rect x="621" y="65" width="30" height="37" rx="1.2" fill="#FFF9C4" stroke="#141A16" stroke-width="1.5"/>
+                        <rect x="625" y="94" width="7.5" height="8" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="633.5" y="95" width="7.5" height="7" fill="#FFA726" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="629" y="88" width="7.5" height="6" fill="#42A5F5" stroke="#141A16" stroke-width="0.9"/>
+                        <g class="porta-doca-dest">
+                            <rect x="621" y="65" width="30" height="37" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
+                            <line x1="621" y1="72" x2="651" y2="72" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="621" y1="79" x2="651" y2="79" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="621" y1="86" x2="651" y2="86" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <line x1="621" y1="93" x2="651" y2="93" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
+                            <rect x="621" y="99" width="30" height="3" fill="#2E7D32"/>
+                        </g>
                         <rect x="619" y="102" width="3" height="8" fill="#141A16"/>
                         <rect x="650" y="102" width="3" height="8" fill="#141A16"/>
 
