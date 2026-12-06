@@ -1073,9 +1073,9 @@ if not st.session_state.usuario_autenticado:
                         <rect x="171" y="102" width="3" height="8" fill="#141A16"/>
 
                         <rect x="178" y="62" width="27" height="40" rx="1.2" fill="#FFF9C4" stroke="#141A16" stroke-width="1.5"/>
-                        <rect x="182" y="94" width="7" height="8" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
-                        <rect x="190" y="95" width="7" height="7" fill="#FFA726" stroke="#141A16" stroke-width="0.9"/>
-                        <rect x="185" y="88" width="7" height="6" fill="#42A5F5" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="182" y="94" width="7" height="8" fill="#C69254" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="190" y="95" width="7" height="7" fill="#D7A86E" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="185" y="88" width="7" height="6" fill="#A9743A" stroke="#141A16" stroke-width="0.9"/>
                         <g class="porta-doca-cd">
                             <rect x="178" y="62" width="27" height="40" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
                             <line x1="178" y1="69" x2="205" y2="69" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
@@ -1094,9 +1094,9 @@ if not st.session_state.usuario_autenticado:
                         <rect x="237" y="102" width="3" height="8" fill="#141A16"/>
 
                         <line x1="251" y1="109" x2="266" y2="109" stroke="#5D4037" stroke-width="1.8"/>
-                        <rect x="252" y="103" width="6.5" height="5.5" fill="#66BB6A" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="258.5" y="103" width="6.5" height="5.5" fill="#FFA726" stroke="#141A16" stroke-width="1.2"/>
-                        <rect x="255" y="97.5" width="7" height="5.5" fill="#42A5F5" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="252" y="103" width="6.5" height="5.5" fill="#C69254" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="258.5" y="103" width="6.5" height="5.5" fill="#D7A86E" stroke="#141A16" stroke-width="1.2"/>
+                        <rect x="255" y="97.5" width="7" height="5.5" fill="#A9743A" stroke="#141A16" stroke-width="1.2"/>
                         <line x1="274" y1="110" x2="274" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="269" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
                         <circle cx="279" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
@@ -1118,9 +1118,9 @@ if not st.session_state.usuario_autenticado:
                         <rect x="614" y="102" width="80" height="8" fill="#90A4AE" stroke="#141A16" stroke-width="1.4"/>
 
                         <rect x="621" y="65" width="30" height="37" rx="1.2" fill="#FFF9C4" stroke="#141A16" stroke-width="1.5"/>
-                        <rect x="625" y="94" width="7.5" height="8" fill="#66BB6A" stroke="#141A16" stroke-width="0.9"/>
-                        <rect x="633.5" y="95" width="7.5" height="7" fill="#FFA726" stroke="#141A16" stroke-width="0.9"/>
-                        <rect x="629" y="88" width="7.5" height="6" fill="#42A5F5" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="625" y="94" width="7.5" height="8" fill="#C69254" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="633.5" y="95" width="7.5" height="7" fill="#D7A86E" stroke="#141A16" stroke-width="0.9"/>
+                        <rect x="629" y="88" width="7.5" height="6" fill="#A9743A" stroke="#141A16" stroke-width="0.9"/>
                         <g class="porta-doca-dest">
                             <rect x="621" y="65" width="30" height="37" rx="1.2" fill="url(#gradPortaDoca)" stroke="#141A16" stroke-width="1.5"/>
                             <line x1="621" y1="72" x2="651" y2="72" stroke="#546E7A" stroke-width="1" opacity="0.65"/>
@@ -1139,8 +1139,8 @@ if not st.session_state.usuario_autenticado:
                         <rect x="687" y="102" width="3" height="8" fill="#141A16"/>
 
                         <line x1="700" y1="109" x2="713" y2="109" stroke="#5D4037" stroke-width="1.8"/>
-                        <rect x="701" y="103.5" width="5.5" height="5" fill="#66BB6A" stroke="#141A16" stroke-width="1.1"/>
-                        <rect x="706.5" y="103.5" width="5.5" height="5" fill="#FFA726" stroke="#141A16" stroke-width="1.1"/>
+                        <rect x="701" y="103.5" width="5.5" height="5" fill="#C69254" stroke="#141A16" stroke-width="1.1"/>
+                        <rect x="706.5" y="103.5" width="5.5" height="5" fill="#D7A86E" stroke="#141A16" stroke-width="1.1"/>
                         <line x1="722" y1="110" x2="722" y2="85" stroke="#3E2723" stroke-width="2.2" stroke-linecap="round"/>
                         <circle cx="717" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
                         <circle cx="727" cy="81" r="7.2" fill="url(#gradCopaArvore3D)" stroke="#143618" stroke-width="1.4"/>
