@@ -4402,9 +4402,28 @@ elif aba == "📊 Análise de Pedidos":
                         ])
 
                         with tab_bi_alerta:
+                            total_no_wms_al = int((df_res_bi["Situação WMS"] == "🚚 Já no Planejamento").sum())
+                            total_com_ent_al = int((df_res_bi["Entrega"] != "-").sum())
+
                             if alteracoes_entrega:
+                                col_card_al_err, _ = st.columns((2.5, 1.5))
+                                with col_card_al_err.container(border=False):
+                                    st.markdown(
+                                        """
+                                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                            <span style="background:#B91C1C; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🚨 ALERTA COMERCIAL</span>
+                                            <span style="color:#7F1D1D; font-size:0.84rem; font-weight:700;">Divergência de Data de Entrega detectada</span>
+                                        </div>
+                                        """,
+                                        unsafe_allow_html=True
+                                    )
+                                    ka1, ka2, ka3 = st.columns(3, gap="small")
+                                    ka1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Ativos no WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_no_wms_al} no Planejamento</div></div>", unsafe_allow_html=True)
+                                    ka2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📅 Datas Conferidas</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_com_ent_al} pedido(s) no BI</div></div>", unsafe_allow_html=True)
+                                    ka3.markdown(f"<div style='background:#FEF2F2; border:1px solid #EF4444; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#991B1B; text-transform:uppercase;'>⚠️ Alterações</div><div style='font-size:0.86rem; font-weight:800; color:#991B1B; margin-top:2px;'>{len(alteracoes_entrega)} pedido(s) alterado(s)</div></div>", unsafe_allow_html=True)
+                                st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+
                                 with st.container(border=True):
-                                    st.error(f"🚨 **ALERTA COMERCIAL: {len(alteracoes_entrega)} pedido(s) já programado(s) tiveram a Data de Entrega alterada no BI!**")
                                     st.dataframe(pd.DataFrame(alteracoes_entrega).drop(columns=["idx_plan"]), use_container_width=True, hide_index=True)
 
                                     enviar_notif_bi = st.checkbox(
@@ -4454,12 +4473,44 @@ elif aba == "📊 Análise de Pedidos":
                                             st.success(msg_ok_bi)
                                             st.rerun()
                             else:
-                                st.success("✅ Nenhuma alteração comercial de data de entrega detectada neste arquivo.")
+                                col_card_al_ok, _ = st.columns((2.5, 1.5))
+                                with col_card_al_ok.container(border=False):
+                                    st.markdown(
+                                        """
+                                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                            <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🛡️ AUDITORIA DE PRAZOS COMERCIAIS</span>
+                                            <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Verificação concluída</span>
+                                        </div>
+                                        """,
+                                        unsafe_allow_html=True
+                                    )
+                                    ka1, ka2, ka3 = st.columns(3, gap="small")
+                                    ka1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Ativos no WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_no_wms_al} no Planejamento</div></div>", unsafe_allow_html=True)
+                                    ka2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📅 Datas Conferidas</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_com_ent_al} pedido(s) no BI</div></div>", unsafe_allow_html=True)
+                                    ka3.markdown("<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>✅ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>Nenhuma data alterada</div></div>", unsafe_allow_html=True)
 
                         with tab_bi_nf:
+                            total_nfs_bi = int((df_res_bi["NF_Raw"] != "").sum())
+                            total_no_wms_nf = int((df_res_bi["Situação WMS"] == "🚚 Já no Planejamento").sum())
+
                             if lista_previa_nf:
+                                col_card_nf_pend, _ = st.columns((2.5, 1.5))
+                                with col_card_nf_pend.container(border=False):
+                                    st.markdown(
+                                        """
+                                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                            <span style="background:#0284C7; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🧾 CONCILIAÇÃO DE NOTAS FISCAIS</span>
+                                            <span style="color:#0C4A6E; font-size:0.84rem; font-weight:700;">Notas prontas para vínculo no WMS</span>
+                                        </div>
+                                        """,
+                                        unsafe_allow_html=True
+                                    )
+                                    kn1, kn2, kn3 = st.columns(3, gap="small")
+                                    kn1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📄 NFs no Arquivo BI</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_nfs_bi} pedido(s) com NF</div></div>", unsafe_allow_html=True)
+                                    kn2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Ativos no WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_no_wms_nf} no Planejamento</div></div>", unsafe_allow_html=True)
+                                    kn3.markdown(f"<div style='background:#E0F2FE; border:1px solid #38BDF8; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#0369A1; text-transform:uppercase;'>🔔 Pendentes de Vínculo</div><div style='font-size:0.86rem; font-weight:800; color:#0C4A6E; margin-top:2px;'>{len(lista_previa_nf)} NF(s) nova(s)</div></div>", unsafe_allow_html=True)
+                                st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
                                 with st.container(border=True):
-                                    st.info(f"🧾 **Encontramos {len(lista_previa_nf)} pedido(s) faturado(s) pendente(s) de vínculo de Nota Fiscal no Planejamento:**")
                                     st.dataframe(pd.DataFrame(lista_previa_nf), use_container_width=True, hide_index=True)
                                     if st.button("🧾 Vincular Notas Fiscais no Planejamento e Gestão de Pedidos", type="primary"):
                                         df_p_nf = carregar_dados("planejamento")
@@ -4496,7 +4547,21 @@ elif aba == "📊 Análise de Pedidos":
                                         else:
                                             st.warning("Todas essas Notas Fiscais já estavam vinculadas no Planejamento.")
                             else:
-                                st.success("✅ Nenhuma Nota Fiscal nova pendente de vinculação para os pedidos que já estão no Planejamento.")
+                                col_card_nf_ok, _ = st.columns((2.5, 1.5))
+                                with col_card_nf_ok.container(border=False):
+                                    st.markdown(
+                                        """
+                                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                                            <span style="background:#1B5E20; color:#FFFFFF; font-size:0.70rem; font-weight:800; padding:3px 9px; border-radius:6px; letter-spacing:0.04em;">🧾 CONCILIAÇÃO DE NOTAS FISCAIS</span>
+                                            <span style="color:#141A16; font-size:0.84rem; font-weight:700;">Verificação concluída</span>
+                                        </div>
+                                        """,
+                                        unsafe_allow_html=True
+                                    )
+                                    kn1, kn2, kn3 = st.columns(3, gap="small")
+                                    kn1.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>📄 NFs no Arquivo BI</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_nfs_bi} pedido(s) com NF</div></div>", unsafe_allow_html=True)
+                                    kn2.markdown(f"<div style='background:#FFFFFF; border:1px solid #DCE5DE; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#5A665D; text-transform:uppercase;'>🚚 Ativos no WMS</div><div style='font-size:0.86rem; font-weight:800; color:#141A16; margin-top:2px;'>{total_no_wms_nf} no Planejamento</div></div>", unsafe_allow_html=True)
+                                    kn3.markdown("<div style='background:#E8F5E9; border:1px solid #66BB6A; border-radius:8px; padding:7px 9px;'><div style='font-size:0.65rem; font-weight:700; color:#1B5E20; text-transform:uppercase;'>✅ Situação</div><div style='font-size:0.86rem; font-weight:800; color:#1B5E20; margin-top:2px;'>Nenhuma NF pendente</div></div>", unsafe_allow_html=True)
 
                         with tab_bi_cart:
                             st.markdown(
