@@ -930,7 +930,7 @@ if not st.session_state.usuario_autenticado:
                 position: absolute;
                 left: 0;
                 right: 0;
-                bottom: 22px;
+                bottom: 24px;
                 height: 2px;
                 background-color: #141A16;
             }
@@ -938,7 +938,7 @@ if not st.session_state.usuario_autenticado:
                 position: absolute;
                 left: 0;
                 right: 0;
-                bottom: 14px;
+                bottom: 11px;
                 height: 2px;
                 background-image: repeating-linear-gradient(to right, rgba(20, 26, 22, 0.45) 0 10px, transparent 10px 22px);
             }
