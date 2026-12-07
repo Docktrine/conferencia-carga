@@ -5894,14 +5894,14 @@ elif aba == "🚚 Planejamento Logística":
     
                 use_container_width=True,
                 hide_index=True,
-                column_order=[
-                    "Data", "Hora", "Local de Carregamento", "Ordem de Carregamento",
-                    "Nº Pedido", "Valor Pedido", "Cliente", "Transportadora",
-                    "Placa do veículo", "Tipo de Veículo", "Valor de Frete",
-                    "UF", "Cidade", "CIF/FOB", "Veículo compartilhado",
-                    "Data da entrega", "Lead Time", "Sugestão Carreg.",
-                    "Observação", "Status", "Nota Fiscal"
-                ],
+                    column_order=[
+                        "Data", "Hora", "Data da entrega", "Local de Carregamento",
+                        "Ordem de Carregamento", "Nº Pedido", "Valor Pedido", "Cliente",
+                        "Transportadora", "Placa do veículo", "Tipo de Veículo",
+                        "Valor de Frete", "UF", "Cidade", "CIF/FOB",
+                        "Veículo compartilhado", "Lead Time", "Sugestão Carreg.",
+                        "Observação", "Status", "Nota Fiscal"
+                    ],                
                 column_config={
                     "Data": st.column_config.TextColumn("📅 Data", width="small"),
                     "Hora": st.column_config.TextColumn("⏰ Hora", width="small"),
