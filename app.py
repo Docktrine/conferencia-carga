@@ -4232,8 +4232,8 @@ elif aba == "📊 Análise de Pedidos":
                     df_grp = pd.merge(df_somas, df_nfs_grp, on="ped_k", how="left")
                     del df_ag, df_somas, df_nfs_grp
     
-                    df_grp["dt_c_vec"] = pd.to_datetime(df_grp["dc_raw"], dayfirst=True, errors="coerce")
-                    df_grp["dt_e_vec"] = pd.to_datetime(df_grp["de_raw"], dayfirst=True, errors="coerce")
+                    df_grp["dt_c_vec"] = df_grp["dc_raw"].apply(_parse_data_bi_segura)
+                    df_grp["dt_e_vec"] = df_grp["de_raw"].apply(_parse_data_bi_segura)
     
                     pedidos_compilados = {}
                     ordem_pedidos_bi = list()
