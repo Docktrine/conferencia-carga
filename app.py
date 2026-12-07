@@ -6664,17 +6664,23 @@ elif aba == "📥 Importação de Pedidos":
                 conteudo = raw_bytes.decode("utf-8")
             except UnicodeDecodeError:
                 conteudo = raw_bytes.decode("latin-1", errors="ignore")
-            num_ped_edi, itens = "", []
+            num_ped_edi, itens_brutos = "", list()
             for linha in conteudo.splitlines():
                 if linha.startswith("50.0") and len(linha) >= 139 and not num_ped_edi:
                     num_ped_edi = limpar_texto(linha[130:139])
                 elif linha.startswith("50.2") and len(linha) >= 45:
                     sku_l = limpar_texto(linha[8:28])
                     qtd_raw = linha[33:45].strip()
-                    qtd_l = int(round(int(qtd_raw) / 100000)) if qtd_raw.isdigit() else 0
+                    qtd_dec = (int(qtd_raw) / 10000.0) if qtd_raw.isdigit() else 0.0
                     if sku_l:
-                        itens.append({"codigo": sku_l, "produto": mapa_nomes_sku.get(sku_l, f"PRODUTO SKU {sku_l}"), "pedido_real": qtd_l})
-            return num_ped_edi, pd.DataFrame(itens)
+                        nome_base = mapa_nomes_sku.get(sku_l, f"PRODUTO SKU {sku_l}")
+                        nome_limpo = re.split(r"\s*\[CORTADO:", nome_base, flags=re.IGNORECASE)[0].strip()
+                        itens_brutos.append({"codigo": sku_l, "produto": nome_limpo, "qtd_dec": qtd_dec})
+            if not itens_brutos:
+                return num_ped_edi, pd.DataFrame(columns=["codigo", "produto", "pedido_real"])
+            df_i50 = pd.DataFrame(itens_brutos).groupby(["codigo", "produto"], as_index=False, sort=False)["qtd_dec"].sum()
+            df_i50["pedido_real"] = df_i50["qtd_dec"].apply(lambda v: int(round(v)))
+            return num_ped_edi, df_i50[["codigo", "produto", "pedido_real"]]
         
         col_up_imp_card, _ = st.columns((1.6, 1.4))
         with col_up_imp_card.container(border=True):
