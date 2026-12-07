@@ -6543,7 +6543,28 @@ elif aba == "🚚 Planejamento Logística":
                 if c_chk_tr not in df_tr_base.columns:
                     df_tr_base[c_chk_tr] = ""
             df_tr_limpo = df_tr_base[cols_espelho_tr].fillna("").copy()
+            def _formatar_local_espelho(loc_raw):
+                t = limpar_texto(loc_raw)
+                if not t:
+                    return "A DEFINIR"
+                if "MATRIZ" in t or "SERAFINA" in t:
+                    return "MATRIZ - SERAFINA CORRÊA/RS"
+                if "FRIOSUL" in t or "FARROUPILHA" in t:
+                    return "FRIOSUL - FARROUPILHA/RS"
+                if "SAPUCAIA" in t:
+                    return "FRIOZEM - SAPUCAIA DO SUL/RS"
+                if "COLOMBO" in t:
+                    return "FRIOZEM - COLOMBO/PR"
+                if "BRASFRIGO" in t or "ITAJAI" in t:
+                    return "BRASFRIGO - ITAJAÍ/SC"
+                if "SUPERFRIO" in t or "SANTA RITA" in t:
+                    return "SUPERFRIO - NOVA SANTA RITA/RS"
+                if "SERBOM" in t:
+                    return "SERBOM - SÃO PAULO/SP"
+                return str(loc_raw).strip()
 
+            df_tr_limpo["Local de Carregamento"] = df_tr_limpo["Local de Carregamento"].apply(_formatar_local_espelho)
+            
             c_res_tr, c_dl_tr = st.columns((2.8, 1.2), vertical_alignment="center")
             c_res_tr.markdown(f"📦 **{len(df_tr_limpo)} programação(ões)** pronta(s) para apresentação (valores comerciais ocultos).")
 
