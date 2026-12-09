@@ -548,6 +548,16 @@ def salvar_foto_github(login_user, arquivo_upload):
 
     r_put = requests.put(url_png, headers=headers, json=payload)
     if r_put.status_code in (200, 201):
+        os.makedirs("fotos", exist_ok=True)
+        for ext_ant in ("jpg", "jpeg", "webp"):
+            cam_ant = os.path.join("fotos", f"{login_limpo}.{ext_ant}")
+            if os.path.exists(cam_ant):
+                os.remove(cam_ant)
+        with open(os.path.join("fotos", f"{login_limpo}.png"), "wb") as f_loc:
+            f_loc.write(buf.getvalue())
+        carregar_foto_usuario.clear()
+        if "montar_html_usuarios_online" in globals():
+            montar_html_usuarios_online.clear()
         return True, ""
     return False, f"Erro GitHub ({r_put.status_code}): {r_put.text}"
         
