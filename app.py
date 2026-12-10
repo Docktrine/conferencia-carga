@@ -5936,6 +5936,26 @@ elif aba == "🚚 Planejamento Logística":
                     "Nota Fiscal": st.column_config.TextColumn("🧾 Nota Fiscal", width="small"),
                 }
             )
+                if not df_tab_plan.empty:
+                    cols_exp_plan = [
+                        "Data", "Hora", "Data da entrega", "Local de Carregamento",
+                        "Ordem de Carregamento", "Nº Pedido", "Valor Pedido", "Cliente",
+                        "Transportadora", "Placa do veículo", "Tipo de Veículo",
+                        "Valor de Frete", "UF", "Cidade", "CIF/FOB",
+                        "Veículo compartilhado", "Lead Time", "Sugestão Carreg.",
+                        "Observação", "Status", "Nota Fiscal"
+                    ]
+                    cols_validas_plan = [c for c in cols_exp_plan if c in df_tab_plan.columns]
+                    buf_plan_xlsx = io.BytesIO()
+                    with pd.ExcelWriter(buf_plan_xlsx, engine="openpyxl") as writer:
+                        df_tab_plan[cols_validas_plan].to_excel(writer, index=False, sheet_name="Planejamento")
+                    st.download_button(
+                        label="📥 Exportar Planejamento (Excel)",
+                        data=buf_plan_xlsx.getvalue(),
+                        file_name=f"planejamento_expedicao_{datetime.now().strftime('%d_%m_%Y')}.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        key="btn_dl_plan_xlsx"
+                    )            
     with sub_op:    
         st.markdown(
             """
