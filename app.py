@@ -7014,7 +7014,7 @@ elif aba == "🚚 Planejamento Logística":
             function imprimir3ViasGrano() {{
                 var w = window.open('', '_blank', 'width=850,height=950');
                 w.document.write('<html><head><title>Check-in 3 Vias - Grano</title><style>@page {{ size: A4 portrait; margin: 7mm; }} body {{ font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}</style></head><body>');
-                w.document.write({json.dumps(html_folha_3vias)});
+                w.document.write({_json_chk.dumps(html_folha_3vias)});
                 w.document.write('</body></html>');
                 w.document.close();
                 w.focus();
