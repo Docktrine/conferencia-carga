@@ -6838,45 +6838,62 @@ elif aba == "🚚 Planejamento Logística":
             vias = ["1ª VIA — MOTORISTA", "2ª VIA — OPERADOR", "3ª VIA — ARQUIVO ESCRITÓRIO"]
             blocos_vias = []
             for idx_v, nome_v in enumerate(vias):
-                corte_html = '<div style="border-bottom:1.5px dashed #666; margin:16px 0;"></div>' if idx_v < 2 else ""
+                corte_html = (
+                    '<div style="display:flex; align-items:center; gap:8px; margin:11px 0;">'
+                    '<span style="font-size:11px; color:#666;">✂</span>'
+                    '<div style="flex:1; border-bottom:1.5px dashed #777;"></div>'
+                    '</div>'
+                ) if idx_v < 2 else ""
                 blocos_vias.append(f"""
-                <div style="text-align:right; font-size:10px; font-weight:700; color:#444; margin-bottom:4px; letter-spacing:0.04em;">{nome_v}</div>
-                <div style="border:2px solid #111; padding:14px 16px; background:#FFF;">
-                    <div style="border:1.5px solid #111; padding:8px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+                <div style="display:flex; justify-content:flex-end; margin-bottom:3px;">
+                    <span style="background:#F1F5F9; border:1px solid #94A3B8; border-radius:4px; padding:1px 8px; font-size:9.5px; font-weight:800; color:#334155; letter-spacing:0.05em;">{nome_v}</span>
+                </div>
+                <div style="border:2px solid #1E293B; border-radius:8px; padding:11px 14px; background:#FFF;">
+                    <div style="background:#F8FAFC; border:1.5px solid #1E293B; border-radius:6px; padding:7px 14px; display:flex; align-items:center; justify-content:space-between; margin-bottom:11px;">
                         <div>{logo_html}</div>
-                        <div style="font-size:22px; font-weight:800; text-align:center; flex:1;">{titulo_f}</div>
-                        <div style="min-width:125px; text-align:center; border-bottom:1.5px solid #222; padding-bottom:3px; font-size:14px; font-weight:700;">{data_f}</div>
+                        <div style="text-align:center; flex:1;">
+                            <div style="font-size:21px; font-weight:800; color:#0F172A; letter-spacing:-0.01em;">{titulo_f}</div>
+                            <div style="font-size:9.5px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.08em;">Controle de Pátio &amp; Expedição</div>
+                        </div>
+                        <div style="min-width:118px; text-align:center; background:#FFF; border:1.2px solid #CBD5E1; border-radius:5px; padding:4px 8px;">
+                            <div style="font-size:8.5px; font-weight:700; color:#64748B; text-transform:uppercase;">Data</div>
+                            <div style="font-size:13.5px; font-weight:800; color:#0F172A;">{data_f}</div>
+                        </div>
                     </div>
-                    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                    <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
                         <tr>
-                            <td style="width:19%; font-weight:700; padding:7px 8px; border-left:1.5px solid #222; border-bottom:1.5px solid #222;">Transportadora:</td>
-                            <td style="width:33%; padding:7px 8px; border-bottom:1.5px solid #222; font-weight:600;">{transp_f}</td>
-                            <td style="width:20%; font-weight:700; padding:7px 8px; border-bottom:1.5px solid #222;">{lbl_doc_f}</td>
-                            <td style="width:28%; padding:7px 8px; border-right:1.5px solid #222; border-bottom:1.5px solid #222; text-align:center; font-weight:600;">{doc_f}</td>
+                            <td style="width:18%; font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B;">Transportadora:</td>
+                            <td style="width:32%; padding:6px 8px; border-bottom:1.5px solid #1E293B; font-weight:700; color:#0F172A;">{transp_f}</td>
+                            <td style="width:22%; font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; white-space:nowrap;">{lbl_doc_f}</td>
+                            <td style="width:28%; padding:6px 8px; border-right:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; text-align:center; font-weight:800; color:#0F172A;">{doc_f}</td>
+                        </tr>
+                        <tr><td colspan="4" style="height:8px;"></td></tr>
+                        <tr>
+                            <td style="font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B;">Placa:</td>
+                            <td style="padding:6px 8px; border-bottom:1.5px solid #1E293B; font-weight:700; color:#0F172A;">{placa_f}</td>
+                            <td style="font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; white-space:nowrap;">Horário de chegada:</td>
+                            <td style="padding:6px 8px; border-right:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; text-align:center; font-weight:700; color:#0F172A;">{chegada_f}</td>
+                        </tr>
+                        <tr><td colspan="4" style="height:8px;"></td></tr>
+                        <tr>
+                            <td style="font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B;">Motorista:</td>
+                            <td style="padding:6px 8px; border-bottom:1.5px solid #1E293B; font-weight:700; color:#0F172A;">{mot_f}</td>
+                            <td style="font-weight:700; color:#334155; background:#F8FAFC; padding:6px 8px; border-left:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; white-space:nowrap;">Horário da agenda:</td>
+                            <td style="padding:6px 8px; border-right:1.5px solid #1E293B; border-bottom:1.5px solid #1E293B; text-align:center; font-weight:700; color:#0F172A;">{agenda_f}</td>
                         </tr>
                         <tr><td colspan="4" style="height:10px;"></td></tr>
                         <tr>
-                            <td style="font-weight:700; padding:7px 8px; border-left:1.5px solid #222; border-bottom:1.5px solid #222;">Placa:</td>
-                            <td style="padding:7px 8px; border-bottom:1.5px solid #222; font-weight:600;">{placa_f}</td>
-                            <td style="font-weight:700; padding:7px 8px; border-left:1.5px solid #222; border-bottom:1.5px solid #222;">Horário de chegada:</td>
-                            <td style="padding:7px 8px; border-right:1.5px solid #222; border-bottom:1.5px solid #222; text-align:center; font-weight:600;">{chegada_f}</td>
-                        </tr>
-                        <tr><td colspan="4" style="height:10px;"></td></tr>
-                        <tr>
-                            <td style="font-weight:700; padding:7px 8px; border-left:1.5px solid #222; border-bottom:1.5px solid #222;">Motorista:</td>
-                            <td style="padding:7px 8px; border-bottom:1.5px solid #222; font-weight:600;">{mot_f}</td>
-                            <td style="font-weight:700; padding:7px 8px; border-bottom:1.5px solid #222;">Horário da agenda:</td>
-                            <td style="padding:7px 8px; border-right:1.5px solid #222; border-bottom:1.5px solid #222; text-align:center; font-weight:600;">{agenda_f}</td>
-                        </tr>
-                        <tr><td colspan="4" style="height:12px;"></td></tr>
-                        <tr>
-                            <td colspan="4" style="font-weight:700; padding:8px 10px 30px 10px; border:1.5px solid #222;">Assinatura:</td>
+                            <td colspan="4" style="padding:6px 10px 10px 10px; border:1.5px solid #1E293B; border-radius:4px;">
+                                <div style="font-weight:700; color:#334155; font-size:12px; margin-bottom:16px;">Assinatura:</div>
+                                <div style="border-bottom:1px solid #64748B; width:55%; margin:0 auto;"></div>
+                            </td>
                         </tr>
                     </table>
                 </div>
                 {corte_html}
                 """)
             return "".join(blocos_vias)
+            
         from datetime import datetime as _dt_chk, timezone as _tz_chk, timedelta as _td_chk
         agora_br_chk = _dt_chk.now(_tz_chk(_td_chk(hours=-3)))
         hoje_date_chk = agora_br_chk.date()
