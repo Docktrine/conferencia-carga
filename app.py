@@ -7927,26 +7927,37 @@ elif aba == "📦 Conferência dos Pedidos":
         st.session_state.pendencia_substituicao = None
 
     def concluir_gravacao(etiq_atual, sku_bipado, sku_destino, lote_limpo, qtd_final, obs_tipo):
-        df_bipes_check = carregar_dados("bipes")
+        _ler_planilha_com_cache.clear()
+        df_bipes_check = conn.read(worksheet="bipes", ttl=0).dropna(how="all")
+        df_bipes_check = padronizar_df_maiusculo(df_bipes_check) if not df_bipes_check.empty else pd.DataFrame(columns=["data_hora", "id_carga", "etiqueta", "codigo_bipado", "codigo_vinculado", "tipo", "lote", "quantidade", "conferente"])
+
         if not df_bipes_check.empty and "etiqueta" in df_bipes_check.columns:
             dup = (df_bipes_check["id_carga"] == carga_selecionada) & (df_bipes_check["etiqueta"].apply(limpar_texto) == limpar_texto(etiq_atual))
             if dup.any():
                 st.error(f"🚫 BLOQUEADO! A etiqueta '{etiq_atual}' já foi registrada!")
                 st.stop()
 
-        df_banco = carregar_dados("cargas")
+        df_banco = conn.read(worksheet="cargas", ttl=0).dropna(how="all")
+        df_banco = padronizar_df_maiusculo(df_banco)
         filtro = (df_banco["id_carga"] == carga_selecionada) & (df_banco["codigo"].apply(limpar_texto) == limpar_texto(sku_destino))
+
+        bipes_carga_atual = df_bipes_check[df_bipes_check["id_carga"] == carga_selecionada].copy() if not df_bipes_check.empty else pd.DataFrame()
+        col_vinc_b = "codigo_vinculado" if "codigo_vinculado" in bipes_carga_atual.columns else "codigo"
+        soma_real_sku = 0
+        if not bipes_carga_atual.empty and col_vinc_b in bipes_carga_atual.columns:
+            mask_sku_b = bipes_carga_atual[col_vinc_b].apply(limpar_texto) == limpar_texto(sku_destino)
+            soma_real_sku = int(pd.to_numeric(bipes_carga_atual.loc[mask_sku_b, "quantidade"], errors="coerce").fillna(0).sum())
 
         if filtro.any():
             idx = df_banco.index[filtro][0]
             qtd_pedida_item = int(pd.to_numeric(df_banco.at[idx, "pedido_real"], errors="coerce") or 0)
-            qtd_ja_bipada = int(pd.to_numeric(df_banco.at[idx, "bipado"], errors="coerce") or 0)
+            novo_total_real = soma_real_sku + qtd_final
 
-            if (qtd_ja_bipada + qtd_final) > qtd_pedida_item:
+            if novo_total_real > qtd_pedida_item:
                 st.error("🚫 BLOQUEADO! A quantidade informada ultrapassa o saldo permitido para este SKU neste pedido. Verifique com o administrativo.")
                 st.stop()
 
-            df_banco.at[idx, "bipado"] = qtd_ja_bipada + qtd_final
+            df_banco.at[idx, "bipado"] = novo_total_real
             if obs_tipo == "SUBSTITUIDO":
                 desc_atual = str(df_banco.at[idx, "produto"])
                 tag_sub = f" [Subst. p/ {sku_bipado}]"
@@ -7958,11 +7969,9 @@ elif aba == "📦 Conferência dos Pedidos":
                 "codigo": limpar_texto(sku_bipado),
                 "produto": "⚠️ ITEM EXTRA (Fora do Pedido)",
                 "pedido_real": 0,
-                "bipado": qtd_final
+                "bipado": soma_real_sku + qtd_final
             }])
             df_banco = pd.concat([df_banco, nova_linha], ignore_index=True)
-
-        salvar_dados(df_banco, "cargas")
 
         agora_br = datetime.now(FUSO_BR).strftime("%d/%m/%Y %H:%M:%S")
         novo_bipe = pd.DataFrame([{
@@ -7978,6 +7987,7 @@ elif aba == "📦 Conferência dos Pedidos":
         }])
         df_bipes_atualizado = pd.concat([novo_bipe, df_bipes_check], ignore_index=True)
         salvar_dados(df_bipes_atualizado, "bipes")
+        salvar_dados(df_banco, "cargas")
 
         st.session_state.etiqueta_validada = ""
         st.session_state.pendencia_substituicao = None
