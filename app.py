@@ -6749,7 +6749,7 @@ elif aba == "🚚 Planejamento Logística":
             <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🪪 Check-in de Liberação</span>
-                    <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase;">Impressão A4 (3 Vias) &amp; Análise</span>
+                    <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase;">Impressão (3 Vias) &amp; Análise</span>
                 </div>
                 <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Preencha os dados, registre no histórico e clique em Imprimir Liberação para gerar as vias.</div>
             </div>
