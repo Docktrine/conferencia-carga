@@ -5707,14 +5707,16 @@ elif aba == "🚚 Planejamento Logística":
 
     st.divider()
 
-    sub_exp, sub_op, sub_calc, sub_inc, sub_ed, sub_tr = st.tabs([
+    sub_exp, sub_op, sub_calc, sub_inc, sub_ed, sub_tr, sub_chk = st.tabs([
         "📋 Painel de Expedição",
         "⚡ Atualização & Avisos",
         "🧮 Calculadora de Frete",
         "➕ Incluir Pedido",
         "✏️ Editar / Excluir",
-        "🚚 Espelho Transportadora"
+        "🚚 Espelho Transportadora",
+        "🪪 Check-in de Liberação"
     ])
+    
     with sub_exp:    
         st.markdown(
             """
@@ -6742,6 +6744,331 @@ elif aba == "🚚 Planejamento Logística":
                         f"</div>",
                         unsafe_allow_html=True
                     )
+    with sub_chk:
+        st.markdown("""
+            <div style="background:linear-gradient(135deg, #141A16 0%, #1E3323 100%); border:1px solid #2E7D32; border-left:6px solid #4CAF50; border-radius:12px; padding:12px 18px; margin-bottom:12px; box-shadow:0 3px 10px rgba(0,0,0,0.08);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🪪 Check-in de Liberação — Portaria &amp; Doca</span>
+                    <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase;">Impressão A4 (3 Vias) &amp; Análise</span>
+                </div>
+                <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Preencha os dados, registre no histórico e clique em Imprimir Liberação para gerar a folha A4 com as 3 vias.</div>
+            </div>
+        """, unsafe_allow_html=True)
+
+        COLUNAS_CHECKIN = [
+            "Data", "Transportadora", "Placa", "Motorista",
+            "Nota Fiscal / Pedido", "Horario de chegada",
+            "Horario da agenda", "Tipo", "Está dentro da grade?",
+            "Observação"
+        ]
+
+        def _avaliar_dentro_grade(chegada_txt, agenda_txt, data_apresentacao_txt=""):
+            try:
+                import re as _re_chk
+                m_ch = _re_chk.search(r"(\d{1,2}):(\d{2})", str(chegada_txt))
+                m_ag = _re_chk.search(r"(\d{1,2}):(\d{2})", str(agenda_txt))
+                d_ch = _re_chk.search(r"\(\s*(\d{1,2})[./](\d{1,2})\s*\)", str(chegada_txt))
+                d_ag = _re_chk.search(r"\(\s*(\d{1,2})[./](\d{1,2})\s*\)", str(agenda_txt))
+                if not m_ch or not m_ag:
+                    return "Sim"
+                min_ch = int(m_ch.group(1)) * 60 + int(m_ch.group(2))
+                min_ag = int(m_ag.group(1)) * 60 + int(m_ag.group(2))
+                dia_ch = None
+                if d_ch:
+                    dia_ch = (int(d_ch.group(2)), int(d_ch.group(1)))
+                elif data_apresentacao_txt:
+                    m_dp = _re_chk.search(r"(\d{1,2})/(\d{1,2})", str(data_apresentacao_txt))
+                    if m_dp:
+                        dia_ch = (int(m_dp.group(2)), int(m_dp.group(1)))
+                dia_ag = (int(d_ag.group(2)), int(d_ag.group(1))) if d_ag else dia_ch
+                if dia_ch and dia_ag:
+                    if dia_ch < dia_ag:
+                        return "Sim"
+                    if dia_ch > dia_ag:
+                        return "Não"
+                return "Sim" if min_ch <= min_ag else "Não"
+            except Exception:
+                return "Sim"
+
+        def _obter_logo_grano_print():
+            import base64 as _b64_chk, os as _os_chk, glob as _glob_chk
+            prioritarios = ["logo_grano.png", "logo.png", "grano.png", "assets/logo_grano.png", "assets/logo.png"]
+            todos_imgs = []
+            for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp", "*.svg"):
+                todos_imgs.extend(_glob_chk.glob(ext))
+                todos_imgs.extend(_glob_chk.glob(f"**/{ext}", recursive=True))
+            candidatos = prioritarios + [
+                p for p in todos_imgs
+                if "avatar" not in p.lower() and "perfil" not in p.lower() and "trunks" not in p.lower()
+            ]
+            for arq_logo in candidatos:
+                if _os_chk.path.exists(arq_logo) and _os_chk.path.isfile(arq_logo):
+                    try:
+                        with open(arq_logo, "rb") as _fl:
+                            b64_str = _b64_chk.b64encode(_fl.read()).decode("utf-8")
+                        ext_l = _os_chk.path.splitext(arq_logo)[1].lower().replace(".", "")
+                        mime_t = "svg+xml" if ext_l == "svg" else ("jpeg" if ext_l in ("jpg", "jpeg") else ext_l)
+                        return f'<img src="data:image/{mime_t};base64,{b64_str}" style="height:46px; width:auto; display:block; border-radius:6px;" alt="Grano"/>'
+                    except Exception:
+                        pass
+            return '<div style="background:#56A832; width:74px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-family:Arial,sans-serif; font-weight:900; font-size:16px;">grano</div>'
+
+        def _montar_pagina_a4_3vias(dados_ficha):
+            tipo_f = dados_ficha.get("Tipo", "Carregamento")
+            titulo_f = f"Check-in de {tipo_f}"
+            lbl_doc_f = "Pedido:" if tipo_f == "Carregamento" else "Nota Fiscal:"
+            data_f = html.escape(str(dados_ficha.get("Data", "")))
+            transp_f = html.escape(str(dados_ficha.get("Transportadora", "")))
+            doc_f = html.escape(str(dados_ficha.get("Nota Fiscal / Pedido", "")))
+            placa_f = html.escape(str(dados_ficha.get("Placa", "")))
+            chegada_f = html.escape(str(dados_ficha.get("Horario de chegada", "")))
+            mot_f = html.escape(str(dados_ficha.get("Motorista", "")))
+            agenda_f = html.escape(str(dados_ficha.get("Horario da agenda", "")))
+            logo_html = _obter_logo_grano_print()
+
+            vias = ["1ª VIA — MOTORISTA", "2ª VIA — OPERADOR", "3ª VIA — ARQUIVO ESCRITÓRIO"]
+            blocos_vias = []
+            for idx_v, nome_v in enumerate(vias):
+                corte_html = '<div style="border-bottom:1px dashed #777; margin:7px 0;"></div>' if idx_v < 2 else ""
+                blocos_vias.append(f"""
+                <div style="text-align:right; font-size:9px; font-weight:700; color:#444; margin-bottom:2px;">{nome_v}</div>
+                <div style="border:2px solid #111; padding:8px 10px; background:#FFF;">
+                    <div style="border:1.2px solid #111; padding:6px 10px; display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                        <div>{logo_html}</div>
+                        <div style="font-size:18px; font-weight:800; text-align:center; flex:1;">{titulo_f}</div>
+                        <div style="min-width:105px; text-align:center; border-bottom:1.2px solid #222; padding-bottom:2px; font-size:12px; font-weight:700;">{data_f}</div>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                        <tr>
+                            <td style="width:18%; font-weight:700; padding:4px 6px; border-left:1.2px solid #222; border-bottom:1.2px solid #222;">Transportadora:</td>
+                            <td style="width:34%; padding:4px 6px; border-bottom:1.2px solid #222; font-weight:600;">{transp_f}</td>
+                            <td style="width:20%; font-weight:700; padding:4px 6px; border-bottom:1.2px solid #222;">{lbl_doc_f}</td>
+                            <td style="width:28%; padding:4px 6px; border-right:1.2px solid #222; border-bottom:1.2px solid #222; text-align:center; font-weight:600;">{doc_f}</td>
+                        </tr>
+                        <tr><td colspan="4" style="height:6px;"></td></tr>
+                        <tr>
+                            <td style="font-weight:700; padding:4px 6px; border-left:1.2px solid #222; border-bottom:1.2px solid #222;">Placa:</td>
+                            <td style="padding:4px 6px; border-bottom:1.2px solid #222; font-weight:600;">{placa_f}</td>
+                            <td style="font-weight:700; padding:4px 6px; border-left:1.2px solid #222; border-bottom:1.2px solid #222;">Horário de chegada:</td>
+                            <td style="padding:4px 6px; border-right:1.2px solid #222; border-bottom:1.2px solid #222; text-align:center; font-weight:600;">{chegada_f}</td>
+                        </tr>
+                        <tr><td colspan="4" style="height:6px;"></td></tr>
+                        <tr>
+                            <td style="font-weight:700; padding:4px 6px; border-left:1.2px solid #222; border-bottom:1.2px solid #222;">Motorista:</td>
+                            <td style="padding:4px 6px; border-bottom:1.2px solid #222; font-weight:600;">{mot_f}</td>
+                            <td style="font-weight:700; padding:4px 6px; border-bottom:1.2px solid #222;">Horário da agenda:</td>
+                            <td style="padding:4px 6px; border-right:1.2px solid #222; border-bottom:1.2px solid #222; text-align:center; font-weight:600;">{agenda_f}</td>
+                        </tr>
+                        <tr><td colspan="4" style="height:7px;"></td></tr>
+                        <tr>
+                            <td colspan="4" style="font-weight:700; padding:6px 8px 18px 8px; border:1.2px solid #222;">Assinatura:</td>
+                        </tr>
+                    </table>
+                </div>
+                {corte_html}
+                """)
+            return "".join(blocos_vias)
+        agora_br_chk = agora_brasilia()
+        hoje_date_chk = agora_br_chk.date()
+        hora_agora_chk = agora_br_chk.strftime("%H:%M")
+
+        with st.container(border=True):
+            c_top1, c_top2 = st.columns((1.5, 1.5), vertical_alignment="center")
+            tipo_operacao_chk = c_top1.radio(
+                "Selecione o Tipo de Check-in:",
+                options=["Carregamento", "Descarga"],
+                horizontal=True,
+                key="rad_tipo_checkin_lib"
+            )
+            usar_data_agenda_ficha = False
+            if tipo_operacao_chk == "Carregamento":
+                usar_data_agenda_ficha = c_top2.checkbox(
+                    "📆 Puxar data do agendamento do pedido como Data da Ficha",
+                    value=False,
+                    key="chk_usar_dt_agenda_ficha"
+                )
+
+            idx_ped_chk_sel = None
+            if tipo_operacao_chk == "Carregamento":
+                df_plan_chk = df_plan.copy()
+                if not df_plan_chk.empty:
+                    df_plan_chk["_lbl_chk"] = (
+                        "Pedido: " + df_plan_chk["Nº Pedido"].astype(str).str.strip()
+                        + " | Agenda: " + df_plan_chk["Data"].astype(str).str.strip()
+                        + " " + df_plan_chk["Hora"].astype(str).str.strip()
+                        + " | Transp: " + df_plan_chk["Transportadora"].astype(str).str.strip()
+                        + " | Placa: " + df_plan_chk["Placa do veículo"].astype(str).str.strip()
+                        + " | Cliente: " + df_plan_chk["Cliente"].astype(str).str.strip()
+                    )
+                    opcoes_ped_chk = ["-- Selecione um pedido da programação --"] + df_plan_chk["_lbl_chk"].tolist()
+                    sel_ped_chk = st.selectbox("🔎 Buscar Pedido no Planejamento Logística:", options=opcoes_ped_chk, key="sel_ped_checkin_lib")
+                    if sel_ped_chk != "-- Selecione um pedido da programação --":
+                        match_rows = df_plan_chk[df_plan_chk["_lbl_chk"] == sel_ped_chk]
+                        if not match_rows.empty:
+                            idx_ped_chk_sel = match_rows.index[0]
+                            row_sel_chk = match_rows.iloc[0]
+                            dt_ag_plan_sel = str(row_sel_chk.get("Data", "")).strip()
+                            chave_vinc_atual = f"{sel_ped_chk}|{usar_data_agenda_ficha}"
+                            if st.session_state.get("_ultimo_ped_chk_vinc") != chave_vinc_atual:
+                                if usar_data_agenda_ficha and dt_ag_plan_sel:
+                                    try:
+                                        st.session_state["chk_inp_data_dt"] = pd.to_datetime(dt_ag_plan_sel, dayfirst=True).date()
+                                    except Exception:
+                                        pass
+                                dt_ficha_ref = st.session_state.get("chk_inp_data_dt", hoje_date_chk)
+                                dt_ficha_str_ref = dt_ficha_ref.strftime("%d/%m/%Y") if hasattr(dt_ficha_ref, "strftime") else hoje_date_chk.strftime("%d/%m/%Y")
+                                hr_ag_plan = str(row_sel_chk.get("Hora", "")).strip()
+                                if dt_ag_plan_sel and dt_ag_plan_sel != dt_ficha_str_ref:
+                                    dd_mm_ag = "/".join(dt_ag_plan_sel.split("/")[:2])
+                                    dd_mm_ap = "/".join(hoje_date_chk.strftime("%d/%m/%Y").split("/")[:2])
+                                    st.session_state["chk_inp_agenda"] = f"{hr_ag_plan} ({dd_mm_ag})".strip()
+                                    st.session_state["chk_inp_chegada"] = f"{hora_agora_chk} ({dd_mm_ap})"
+                                else:
+                                    st.session_state["chk_inp_agenda"] = hr_ag_plan
+                                    st.session_state["chk_inp_chegada"] = hora_agora_chk
+                                st.session_state["chk_inp_transp"] = str(row_sel_chk.get("Transportadora", "")).strip()
+                                st.session_state["chk_inp_placa"] = str(row_sel_chk.get("Placa do veículo", "")).strip()
+                                st.session_state["chk_inp_doc"] = str(row_sel_chk.get("Nº Pedido", "")).strip()
+                                st.session_state["_ultimo_ped_chk_vinc"] = chave_vinc_atual
+
+            c_f1, c_f2, c_f3 = st.columns((1.0, 1.5, 1.5))
+            in_data_dt_chk = c_f1.date_input("📅 Data da Ficha:", value=st.session_state.get("chk_inp_data_dt", hoje_date_chk), format="DD/MM/YYYY", key="chk_inp_data_dt")
+            in_data_chk = in_data_dt_chk.strftime("%d/%m/%Y")
+            in_transp_chk = c_f2.text_input("🚚 Transportadora:", value=st.session_state.get("chk_inp_transp", ""), placeholder="Ex: DAMACEL / ZATTI", key="chk_inp_transp")
+            lbl_campo_doc = "📦 Nº Pedido:" if tipo_operacao_chk == "Carregamento" else "🧾 Nota Fiscal:"
+            in_doc_chk = c_f3.text_input(lbl_campo_doc, value=st.session_state.get("chk_inp_doc", ""), placeholder="Ex: 106363 ou 158998", key="chk_inp_doc")
+
+            c_f4, c_f5, c_f6, c_f7 = st.columns((1.2, 1.6, 1.1, 1.1))
+            in_placa_chk = c_f4.text_input("🚛 Placa:", value=st.session_state.get("chk_inp_placa", ""), placeholder="Ex: IYE5029", key="chk_inp_placa")
+            in_mot_chk = c_f5.text_input("🧑‍✈️ Nome do Motorista (Manual):", placeholder="Digite o nome completo do motorista", key="chk_inp_mot")
+            in_chegada_chk = c_f6.text_input("🕒 Horário de Chegada:", value=st.session_state.get("chk_inp_chegada", hora_agora_chk), placeholder="Ex: 11:30 (11/12)", key="chk_inp_chegada")
+            in_agenda_chk = c_f7.text_input("📆 Horário da Agenda:", value=st.session_state.get("chk_inp_agenda", ""), placeholder="Ex: 08:00 (12/12)", key="chk_inp_agenda")
+
+            in_obs_chk = st.text_input(
+                "📝 Observação (Motivo do atraso / Ocorrências):",
+                placeholder="Ex: Atraso por trânsito na BR / Antecipação autorizada / Aguardando NF...",
+                key="chk_inp_obs"
+            )
+            c_act1, c_act2 = st.columns((1.5, 1.5), vertical_alignment="center")
+            atualizar_patio_plan = False
+            if tipo_operacao_chk == "Carregamento" and idx_ped_chk_sel is not None:
+                atualizar_patio_plan = c_act1.checkbox("🚚 Atualizar status do pedido para 'Veículo no Pátio'", value=True, key="chk_upd_status_patio")
+
+            if c_act2.button("💾 Registrar Check-in", type="primary", use_container_width=True, key="btn_salvar_gerar_checkin"):
+                if not in_transp_chk.strip() or not in_doc_chk.strip() or not in_mot_chk.strip():
+                    st.error("⚠️ Preencha **Transportadora**, **Pedido/Nota Fiscal** e **Motorista** antes de registrar.")
+                else:
+                    dentro_grade_val = _avaliar_dentro_grade(in_chegada_chk, in_agenda_chk, in_data_chk)
+                    novo_reg_chk = {
+                        "Data": in_data_chk.strip(),
+                        "Transportadora": in_transp_chk.strip().upper(),
+                        "Placa": in_placa_chk.strip().upper(),
+                        "Motorista": in_mot_chk.strip(),
+                        "Nota Fiscal / Pedido": in_doc_chk.strip(),
+                        "Horario de chegada": in_chegada_chk.strip(),
+                        "Horario da agenda": in_agenda_chk.strip(),
+                        "Tipo": tipo_operacao_chk,
+                        "Está dentro da grade?": dentro_grade_val,
+                        "Observação": in_obs_chk.strip()
+                    }
+                    try:
+                        df_chk_atual = conn.read(worksheet="checkin", ttl=0).dropna(how="all").fillna("")
+                        for col_c in COLUNAS_CHECKIN:
+                            if col_c not in df_chk_atual.columns:
+                                df_chk_atual[col_c] = ""
+                        df_chk_novo = pd.concat([df_chk_atual[COLUNAS_CHECKIN], pd.DataFrame([novo_reg_chk])], ignore_index=True)
+                        salvar_dados(df_chk_novo[COLUNAS_CHECKIN], "checkin")
+                        if atualizar_patio_plan and idx_ped_chk_sel is not None and "Status" in df_plan.columns:
+                            df_plan["Status"] = df_plan["Status"].astype(object)
+                            df_plan.at[idx_ped_chk_sel, "Status"] = "🚚 Veículo no Pátio"
+                            salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
+                        st.session_state["ultima_ficha_checkin_export"] = novo_reg_chk
+                        st.toast(f"✅ Check-in de {tipo_operacao_chk} registrado ({dentro_grade_val} na grade)!", icon="🪪")
+                    except Exception as e_chk_sv:
+                        st.session_state["ultima_ficha_checkin_export"] = novo_reg_chk
+                        st.warning(f"Pronto para imprimir, mas verifique se a aba 'checkin' existe na planilha: {e_chk_sv}")
+
+        ficha_print_atual = st.session_state.get("ultima_ficha_checkin_export") or {
+            "Data": in_data_chk.strip(),
+            "Transportadora": in_transp_chk.strip().upper(),
+            "Placa": in_placa_chk.strip().upper(),
+            "Motorista": in_mot_chk.strip(),
+            "Nota Fiscal / Pedido": in_doc_chk.strip(),
+            "Horario de chegada": in_chegada_chk.strip(),
+            "Horario da agenda": in_agenda_chk.strip(),
+            "Tipo": tipo_operacao_chk
+        }
+
+        import streamlit.components.v1 as _stc_chk
+        html_folha_3vias = _montar_pagina_a4_3vias(ficha_print_atual)
+
+        c_exp1, c_exp2 = st.columns((1.5, 1.5), vertical_alignment="center")
+        with c_exp1:
+            html_btn_print = f"""
+            <button onclick="imprimir3ViasGrano()" style="width:100%; background:#1B5E20; color:#FFFFFF; border:none; border-radius:8px; padding:10px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:sans-serif; box-shadow:0 2px 6px rgba(0,0,0,0.18);">
+                🖨️ Imprimir Liberação
+            </button>
+            <script>
+            function imprimir3ViasGrano() {{
+                var w = window.open('', '_blank', 'width=850,height=950');
+                w.document.write('<html><head><title>Check-in 3 Vias - Grano</title><style>@page {{ size: A4 portrait; margin: 7mm; }} body {{ font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; color: #111; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}</style></head><body>');
+                w.document.write({json.dumps(html_folha_3vias)});
+                w.document.write('</body></html>');
+                w.document.close();
+                w.focus();
+                setTimeout(function() {{ w.print(); w.close(); }}, 350);
+            }}
+            </script>
+            """
+            _stc_chk.html(html_btn_print, height=46)
+
+        if c_exp2.button("📊 Exportar Base de Análise (Histórico Completo .xlsx)", use_container_width=True, key="btn_prep_hist_checkin"):
+            try:
+                import io as _io_h
+                from openpyxl import Workbook as _WbH
+                from openpyxl.styles import Font as _FontH, PatternFill as _FillH, Alignment as _AlignH
+                df_h_exp = conn.read(worksheet="checkin", ttl=0).dropna(how="all").fillna("")
+                for col_c in COLUNAS_CHECKIN:
+                    if col_c not in df_h_exp.columns:
+                        df_h_exp[col_c] = ""
+                df_h_exp = df_h_exp[COLUNAS_CHECKIN]
+                wb_h = _WbH()
+                ws_h = wb_h.active
+                ws_h.title = "Base Check-in"
+                ws_h.append(COLUNAS_CHECKIN)
+                ws_h.auto_filter.ref = f"A1:J{len(df_h_exp) + 1}"
+                for col_idx in range(1, 11):
+                    c_hd = ws_h.cell(row=1, column=col_idx)
+                    c_hd.fill = _FillH(start_color="1B5E20", end_color="1B5E20", fill_type="solid")
+                    c_hd.font = _FontH(name="Arial", size=10, bold=True, color="FFFFFF")
+                    c_hd.alignment = _AlignH(horizontal="center", vertical="center")
+                for r_idx, row_h in enumerate(df_h_exp.itertuples(index=False), start=2):
+                    ws_h.append(list(row_h))
+                    grade_v = str(row_h[8]).strip()
+                    cor_linha = "DCFCE7" if grade_v == "Sim" else ("FEE2E2" if grade_v == "Não" else "FFFFFF")
+                    for col_idx in range(1, 11):
+                        c_cel = ws_h.cell(row=r_idx, column=col_idx)
+                        c_cel.fill = _FillH(start_color=cor_linha, end_color=cor_linha, fill_type="solid")
+                        c_cel.font = _FontH(name="Arial", size=10, bold=(col_idx == 9))
+                        c_cel.alignment = _AlignH(horizontal="center" if col_idx in (1, 3, 5, 6, 7, 8, 9) else "left")
+                for col_cells in ws_h.columns:
+                    max_len = max((len(str(cell.value or "")) for cell in col_cells), default=12)
+                    ws_h.column_dimensions[col_cells[0].column_letter].width = max_len + 4
+                buf_h = _io_h.BytesIO()
+                wb_h.save(buf_h)
+                st.session_state["bytes_hist_checkin_xlsx"] = buf_h.getvalue()
+            except Exception as e_he:
+                st.error(f"Erro ao ler aba 'checkin': {e_he}")
+
+        if st.session_state.get("bytes_hist_checkin_xlsx"):
+            st.download_button(
+                label="⬇️ Baixar Base de Análise (.xlsx)",
+                data=st.session_state["bytes_hist_checkin_xlsx"],
+                file_name=f"base_analise_checkin_{hoje_date_chk.strftime('%Y%m%d')}.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                use_container_width=True,
+                key="btn_dl_hist_checkin_xlsx"
+            )
 
 elif aba == "📥 Importação de Pedidos":
     st.markdown(
