@@ -6868,7 +6868,8 @@ elif aba == "🚚 Planejamento Logística":
                 {corte_html}
                 """)
             return "".join(blocos_vias)
-        agora_br_chk = agora_brasilia()
+        from datetime import datetime as _dt_chk, timezone as _tz_chk, timedelta as _td_chk
+        agora_br_chk = _dt_chk.now(_tz_chk(_td_chk(hours=-3)))
         hoje_date_chk = agora_br_chk.date()
         hora_agora_chk = agora_br_chk.strftime("%H:%M")
 
