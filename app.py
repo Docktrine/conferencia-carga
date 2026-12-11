@@ -7046,11 +7046,11 @@ elif aba == "🚚 Planejamento Logística":
             """
             _stc_chk.html(html_btn_print, height=46)
 
-        if c_exp2.button("📊 Exportar Base de Análise (Histórico Completo .xlsx)", use_container_width=True, key="btn_prep_hist_checkin"):
-            try:
+        with c_exp2:
+            def _gerar_excel_base_checkin():
                 import io as _io_h
                 from openpyxl import Workbook as _WbH
-                from openpyxl.styles import Font as _FontH, PatternFill as _FillH, Alignment as _AlignH
+                from openpyxl.styles import Font as _FontH, PatternFill as _FillH, Alignment as _AlignH, Border as _BorderH, Side as _SideH
                 df_h_exp = conn.read(worksheet="checkin", ttl=0).dropna(how="all").fillna("")
                 for col_c in COLUNAS_CHECKIN:
                     if col_c not in df_h_exp.columns:
@@ -7060,38 +7060,46 @@ elif aba == "🚚 Planejamento Logística":
                 ws_h = wb_h.active
                 ws_h.title = "Base Check-in"
                 ws_h.append(COLUNAS_CHECKIN)
-                ws_h.auto_filter.ref = f"A1:J{len(df_h_exp) + 1}"
+                ws_h.row_dimensions[1].height = 24
+                ws_h.auto_filter.ref = f"A1:J{max(len(df_h_exp) + 1, 2)}"
+                borda_fina = _BorderH(
+                    left=_SideH(style="thin", color="CBD5E1"),
+                    right=_SideH(style="thin", color="CBD5E1"),
+                    top=_SideH(style="thin", color="CBD5E1"),
+                    bottom=_SideH(style="thin", color="CBD5E1")
+                )
                 for col_idx in range(1, 11):
                     c_hd = ws_h.cell(row=1, column=col_idx)
                     c_hd.fill = _FillH(start_color="1B5E20", end_color="1B5E20", fill_type="solid")
                     c_hd.font = _FontH(name="Arial", size=10, bold=True, color="FFFFFF")
                     c_hd.alignment = _AlignH(horizontal="center", vertical="center")
+                    c_hd.border = borda_fina
                 for r_idx, row_h in enumerate(df_h_exp.itertuples(index=False), start=2):
                     ws_h.append(list(row_h))
-                    grade_v = str(row_h[8]).strip()
-                    cor_linha = "DCFCE7" if grade_v == "Sim" else ("FEE2E2" if grade_v == "Não" else "FFFFFF")
+                    ws_h.row_dimensions[r_idx].height = 20
+                    grade_v = str(row_h[8]).strip().upper()
+                    cor_linha = "DCFCE7" if grade_v == "SIM" else ("FEE2E2" if grade_v in ("NÃO", "NAO") else "FFFFFF")
+                    cor_fonte_grade = "166534" if grade_v == "SIM" else ("991B1B" if grade_v in ("NÃO", "NAO") else "111827")
                     for col_idx in range(1, 11):
                         c_cel = ws_h.cell(row=r_idx, column=col_idx)
                         c_cel.fill = _FillH(start_color=cor_linha, end_color=cor_linha, fill_type="solid")
-                        c_cel.font = _FontH(name="Arial", size=10, bold=(col_idx == 9))
-                        c_cel.alignment = _AlignH(horizontal="center" if col_idx in (1, 3, 5, 6, 7, 8, 9) else "left")
+                        c_cel.font = _FontH(name="Arial", size=10, bold=(col_idx == 9), color=(cor_fonte_grade if col_idx == 9 else "111827"))
+                        c_cel.alignment = _AlignH(horizontal="center" if col_idx in (1, 3, 5, 6, 7, 8, 9) else "left", vertical="center")
+                        c_cel.border = borda_fina
                 for col_cells in ws_h.columns:
                     max_len = max((len(str(cell.value or "")) for cell in col_cells), default=12)
-                    ws_h.column_dimensions[col_cells[0].column_letter].width = max_len + 4
+                    ws_h.column_dimensions[col_cells[0].column_letter].width = max_len + 5
                 buf_h = _io_h.BytesIO()
                 wb_h.save(buf_h)
-                st.session_state["bytes_hist_checkin_xlsx"] = buf_h.getvalue()
-            except Exception as e_he:
-                st.error(f"Erro ao ler aba 'checkin': {e_he}")
+                return buf_h.getvalue()
 
-        if st.session_state.get("bytes_hist_checkin_xlsx"):
             st.download_button(
-                label="⬇️ Baixar Base de Análise (.xlsx)",
-                data=st.session_state["bytes_hist_checkin_xlsx"],
+                label="📊 Exportar Base de Análise (.xlsx)",
+                data=_gerar_excel_base_checkin,
                 file_name=f"base_analise_checkin_{hoje_date_chk.strftime('%Y%m%d')}.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 use_container_width=True,
-                key="btn_dl_hist_checkin_xlsx"
+                key="btn_dl_direto_checkin_xlsx"
             )
 
 elif aba == "📥 Importação de Pedidos":
