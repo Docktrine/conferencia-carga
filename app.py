@@ -1642,7 +1642,7 @@ with st.sidebar:
         """,
         unsafe_allow_html=True
     )
-    usar_inicio = len(modulos_disponiveis) > 1
+    usar_inicio = (st.session_state.perfil_usuario != "CONFERENTE")
     menu_lateral_itens = (["🏠 Início"] + modulos_disponiveis) if usar_inicio else modulos_disponiveis
 
     if "aba_ativa" not in st.session_state or st.session_state.aba_ativa not in menu_lateral_itens:
