@@ -6814,16 +6814,17 @@ elif aba == "🚚 Planejamento Logística":
             return '<div style="background:#56A832; width:74px; height:46px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-family:Arial,sans-serif; font-weight:900; font-size:16px;">grano</div>'
 
         def _montar_pagina_a4_3vias(dados_ficha):
+            import html as _html_chk
             tipo_f = dados_ficha.get("Tipo", "Carregamento")
             titulo_f = f"Check-in de {tipo_f}"
             lbl_doc_f = "Pedido:" if tipo_f == "Carregamento" else "Nota Fiscal:"
-            data_f = html.escape(str(dados_ficha.get("Data", "")))
-            transp_f = html.escape(str(dados_ficha.get("Transportadora", "")))
-            doc_f = html.escape(str(dados_ficha.get("Nota Fiscal / Pedido", "")))
-            placa_f = html.escape(str(dados_ficha.get("Placa", "")))
-            chegada_f = html.escape(str(dados_ficha.get("Horario de chegada", "")))
-            mot_f = html.escape(str(dados_ficha.get("Motorista", "")))
-            agenda_f = html.escape(str(dados_ficha.get("Horario da agenda", "")))
+            data_f = _html_chk.escape(str(dados_ficha.get("Data", "")))
+            transp_f = _html_chk.escape(str(dados_ficha.get("Transportadora", "")))
+            doc_f = _html_chk.escape(str(dados_ficha.get("Nota Fiscal / Pedido", "")))
+            placa_f = _html_chk.escape(str(dados_ficha.get("Placa", "")))
+            chegada_f = _html_chk.escape(str(dados_ficha.get("Horario de chegada", "")))
+            mot_f = _html_chk.escape(str(dados_ficha.get("Motorista", "")))
+            agenda_f = _html_chk.escape(str(dados_ficha.get("Horario da agenda", "")))
             logo_html = _obter_logo_grano_print()
 
             vias = ["1ª VIA — MOTORISTA", "2ª VIA — OPERADOR", "3ª VIA — ARQUIVO ESCRITÓRIO"]
