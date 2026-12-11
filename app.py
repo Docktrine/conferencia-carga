@@ -6683,9 +6683,12 @@ elif aba == "🚚 Planejamento Logística":
                     )
                 st.caption("Clique no ícone de copiar no canto superior direito da caixa abaixo e cole direto no WhatsApp:")
                 st.code("\n".join(blocos_wpp), language=None)
-            st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#1B5E20; margin:10px 0 6px 2px;'>🗂️ Cartões de Embarque (Apresentação Visual)</div>", unsafe_allow_html=True)
+            c_tit_ce, c_chk_ce = st.columns((2.5, 1.5), vertical_alignment="center")
+            c_tit_ce.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#1B5E20; margin:10px 0 6px 2px;'>🗂️ Cartões de Embarque (Apresentação Visual)</div>", unsafe_allow_html=True)
+            mostrar_frete_cartao = c_chk_ce.checkbox("💰 Exibir Valor do Frete nos Cartões", value=True, key="chk_frete_cartao_embarque")
 
-            registros_tr = df_tr_limpo.fillna("").to_dict(orient="records")
+            cols_espelho_cards = cols_espelho_tr + (["Valor de Frete"] if "Valor de Frete" in df_tr_base.columns else [])
+            registros_tr = df_tr_base[cols_espelho_cards].fillna("").to_dict(orient="records")
             for i_card in range(0, len(registros_tr), 2):
                 cols_cards = st.columns(2, gap="medium")
                 for offset_c in range(2):
@@ -6695,7 +6698,7 @@ elif aba == "🚚 Planejamento Logística":
                     dt_s_c = str(r_c.get("Data", "")).strip() or "A definir"
                     hr_s_c = str(r_c.get("Hora", "")).strip()
                     dt_hr_c = f"{dt_s_c} às {hr_s_c}" if hr_s_c else dt_s_c
-                    loc_c = str(r_c.get("Local de Carregamento", "")).strip() or "A DEFINIR"
+                    loc_c = _formatar_local_espelho(r_c.get("Local de Carregamento", ""))
                     ped_c = str(r_c.get("Nº Pedido", "")).strip() or "-"
                     ord_s_c = str(r_c.get("Ordem de Carregamento", "")).strip()
                     ord_c = f" • Ordem {ord_s_c}" if ord_s_c else ""
@@ -6707,6 +6710,14 @@ elif aba == "🚚 Planejamento Logística":
                     pl_c = str(r_c.get("Placa do veículo", "")).strip() or "Sem placa"
                     veic_c = str(r_c.get("Tipo de Veículo", "")).strip() or "Veículo não inf."
                     ent_c = str(r_c.get("Data da entrega", "")).strip() or "—"
+                    frete_raw_c = str(r_c.get("Valor de Frete", "")).strip()
+                    frete_fmt_c = f"R$ {frete_raw_c}" if (frete_raw_c and not frete_raw_c.startswith("R$")) else (frete_raw_c or "A definir")
+                    bloco_frete_html = (
+                        f"<div><span style='color:#065F46; font-weight:700;'>💰 Valor do Frete:</span> "
+                        f"<span style='background:#DCFCE7; color:#064E3B; border:1px solid #86EFAC; font-weight:800; padding:1px 7px; border-radius:6px;'>{frete_fmt_c}</span></div>"
+                        if mostrar_frete_cartao else ""
+                    )
+                    estilo_cli_grid = "" if mostrar_frete_cartao else "grid-column:1 / -1;"
 
                     cols_cards[offset_c].markdown(
                         f"<div style='background:#FAF8F5; border:1px solid rgba(27,94,32,0.32); border-left:5px solid #1B5E20; border-radius:12px; padding:12px 15px; margin-bottom:10px; box-shadow:0 2px 7px rgba(20,26,22,0.05);'>"
@@ -6719,7 +6730,8 @@ elif aba == "🚚 Planejamento Logística":
                         f"<div><span style='color:#5A635C; font-weight:700;'>🏁 Previsão Entrega:</span> <b>{ent_c}</b></div>"
                         f"<div><span style='color:#5A635C; font-weight:700;'>🚚 Transportadora:</span> <b>{tr_c}</b></div>"
                         f"<div><span style='color:#5A635C; font-weight:700;'>🚛 Placa / Veículo:</span> <b>{pl_c}</b> ({veic_c})</div>"
-                        f"<div style='grid-column:1 / -1;'><span style='color:#5A635C; font-weight:700;'>🏢 Cliente / Destino:</span> <b>{cli_c}</b> — {dest_c}</div>"
+                        f"<div style='{estilo_cli_grid}'><span style='color:#5A635C; font-weight:700;'>🏢 Cliente / Destino:</span> <b>{cli_c}</b> — {dest_c}</div>"
+                        f"{bloco_frete_html}"
                         f"</div>"
                         f"</div>",
                         unsafe_allow_html=True
