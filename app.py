@@ -6065,13 +6065,12 @@ elif aba == "🚚 Planejamento Logística":
                                     st.error("⚠️ Digite a mensagem da notificação antes de salvar.")
     with sub_calc:
         st.markdown("""<style>
-
             div[data-testid="stExpander"]:has(div[data-testid="stElementContainer"] .calc-frete-banner) { background: linear-gradient(180deg, #F4F7F4 0%, #EAECE7 100%) !important; border: 1.5px solid #2E7D32 !important; border-radius: 14px !important; box-shadow: 0 4px 14px rgba(20, 26, 22, 0.06) !important; }
             div.stButton > button[key="btn_undo_parada_fr"], div[class*="st-key-btn_undo_parada_fr"] button { background-color: #FEF3C7 !important; border: 1px solid #D97706 !important; color: #92400E !important; }
             div[class*="st-key-btn_undo_parada_fr"] button p { color: #92400E !important; font-weight: 700 !important; }
             div[class*="st-key-btn_limpar_parada_fr"] button { background-color: #FEE2E2 !important; border: 1px solid #DC2626 !important; color: #991B1B !important; }
             div[class*="st-key-btn_limpar_parada_fr"] button p { color: #991B1B !important; font-weight: 700 !important; }
-            </style><div class="calc-frete-banner" style="background:linear-gradient(90deg, #042F2E 0%, #115E59 100%); border:1px solid #0F766E; border-left:6px solid #2DD4BF; border-radius:10px; padding:11px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;"><div><div style="color:#5EEAD4; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">🧮 Simulador Logístico de Roteiros</div><div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">1ª perna pela Tabela Oficial e entregas extras calculadas automaticamente pelo KM rodado × R$/KM regional.</div></div></div>""", unsafe_allow_html=True)
+            </style><div class="calc-frete-banner" style="background:linear-gradient(90deg, #042F2E 0%, #115E59 100%); border:1px solid #0F766E; border-left:6px solid #2DD4BF; border-radius:10px; padding:11px 16px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;"><div><div style="color:#5EEAD4; font-size:0.72rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">🧮 Simulador Logístico de Roteiros</div><div style="color:#FFFFFF; font-size:0.86rem; font-weight:600; margin-top:2px;">Rota direta pela Tabela Oficial; com paradas, cobra a rota mais longa + R$ 1.000,00 por parada acima de 100 km.</div></div></div>""", unsafe_allow_html=True)
 
         @st.cache_data(ttl=43200, show_spinner=False)
         def carregar_tabela_frete_oficial():
@@ -6164,6 +6163,30 @@ elif aba == "🚚 Planejamento Logística":
                 cid_l = limpar_texto(ponto_str)
                 return sede_para_filial.get(cid_l, ""), cid_l
 
+            def _consultar_rota_direta_tabela(origem_str, destino_str, eh_carreta_flag, fil_fallback):
+                eh_orig_f = origem_str.startswith("🏭 ")
+                eh_dest_f = destino_str.startswith("🏭 ")
+                fil_o, cid_o = _resolver_filial_e_cidade(origem_str)
+                fil_d, cid_d = _resolver_filial_e_cidade(destino_str)
+                fil_use = fil_o or fil_fallback
+
+                if eh_orig_f and not eh_dest_f and (fil_o, cid_d) in mapa_frete_of:
+                    d = mapa_frete_of[(fil_o, cid_d)]
+                    return d["km"], (d["frete_carreta"] if eh_carreta_flag else d["frete_truck"]), "Tabela Oficial"
+                if not eh_orig_f and eh_dest_f and (fil_d, cid_o) in mapa_frete_of:
+                    d = mapa_frete_of[(fil_d, cid_o)]
+                    return d["km"], (d["frete_carreta"] if eh_carreta_flag else d["frete_truck"]), "Tabela Oficial"
+                if fil_use and cid_d and (fil_use, cid_d) in mapa_frete_of:
+                    d = mapa_frete_of[(fil_use, cid_d)]
+                    return d["km"], (d["frete_carreta"] if eh_carreta_flag else d["frete_truck"]), "Tabela Oficial"
+
+                orig_g = cid_o or origem_str.replace("🏭 ", "")
+                dest_g = cid_d or destino_str.replace("🏭 ", "")
+                km_calc = calcular_km_rodovia_cidades(orig_g, dest_g)
+                info_d = mapa_frete_of.get((fil_use, dest_g)) or next((v for (_, c), v in mapa_frete_of.items() if c == dest_g), None)
+                r_km_u = (info_d["r_km_carreta"] if eh_carreta_flag else info_d["r_km_truck"]) if info_d else (10.23 if eh_carreta_flag else 8.18)
+                return km_calc, round(km_calc * r_km_u, 2), f"Estimado (R$ {r_km_u:.2f}/km)"
+
             with st.container(border=True):
                 cf1, cf2, cf3, cf4, cf5 = st.columns((1.5, 1.2, 1.8, 0.9, 0.9), vertical_alignment="bottom")
                 ponto_saida_fr = cf1.selectbox("🚩 Ponto de Saída (1ª Origem):", options=opcoes_pontos_fr, index=0, key="calc_fr_saida")
@@ -6178,76 +6201,96 @@ elif aba == "🚚 Planejamento Logística":
             if st.session_state.roteiro_frete_paradas:
                 paradas_atuais = st.session_state.roteiro_frete_paradas
                 eh_carreta = (veic_calc_fr == "CARRETA")
-                linhas_trechos = list()
-                ponto_ant = ponto_saida_fr
-                filial_base, _ = _resolver_filial_e_cidade(ponto_saida_fr)
+                filial_base, cid_saida_geo = _resolver_filial_e_cidade(ponto_saida_fr)
                 if not filial_base and lista_filiais_of:
                     filial_base = limpar_texto(next(iter(lista_filiais_of), ""))
+                orig_geo_base = cid_saida_geo or ponto_saida_fr.replace("🏭 ", "")
 
-                for seq_p, parada_dest in enumerate(paradas_atuais, start=1):
-                    eh_orig_filial, eh_dest_filial = ponto_ant.startswith("🏭 "), parada_dest.startswith("🏭 ")
-                    fil_orig_tr, cid_orig_tr = _resolver_filial_e_cidade(ponto_ant)
-                    fil_dest_tr, cid_dest_tr = _resolver_filial_e_cidade(parada_dest)
-                    if fil_orig_tr:
-                        filial_base = fil_orig_tr
-                    km_tr, val_tr, r_km_usado, regra_tr = 0.0, 0.0, 0.0, ""
+                rotas_candidatas = list()
+                for idx_p_c, p_cand in enumerate(paradas_atuais):
+                    km_c, val_c, reg_c = _consultar_rota_direta_tabela(ponto_saida_fr, p_cand, eh_carreta, filial_base)
+                    rotas_candidatas.append({"idx": idx_p_c, "ponto": p_cand, "km": km_c, "valor": val_c, "regra": reg_c})
 
-                    if eh_orig_filial and not eh_dest_filial and (fil_orig_tr, cid_dest_tr) in mapa_frete_of:
-                        d = mapa_frete_of[(fil_orig_tr, cid_dest_tr)]
-                        km_tr, val_tr = d["km"], (d["frete_carreta"] if eh_carreta else d["frete_truck"])
-                        r_km_usado = d["r_km_carreta"] if eh_carreta else d["r_km_truck"]
-                        regra_tr = "Tabela Oficial"
-                    elif not eh_orig_filial and eh_dest_filial and (fil_dest_tr, cid_orig_tr) in mapa_frete_of:
-                        d = mapa_frete_of[(fil_dest_tr, cid_orig_tr)]
-                        km_tr, val_tr = d["km"], (d["frete_carreta"] if eh_carreta else d["frete_truck"])
-                        r_km_usado = d["r_km_carreta"] if eh_carreta else d["r_km_truck"]
-                        regra_tr = "Tabela Oficial"
+                rota_mais_longa = max(rotas_candidatas, key=lambda x: (x["valor"], x["km"], x["idx"]))
+                destino_principal = rota_mais_longa["ponto"]
+                idx_principal = rota_mais_longa["idx"]
+                km_rota_base = rota_mais_longa["km"]
+                valor_rota_base = rota_mais_longa["valor"]
+                _, cid_dest_prin = _resolver_filial_e_cidade(destino_principal)
+                dest_geo_prin = cid_dest_prin or destino_principal.replace("🏭 ", "")
+
+                linhas_trechos = list()
+                linhas_trechos.append({
+                    "Etapa": "Rota Principal",
+                    "De (Saída/Parada)": ponto_saida_fr,
+                    "Para (Parada/Destino)": destino_principal,
+                    "Regra Aplicada": f"{rota_mais_longa['regra']} (Mais Longa)",
+                    "KM / Desvio": round(km_rota_base, 1),
+                    "Valor (R$)": round(valor_rota_base, 2)
+                })
+
+                seq_extra = 0
+                for idx_par, parada_extra in enumerate(paradas_atuais):
+                    if idx_par == idx_principal:
+                        continue
+                    seq_extra += 1
+                    _, cid_par_ex = _resolver_filial_e_cidade(parada_extra)
+                    par_geo_ex = cid_par_ex or parada_extra.replace("🏭 ", "")
+
+                    km_orig_par = calcular_km_rodovia_cidades(orig_geo_base, par_geo_ex)
+                    km_par_dest = calcular_km_rodovia_cidades(par_geo_ex, dest_geo_prin)
+                    km_direto_ref = km_rota_base if km_rota_base > 0 else calcular_km_rodovia_cidades(orig_geo_base, dest_geo_prin)
+                    desvio_km = round(max(0.0, (km_orig_par + km_par_dest) - km_direto_ref), 1)
+
+                    if desvio_km > 100.0:
+                        adicional_par = 1000.0
+                        regra_par = "Adicional > 100 km (+R$ 1.000)"
                     else:
-                        orig_geo = cid_orig_tr or ponto_ant.replace("🏭 ", "")
-                        dest_geo = cid_dest_tr or parada_dest.replace("🏭 ", "")
-                        km_tr = calcular_km_rodovia_cidades(orig_geo, dest_geo)
-                        info_dest = mapa_frete_of.get((filial_base, dest_geo)) or next((v for (f, c), v in mapa_frete_of.items() if c == dest_geo), None)
-                        r_km_usado = (info_dest["r_km_carreta"] if eh_carreta else info_dest["r_km_truck"]) if info_dest else (10.23 if eh_carreta else 8.18)
-                        val_tr = round(km_tr * r_km_usado, 2)
-                        regra_tr = f"R$ {r_km_usado:.2f}/km"
+                        adicional_par = 0.0
+                        regra_par = "Isento (Dentro de 100 km)"
 
-                    linhas_trechos.append({"Etapa": f"Trecho {seq_p}", "De (Saída/Parada)": ponto_ant, "Para (Parada/Destino)": parada_dest, "Tarifa": regra_tr, "KM Trecho": round(km_tr, 1), "Valor Trecho (R$)": round(val_tr, 2), "_r_km": r_km_usado})
-                    ponto_ant = parada_dest
-                    if fil_dest_tr:
-                        filial_base = fil_dest_tr
-
+                    linhas_trechos.append({
+                        "Etapa": f"Parada {seq_extra}",
+                        "De (Saída/Parada)": ponto_saida_fr,
+                        "Para (Parada/Destino)": parada_extra,
+                        "Regra Aplicada": regra_par,
+                        "KM / Desvio": desvio_km,
+                        "Valor (R$)": adicional_par
+                    })
                 nos_rota_html = f"<div style='display:inline-flex; align-items:center; gap:6px; background:#141A16; color:#FFFFFF; padding:6px 13px; border-radius:20px; font-size:0.78rem; font-weight:700; border:1.5px solid #4CAF50;'><span style='color:#81C784;'>🚩 SAÍDA</span><span>{ponto_saida_fr.replace('🏭 ', '')}</span></div>"
                 for idx_no, p_no in enumerate(paradas_atuais, start=1):
-                    bg_no, bd_no, cor_tag, cor_txt, tag_no = ("#E0F2FE", "#0284C7", "#0369A1", "#0C4A6E", "🏁 DESTINO FINAL") if idx_no == len(paradas_atuais) else ("#FEF3C7", "#D97706", "#B45309", "#78350F", f"📍 PARADA {idx_no}")
+                    eh_prin_no = (idx_no - 1 == idx_principal)
+                    bg_no, bd_no, cor_tag, cor_txt, tag_no = ("#E0F2FE", "#0284C7", "#0369A1", "#0C4A6E", "🏁 ROTA BASE (MAIS LONGA)") if eh_prin_no else ("#FEF3C7", "#D97706", "#B45309", "#78350F", f"📍 PARADA {idx_no}")
                     nos_rota_html += f"<span style='color:#2E7D32; font-weight:900; font-size:0.95rem;'>➔</span><div style='display:inline-flex; align-items:center; gap:6px; background:{bg_no}; color:{cor_txt}; padding:6px 13px; border-radius:20px; font-size:0.78rem; font-weight:700; border:1.5px solid {bd_no};'><span style='color:{cor_tag};'>{tag_no}</span><span>{p_no.replace('🏭 ', '')}</span></div>"
                 st.markdown(f"<div style='background:#FFFFFF; border:1px solid #C8D6C9; border-radius:12px; padding:10px 14px; margin:8px 0 10px 0; display:flex; flex-wrap:wrap; align-items:center; gap:8px;'>{nos_rota_html}</div>", unsafe_allow_html=True)
-                st.caption("✏️ **Tabela Editável:** Se alterar o `KM Trecho` de um trecho entre cidades, o valor em `R$` recalcula automaticamente:")
+
+                st.caption("✏️ **Detalhamento Editável:** Rota base pelo destino mais longo + R$ 1.000,00 por parada com desvio acima de 100 km:")
                 df_trechos_edit = st.data_editor(
-                    pd.DataFrame(linhas_trechos).drop(columns=["_r_km"]),
+                    pd.DataFrame(linhas_trechos),
                     key="editor_trechos_frete", use_container_width=True, hide_index=True,
-                    disabled=["Etapa", "De (Saída/Parada)", "Para (Parada/Destino)", "Tarifa"],
+                    disabled=["Etapa", "De (Saída/Parada)", "Para (Parada/Destino)", "Regra Aplicada"],
                     column_config={
                         "Etapa": st.column_config.TextColumn("Etapa", width="small"),
                         "De (Saída/Parada)": st.column_config.TextColumn("🚩 Origem", width="medium"),
-                        "Para (Parada/Destino)": st.column_config.TextColumn("📍 Destino", width="medium"),
-                        "Tarifa": st.column_config.TextColumn("⚙️ Tarifa", width="small"),
-                        "KM Trecho": st.column_config.NumberColumn("🛣️ KM Trecho", min_value=0.0, step=1.0, format="%.1f km"),
-                        "Valor Trecho (R$)": st.column_config.NumberColumn("💰 Valor Trecho (R$)", min_value=0.0, step=10.0, format="R$ %.2f"),
+                        "Para (Parada/Destino)": st.column_config.TextColumn("📍 Destino / Parada", width="medium"),
+                        "Regra Aplicada": st.column_config.TextColumn("⚙️ Regra Aplicada", width="medium"),
+                        "KM / Desvio": st.column_config.NumberColumn("🛣️ KM / Desvio", min_value=0.0, step=1.0, format="%.1f km"),
+                        "Valor (R$)": st.column_config.NumberColumn("💰 Valor (R$)", min_value=0.0, step=50.0, format="R$ %.2f"),
                     }
                 )
 
                 for idx_ed, row_ed_t in df_trechos_edit.iterrows():
-                    if "/km" in str(row_ed_t["Tarifa"]) and row_ed_t["KM Trecho"] != linhas_trechos[idx_ed]["KM Trecho"] and row_ed_t["Valor Trecho (R$)"] == linhas_trechos[idx_ed]["Valor Trecho (R$)"]:
-                        df_trechos_edit.at[idx_ed, "Valor Trecho (R$)"] = round(float(row_ed_t["KM Trecho"]) * linhas_trechos[idx_ed]["_r_km"], 2)
+                    if str(row_ed_t["Etapa"]).startswith("Parada ") and row_ed_t["KM / Desvio"] != linhas_trechos[idx_ed]["KM / Desvio"] and row_ed_t["Valor (R$)"] == linhas_trechos[idx_ed]["Valor (R$)"]:
+                        df_trechos_edit.at[idx_ed, "Valor (R$)"] = 1000.0 if float(row_ed_t["KM / Desvio"]) > 100.0 else 0.0
 
-                total_frete_rota = float(pd.to_numeric(df_trechos_edit["Valor Trecho (R$)"], errors="coerce").fillna(0.0).sum())
-                total_km_rota = float(pd.to_numeric(df_trechos_edit["KM Trecho"], errors="coerce").fillna(0.0).sum())
+                total_frete_rota = float(pd.to_numeric(df_trechos_edit["Valor (R$)"], errors="coerce").fillna(0.0).sum())
+                total_km_rota = float(pd.to_numeric(df_trechos_edit["KM / Desvio"], errors="coerce").fillna(0.0).sum())
                 tot_fr_fmt = f"R$ {total_frete_rota:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
                 c_kpi_f1, c_kpi_f2, c_kpi_f3, c_btns_fr = st.columns((1.6, 1.2, 1.0, 1.5), vertical_alignment="center")
                 c_kpi_f1.markdown(f"<div style='background:linear-gradient(135deg, #1B4332 0%, #081C15 100%); border:1.5px solid #40916C; border-left:6px solid #74C69D; border-radius:12px; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,0.1);'><div style='font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#B7E4C7; font-weight:800;'>💰 Frete Total Estimado</div><div style='font-size:1.45rem; font-weight:800; color:#FFFFFF; margin-top:2px;'>{tot_fr_fmt}</div></div>", unsafe_allow_html=True)
-                c_kpi_f2.markdown(f"<div style='background:#E0F2FE; border:1.5px solid #38BDF8; border-left:5px solid #0284C7; border-radius:12px; padding:10px 14px;'><div style='font-size:0.72rem; text-transform:uppercase; color:#0369A1; font-weight:800;'>🛣️ Distância Total</div><div style='font-size:1.35rem; font-weight:800; color:#0C4A6E; margin-top:2px;'>{int(round(total_km_rota))} km</div></div>", unsafe_allow_html=True)
-                c_kpi_f3.markdown(f"<div style='background:#FEF3C7; border:1.5px solid #FBBF24; border-left:5px solid #D97706; border-radius:12px; padding:10px 14px;'><div style='font-size:0.72rem; text-transform:uppercase; color:#B45309; font-weight:800;'>📍 Paradas</div><div style='font-size:1.35rem; font-weight:800; color:#78350F; margin-top:2px;'>{len(paradas_atuais)}</div></div>", unsafe_allow_html=True)
+                c_kpi_f2.markdown(f"<div style='background:#E0F2FE; border:1.5px solid #38BDF8; border-left:5px solid #0284C7; border-radius:12px; padding:10px 14px;'><div style='font-size:0.72rem; text-transform:uppercase; color:#0369A1; font-weight:800;'>🛣️ KM Base + Desvios</div><div style='font-size:1.35rem; font-weight:800; color:#0C4A6E; margin-top:2px;'>{int(round(total_km_rota))} km</div></div>", unsafe_allow_html=True)
+                c_kpi_f3.markdown(f"<div style='background:#FEF3C7; border:1.5px solid #FBBF24; border-left:5px solid #D97706; border-radius:12px; padding:10px 14px;'><div style='font-size:0.72rem; text-transform:uppercase; color:#B45309; font-weight:800;'>📍 Destinos</div><div style='font-size:1.35rem; font-weight:800; color:#78350F; margin-top:2px;'>{len(paradas_atuais)}</div></div>", unsafe_allow_html=True)
                 with c_btns_fr:
                     cb_u1, cb_u2 = st.columns(2)
                     if cb_u1.button("↩️ Desfazer", use_container_width=True, key="btn_undo_parada_fr"):
@@ -6259,7 +6302,7 @@ elif aba == "🚚 Planejamento Logística":
 
                 if "opcoes_rapidas" in locals() and opcoes_rapidas and total_frete_rota > 0:
                     with st.container(border=True):
-                        st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#0C4A6E; margin-bottom:4px;'>💾 Aplicar Resultado da Simulação no Planejamento</div>", unsafe_allow_html=True)                            
+                        st.markdown("<div style='font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#0C4A6E; margin-bottom:4px;'>💾 Aplicar Resultado da Simulação no Planejamento</div>", unsafe_allow_html=True)
                         ca_p1, ca_p2, _ = st.columns((2.2, 1.0, 2.2), vertical_alignment="bottom")
                         ped_aplicar_fr = ca_p1.selectbox("📌 Vincular e gravar este frete no pedido:", list(opcoes_rapidas.keys()), key="sel_aplicar_frete_ped")
                         if ca_p2.button("✅ Aplicar Frete no Pedido", type="primary", use_container_width=True, key="btn_gravar_frete_ped"):
@@ -6273,7 +6316,7 @@ elif aba == "🚚 Planejamento Logística":
                             st.toast(f"💰 Frete {tot_fr_fmt} gravado no pedido {df_plan.at[idx_fr_alvo, 'Nº Pedido']}!", icon="💰")
                             st.rerun()
             else:
-                st.info("Selecione o **Ponto de Saída**, o **Tipo de Veículo** e clique em **➕ Adicionar** para montar as paradas do roteiro.")                          
+                st.info("Selecione o **Ponto de Saída**, o **Tipo de Veículo** e clique em **➕ Adicionar** para montar as paradas do roteiro.")                        
 
     with sub_inc:
         st.markdown(
