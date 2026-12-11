@@ -6791,28 +6791,42 @@ elif aba == "🚚 Planejamento Logística":
         def _avaliar_dentro_grade(chegada_txt, agenda_txt, data_apresentacao_txt=""):
             try:
                 import re as _re_chk
+                from datetime import datetime as _dt_g, timedelta as _td_g
                 m_ch = _re_chk.search(r"(\d{1,2}):(\d{2})", str(chegada_txt))
                 m_ag = _re_chk.search(r"(\d{1,2}):(\d{2})", str(agenda_txt))
                 d_ch = _re_chk.search(r"\(\s*(\d{1,2})[./](\d{1,2})\s*\)", str(chegada_txt))
                 d_ag = _re_chk.search(r"\(\s*(\d{1,2})[./](\d{1,2})\s*\)", str(agenda_txt))
                 if not m_ch or not m_ag:
                     return "Sim"
-                min_ch = int(m_ch.group(1)) * 60 + int(m_ch.group(2))
-                min_ag = int(m_ag.group(1)) * 60 + int(m_ag.group(2))
-                dia_ch = None
+
+                ano_ref = 2026
+                if data_apresentacao_txt:
+                    m_ano = _re_chk.search(r"\d{1,2}/\d{1,2}/(\d{4})", str(data_apresentacao_txt))
+                    if m_ano:
+                        ano_ref = int(m_ano.group(1))
+
+                mes_ch, dia_ch = None, None
                 if d_ch:
-                    dia_ch = (int(d_ch.group(2)), int(d_ch.group(1)))
+                    dia_ch, mes_ch = int(d_ch.group(1)), int(d_ch.group(2))
                 elif data_apresentacao_txt:
                     m_dp = _re_chk.search(r"(\d{1,2})/(\d{1,2})", str(data_apresentacao_txt))
                     if m_dp:
-                        dia_ch = (int(m_dp.group(2)), int(m_dp.group(1)))
-                dia_ag = (int(d_ag.group(2)), int(d_ag.group(1))) if d_ag else dia_ch
-                if dia_ch and dia_ag:
-                    if dia_ch < dia_ag:
-                        return "Sim"
-                    if dia_ch > dia_ag:
-                        return "Não"
-                return "Sim" if min_ch <= min_ag else "Não"
+                        dia_ch, mes_ch = int(m_dp.group(1)), int(m_dp.group(2))
+
+                if dia_ch and mes_ch:
+                    dt_chegada = _dt_g(ano_ref, mes_ch, dia_ch, int(m_ch.group(1)), int(m_ch.group(2)))
+                    if d_ag:
+                        dia_ag, mes_ag = int(d_ag.group(1)), int(d_ag.group(2))
+                        ano_ag = ano_ref + 1 if (mes_ch == 12 and mes_ag == 1) else (ano_ref - 1 if (mes_ch == 1 and mes_ag == 12) else ano_ref)
+                        dt_agenda = _dt_g(ano_ag, mes_ag, dia_ag, int(m_ag.group(1)), int(m_ag.group(2)))
+                    else:
+                        dt_agenda = _dt_g(ano_ref, mes_ch, dia_ch, int(m_ag.group(1)), int(m_ag.group(2)))
+                else:
+                    dt_chegada = _dt_g(2026, 1, 15, int(m_ch.group(1)), int(m_ch.group(2)))
+                    dt_agenda = _dt_g(2026, 1, 15, int(m_ag.group(1)), int(m_ag.group(2)))
+
+                limite_grade = dt_agenda - _td_g(hours=1)
+                return "Sim" if dt_chegada <= limite_grade else "Não"
             except Exception:
                 return "Sim"
 
