@@ -6751,7 +6751,7 @@ elif aba == "🚚 Planejamento Logística":
                     <span style="font-size:1.08rem; font-weight:800; color:#FFFFFF;">🪪 Check-in de Liberação — Portaria &amp; Doca</span>
                     <span style="background:rgba(76,175,80,0.22); color:#A5D6A7; border:1px solid rgba(76,175,80,0.45); font-size:0.65rem; font-weight:800; padding:2px 9px; border-radius:6px; text-transform:uppercase;">Impressão A4 (3 Vias) &amp; Análise</span>
                 </div>
-                <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Preencha os dados, registre no histórico e clique em Imprimir Liberação para gerar a folha A4 com as 3 vias.</div>
+                <div style="font-size:0.77rem; color:#D1DDD4; margin-top:3px;">Preencha os dados, registre no histórico e clique em Imprimir Liberação para gerar as vias.</div>
             </div>
         """, unsafe_allow_html=True)
 
