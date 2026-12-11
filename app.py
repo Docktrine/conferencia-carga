@@ -6655,8 +6655,10 @@ elif aba == "🚚 Planejamento Logística":
             )
 
             with st.expander("📲 Gerar Texto Pronto para WhatsApp (Copiar e Colar)", expanded=False):
+                incluir_frete_wpp = st.checkbox("💰 Incluir Valor do Frete no texto do WhatsApp", value=True, key="chk_frete_wpp_embarque")
+                cols_wpp_usar = cols_espelho_tr + (["Valor de Frete"] if "Valor de Frete" in df_tr_base.columns else [])
                 blocos_wpp = ["*PROGRAMAÇÃO DE EMBARQUE — GRANO* 🚛"]
-                for _, rw in df_tr_limpo.fillna("").iterrows():
+                for _, rw in df_tr_base[cols_wpp_usar].fillna("").iterrows():
                     dt_s = str(rw.get("Data", "")).strip() or "A definir"
                     hr_s = str(rw.get("Hora", "")).strip()
                     dt_w = f"{dt_s} às {hr_s}" if hr_s else dt_s
@@ -6665,13 +6667,16 @@ elif aba == "🚚 Planejamento Logística":
                     cid_s = str(rw.get("Cidade", "")).strip()
                     uf_s = str(rw.get("UF", "")).strip()
                     dest_w = f"{cid_s}/{uf_s}".strip("/") or "-"
-                    loc_w = str(rw.get("Local de Carregamento", "")).strip() or "A DEFINIR"
+                    loc_w = _formatar_local_espelho(rw.get("Local de Carregamento", ""))
                     ped_w = str(rw.get("Nº Pedido", "")).strip() or "-"
                     cli_w = str(rw.get("Cliente", "")).strip() or "-"
                     tr_w = str(rw.get("Transportadora", "")).strip() or "A CONTRATAR"
                     pl_w = str(rw.get("Placa do veículo", "")).strip() or "Sem placa"
                     veic_w = str(rw.get("Tipo de Veículo", "")).strip() or "-"
                     ent_w = str(rw.get("Data da entrega", "")).strip() or "—"
+                    frete_raw_w = str(rw.get("Valor de Frete", "")).strip()
+                    frete_fmt_w = f"R$ {frete_raw_w}" if (frete_raw_w and not frete_raw_w.startswith("R$")) else (frete_raw_w or "A definir")
+                    linha_frete_w = f"💰 *Valor do Frete:* {frete_fmt_w}\n" if incluir_frete_wpp else ""
                     blocos_wpp.append(
                         f"📅 *Data:* {dt_w}\n"
                         f"🏭 *Local:* {loc_w}\n"
@@ -6679,6 +6684,7 @@ elif aba == "🚚 Planejamento Logística":
                         f"🏢 *Cliente:* {cli_w} — {dest_w}\n"
                         f"🚚 *Transportadora:* {tr_w} | *Placa:* {pl_w} ({veic_w})\n"
                         f"🏁 *Previsão Entrega:* {ent_w}\n"
+                        f"{linha_frete_w}"
                         f"────────────────────"
                     )
                 st.caption("Clique no ícone de copiar no canto superior direito da caixa abaixo e cole direto no WhatsApp:")
