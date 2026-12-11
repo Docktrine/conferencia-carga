@@ -5512,6 +5512,22 @@ elif aba == "🚚 Planejamento Logística":
                         "concluida": verificar_carga_100_concluida(grp_s)
                     }
 
+        pedidos_checkin_patio = set()
+        try:
+            df_chk_sync = carregar_dados("checkin")
+            if df_chk_sync is not None and not df_chk_sync.empty and "Nota Fiscal / Pedido" in df_chk_sync.columns:
+                for _, r_ck in df_chk_sync.iterrows():
+                    tipo_ck = limpar_texto(r_ck.get("Tipo", ""))
+                    if tipo_ck in ("", "CARREGAMENTO"):
+                        doc_ck = limpar_texto(r_ck.get("Nota Fiscal / Pedido", ""))
+                        if doc_ck:
+                            pedidos_checkin_patio.add(doc_ck)
+                            for tk_ck in re.findall(r"[A-Z0-9-]+", doc_ck):
+                                if len(tk_ck) >= 3:
+                                    pedidos_checkin_patio.add(tk_ck)
+        except Exception:
+            pass
+
         agora_sp = datetime.now(FUSO_BR)
         alterou_algo = False
         df_p_out = df_p_in.copy()
@@ -5521,6 +5537,7 @@ elif aba == "🚚 Planejamento Logística":
             ped_s = limpar_texto(row_s.get("Nº Pedido", ""))
             idc_s = limpar_texto(row_s.get("id_carga", ""))
             st_atual = str(row_s.get("Status", "")).strip()
+            st_atual_limpo = limpar_texto(st_atual)
             val_s = str(row_s.get("validado", "")).strip()
             esta_auditada = bool(val_s and val_s.lower() not in ("nan", "none", "null", "nao", "não"))
 
@@ -5531,13 +5548,22 @@ elif aba == "🚚 Planejamento Logística":
                         info_c = v_inf
                         break
 
+            fez_checkin = False
+            if pedidos_checkin_patio:
+                for p_ck in pedidos_checkin_patio:
+                    if _carga_bate_com_pedido(p_ck, ped_s) or (idc_s and _carga_bate_com_pedido(p_ck, idc_s)):
+                        fez_checkin = True
+                        break
+
             novo_st = st_atual
 
             if esta_auditada and (info_c is None or info_c["concluida"]):
                 novo_st = "✅ Carregado / Liberado"
             elif info_c is not None and info_c["bipado"] > 0 and st_atual != "✅ Carregado / Liberado":
                 novo_st = "📦 Em Conferência"
-            elif limpar_texto(st_atual) == limpar_texto("⏳ Aguardando Veículo"):
+            elif fez_checkin and st_atual_limpo in (limpar_texto("⏳ Aguardando Veículo"), limpar_texto("⚠️ Atrasado / Ocorrência")):
+                novo_st = "🚚 Veículo no Pátio"
+            elif st_atual_limpo == limpar_texto("⏳ Aguardando Veículo"):
                 dt_ag = interpretar_data_br(row_s.get("Data", ""))
                 hr_ag = formatar_hora_br_str(row_s.get("Hora", ""))
                 if dt_ag is not None and (agora_sp.date() - dt_ag).days <= 7:
@@ -6962,10 +6988,23 @@ elif aba == "🚚 Planejamento Logística":
                                 df_chk_atual[col_c] = ""
                         df_chk_novo = pd.concat([df_chk_atual[COLUNAS_CHECKIN], pd.DataFrame([novo_reg_chk])], ignore_index=True)
                         salvar_dados(df_chk_novo[COLUNAS_CHECKIN], "checkin")
-                        if atualizar_patio_plan and idx_ped_chk_sel is not None and "Status" in df_plan.columns:
+                        if tipo_operacao_chk == "Carregamento" and "Status" in df_plan.columns:
                             df_plan["Status"] = df_plan["Status"].astype(object)
-                            df_plan.at[idx_ped_chk_sel, "Status"] = "🚚 Veículo no Pátio"
-                            salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
+                            alterou_p_chk = False
+                            if idx_ped_chk_sel is not None and atualizar_patio_plan:
+                                df_plan.at[idx_ped_chk_sel, "Status"] = "🚚 Veículo no Pátio"
+                                alterou_p_chk = True
+                            else:
+                                doc_chk_limpo = limpar_texto(in_doc_chk)
+                                for idx_pl_c, r_pl_c in df_plan.iterrows():
+                                    ped_pl_c = limpar_texto(r_pl_c.get("Nº Pedido", ""))
+                                    st_pl_c = limpar_texto(r_pl_c.get("Status", ""))
+                                    if doc_chk_limpo and _carga_bate_com_pedido(doc_chk_limpo, ped_pl_c):
+                                        if st_pl_c in (limpar_texto("⏳ Aguardando Veículo"), limpar_texto("⚠️ Atrasado / Ocorrência")):
+                                            df_plan.at[idx_pl_c, "Status"] = "🚚 Veículo no Pátio"
+                                            alterou_p_chk = True
+                            if alterou_p_chk:
+                                salvar_dados(df_plan[COLUNAS_PLANEJAMENTO], "planejamento")
                         st.session_state["ultima_ficha_checkin_export"] = novo_reg_chk
                         st.toast(f"✅ Check-in de {tipo_operacao_chk} registrado ({dentro_grade_val} na grade)!", icon="🪪")
                     except Exception as e_chk_sv:
