@@ -7002,7 +7002,6 @@ elif aba == "🚚 Planejamento Logística":
         }
 
         import streamlit.components.v1 as _stc_chk
-        import streamlit.components.v1 as _stc_chk
         import json as _json_chk        
         html_folha_3vias = _montar_pagina_a4_3vias(ficha_print_atual)
 
