@@ -6990,10 +6990,25 @@ elif aba == "🚚 Planejamento Logística":
                 placeholder="Ex: Atraso por trânsito na BR / Antecipação autorizada / Aguardando NF...",
                 key="chk_inp_obs"
             )
-            c_act1, c_act2 = st.columns((1.5, 1.5), vertical_alignment="center")
-            atualizar_patio_plan = False
+        c_act1, c_act2 = st.columns((1.5, 1.5), vertical_alignment="center")
+        atualizar_patio_plan = False
+        with c_act1:
             if tipo_operacao_chk == "Carregamento" and idx_ped_chk_sel is not None:
-                atualizar_patio_plan = c_act1.checkbox("🚚 Atualizar status do pedido para 'Veículo no Pátio'", value=True, key="chk_upd_status_patio")
+                atualizar_patio_plan = st.checkbox("🚚 Atualizar status do pedido para 'Veículo no Pátio'", value=True, key="chk_upd_status_patio")
+            if st.button("🧹 Limpar Campos", use_container_width=True, key="btn_limpar_campos_checkin"):
+                st.session_state["chk_inp_data_dt"] = hoje_date_chk
+                st.session_state["chk_inp_transp"] = ""
+                st.session_state["chk_inp_doc"] = ""
+                st.session_state["chk_inp_placa"] = ""
+                st.session_state["chk_inp_mot"] = ""
+                st.session_state["chk_inp_chegada"] = hora_agora_chk
+                st.session_state["chk_inp_agenda"] = ""
+                st.session_state["chk_inp_obs"] = ""
+                st.session_state["_ultimo_ped_chk_vinc"] = ""
+                for _k_sel_chk in ("sel_ped_checkin", "chk_sel_pedido", "sb_ped_checkin"):
+                    if _k_sel_chk in st.session_state:
+                        del st.session_state[_k_sel_chk]
+                st.rerun()
 
             if c_act2.button("💾 Registrar Check-in", type="primary", use_container_width=True, key="btn_salvar_gerar_checkin"):
                 if not in_transp_chk.strip() or not in_doc_chk.strip() or not in_mot_chk.strip():
