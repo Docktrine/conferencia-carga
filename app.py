@@ -7030,19 +7030,18 @@ elif aba == "🚚 Planejamento Logística":
                         "Observação": in_obs_chk.strip()
                     }
                     try:
-                import time as _time_chk
-                df_chk_atual = None
-                for _tent_chk in range(3):
-                    try:
-                        df_chk_atual = carregar_dados("checkin")
-                        if df_chk_atual is not None:
-                            break
-                    except Exception:
-                        _time_chk.sleep(2)
-                if df_chk_atual is None:
-                    df_chk_atual = pd.DataFrame(columns=COLUNAS_CHECKIN)
-                df_chk_atual = df_chk_atual.dropna(how="all").fillna("")
-
+                        import time as _time_chk
+                        df_chk_atual = None
+                        for _tent_chk in range(3):
+                            try:
+                                df_chk_atual = carregar_dados("checkin")
+                                if df_chk_atual is not None:
+                                    break
+                            except Exception:
+                                _time_chk.sleep(2)
+                        if df_chk_atual is None:
+                            df_chk_atual = pd.DataFrame(columns=COLUNAS_CHECKIN)
+                        df_chk_atual = df_chk_atual.dropna(how="all").fillna("")
                         for col_c in COLUNAS_CHECKIN:
                             if col_c not in df_chk_atual.columns:
                                 df_chk_atual[col_c] = ""
