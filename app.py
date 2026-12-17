@@ -6995,20 +6995,22 @@ elif aba == "🚚 Planejamento Logística":
         with c_act1:
             if tipo_operacao_chk == "Carregamento" and idx_ped_chk_sel is not None:
                 atualizar_patio_plan = st.checkbox("🚚 Atualizar status do pedido para 'Veículo no Pátio'", value=True, key="chk_upd_status_patio")
-            if st.button("🧹 Limpar Campos", use_container_width=True, key="btn_limpar_campos_checkin"):
-                st.session_state["chk_inp_data_dt"] = hoje_date_chk
-                st.session_state["chk_inp_transp"] = ""
-                st.session_state["chk_inp_doc"] = ""
-                st.session_state["chk_inp_placa"] = ""
-                st.session_state["chk_inp_mot"] = ""
-                st.session_state["chk_inp_chegada"] = hora_agora_chk
-                st.session_state["chk_inp_agenda"] = ""
-                st.session_state["chk_inp_obs"] = ""
-                st.session_state["_ultimo_ped_chk_vinc"] = ""
-                for _k_sel_chk in ("sel_ped_checkin", "chk_sel_pedido", "sb_ped_checkin"):
-                    if _k_sel_chk in st.session_state:
-                        del st.session_state[_k_sel_chk]
-                st.rerun()
+            def _limpar_campos_checkin_cb():
+                for _k_del_chk in (
+                    "chk_inp_data_dt", "chk_inp_transp", "chk_inp_doc",
+                    "chk_inp_placa", "chk_inp_mot", "chk_inp_chegada",
+                    "chk_inp_agenda", "chk_inp_obs", "_ultimo_ped_chk_vinc",
+                    "sel_ped_checkin", "chk_sel_pedido", "sb_ped_checkin"
+                ):
+                    if _k_del_chk in st.session_state:
+                        del st.session_state[_k_del_chk]
+
+            st.button(
+                "🧹 Limpar Campos",
+                use_container_width=True,
+                key="btn_limpar_campos_checkin",
+                on_click=_limpar_campos_checkin_cb
+            )
 
             if c_act2.button("💾 Registrar Check-in", type="primary", use_container_width=True, key="btn_salvar_gerar_checkin"):
                 if not in_transp_chk.strip() or not in_doc_chk.strip() or not in_mot_chk.strip():
@@ -7028,7 +7030,19 @@ elif aba == "🚚 Planejamento Logística":
                         "Observação": in_obs_chk.strip()
                     }
                     try:
-                        df_chk_atual = conn.read(worksheet="checkin", ttl=0).dropna(how="all").fillna("")
+                import time as _time_chk
+                df_chk_atual = None
+                for _tent_chk in range(3):
+                    try:
+                        df_chk_atual = carregar_dados("checkin")
+                        if df_chk_atual is not None:
+                            break
+                    except Exception:
+                        _time_chk.sleep(2)
+                if df_chk_atual is None:
+                    df_chk_atual = pd.DataFrame(columns=COLUNAS_CHECKIN)
+                df_chk_atual = df_chk_atual.dropna(how="all").fillna("")
+
                         for col_c in COLUNAS_CHECKIN:
                             if col_c not in df_chk_atual.columns:
                                 df_chk_atual[col_c] = ""
@@ -7097,7 +7111,10 @@ elif aba == "🚚 Planejamento Logística":
                 import io as _io_h
                 from openpyxl import Workbook as _WbH
                 from openpyxl.styles import Font as _FontH, PatternFill as _FillH, Alignment as _AlignH, Border as _BorderH, Side as _SideH
-                df_h_exp = conn.read(worksheet="checkin", ttl=0).dropna(how="all").fillna("")
+                df_h_exp = carregar_dados("checkin")
+                if df_h_exp is None:
+                    df_h_exp = pd.DataFrame(columns=COLUNAS_CHECKIN)
+                df_h_exp = df_h_exp.dropna(how="all").fillna("")
                 for col_c in COLUNAS_CHECKIN:
                     if col_c not in df_h_exp.columns:
                         df_h_exp[col_c] = ""
