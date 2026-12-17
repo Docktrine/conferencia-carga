@@ -6996,14 +6996,17 @@ elif aba == "🚚 Planejamento Logística":
             if tipo_operacao_chk == "Carregamento" and idx_ped_chk_sel is not None:
                 atualizar_patio_plan = st.checkbox("🚚 Atualizar status do pedido para 'Veículo no Pátio'", value=True, key="chk_upd_status_patio")
             def _limpar_campos_checkin_cb():
-                for _k_del_chk in (
-                    "chk_inp_data_dt", "chk_inp_transp", "chk_inp_doc",
-                    "chk_inp_placa", "chk_inp_mot", "chk_inp_chegada",
-                    "chk_inp_agenda", "chk_inp_obs", "_ultimo_ped_chk_vinc",
-                    "sel_ped_checkin", "chk_sel_pedido", "sb_ped_checkin"
-                ):
-                    if _k_del_chk in st.session_state:
-                        del st.session_state[_k_del_chk]
+                st.session_state["chk_inp_data_dt"] = hoje_date_chk
+                st.session_state["chk_inp_transp"] = ""
+                st.session_state["chk_inp_doc"] = ""
+                st.session_state["chk_inp_placa"] = ""
+                st.session_state["chk_inp_mot"] = ""
+                st.session_state["chk_inp_chegada"] = hora_agora_chk
+                st.session_state["chk_inp_agenda"] = ""
+                st.session_state["chk_inp_obs"] = ""
+                st.session_state["_ultimo_ped_chk_vinc"] = ""
+                if "sel_ped_checkin_lib" in st.session_state:
+                    st.session_state["sel_ped_checkin_lib"] = "-- Selecione um pedido da programação --"
 
             st.button(
                 "🧹 Limpar Campos",
@@ -7011,7 +7014,6 @@ elif aba == "🚚 Planejamento Logística":
                 key="btn_limpar_campos_checkin",
                 on_click=_limpar_campos_checkin_cb
             )
-
             if c_act2.button("💾 Registrar Check-in", type="primary", use_container_width=True, key="btn_salvar_gerar_checkin"):
                 if not in_transp_chk.strip() or not in_doc_chk.strip() or not in_mot_chk.strip():
                     st.error("⚠️ Preencha **Transportadora**, **Pedido/Nota Fiscal** e **Motorista** antes de registrar.")
