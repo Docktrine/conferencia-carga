@@ -6990,6 +6990,46 @@ elif aba == "🚚 Planejamento Logística":
                 placeholder="Ex: Atraso por trânsito na BR / Antecipação autorizada / Aguardando NF...",
                 key="chk_inp_obs"
             )
+        st.markdown("""
+        <style>
+        div[data-testid="stButton"] button[kind="secondary"],
+        div[data-testid="stDownloadButton"] button {
+            background-color: #FFFFFF !important;
+            color: #1E293B !important;
+            border: 1.5px solid #94A3B8 !important;
+            border-radius: 10px !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            font-weight: 700 !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08) !important;
+            transition: all 0.15s ease !important;
+        }
+        div[data-testid="stButton"] button[kind="secondary"]:hover,
+        div[data-testid="stDownloadButton"] button:hover {
+            border-color: #143320 !important;
+            color: #143320 !important;
+            background-color: #F8FAFC !important;
+        }
+        div[data-testid="stButton"] button[kind="primary"] {
+            background-color: #143320 !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #143320 !important;
+            border-radius: 10px !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            font-weight: 700 !important;
+            box-shadow: 0 2px 6px rgba(20,51,32,0.22) !important;
+        }
+        div[data-testid="stButton"] button[kind="primary"]:hover {
+            background-color: #1B432B !important;
+        }
+        iframe[title="streamlit_components_v1.html_v1"],
+        div[data-testid="stCustomComponentV1"] iframe {
+            width: 100% !important;
+            display: block !important;
+        }
+        </style>
+        """, unsafe_allow_html=True)            
         c_act1, c_act2 = st.columns((1.5, 1.5), vertical_alignment="center")
         atualizar_patio_plan = False
         with c_act1:
@@ -7090,13 +7130,14 @@ elif aba == "🚚 Planejamento Logística":
         c_exp1, c_exp2 = st.columns((1.5, 1.5), vertical_alignment="center")
         with c_exp1:
             html_btn_print = f"""
-            <button onclick="imprimir3ViasGrano()" style="width:100%; background:#1B5E20; color:#FFFFFF; border:none; border-radius:8px; padding:10px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:sans-serif; box-shadow:0 2px 6px rgba(0,0,0,0.18);">
+            <style>* {{ box-sizing: border-box; }} html, body {{ margin: 0; padding: 0; width: 100%; height: 44px; overflow: hidden; background: transparent; }}</style>
+            <button onclick="imprimir3ViasGrano()" style="width:100%; height:44px; background:#143320; color:#FFFFFF; border:1.5px solid #143320; border-radius:10px; padding:0 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:'Source Sans Pro', sans-serif; box-shadow:0 2px 6px rgba(20,51,32,0.22);">
                 🖨️ Imprimir Liberação
             </button>
             <script>
             function imprimir3ViasGrano() {{
                 var w = window.open('', '_blank', 'width=850,height=950');
-                w.document.write('<html><head><title>Check-in 3 Vias - Grano</title><style>* {{ box-sizing: border-box; }} @page {{ size: A4 portrait; margin: 6mm; }} html, body {{ height: 100%; margin: 0; padding: 0; }} body {{ font-family: Arial, Helvetica, sans-serif; padding: 4mm 6mm; color: #111; display: flex; flex-direction: column; justify-content: space-between; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}</style></head><body>');
+                w.document.write('<html><head><title>Check-in 3 Vias - Grano</title><style>* {{ box-sizing: border-box; }} @page {{ size: A4 portrait; margin: 6mm; }} html, body {{ height: 100%; margin: 0; padding: 0; }} body {{ font-family: Arial, Helvetica, sans-serif; padding: 5mm 7mm; color: #111; display: flex; flex-direction: column; justify-content: space-between; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}</style></head><body>');
                 w.document.write({_json_chk.dumps(html_folha_3vias)});
                 w.document.write('</body></html>');
                 w.document.close();
