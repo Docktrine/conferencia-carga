@@ -7519,7 +7519,7 @@ elif aba == "📥 Importação de Pedidos":
                     )
                     novo_nome_limpo = limpar_texto(novo_nome_input)
 
-                    if c_ren3.button("💾 Salvar Novo Nome", type="primary", disabled=not bool(novo_nome_limpo)):
+                    if c_ren3.button("💾 Salvar Novo", type="primary", disabled=not bool(novo_nome_limpo)):
                         if novo_nome_limpo == carga_antiga:
                             st.warning("⚠️ O novo nome é igual ao nome atual.")
                         elif novo_nome_limpo in lista_cargas_ren:
