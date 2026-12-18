@@ -6992,7 +6992,9 @@ elif aba == "🚚 Planejamento Logística":
             )
         st.markdown("""
         <style>
-        div[data-testid="stButton"] > button[kind="secondary"],
+        st.markdown("""
+        <style>
+        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="secondary"],
         div[data-testid="stDownloadButton"] > button,
         div[data-testid="stDownloadButton"] > button[kind="secondary"],
         section.main div[data-testid="stDownloadButton"] button {
@@ -7008,7 +7010,7 @@ elif aba == "🚚 Planejamento Logística":
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
             transition: all 0.16s ease !important;
         }
-        div[data-testid="stButton"] > button[kind="secondary"]:hover,
+        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="secondary"]:hover,
         div[data-testid="stDownloadButton"] > button:hover,
         div[data-testid="stDownloadButton"] > button[kind="secondary"]:hover,
         section.main div[data-testid="stDownloadButton"] button:hover {
@@ -7017,7 +7019,7 @@ elif aba == "🚚 Planejamento Logística":
             background-color: #F1F8F4 !important;
             background: #F1F8F4 !important;
         }
-        div[data-testid="stButton"] > button[kind="primary"] {
+        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="primary"] {
             background-color: #143320 !important;
             background: #143320 !important;
             color: #FFFFFF !important;
@@ -7030,7 +7032,7 @@ elif aba == "🚚 Planejamento Logística":
             box-shadow: 0 2px 6px rgba(20, 51, 32, 0.22) !important;
             transition: all 0.16s ease !important;
         }
-        div[data-testid="stButton"] > button[kind="primary"]:hover {
+        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="primary"]:hover {
             background-color: #1D462D !important;
             background: #1D462D !important;
         }
@@ -7041,6 +7043,7 @@ elif aba == "🚚 Planejamento Logística":
         }
         </style>
         """, unsafe_allow_html=True)
+
         c_act1, c_act2 = st.columns((1.5, 1.5), vertical_alignment="center")
         atualizar_patio_plan = False
         with c_act1:
