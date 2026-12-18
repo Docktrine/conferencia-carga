@@ -6993,10 +6993,8 @@ elif aba == "🚚 Planejamento Logística":
 
         st.markdown("""
         <style>
-        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="secondary"],
-        div[data-testid="stDownloadButton"] > button,
-        div[data-testid="stDownloadButton"] > button[kind="secondary"],
-        section.main div[data-testid="stDownloadButton"] button {
+        div[class*="st-key-btn_limpar_campos_checkin"] button,
+        div[class*="st-key-btn_dl_direto_checkin_xlsx"] button {
             background-color: #FFFFFF !important;
             background: #FFFFFF !important;
             color: #1E293B !important;
@@ -7009,16 +7007,19 @@ elif aba == "🚚 Planejamento Logística":
             box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
             transition: all 0.16s ease !important;
         }
-        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="secondary"]:hover,
-        div[data-testid="stDownloadButton"] > button:hover,
-        div[data-testid="stDownloadButton"] > button[kind="secondary"]:hover,
-        section.main div[data-testid="stDownloadButton"] button:hover {
+        div[class*="st-key-btn_limpar_campos_checkin"] button p,
+        div[class*="st-key-btn_dl_direto_checkin_xlsx"] button p {
+            color: #1E293B !important;
+            font-weight: 700 !important;
+        }
+        div[class*="st-key-btn_limpar_campos_checkin"] button:hover,
+        div[class*="st-key-btn_dl_direto_checkin_xlsx"] button:hover {
             border-color: #143320 !important;
             color: #143320 !important;
             background-color: #F1F8F4 !important;
             background: #F1F8F4 !important;
         }
-        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="primary"] {
+        div[class*="st-key-btn_salvar_gerar_checkin"] button {
             background-color: #143320 !important;
             background: #143320 !important;
             color: #FFFFFF !important;
@@ -7031,12 +7032,15 @@ elif aba == "🚚 Planejamento Logística":
             box-shadow: 0 2px 6px rgba(20, 51, 32, 0.22) !important;
             transition: all 0.16s ease !important;
         }
-        div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="primary"]:hover {
+        div[class*="st-key-btn_salvar_gerar_checkin"] button p {
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }
+        div[class*="st-key-btn_salvar_gerar_checkin"] button:hover {
             background-color: #1D462D !important;
             background: #1D462D !important;
         }
-        iframe[title="streamlit_components_v1.html_v1"],
-        div[data-testid="stCustomComponentV1"] iframe {
+        section.main div[data-testid="stCustomComponentV1"] iframe {
             width: 100% !important;
             display: block !important;
         }
