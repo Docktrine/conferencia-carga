@@ -6990,8 +6990,7 @@ elif aba == "🚚 Planejamento Logística":
                 placeholder="Ex: Atraso por trânsito na BR / Antecipação autorizada / Aguardando NF...",
                 key="chk_inp_obs"
             )
-        st.markdown("""
-        <style>
+
         st.markdown("""
         <style>
         div[data-testid="stButton"]:not([class*="guia_"]) > button[kind="secondary"],
